@@ -1513,6 +1513,22 @@ img.mini-thumb { object-fit: cover; padding: 0; border: 1px solid #dbe3ee; backg
   
   
 
+  <div class="block" id="quick-poll">
+    <h3><span class="ol-icon" aria-hidden="true">🗳️</span>이번 주 설문</h3>
+    <p class="qp-q">지금 우리 동네 내 집 마련, 언제가 좋을까요?</p>
+    <div class="qp-btns" role="group" aria-label="지금 매수 또는 조금 더 관망">
+      <button type="button" class="qp-btn qp-buy" data-vote="buy" aria-pressed="false">지금 매수</button>
+      <button type="button" class="qp-btn qp-wait" data-vote="wait" aria-pressed="false">조금 더 관망</button>
+    </div>
+    <p class="qp-hint">버튼을 누르면 바로 결과가 공개돼요</p>
+    <div class="qp-result" aria-live="polite" hidden>
+      <div class="qp-bar" role="img" aria-label="지금 매수 58%, 조금 더 관망 42%"><span class="qp-bar-buy"></span><span class="qp-bar-wait"></span></div>
+      <p class="qp-nums"><span class="qp-n-buy">지금 매수 <b>58%</b></span><span class="qp-n-wait">조금 더 관망 <b>42%</b></span></p>
+      <p class="qp-count">전국 고객 <b id="qp-count-num">25</b>명 참여<span class="qp-plus" id="qp-plus" hidden>+1</span></p>
+    </div>
+    <p class="qp-live"><i aria-hidden="true"></i>전국 고객 실시간 참여</p>
+  </div>
+
   <div class="block tabs" id="region-trades" data-map-key="ww595apm5w">
     <h3><span class="ol-icon" aria-hidden="true">📈</span>부평구 최근 실거래</h3>
     <div class="type-bar" role="tablist" aria-label="부동산 유형">
@@ -1642,22 +1658,6 @@ img.mini-thumb { object-fit: cover; padding: 0; border: 1px solid #dbe3ee; backg
       </li>
     </ol>
     <p class="rk-src">평당가 = 최근 매매 실거래가를 면적(평)으로 나눈 값 · 테스트 링크용 예시이며 실제 거래 조건에 따라 달라집니다.</p>
-  </div>
-
-  <div class="block" id="quick-poll">
-    <h3><span class="ol-icon" aria-hidden="true">🗳️</span>이번 주 설문</h3>
-    <p class="qp-q">지금 우리 동네 내 집 마련, 언제가 좋을까요?</p>
-    <div class="qp-btns" role="group" aria-label="지금 매수 또는 조금 더 관망">
-      <button type="button" class="qp-btn qp-buy" data-vote="buy" aria-pressed="false">지금 매수</button>
-      <button type="button" class="qp-btn qp-wait" data-vote="wait" aria-pressed="false">조금 더 관망</button>
-    </div>
-    <p class="qp-hint">버튼을 누르면 바로 결과가 공개돼요</p>
-    <div class="qp-result" aria-live="polite" hidden>
-      <div class="qp-bar" role="img" aria-label="지금 매수 58%, 조금 더 관망 42%"><span class="qp-bar-buy"></span><span class="qp-bar-wait"></span></div>
-      <p class="qp-nums"><span class="qp-n-buy">지금 매수 <b>58%</b></span><span class="qp-n-wait">조금 더 관망 <b>42%</b></span></p>
-      <p class="qp-count">전국 고객 <b id="qp-count-num">25</b>명 참여<span class="qp-plus" id="qp-plus" hidden>+1</span></p>
-    </div>
-    <p class="qp-live"><i aria-hidden="true"></i>전국 고객 실시간 참여</p>
   </div>
 
   <div class="block">
