@@ -1213,47 +1213,40 @@ img.mini-thumb { object-fit: cover; padding: 0; border: 1px solid #dbe3ee; backg
 .rk-delta.up { color: #d93025; } .rk-delta.down { color: #1f6feb; }
 .rk-src { margin: 10px 0 0; font-size: 12.5px; color: var(--reed); line-height: 1.45; }
 
-/* ── 이번 주 설문: 지금 매수 vs 조금 더 관망 — 버튼 2개 1클릭 투표 → % 막대 공개 ── */
-.qp-q { margin: 0 0 14px; font-size: 21px; font-weight: 800; line-height: 1.35; letter-spacing: -0.025em; color: #112240; word-break: keep-all; }
+/* ── 이번 주 설문: 지금 매수 vs 조금 더 관망 — 버튼 2개 1클릭 투표 → % 막대 공개 (파스텔 톤다운) ── */
+.qp-q { margin: 0 0 14px; font-size: 21px; font-weight: 800; line-height: 1.35; letter-spacing: -0.025em; color: #1e3a5f; word-break: keep-all; }
 .qp-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.qp-btn { display: flex; align-items: center; justify-content: center; height: 60px; padding: 0 6px; border: 0; border-radius: 14px;
-  color: #fff; font: 800 20px var(--sans); letter-spacing: -0.02em; white-space: nowrap; cursor: pointer;
-  -webkit-tap-highlight-color: transparent; transition: transform .08s ease, opacity .15s ease; }
+.qp-btn { display: flex; align-items: center; justify-content: center; height: 60px; padding: 0 6px; border: 1.5px solid transparent; border-radius: 14px;
+  background: #fff; font: 800 20px var(--sans); letter-spacing: -0.02em; white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: transform .08s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease; }
 .qp-btn:active { transform: scale(.97); }
 .qp-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
-.qp-btn.qp-buy { background: #b91c1c; box-shadow: 0 4px 12px rgba(185,28,28,.22); }
-.qp-btn.qp-wait { background: #112240; box-shadow: 0 4px 12px rgba(17,34,64,.22); }
-.qp-btns.is-voted .qp-btn.qp-buy[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #b91c1c, 0 4px 12px rgba(185,28,28,.22); }
-.qp-btns.is-voted .qp-btn.qp-wait[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #112240, 0 4px 12px rgba(17,34,64,.22); }
+.qp-btn.qp-buy { background: #fef2f2; border-color: #f5b7b1; color: #b9382f; }
+.qp-btn.qp-wait { background: #eff4fa; border-color: #b6c9e0; color: #1e3a5f; }
+.qp-btns.is-voted .qp-btn.qp-buy[aria-pressed="true"] { background: #fbe3e0; border-color: #df6c64; color: #a8322a; box-shadow: 0 0 0 1.5px #df6c64; }
+.qp-btns.is-voted .qp-btn.qp-wait[aria-pressed="true"] { background: #e2ebf5; border-color: #3d5a80; color: #1a3350; box-shadow: 0 0 0 1.5px #3d5a80; }
 .qp-hint { margin: 10px 0 0; text-align: center; font-size: 13px; color: var(--reed); }
 .qp-result { margin-top: 16px; }
 .qp-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #e8edf3; }
 .qp-bar span { display: block; height: 100%; transition: width .55s cubic-bezier(.22,.61,.36,1); }
-.qp-bar .qp-bar-buy { background: #b91c1c; }
-.qp-bar .qp-bar-wait { background: #112240; }
+.qp-bar .qp-bar-buy { background: #df6c64; }
+.qp-bar .qp-bar-wait { background: #3d5a80; }
 .qp-nums { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin: 10px 0 0;
   font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink-2); white-space: nowrap; }
 .qp-nums b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.qp-nums .qp-n-buy b { color: #b91c1c; }
-.qp-nums .qp-n-wait b { color: #112240; }
+.qp-nums .qp-n-buy b { color: #b9382f; }
+.qp-nums .qp-n-wait b { color: #1e3a5f; }
 .qp-count { margin: 4px 0 0; text-align: center; font-size: 13px; color: var(--reed); }
 .qp-count b { font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .qp-plus { display: inline-block; margin-left: 5px; padding: 1px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 800; line-height: 1.5; vertical-align: 1px; }
-.qp-plus[data-v="buy"] { background: #fef2f2; color: #b91c1c; }
-.qp-plus[data-v="wait"] { background: #eef2f7; color: #112240; }
+.qp-plus[data-v="buy"] { background: #fde8e5; color: #b9382f; }
+.qp-plus[data-v="wait"] { background: #e2ebf5; color: #1e3a5f; }
 .qp-plus.qp-pop { animation: qp-pop .45s cubic-bezier(.22,.61,.36,1) both; }
 @keyframes qp-pop { 0% { opacity: 0; transform: translateY(5px) scale(.85); } 100% { opacity: 1; transform: none; } }
-.qp-live { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 14px 0 0;
+.qp-live { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 16px 0 0;
   font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; color: #64748b; }
 .qp-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); flex: none; animation: qp-dot 1.8s ease-out infinite; }
 @keyframes qp-dot { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 6px transparent; } }
-.qp-cta { margin-top: 18px; padding-top: 14px; border-top: 1px solid #e8edf3; text-align: center; }
-.qp-cta p { margin: 0 0 10px; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; color: #334155; word-break: keep-all; }
-.qp-cta-links { display: flex; justify-content: center; gap: 8px; }
-.qp-cta-links a { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 18px;
-  border-radius: 11px; font-size: 14px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
-.qp-cta-links .qp-kakao { background: #fef9c3; border: 1px solid #fde047; color: #713f12; }
-.qp-cta-links .qp-tel { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
 @media (max-width: 340px) {
   .qp-q { font-size: 19px; }
   .qp-btn { font-size: 18px; height: 56px; }
@@ -1663,13 +1656,6 @@ img.mini-thumb { object-fit: cover; padding: 0; border: 1px solid #dbe3ee; backg
       <div class="qp-bar" role="img" aria-label="지금 매수 58%, 조금 더 관망 42%"><span class="qp-bar-buy"></span><span class="qp-bar-wait"></span></div>
       <p class="qp-nums"><span class="qp-n-buy">지금 매수 <b>58%</b></span><span class="qp-n-wait">조금 더 관망 <b>42%</b></span></p>
       <p class="qp-count">전국 고객 <b id="qp-count-num">25</b>명 참여<span class="qp-plus" id="qp-plus" hidden>+1</span></p>
-    </div>
-    <div class="qp-cta">
-      <p>내 상황에 맞는 매수·관망 타이밍이 궁금하다면?</p>
-      <div class="qp-cta-links">
-        <a class="qp-kakao" href="https://pf.kakao.com/_xdxdNnxb/chat" target="_blank" rel="noopener">카톡 1:1 문의</a>
-        <a class="qp-tel" href="tel:01080281848">전화 상담</a>
-      </div>
     </div>
     <p class="qp-live"><i aria-hidden="true"></i>전국 고객 실시간 참여</p>
   </div>
