@@ -1011,16 +1011,17 @@ a.sv-thumb:hover .sv-play { background: var(--brand); }
   .sv-links { font-size: 12.5px; }
 }
 
-/* 청약 공고: PC 2열 나란히, 모바일은 위·아래 2건 */
-.ch-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 22px; }
+/* 청약 공고: 분양 정보처럼 한 줄 1건 + 오른쪽 96×68 딥네이비·화이트 미니 카드 썸네일 */
+.ch-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
 .ch-list > li { border-top: 1px solid var(--rule); padding: 14px 0 12px; }
-.ch-card { display: flex; flex-direction: column; align-items: flex-start; }
+.ch-card { display: grid; grid-template-columns: minmax(0, 1fr) 96px; column-gap: 12px; align-items: start; cursor: pointer; }
+.ch-body { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
 .ch-top { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 7px; margin-bottom: 4px; }
 .ch-area { font-size: 13px; font-weight: 600; color: var(--reed); line-height: 1.4; }
 .ch-dday { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--brand);
            padding: 2px 8px; border-radius: 999px; line-height: 1.35; }
 a.ch-name { text-decoration: none; font-weight: 700; font-size: 16px; line-height: 1.4;
-            letter-spacing: -0.01em; color: var(--ink); }
+            letter-spacing: -0.01em; color: var(--ink); overflow-wrap: anywhere; }
 a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 .ch-sub { font-size: 13px; color: var(--reed); line-height: 1.4; margin-top: 2px; }
 .ch-rows { margin: 8px 0 0; width: 100%; display: grid; }
@@ -1032,11 +1033,54 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 .ch-more { margin-top: 7px; font-size: 13px; font-weight: 700; color: var(--brand); text-decoration: none; line-height: 1.4; }
 .ch-more:hover { text-decoration: underline; text-underline-offset: 2px; }
 .ch-src { margin: 10px 0 0; font-size: 12.5px; color: var(--reed); line-height: 1.45; }
-@media (max-width: 640px) {
-  .ch-list { grid-template-columns: minmax(0, 1fr); }
-  .ch-list > li { border-top: 0; border-bottom: 1px solid var(--rule); padding: 12px 0; }
-  .ch-list > li:first-child { border-top: 1px solid var(--rule); }
+
+/* 96×68 미니 카드 썸네일 — 분양 정보 유튜브 썸네일과 같은 크기·라운드(9px), 딥네이비+화이트 고대비 */
+.ch-thumb { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+            width: 96px; height: 68px; padding: 9px 9px 8px; box-sizing: border-box; border: 0; border-radius: 9px;
+            background: #0e1f3a; color: #fff; text-align: left; font-family: inherit; cursor: pointer; flex: none; }
+.ch-thumb:hover { background: #152b4d; }
+.ch-thumb-top { font-size: 9.5px; font-weight: 600; line-height: 1.2; color: rgba(255,255,255,.8); white-space: nowrap; letter-spacing: -0.02em; }
+.ch-thumb-big { font-size: 15px; font-weight: 800; line-height: 1.1; color: #fff; white-space: nowrap; letter-spacing: -0.02em; }
+@media (max-width: 420px) {
+  .ch-card { grid-template-columns: minmax(0, 1fr) 96px; column-gap: 10px; }
   .ch-rows dd { font-size: 14px; }
+}
+
+/* 청약 상세 팝업(모바일 맞춤 모달) */
+.chm-back { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center;
+            padding: 16px; background: rgba(9,17,31,.58); box-sizing: border-box; }
+.chm-back[hidden] { display: none; }
+.chm-sheet { position: relative; width: min(430px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto;
+             -webkit-overflow-scrolling: touch; background: #fff; border-radius: 18px; padding: 22px 20px 16px;
+             box-sizing: border-box; box-shadow: 0 20px 50px rgba(8,16,30,.28); text-align: left; }
+.chm-x { position: absolute; right: 12px; top: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%;
+         background: var(--paper); color: var(--ink-2); font-size: 14px; line-height: 1; cursor: pointer; }
+.chm-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 40px 6px 0; }
+.chm-area { font-size: 13px; font-weight: 600; color: var(--reed); }
+.chm-dday { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--brand);
+            padding: 2px 8px; border-radius: 999px; line-height: 1.35; }
+.chm-title { margin: 0; font-size: 22px; line-height: 1.35; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); overflow-wrap: anywhere; }
+.chm-sub { margin: 4px 0 0; font-size: 13px; color: var(--reed); line-height: 1.45; }
+.chm-h { margin: 15px 0 0; font-size: 14px; font-weight: 800; color: #0e1f3a; line-height: 1.4; }
+.chm-rows { margin: 10px 0 0; display: grid; border-top: 1px solid var(--rule); }
+.chm-rows > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); column-gap: 10px; align-items: start;
+                  padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.chm-rows dt { font-size: 13px; color: var(--reed); line-height: 1.5; }
+.chm-rows dd { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.5; overflow-wrap: anywhere; }
+.chm-tel { color: var(--brand); font-weight: 700; text-decoration: none; }
+.chm-home { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--paper); display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: baseline; font-size: 13px; }
+.chm-home span { color: var(--reed); }
+.chm-home a { color: #0e1f3a; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.chm-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 14px; }
+.chm-original { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border-radius: 12px;
+                background: #0e1f3a; color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; }
+.chm-close { min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--rule); background: #fff;
+             color: var(--ink-2); font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; }
+.chm-src { margin: 9px 0 0; font-size: 12px; color: var(--reed); line-height: 1.45; }
+@media (max-width: 420px) {
+  .chm-back { padding: 12px; }
+  .chm-sheet { padding: 20px 16px 14px; max-height: calc(100dvh - 24px); border-radius: 16px; }
+  .chm-title { font-size: 21px; }
 }
 
 /* 정적 지도(읽기 전용 캡처) — 실제 지도 스크립트 대신 같은 모습 유지 */
@@ -1428,8 +1472,40 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   <div class="block" id="cheongyak-board">
     <h3><span class="ol-icon" aria-hidden="true">📋</span>청약 공고</h3>
     <ol class="dual-list ch-list">
-      <li><div class="ch-card"><div class="ch-top"><span class="ch-area">인천 영종구</span><span class="ch-dday">접수 D-7</span></div><a class="ch-name" href="https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000628&pblancNo=2026000628" target="_blank" rel="noopener">영종에테르자이르네</a><span class="ch-sub">영종하늘도시 A18BL · 438세대</span><dl class="ch-rows"><div><dt>청약접수</dt><dd><span class="nw">2026.12.28(월)</span> <span class="nw">~12.30(수)</span></dd></div><div><dt>당첨발표</dt><dd><span class="nw">2027.01.07(목)</span></dd></div><div><dt>분양가</dt><dd><span class="nw">5억 8,670만원</span> ~ <span class="nw">7억 8,078만원</span></dd></div></dl><a class="ch-more" href="https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000628&pblancNo=2026000628" target="_blank" rel="noopener">청약홈 공고 보기 →</a></div></li>
-      <li><div class="ch-card"><div class="ch-top"><span class="ch-area">인천 검단구</span><span class="ch-dday">접수 D-7</span></div><a class="ch-name" href="https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000616&pblancNo=2026000616" target="_blank" rel="noopener">검단 서해그랑블 라비에</a><span class="ch-sub">검단신도시 왕길동 · 620세대</span><dl class="ch-rows"><div><dt>청약접수</dt><dd><span class="nw">2026.12.28(월)</span> <span class="nw">~12.30(수)</span></dd></div><div><dt>당첨발표</dt><dd><span class="nw">2027.01.07(목)</span></dd></div><div><dt>분양가</dt><dd><span class="nw">5억 9,180만원</span> ~ <span class="nw">5억 9,980만원</span></dd></div></dl><a class="ch-more" href="https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000616&pblancNo=2026000616" target="_blank" rel="noopener">청약홈 공고 보기 →</a></div></li>
+      <li><div class="ch-card" data-ch-open="0" role="group" aria-label="영종에테르자이르네 청약 공고">
+        <div class="ch-body">
+          <div class="ch-top"><span class="ch-area">인천 영종구</span><span class="ch-dday">접수 D-7</span></div>
+          <a class="ch-name" href="https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000628&pblancNo=2026000628" target="_blank" rel="noopener">영종에테르자이르네</a>
+          <span class="ch-sub">영종하늘도시 A18BL · 438세대</span>
+          <dl class="ch-rows">
+            <div><dt>청약접수</dt><dd><span class="nw">2026.12.28(월)</span> <span class="nw">~12.30(수)</span></dd></div>
+            <div><dt>당첨발표</dt><dd><span class="nw">2027.01.07(목)</span></dd></div>
+            <div><dt>분양가</dt><dd><span class="nw">5억 8,670만원</span> ~ <span class="nw">7억 8,078만원</span></dd></div>
+          </dl>
+          <a class="ch-more" href="https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000628&pblancNo=2026000628" target="_blank" rel="noopener" data-ch-open="0">상세 일정 보기 →</a>
+        </div>
+        <button type="button" class="ch-thumb" data-ch-open="0" aria-label="영종에테르자이르네 청약 상세 보기">
+          <span class="ch-thumb-top">인천 영종 · D-7</span>
+          <span class="ch-thumb-big">438세대</span>
+        </button>
+      </div></li>
+      <li><div class="ch-card" data-ch-open="1" role="group" aria-label="검단 서해그랑블 라비에 청약 공고">
+        <div class="ch-body">
+          <div class="ch-top"><span class="ch-area">인천 검단구</span><span class="ch-dday">접수 D-7</span></div>
+          <a class="ch-name" href="https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000616&pblancNo=2026000616" target="_blank" rel="noopener">검단 서해그랑블 라비에</a>
+          <span class="ch-sub">검단신도시 왕길동 · 620세대</span>
+          <dl class="ch-rows">
+            <div><dt>청약접수</dt><dd><span class="nw">2026.12.28(월)</span> <span class="nw">~12.30(수)</span></dd></div>
+            <div><dt>당첨발표</dt><dd><span class="nw">2027.01.07(목)</span></dd></div>
+            <div><dt>분양가</dt><dd><span class="nw">5억 9,180만원</span> ~ <span class="nw">5억 9,980만원</span></dd></div>
+          </dl>
+          <a class="ch-more" href="https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000616&pblancNo=2026000616" target="_blank" rel="noopener" data-ch-open="1">상세 일정 보기 →</a>
+        </div>
+        <button type="button" class="ch-thumb" data-ch-open="1" aria-label="검단 서해그랑블 라비에 청약 상세 보기">
+          <span class="ch-thumb-top">인천 검단 · D-7</span>
+          <span class="ch-thumb-big">620세대</span>
+        </button>
+      </div></li>
     </ol>
     <p class="ch-src">출처: 한국부동산원 청약홈(applyhome.co.kr) · 2026.12.18 모집공고 기준 · 일정·분양가는 변경될 수 있습니다.</p>
   </div>
@@ -1741,6 +1817,76 @@ document.addEventListener('click', function (e) {
   box.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b === btn)); });
   box.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== btn.dataset.tab; });
 });
+</script>
+
+<div class="chm-back" id="cheongyak-modal" hidden>
+  <div class="chm-sheet" role="dialog" aria-modal="true" aria-labelledby="chm-title" aria-describedby="chm-sub">
+    <button type="button" class="chm-x" aria-label="닫기">✕</button>
+    <div class="chm-top"><span class="chm-area" id="chm-area"></span><span class="chm-dday" id="chm-dday"></span></div>
+    <h2 class="chm-title" id="chm-title"></h2>
+    <p class="chm-sub" id="chm-sub"></p>
+    <dl class="chm-rows">
+      <div><dt>공급위치</dt><dd id="chm-address"></dd></div>
+      <div><dt>공급규모</dt><dd id="chm-scale"></dd></div>
+      <div><dt>분양가</dt><dd id="chm-price"></dd></div>
+      <div><dt>문의처</dt><dd><a class="chm-tel" id="chm-tel" href="#"></a></dd></div>
+    </dl>
+    <h3 class="chm-h">청약일정</h3>
+    <dl class="chm-rows">
+      <div><dt>모집공고일</dt><dd id="chm-announce"></dd></div>
+      <div><dt>특별공급</dt><dd id="chm-special"></dd></div>
+      <div><dt>1순위</dt><dd id="chm-first"></dd></div>
+      <div><dt>2순위</dt><dd id="chm-second"></dd></div>
+      <div><dt>당첨자 발표</dt><dd id="chm-winner"></dd></div>
+      <div><dt>계약일</dt><dd id="chm-contract"></dd></div>
+    </dl>
+    <div class="chm-home"><span>공식 홈페이지</span><a id="chm-home" href="#" target="_blank" rel="noopener"></a></div>
+    <div class="chm-actions">
+      <a class="chm-original" id="chm-original" href="#" target="_blank" rel="noopener">청약홈 원문 보기</a>
+      <button type="button" class="chm-close">닫기</button>
+    </div>
+    <p class="chm-src">출처: 한국부동산원 청약홈(applyhome.co.kr) · 2026.12.18 모집공고 기준</p>
+  </div>
+</div>
+<script type="application/json" id="cheongyak-data">[{"id": "yeongjong", "name": "영종에테르자이르네", "area": "인천 영종구", "dday": "접수 D-7", "address": "인천광역시 영종구 운남동 1695-1번지 (영종하늘도시 A18BL)", "scale": "438세대", "price": "5억 8,670만원 ~ 7억 8,078만원", "tel": "1551-4852", "telHref": "tel:15514852", "announce": "2026.12.18(금)", "special": "2026.12.28(월)", "first": "2026.12.29(화)", "second": "2026.12.30(수)", "winner": "2027.01.07(목)", "contract": "2027.01.18(월) ~ 01.20(수)", "moveIn": "2029.09", "homeUrl": "https://영종에테르자이르네.com", "homeText": "영종에테르자이르네.com", "applyUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000628&pblancNo=2026000628", "sub": "영종하늘도시 A18BL · 438세대", "thumbTop": "인천 영종 · D-7", "thumbBig": "438세대"}, {"id": "geomdan", "name": "검단 서해그랑블 라비에", "area": "인천 검단구", "dday": "접수 D-7", "address": "인천광역시 검단구 왕길동 산136번지 일원", "scale": "620세대", "price": "5억 9,180만원 ~ 5억 9,980만원", "tel": "1844-0620", "telHref": "tel:18440620", "announce": "2026.12.18(금)", "special": "2026.12.28(월)", "first": "2026.12.29(화)", "second": "2026.12.30(수)", "winner": "2027.01.07(목)", "contract": "2027.01.18(월) ~ 01.20(수)", "moveIn": "2030.10", "homeUrl": "https://www.검단서해그랑블라비에.com", "homeText": "www.검단서해그랑블라비에.com", "applyUrl": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000616&pblancNo=2026000616", "sub": "검단신도시 왕길동 · 620세대", "thumbTop": "인천 검단 · D-7", "thumbBig": "620세대"}]</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('cheongyak-data').textContent);
+  var back = document.getElementById('cheongyak-modal');
+  var lastFocus = null;
+  function set(id, v) { document.getElementById(id).textContent = v; }
+  function openModal(d) {
+    lastFocus = document.activeElement;
+    set('chm-area', d.area); set('chm-dday', d.dday); set('chm-title', d.name); set('chm-sub', '입주예정 ' + d.moveIn);
+    set('chm-address', d.address); set('chm-scale', d.scale); set('chm-price', d.price);
+    var tel = document.getElementById('chm-tel'); tel.textContent = d.tel; tel.href = d.telHref;
+    set('chm-announce', d.announce); set('chm-special', d.special); set('chm-first', d.first);
+    set('chm-second', d.second); set('chm-winner', d.winner); set('chm-contract', d.contract);
+    var home = document.getElementById('chm-home'); home.textContent = d.homeText; home.href = d.homeUrl;
+    var orig = document.getElementById('chm-original'); orig.href = d.applyUrl;
+    back.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    document.querySelector('.chm-x').focus();
+  }
+  function closeModal() {
+    back.hidden = true;
+    document.documentElement.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-ch-open]') : null;
+    if (t) {
+      e.preventDefault();
+      var d = DATA[Number(t.getAttribute('data-ch-open'))];
+      if (d) openModal(d);
+      return;
+    }
+    if (e.target === back || (e.target.closest && e.target.closest('.chm-x, .chm-close'))) closeModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !back.hidden) closeModal();
+  });
+})();
 </script>
 </body>
 </html>
