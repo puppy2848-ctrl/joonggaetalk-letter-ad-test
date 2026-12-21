@@ -1120,9 +1120,16 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 .vcard-tags { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 9px; font-size: 13px; font-weight: 600; color: #112240; }
 .vcard-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
 .vcard-links a { display: flex; align-items: center; justify-content: center; gap: 5px; height: 38px; padding: 0 4px;
-  border-radius: 9px; background: #eef2f7; border: 1px solid #cbd5e1;
-  color: #112240; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.vcard-links a:hover, .vcard-links a:active { background: #e2e8f0; }
+  border-radius: 9px; border: 1px solid #cbd5e1; background: #eef2f7; color: #112240;
+  font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.vcard-links a.vc-tel   { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+.vcard-links a.vc-kakao { background: #fef9c3; border-color: #fde047; color: #713f12; }
+.vcard-links a.vc-land  { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+.vcard-links a.vc-loc   { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+.vcard-links a.vc-tel:hover, .vcard-links a.vc-tel:active { background: #dbeafe; }
+.vcard-links a.vc-kakao:hover, .vcard-links a.vc-kakao:active { background: #fef08a; }
+.vcard-links a.vc-land:hover, .vcard-links a.vc-land:active { background: #d1fae5; }
+.vcard-links a.vc-loc:hover, .vcard-links a.vc-loc:active { background: #ffe4e6; }
 .vcard-links svg { width: 14px; height: 14px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .vcard-sub { margin: 10px 0 0; display: flex; gap: 8px; font-size: 12.5px; color: #64748b; }
 .vcard-sub a { color: #112240; text-decoration: none; font-weight: 600; }
@@ -1206,34 +1213,54 @@ img.mini-thumb { object-fit: cover; padding: 0; border: 1px solid #dbe3ee; backg
 .rk-delta.up { color: #d93025; } .rk-delta.down { color: #1f6feb; }
 .rk-src { margin: 10px 0 0; font-size: 12.5px; color: var(--reed); line-height: 1.45; }
 
-/* ── 1초 예산 계산기: 보유 현금 + 대출 금액 → 총 예산 → 추천 단지 ── */
-.bc-box { border-top: 1px solid var(--rule); padding-top: 12px; }
-.bc-row { display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: center; gap: 8px; margin-bottom: 8px; }
-.bc-label { font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
-.bc-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.bc-pills button { height: 38px; padding: 0 4px; border: 1px solid var(--rule); border-radius: 10px; background: #fff;
-  color: var(--ink-2); font: 600 13.5px var(--sans); cursor: pointer; white-space: nowrap; }
-.bc-pills button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
-.bc-total { margin: 14px 0 4px; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink-2); }
-.bc-total b { color: var(--brand); font-weight: 600; }
-/* 결과 표 — 단지명 | 동 · 면적 | 최근 시세 */
-.bc-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 0 0 12px; }
-.bc-table th, .bc-table td { text-align: left; vertical-align: middle; }
-.bc-table thead th { padding: 6px 0 8px; border-bottom: 1px solid var(--rule); font-size: 12px; font-weight: 500; color: var(--reed); }
-.bc-table thead th:nth-child(1) { width: 42%; }
-.bc-table thead th:nth-child(2) { width: 30%; }
-.bc-table thead th:nth-child(3) { text-align: right; }
-.bc-table tbody th, .bc-table tbody td { padding: 11px 0; }
-.bc-table tbody tr + tr th, .bc-table tbody tr + tr td { border-top: 1px solid var(--rule); }
-.bc-table .bc-name { font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 6px; }
-.bc-table .bc-meta { font-size: 12px; font-weight: 400; color: var(--reed); white-space: nowrap; }
-.bc-table .bc-price { font-size: 13.5px; font-weight: 600; color: var(--ink); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.bc-empty { padding: 14px 0; font-size: 13.5px; font-weight: 400; color: var(--reed); text-align: center; }
-.bc-cta { display: flex; align-items: center; justify-content: center; height: 50px; border-radius: 12px;
-  background: var(--brand); color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; }
-.bc-sub { margin: 8px 0 0; text-align: center; font-size: 13px; color: var(--reed); }
-.bc-sub a { color: var(--ink-2); font-weight: 600; text-decoration: none; }
-.bc-sub a:hover { text-decoration: underline; }
+/* ── 이번 주 설문: 지금 매수 vs 조금 더 관망 — 버튼 2개 1클릭 투표 → % 막대 공개 ── */
+.qp-q { margin: 0 0 14px; font-size: 21px; font-weight: 800; line-height: 1.35; letter-spacing: -0.025em; color: #112240; word-break: keep-all; }
+.qp-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.qp-btn { display: flex; align-items: center; justify-content: center; height: 60px; padding: 0 6px; border: 0; border-radius: 14px;
+  color: #fff; font: 800 20px var(--sans); letter-spacing: -0.02em; white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: transform .08s ease, opacity .15s ease; }
+.qp-btn:active { transform: scale(.97); }
+.qp-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.qp-btn.qp-buy { background: #b91c1c; box-shadow: 0 4px 12px rgba(185,28,28,.22); }
+.qp-btn.qp-wait { background: #112240; box-shadow: 0 4px 12px rgba(17,34,64,.22); }
+.qp-btns.is-voted .qp-btn.qp-buy[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #b91c1c, 0 4px 12px rgba(185,28,28,.22); }
+.qp-btns.is-voted .qp-btn.qp-wait[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #112240, 0 4px 12px rgba(17,34,64,.22); }
+.qp-hint { margin: 10px 0 0; text-align: center; font-size: 13px; color: var(--reed); }
+.qp-result { margin-top: 16px; }
+.qp-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #e8edf3; }
+.qp-bar span { display: block; height: 100%; transition: width .55s cubic-bezier(.22,.61,.36,1); }
+.qp-bar .qp-bar-buy { background: #b91c1c; }
+.qp-bar .qp-bar-wait { background: #112240; }
+.qp-nums { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin: 10px 0 0;
+  font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink-2); white-space: nowrap; }
+.qp-nums b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.qp-nums .qp-n-buy b { color: #b91c1c; }
+.qp-nums .qp-n-wait b { color: #112240; }
+.qp-count { margin: 4px 0 0; text-align: center; font-size: 13px; color: var(--reed); }
+.qp-count b { font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.qp-plus { display: inline-block; margin-left: 5px; padding: 1px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 800; line-height: 1.5; vertical-align: 1px; }
+.qp-plus[data-v="buy"] { background: #fef2f2; color: #b91c1c; }
+.qp-plus[data-v="wait"] { background: #eef2f7; color: #112240; }
+.qp-plus.qp-pop { animation: qp-pop .45s cubic-bezier(.22,.61,.36,1) both; }
+@keyframes qp-pop { 0% { opacity: 0; transform: translateY(5px) scale(.85); } 100% { opacity: 1; transform: none; } }
+.qp-live { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 14px 0 0;
+  font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; color: #64748b; }
+.qp-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); flex: none; animation: qp-dot 1.8s ease-out infinite; }
+@keyframes qp-dot { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 6px transparent; } }
+.qp-cta { margin-top: 18px; padding-top: 14px; border-top: 1px solid #e8edf3; text-align: center; }
+.qp-cta p { margin: 0 0 10px; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; color: #334155; word-break: keep-all; }
+.qp-cta-links { display: flex; justify-content: center; gap: 8px; }
+.qp-cta-links a { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 18px;
+  border-radius: 11px; font-size: 14px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+.qp-cta-links .qp-kakao { background: #fef9c3; border: 1px solid #fde047; color: #713f12; }
+.qp-cta-links .qp-tel { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+@media (max-width: 340px) {
+  .qp-q { font-size: 19px; }
+  .qp-btn { font-size: 18px; height: 56px; }
+  .qp-nums { font-size: 13.5px; }
+  .qp-nums b { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .qp-btn, .qp-bar span { transition: none; } .qp-live i, .qp-plus.qp-pop { animation: none; } }
 
 /* ── 모바일(≤640px): 연한 회색 바탕(#f3f5f7) 위에 좌우 12px 여백의 흰 둥근 카드(얇은 테두리 + 미세한 그림자) ── */
 @media (max-width: 640px) {
@@ -1264,21 +1291,6 @@ img.mini-thumb { object-fit: cover; padding: 0; border: 1px solid #dbe3ee; backg
 
   .wp-card { background: #f6f8fa; border-radius: 12px; padding: 16px; border: 1px solid #e5e9ee; }
   .kakao-review-list { margin-top: 10px; }
-}
-/* 좁은 화면(360px 이하): 예산 결과 표 3칸이 겹치지 않게 글씨·열 너비를 조금 줄인다 */
-@media (max-width: 380px) {
-  .bc-table thead th:nth-child(1) { width: 43%; }
-  .bc-table thead th:nth-child(2) { width: 30%; }
-  .bc-table .bc-name { font-size: 13px; }
-  .bc-table .bc-meta { font-size: 10.5px; }
-  .bc-table .bc-price { font-size: 12px; }
-}
-@media (max-width: 340px) {
-  .bc-table thead th:nth-child(1) { width: 42%; }
-  .bc-table thead th:nth-child(2) { width: 29%; }
-  .bc-table .bc-name { font-size: 12px; padding-right: 4px; }
-  .bc-table .bc-meta { font-size: 10px; letter-spacing: -0.02em; }
-  .bc-table .bc-price { font-size: 11.5px; }
 }
 </style>
 </head>
@@ -1342,10 +1354,10 @@ img.mini-thumb { object-fit: cover; padding: 0; border: 1px solid #dbe3ee; backg
     <p class="vcard-intro">재개발·투자·상가 상담부터 실거래 확인까지.<br>2010년부터 · 09:00~20:00</p>
     <p class="vcard-tags"><span>#더샵부평</span><span>#힐스테이트부평</span><span>#재개발전문</span><span>#부평구</span></p>
     <div class="vcard-links">
-      <a href="tel:01080281848" aria-label="전화하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>전화</a>
-      <a href="https://pf.kakao.com/_xdxdNnxb/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l1.9-4.5a8.2 8.2 0 0 1-1-4A8.4 8.4 0 0 1 12 4a8.4 8.4 0 0 1 9 7.5Z"/></svg>카톡</a>
-      <a href="https://m.land.naver.com/r/idios76" target="_blank" rel="noopener" aria-label="네이버부동산 매물"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>매물</a>
-      <a href="https://naver.me/FGoO5XHc" target="_blank" rel="noopener" aria-label="찾아오시는 길"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>위치</a>
+      <a class="vc-tel" href="tel:01080281848" aria-label="전화하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>전화</a>
+      <a class="vc-kakao" href="https://pf.kakao.com/_xdxdNnxb/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l1.9-4.5a8.2 8.2 0 0 1-1-4A8.4 8.4 0 0 1 12 4a8.4 8.4 0 0 1 9 7.5Z"/></svg>카톡</a>
+      <a class="vc-land" href="https://m.land.naver.com/r/idios76" target="_blank" rel="noopener" aria-label="네이버부동산 매물"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>매물</a>
+      <a class="vc-loc" href="https://naver.me/FGoO5XHc" target="_blank" rel="noopener" aria-label="찾아오시는 길"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>위치</a>
     </div>
     <p class="vcard-sub"><a href="https://blog.naver.com/budongsan-pan" target="_blank" rel="noopener">블로그</a><span>·</span><a href="https://www.youtube.com/@NO.1%EC%A4%91%EA%B0%9C%ED%86%A1" target="_blank" rel="noopener">유튜브</a></p>
   </div>
@@ -1639,42 +1651,27 @@ img.mini-thumb { object-fit: cover; padding: 0; border: 1px solid #dbe3ee; backg
     <p class="rk-src">평당가 = 최근 매매 실거래가를 면적(평)으로 나눈 값 · 테스트 링크용 예시이며 실제 거래 조건에 따라 달라집니다.</p>
   </div>
 
-  <div class="block" id="budget-calc">
-    <h3><span class="ol-icon" aria-hidden="true">🧮</span>예산으로 단지 찾기</h3>
-    <div class="bc-box">
-      <div class="bc-row">
-        <span class="bc-label">거래 유형</span>
-        <div class="bc-pills" id="bc-kind" role="group" aria-label="거래 유형">
-          <button type="button" data-kind="sale" aria-pressed="true">매매</button>
-          <button type="button" data-kind="jeonse" aria-pressed="false">전세</button>
-        </div>
-      </div>
-      <div class="bc-row">
-        <span class="bc-label">보유 현금</span>
-        <div class="bc-pills" id="bc-cash" role="group" aria-label="보유 현금">
-          <button type="button" data-v="10000" aria-pressed="false">1억</button>
-          <button type="button" data-v="20000" aria-pressed="true">2억</button>
-          <button type="button" data-v="30000" aria-pressed="false">3억</button>
-          <button type="button" data-v="40000" data-plus="1" aria-pressed="false">4억+</button>
-        </div>
-      </div>
-      <div class="bc-row">
-        <span class="bc-label">대출 금액</span>
-        <div class="bc-pills" id="bc-loan" role="group" aria-label="대출 금액">
-          <button type="button" data-v="0" aria-pressed="false">없음</button>
-          <button type="button" data-v="10000" aria-pressed="false">1억</button>
-          <button type="button" data-v="20000" aria-pressed="true">2억</button>
-          <button type="button" data-v="30000" data-plus="1" aria-pressed="false">3억+</button>
-        </div>
-      </div>
-      <p class="bc-total" id="bc-total">총 예산 <b>4억</b></p>
-      <table class="bc-table">
-        <thead><tr><th>단지명</th><th>동 · 면적</th><th>최근 시세</th></tr></thead>
-        <tbody id="bc-list" aria-live="polite"></tbody>
-      </table>
-      <a class="bc-cta" id="bc-cta" href="tel:01080281848">이 조건으로 상담받기</a>
-      <p class="bc-sub"><a href="https://pf.kakao.com/_xdxdNnxb/chat" target="_blank" rel="noopener">카톡 상담</a><span> · </span><a href="https://joonggaetalk.co.kr/r/budongsanpan/request">상담 신청</a></p>
+  <div class="block" id="quick-poll">
+    <h3><span class="ol-icon" aria-hidden="true">🗳️</span>이번 주 설문</h3>
+    <p class="qp-q">지금 우리 동네 내 집 마련, 언제가 좋을까요?</p>
+    <div class="qp-btns" role="group" aria-label="지금 매수 또는 조금 더 관망">
+      <button type="button" class="qp-btn qp-buy" data-vote="buy" aria-pressed="false">지금 매수</button>
+      <button type="button" class="qp-btn qp-wait" data-vote="wait" aria-pressed="false">조금 더 관망</button>
     </div>
+    <p class="qp-hint">버튼을 누르면 바로 결과가 공개돼요</p>
+    <div class="qp-result" aria-live="polite" hidden>
+      <div class="qp-bar" role="img" aria-label="지금 매수 58%, 조금 더 관망 42%"><span class="qp-bar-buy"></span><span class="qp-bar-wait"></span></div>
+      <p class="qp-nums"><span class="qp-n-buy">지금 매수 <b>58%</b></span><span class="qp-n-wait">조금 더 관망 <b>42%</b></span></p>
+      <p class="qp-count">전국 고객 <b id="qp-count-num">25</b>명 참여<span class="qp-plus" id="qp-plus" hidden>+1</span></p>
+    </div>
+    <div class="qp-cta">
+      <p>내 상황에 맞는 매수·관망 타이밍이 궁금하다면?</p>
+      <div class="qp-cta-links">
+        <a class="qp-kakao" href="https://pf.kakao.com/_xdxdNnxb/chat" target="_blank" rel="noopener">카톡 1:1 문의</a>
+        <a class="qp-tel" href="tel:01080281848">전화 상담</a>
+      </div>
+    </div>
+    <p class="qp-live"><i aria-hidden="true"></i>전국 고객 실시간 참여</p>
   </div>
 
   <div class="block">
@@ -2157,64 +2154,95 @@ document.addEventListener('click', function (e) {
 })();
 </script>
 <script>
-/* 1초 예산 계산기 — 보유 현금 + 대출 금액 = 총 예산, 조건에 맞는 부평구 단지 2~3곳 즉시 표시 (테스트 링크용 예시 데이터) */
+/* 이번 주 설문 — 지금 매수 vs 조금 더 관망. 버튼 1클릭 → % 막대 공개, 선택은 localStorage에 저장
+   (테스트 링크용 초기 참여 24명 + 내 1표 = 25명, 막대·참여 수는 누르는 즉시 부드럽게 반영) */
 (function () {
-  var COMPLEXES = [
-    { name: '우성1차2차', dong: '산곡동', area: '54㎡', sale: [23000, 27000], jeonse: [10000, 14000] },
-    { name: '대림1차', dong: '부평동', area: '59~76㎡', sale: [31000, 36000], jeonse: [13000, 19000] },
-    { name: '부개주공3', dong: '부개동', area: '59㎡', sale: [32000, 36000], jeonse: [13000, 18000] },
-    { name: '더샵부평센트럴시티', dong: '십정동', area: '59~69㎡', sale: [44000, 57700], jeonse: [23000, 38500] },
-    { name: 'e편한세상부평그랑힐스', dong: '청천동', area: '59~84㎡', sale: [48000, 68000], jeonse: [24000, 39000] },
-    { name: '힐스테이트부평', dong: '십정동', area: '60~85㎡', sale: [65500, 73000], jeonse: [18000, 38500] },
-    { name: '부평캐슬&더샵퍼스트', dong: '산곡동', area: '85㎡', sale: [69000, 76000], jeonse: [32000, 41000] },
-    { name: '부평역해링턴플레이스', dong: '부평동', area: '84㎡', sale: [69800, 79000], jeonse: [33000, 43000] },
-    { name: '부평SKVIEW해모로', dong: '부평동', area: '85㎡', sale: [70000, 80000], jeonse: [32000, 45000] }
-  ];
-  var state = { kind: 'sale', cash: 20000, loan: 20000 };
-  function fmt(n) {
-    var eok = Math.floor(n / 10000), man = n % 10000;
-    if (!eok) return man ? man.toLocaleString('ko-KR') + '만' : '0';
-    return eok + '억' + (man ? ' ' + man.toLocaleString('ko-KR') + '만' : '');
+  var KEY = 'letter_poll_buy_wait_v1';
+  var BASE = { buy: 14, wait: 10 }; /* 초기 테스트 참여 24명 (지금 매수 14 · 조금 더 관망 10 = 58% · 42%) */
+  var box = document.getElementById('quick-poll');
+  if (!box) return;
+  var btns = box.querySelector('.qp-btns');
+  var result = box.querySelector('.qp-result');
+  var hint = box.querySelector('.qp-hint');
+  var bar = box.querySelector('.qp-bar');
+  var barBuy = box.querySelector('.qp-bar-buy');
+  var barWait = box.querySelector('.qp-bar-wait');
+  var numBuy = box.querySelector('.qp-n-buy b');
+  var numWait = box.querySelector('.qp-n-wait b');
+  var countNum = document.getElementById('qp-count-num');
+  var plus = document.getElementById('qp-plus');
+  var vote = null;
+  try { vote = localStorage.getItem(KEY); } catch (e) {}
+  if (vote !== 'buy' && vote !== 'wait') vote = null;
+
+  function calc(v) {
+    var buy = BASE.buy + (v === 'buy' ? 1 : 0);
+    var wait = BASE.wait + (v === 'wait' ? 1 : 0);
+    var total = buy + wait;
+    var bp = Math.round(buy / total * 100);
+    return { total: total, bp: bp, wp: 100 - bp };
   }
-  function fmtShort(n) {
-    return (n / 10000).toFixed(2).replace(/\.?0+$/, '') + '억';
+  function nums(c) {
+    numBuy.textContent = c.bp + '%';
+    numWait.textContent = c.wp + '%';
+    countNum.textContent = c.total;
+    bar.setAttribute('aria-label', '지금 매수 ' + c.bp + '%, 조금 더 관망 ' + c.wp + '%');
   }
-  var kindEl = document.getElementById('bc-kind');
-  var cashEl = document.getElementById('bc-cash');
-  var loanEl = document.getElementById('bc-loan');
-  var totalEl = document.getElementById('bc-total');
-  var listEl = document.getElementById('bc-list');
-  if (!kindEl || !cashEl || !loanEl || !totalEl || !listEl) return;
+  function bars(c) {
+    barBuy.style.width = c.bp + '%';
+    barWait.style.width = c.wp + '%';
+  }
+  function paint(v) {
+    var c = calc(v);
+    bars(c);
+    nums(c);
+  }
   function render() {
-    var cashBtn = cashEl.querySelector('[aria-pressed="true"]');
-    var loanBtn = loanEl.querySelector('[aria-pressed="true"]');
-    var total = state.cash + state.loan;
-    var plus = cashBtn.hasAttribute('data-plus') || loanBtn.hasAttribute('data-plus');
-    totalEl.innerHTML = '총 예산 <b>' + fmt(total) + (plus ? ' 이상' : '') + '</b>';
-    var key = state.kind;
-    var fit = COMPLEXES.filter(function (c) { return c[key][0] <= total; });
-    fit.sort(function (a, b) { return b[key][0] - a[key][0]; });
-    var picks = fit.slice(0, 3);
-    if (!picks.length) {
-      listEl.innerHTML = '<tr><td class="bc-empty" colspan="3">조건에 맞는 단지가 없어요</td></tr>';
-      return;
-    }
-    listEl.innerHTML = picks.map(function (c) {
-      return '<tr class="bc-item"><th scope="row" class="bc-name">' + c.name + '</th>' +
-        '<td class="bc-meta">' + c.dong + ' · ' + c.area + '</td>' +
-        '<td class="bc-price">' + fmtShort(c[key][0]) + ' ~ ' + fmtShort(c[key][1]) + '</td></tr>';
-    }).join('');
-  }
-  function bind(box, key) {
-    box.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      if (key === 'kind') state.kind = b.getAttribute('data-kind');
-      else state[key] = Number(b.getAttribute('data-v'));
-      box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      render();
+    var show = !!vote;
+    result.hidden = !show;
+    hint.hidden = show;
+    btns.classList.toggle('is-voted', show);
+    btns.querySelectorAll('.qp-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-vote') === vote));
     });
+    if (show) { bars(calc(vote)); nums(calc(vote)); }
   }
-  bind(kindEl, 'kind'); bind(cashEl, 'cash'); bind(loanEl, 'loan');
+
+  btns.addEventListener('click', function (e) {
+    var b = e.target.closest('.qp-btn');
+    if (!b) return;
+    var v = b.getAttribute('data-vote');
+    if (v === vote) return;
+    var first = !vote;
+    vote = v;
+    try { localStorage.setItem(KEY, vote); } catch (e2) {}
+    var c = calc(vote);
+    btns.classList.add('is-voted');
+    btns.querySelectorAll('.qp-btn').forEach(function (x) {
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+    nums(c);
+    if (first) {
+      /* 결과 칸을 펼치면서 막대를 0에서 내 한 표(+1) 반영 비율까지 부드럽게 채운다 */
+      result.hidden = false;
+      hint.hidden = true;
+      barBuy.style.transition = 'none';
+      barWait.style.transition = 'none';
+      barBuy.style.width = '0%';
+      barWait.style.width = '0%';
+      void bar.offsetWidth;
+      barBuy.style.transition = '';
+      barWait.style.transition = '';
+      plus.hidden = false;
+      plus.setAttribute('data-v', vote);
+      plus.classList.add('qp-pop');
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { bars(c); });
+      });
+    } else if (!result.hidden) {
+      bars(c);
+    }
+  });
   render();
 })();
 </script>
