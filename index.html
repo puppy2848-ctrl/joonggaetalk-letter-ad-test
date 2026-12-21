@@ -554,6 +554,17 @@ input[type=color] { width: 64px; height: 40px; padding: 2px; border: 1px solid v
 /* 중개사 페이지 카카오맵 후기 창 (#200) */
 .kakao-review-frame { display: block; width: 100%; height: 640px; margin: 12px 0 10px; border: 1px solid var(--rule); border-radius: var(--r); background: #fff; }
 .kakao-review-open { display: inline-flex; align-items: center; text-decoration: none; }
+/* 카카오맵 후기: 기본은 2~3개 높이만 보여 주고 [더보기]로 펼침 — 세로 길이 축소 (#레터 테스트) */
+.kakao-review-box { position: relative; margin: 12px 0 10px; }
+.kakao-review-box .kakao-review-frame { height: 320px; margin: 0; }
+.kakao-review-box.is-open .kakao-review-frame { height: 640px; }
+.kakao-review-box:not(.is-open)::after { content: ""; position: absolute; left: 1px; right: 1px; bottom: 1px; height: 54px;
+  border-radius: 0 0 var(--r) var(--r); background: linear-gradient(rgba(255,255,255,0), #fff); pointer-events: none; }
+.kakao-review-more { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 44px;
+  margin: 0 0 10px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 10px; background: #fff;
+  color: var(--ink-2); font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; }
+.kakao-review-more-ico { display: inline-block; transition: transform .15s; }
+.kakao-review-more[aria-expanded="true"] .kakao-review-more-ico { transform: rotate(180deg); }
 .ex-more { display: block; width: calc(100% - 32px); margin: 4px 16px 16px; }  /* 휴대폰 20곳씩 (#198) */
 .ex-more[hidden] { display: none; }
 .ex-card-head { display: flex; align-items: center; gap: 12px; }
@@ -1744,7 +1755,10 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
     <div class="card form kakao-review">
       <b>카카오맵 후기</b>
       <p class="muted" style="margin:4px 0 0">고객님들이 카카오맵에 남긴 후기예요.</p>
-      <iframe class="kakao-review-frame" src="https://place.map.kakao.com/1530375453#review" title="카카오맵 후기" loading="lazy"></iframe>
+      <div class="kakao-review-box" id="kakao-review-box">
+        <iframe class="kakao-review-frame" src="https://place.map.kakao.com/1530375453#review" title="카카오맵 후기" loading="lazy"></iframe>
+      </div>
+      <button type="button" class="kakao-review-more" id="kakao-review-more" aria-expanded="false" aria-controls="kakao-review-box"><span id="kakao-review-more-label">후기 더보기</span><span class="kakao-review-more-ico" aria-hidden="true">▾</span></button>
       <a class="btn-add kakao-review-open" href="https://place.map.kakao.com/1530375453#review" target="_blank" rel="noopener">카카오맵에서 열기</a>
     </div>
   </div>
@@ -1885,6 +1899,20 @@ document.addEventListener('click', function (e) {
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !back.hidden) closeModal();
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var btn = document.getElementById('kakao-review-more');
+  if (!btn) return;
+  var box = document.getElementById('kakao-review-box');
+  var label = document.getElementById('kakao-review-more-label');
+  btn.addEventListener('click', function () {
+    var open = box.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? '후기 접기' : '후기 더보기';
   });
 })();
 </script>
