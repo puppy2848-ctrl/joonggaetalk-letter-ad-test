@@ -1050,11 +1050,12 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 .ch-src { margin: 10px 0 0; font-size: 12.5px; color: var(--reed); line-height: 1.45; }
 
 /* 96×68 D-day 미니 카드 — 딥네이비 바탕 + 흰색 큰 D-7 */
+/* 96×68 D-day 미니 캘린더 배지 — 코랄 상단 띠(접수) + 흰 칸 D-7, 캘린더 고리 (대표님 12-22) */
 .ch-thumb { display: block; width: 96px; height: 68px; padding: 0; box-sizing: border-box; overflow: hidden;
-            border: 0; border-radius: 10px; background: #112240; cursor: pointer; flex: none;
-            box-shadow: 0 2px 8px rgba(17,34,64,.22); }
+            border: 0; border-radius: 10px; background: transparent; cursor: pointer; flex: none;
+            box-shadow: 0 2px 8px rgba(17,34,64,.12); transition: box-shadow .15s ease; }
 .ch-thumb svg { display: block; width: 100%; height: 100%; }
-.ch-thumb:hover { background: #1a3157; }
+.ch-thumb:hover { box-shadow: 0 3px 10px rgba(225,29,72,.22); }
 @media (max-width: 420px) {
   .ch-top-row { column-gap: 10px; }
 }
@@ -1665,7 +1666,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
           <a class="ch-name" href="https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000628&pblancNo=2026000628" target="_blank" rel="noopener">영종에테르자이르네</a>
           <span class="ch-sub">영종하늘도시 · 438세대</span>
           </div>
-          <button type="button" class="ch-thumb" data-ch-open="0" aria-label="영종에테르자이르네 청약 상세 보기"><svg viewBox="0 0 96 68" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="청약접수 D-7"><rect width="96" height="68" fill="#112240"/><text x="48" y="23" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="10.5" font-weight="600" fill="#c3cfe2" letter-spacing="0.02em">청약접수</text><text x="48" y="53" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="30" font-weight="800" fill="#ffffff" letter-spacing="-0.02em">D-7</text></svg></button>
+          <button type="button" class="ch-thumb" data-ch-open="0" aria-label="영종에테르자이르네 청약 상세 보기"><svg viewBox="0 0 96 68" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="청약접수 D-7"><rect x="2" y="6" width="92" height="59" rx="10" fill="#fff"/><path d="M12 6h72a10 10 0 0 1 10 10v11H2V16A10 10 0 0 1 12 6Z" fill="#fb7185"/><rect x="2" y="6" width="92" height="59" rx="10" fill="none" stroke="#fecdd3" stroke-width="2"/><rect x="25" y="1.5" width="8" height="14" rx="4" fill="#e11d48"/><rect x="63" y="1.5" width="8" height="14" rx="4" fill="#e11d48"/><text x="48" y="21.5" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" letter-spacing="0.04em">접수</text><text x="48" y="55" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="28" font-weight="800" fill="#e11d48" letter-spacing="-0.02em">D-7</text></svg></button>
         </div>
         <dl class="ch-rows">
             <div><dt>청약접수</dt><dd><span class="nw">2026.12.28(월)</span> <span class="nw">~12.30(수)</span></dd></div>
@@ -1681,7 +1682,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
           <a class="ch-name" href="https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000616&pblancNo=2026000616" target="_blank" rel="noopener">검단 서해그랑블 라비에</a>
           <span class="ch-sub">검단신도시 · 620세대</span>
           </div>
-          <button type="button" class="ch-thumb" data-ch-open="1" aria-label="검단 서해그랑블 라비에 청약 상세 보기"><svg viewBox="0 0 96 68" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="청약접수 D-7"><rect width="96" height="68" fill="#112240"/><text x="48" y="23" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="10.5" font-weight="600" fill="#c3cfe2" letter-spacing="0.02em">청약접수</text><text x="48" y="53" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="30" font-weight="800" fill="#ffffff" letter-spacing="-0.02em">D-7</text></svg></button>
+          <button type="button" class="ch-thumb" data-ch-open="1" aria-label="검단 서해그랑블 라비에 청약 상세 보기"><svg viewBox="0 0 96 68" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="청약접수 D-7"><rect x="2" y="6" width="92" height="59" rx="10" fill="#fff"/><path d="M12 6h72a10 10 0 0 1 10 10v11H2V16A10 10 0 0 1 12 6Z" fill="#fb7185"/><rect x="2" y="6" width="92" height="59" rx="10" fill="none" stroke="#fecdd3" stroke-width="2"/><rect x="25" y="1.5" width="8" height="14" rx="4" fill="#e11d48"/><rect x="63" y="1.5" width="8" height="14" rx="4" fill="#e11d48"/><text x="48" y="21.5" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" letter-spacing="0.04em">접수</text><text x="48" y="55" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="28" font-weight="800" fill="#e11d48" letter-spacing="-0.02em">D-7</text></svg></button>
         </div>
         <dl class="ch-rows">
             <div><dt>청약접수</dt><dd><span class="nw">2026.12.28(월)</span> <span class="nw">~12.30(수)</span></dd></div>
