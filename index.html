@@ -56,11 +56,11 @@ a { color: inherit; }
 .top .logo-name { min-width: 0; font-size: 13.5px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: #112240;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .top .btn-share { flex: none; height: 32px; padding: 0 13px; font-size: 13.5px; font-weight: 600; }
-/* 오프닝 도입부 — 헤더 바로 아래 파스텔 틴트 밴드, 제목(형광펜 강조) + 3줄 도입 글 (대표님 12-22) */
-.letter-open { padding: 22px 18px 20px; background: linear-gradient(180deg, #f3f6fb 0%, #f8fafc 100%); border-bottom: 1px solid #e3e9f1; }
-.lo-title { margin: 0 0 14px; font-size: clamp(22px, 6.3vw, 27px); font-weight: 800; line-height: 1.4; letter-spacing: -0.035em; color: #112240; word-break: keep-all; }
-.lo-hl { font-style: normal; background: linear-gradient(transparent 56%, #d3e2f8 56%, #d3e2f8 94%, transparent 94%); }
-.lo-intro { margin: 0; font-size: 15.5px; font-weight: 400; line-height: 1.8; letter-spacing: -0.015em; color: #4b5a6b; }
+/* 오프닝 도입부 — 웜아이보리(#fdf8f6) 바탕, 중개톡 로고 + '부평구 주간 브리핑' 한 줄 (대표님 12-22 최종: 3번 웜아이보리형) */
+.letter-open { padding: 22px 20px 20px; background: #fdf8f6; border-bottom: 1px solid #efe1db; }
+.lo-logo { display: block; width: auto; height: 22px; margin: 0 0 10px; border-radius: 0; object-fit: contain; }
+.lo-title { margin: 0; font-size: clamp(24px, 6.6vw, 28px); font-weight: 800; line-height: 1.34; letter-spacing: -0.035em; color: #112240; word-break: keep-all; }
+.lo-point { color: var(--brand); }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .logo img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; }
 .logo img.brand-logo { width: auto; height: 36px; border-radius: 0; object-fit: contain; }
@@ -1381,8 +1381,8 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 
 <div class="wrap">
   <div class="letter-open">
-    <h1 class="lo-title">부평구 이번 주 <span class="lo-hl">핵심 소식</span>과 <span class="lo-hl">실거래</span></h1>
-    <p class="lo-intro">이번 주 부평구 아파트 시세 흐름과<br>놓치면 안 될 지역 소식을<br>한눈에 모았습니다.</p>
+    <img class="lo-logo" src="assets/joonggaetalk-logo.png" alt="중개톡" width="232" height="72">
+    <h1 class="lo-title">부평구 <span class="lo-point">주간 브리핑</span></h1>
   </div>
   <section id="weekly-news" style="padding-top:0">
     <div class="wrap">
