@@ -1265,6 +1265,21 @@ img.mini-thumb { object-fit: cover; padding: 0; border: 1px solid #dbe3ee; backg
   .wp-card { background: #f6f8fa; border-radius: 12px; padding: 16px; border: 1px solid #e5e9ee; }
   .kakao-review-list { margin-top: 10px; }
 }
+/* 좁은 화면(360px 이하): 예산 결과 표 3칸이 겹치지 않게 글씨·열 너비를 조금 줄인다 */
+@media (max-width: 380px) {
+  .bc-table thead th:nth-child(1) { width: 43%; }
+  .bc-table thead th:nth-child(2) { width: 30%; }
+  .bc-table .bc-name { font-size: 13px; }
+  .bc-table .bc-meta { font-size: 10.5px; }
+  .bc-table .bc-price { font-size: 12px; }
+}
+@media (max-width: 340px) {
+  .bc-table thead th:nth-child(1) { width: 42%; }
+  .bc-table thead th:nth-child(2) { width: 29%; }
+  .bc-table .bc-name { font-size: 12px; padding-right: 4px; }
+  .bc-table .bc-meta { font-size: 10px; letter-spacing: -0.02em; }
+  .bc-table .bc-price { font-size: 11.5px; }
+}
 </style>
 </head>
 <body class="no-request-sticky">
