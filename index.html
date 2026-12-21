@@ -65,9 +65,8 @@ a { color: inherit; }
 .btn-request { background: #1a2668; color: #fff; }  /* 매물·상담 의뢰 — 중개톡 로고 남색, 주 버튼(브랜드색)과 구분 (#15) */
 /* '고객과 중개사를 잇다, 중개톡' — A 상단 바 · B 첫 화면 · C 레터 머리 · D 하단 띠 (의뢰인 확인 후 일부 제외 예정) */
 .logo small.tl-top b { display: inline; font-size: 12px; color: var(--brand); }
-.tl-hero { display: flex; flex-direction: row; align-items: baseline; justify-content: center; gap: 6px; margin: 0 0 4px !important; font-size: 13px; font-weight: 600;
-           color: var(--ink-2) !important; letter-spacing: -0.01em; }
-.tl-hero b { font-size: 15px; font-weight: 800; color: var(--brand); letter-spacing: -0.025em; }
+.hero .tl-hero { display: block; margin: 0 0 8px; font-size: 12.5px; font-weight: 600; line-height: 1.4;
+           color: var(--ink-2); letter-spacing: -0.01em; }
 .tl-letter { font-size: 13px; color: var(--reed); }
 .tl-letter b { color: var(--brand); }
 .tl-band { display: block; background: var(--brand); color: #fff; text-align: center; padding: 16px 0; font-size: 16px; font-weight: 600; text-decoration: none; }
@@ -83,12 +82,11 @@ section { padding: 48px 0; }
 .card { background: var(--card); border-radius: var(--r); box-shadow: var(--lift); }
 
 /* 히어로 */
-/* 히어로 — 슬림 배너(세로 높이 절반): 패딩·아이콘 축소, 배지 제거 */
-.hero { text-align: center; padding: 18px 0 20px; background: linear-gradient(180deg, var(--brand-soft), var(--paper)); }
-.hero .hero-logo { display: block; height: 36px; width: auto; margin: 0 auto 4px; }
-.hero h1 { font-size: 23px; line-height: 1.32; margin: 0 0 6px; letter-spacing: -0.03em; }
-.hero p { color: var(--ink-2); font-size: 13.5px; line-height: 1.5; margin: 0 0 12px; }
-.hero .btn { height: 48px; font-size: 16px; }
+/* 히어로 — 슬림 배너(세로 높이 절반): 패딩·아이콘 축소, 배지 제거. 로고·제목 크기 다듬음(대표님 12-22) */
+.hero { text-align: center; padding: 16px 0 18px; background: linear-gradient(180deg, var(--brand-soft), var(--paper)); }
+.hero .hero-logo { display: block; height: 22px; width: auto; margin: 0 auto 6px; }
+.hero h1 { font-size: 19px; line-height: 1.35; margin: 0 0 5px; letter-spacing: -0.02em; }
+.hero p { color: var(--ink-2); font-size: 12.5px; line-height: 1.55; margin: 0; }
 .hero h1.hero-offer { font-size: 24px; }  /* 첫 화면 제목 — 1·3줄 작게, 2줄 크게 (#286, 11-24 대표님) */
 .hero-offer .big { font-size: 1.2em; }
 .hero .hero-steps { display: block; width: 100%; max-width: 420px; height: auto; margin: 4px auto 20px; }  /* 첫 화면 세 단계 그림 (#284) */
@@ -1209,10 +1207,10 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 .rk-src { margin: 10px 0 0; font-size: 12.5px; color: var(--reed); line-height: 1.45; }
 
 /* ── 이번 주 설문: 지금 매수 vs 조금 더 관망 — 버튼 2개 1클릭 투표 → % 막대 공개 (파스텔 톤다운) ── */
-.qp-q { margin: 0 0 14px; font-size: 21px; font-weight: 800; line-height: 1.35; letter-spacing: -0.025em; color: #1e3a5f; word-break: keep-all; }
+.qp-q { margin: 0 0 12px; font-size: 17.5px; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #1e3a5f; word-break: keep-all; }
 .qp-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.qp-btn { display: flex; align-items: center; justify-content: center; height: 60px; padding: 0 6px; border: 1.5px solid transparent; border-radius: 14px;
-  background: #fff; font: 800 20px var(--sans); letter-spacing: -0.02em; white-space: nowrap; cursor: pointer;
+.qp-btn { display: flex; align-items: center; justify-content: center; height: 46px; padding: 0 6px; border: 1.5px solid transparent; border-radius: 12px;
+  background: #fff; font: 700 15.5px var(--sans); letter-spacing: -0.02em; white-space: nowrap; cursor: pointer;
   -webkit-tap-highlight-color: transparent; transition: transform .08s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease; }
 .qp-btn:active { transform: scale(.97); }
 .qp-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
@@ -1220,9 +1218,9 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 .qp-btn.qp-wait { background: #eff4fa; border-color: #b6c9e0; color: #1e3a5f; }
 .qp-btns.is-voted .qp-btn.qp-buy[aria-pressed="true"] { background: #fbe3e0; border-color: #df6c64; color: #a8322a; box-shadow: 0 0 0 1.5px #df6c64; }
 .qp-btns.is-voted .qp-btn.qp-wait[aria-pressed="true"] { background: #e2ebf5; border-color: #3d5a80; color: #1a3350; box-shadow: 0 0 0 1.5px #3d5a80; }
-.qp-hint { margin: 10px 0 0; text-align: center; font-size: 13px; color: var(--reed); }
-.qp-result { margin-top: 16px; }
-.qp-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #e8edf3; }
+.qp-hint { margin: 8px 0 0; text-align: center; font-size: 13px; color: var(--reed); }
+.qp-result { margin-top: 14px; }
+.qp-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: #e8edf3; }
 .qp-bar span { display: block; height: 100%; transition: width .55s cubic-bezier(.22,.61,.36,1); }
 .qp-bar .qp-bar-buy { background: #df6c64; }
 .qp-bar .qp-bar-wait { background: #3d5a80; }
@@ -1231,9 +1229,9 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 .qp-nums b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .qp-nums .qp-n-buy b { color: #b9382f; }
 .qp-nums .qp-n-wait b { color: #1e3a5f; }
-.qp-count { margin: 4px 0 0; text-align: center; font-size: 13px; color: var(--reed); }
-.qp-count b { font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.qp-plus { display: inline-block; margin-left: 5px; padding: 1px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 800; line-height: 1.5; vertical-align: 1px; }
+.qp-count { margin: 8px 0 0; text-align: center; font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink-2); }
+.qp-count b { font-size: 16px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.qp-plus { display: inline-block; margin-left: 5px; padding: 1px 7px; border-radius: 999px; font-size: 12px; font-weight: 800; line-height: 1.5; vertical-align: 1px; }
 .qp-plus[data-v="buy"] { background: #fde8e5; color: #b9382f; }
 .qp-plus[data-v="wait"] { background: #e2ebf5; color: #1e3a5f; }
 .qp-plus.qp-pop { animation: qp-pop .45s cubic-bezier(.22,.61,.36,1) both; }
@@ -1243,10 +1241,11 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 .qp-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); flex: none; animation: qp-dot 1.8s ease-out infinite; }
 @keyframes qp-dot { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 6px transparent; } }
 @media (max-width: 340px) {
-  .qp-q { font-size: 19px; }
-  .qp-btn { font-size: 18px; height: 56px; }
+  .qp-q { font-size: 16px; }
+  .qp-btn { font-size: 14.5px; height: 44px; }
   .qp-nums { font-size: 13.5px; }
   .qp-nums b { font-size: 16px; }
+  .qp-count { font-size: 14.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .qp-btn, .qp-bar span { transition: none; } .qp-live i, .qp-plus.qp-pop { animation: none; } }
 
@@ -1305,11 +1304,10 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   <div class="wrap">
     <img class="hero-logo" src="assets/joonggaetalk-logo.png" alt="중개톡" width="232" height="72">
     
-    <p class="tl-hero">고객과 중개사를 잇다,<b>중개톡</b></p>
+    <p class="tl-hero">고객과 중개사를 잇다</p>
     
     <h1>우리 동네 실거래와 소식을<br><em class="hl">매주 한눈에</em></h1>
     <p>관심 아파트 실거래와 동네 소식을 바로 확인해 보세요.</p>
-    <a class="btn" href="#open-letter">우리 동네 실거래 보기</a>
     
   </div>
 </section>
