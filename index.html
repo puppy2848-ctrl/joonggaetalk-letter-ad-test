@@ -65,9 +65,9 @@ a { color: inherit; }
 .btn-request { background: #1a2668; color: #fff; }  /* 매물·상담 의뢰 — 중개톡 로고 남색, 주 버튼(브랜드색)과 구분 (#15) */
 /* '고객과 중개사를 잇다, 중개톡' — A 상단 바 · B 첫 화면 · C 레터 머리 · D 하단 띠 (의뢰인 확인 후 일부 제외 예정) */
 .logo small.tl-top b { display: inline; font-size: 12px; color: var(--brand); }
-.tl-hero { display: flex; flex-direction: column; align-items: center; margin: 0 0 14px !important; font-size: 15px; font-weight: 600;
+.tl-hero { display: flex; flex-direction: row; align-items: baseline; justify-content: center; gap: 6px; margin: 0 0 4px !important; font-size: 13px; font-weight: 600;
            color: var(--ink-2) !important; letter-spacing: -0.01em; }
-.tl-hero b { font-size: 26px; font-weight: 800; color: var(--brand); letter-spacing: -0.03em; }
+.tl-hero b { font-size: 15px; font-weight: 800; color: var(--brand); letter-spacing: -0.025em; }
 .tl-letter { font-size: 13px; color: var(--reed); }
 .tl-letter b { color: var(--brand); }
 .tl-band { display: block; background: var(--brand); color: #fff; text-align: center; padding: 16px 0; font-size: 16px; font-weight: 600; text-decoration: none; }
@@ -83,11 +83,12 @@ section { padding: 48px 0; }
 .card { background: var(--card); border-radius: var(--r); box-shadow: var(--lift); }
 
 /* 히어로 */
-.hero { text-align: center; padding: 40px 0 44px; background: linear-gradient(180deg, var(--brand-soft), var(--paper)); }
-.hero svg { display: block; width: 150px; height: 120px; margin: 0 auto 12px; }
-.hero h1 { font-size: 30px; line-height: 1.35; margin: 0 0 12px; letter-spacing: -0.03em; }
-.hero p { color: var(--ink-2); margin: 0 0 20px; }
-.hero .pill { margin-bottom: 16px; }
+/* 히어로 — 슬림 배너(세로 높이 절반): 패딩·아이콘 축소, 배지 제거 */
+.hero { text-align: center; padding: 18px 0 20px; background: linear-gradient(180deg, var(--brand-soft), var(--paper)); }
+.hero .hero-logo { display: block; height: 36px; width: auto; margin: 0 auto 4px; }
+.hero h1 { font-size: 23px; line-height: 1.32; margin: 0 0 6px; letter-spacing: -0.03em; }
+.hero p { color: var(--ink-2); font-size: 13.5px; line-height: 1.5; margin: 0 0 12px; }
+.hero .btn { height: 48px; font-size: 16px; }
 .hero h1.hero-offer { font-size: 24px; }  /* 첫 화면 제목 — 1·3줄 작게, 2줄 크게 (#286, 11-24 대표님) */
 .hero-offer .big { font-size: 1.2em; }
 .hero .hero-steps { display: block; width: 100%; max-width: 420px; height: auto; margin: 4px auto 20px; }  /* 첫 화면 세 단계 그림 (#284) */
@@ -1092,15 +1093,12 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
                 background: #0e1f3a; color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; }
 .chm-close { min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--rule); background: #fff;
              color: var(--ink-2); font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; }
-/* 오늘의 뉴스 1~4: 오른쪽 96×68 미니 썸네일 — 청약·분양과 같은 줄에 정렬 (#레터 테스트) */
-.mini-thumb { display: block; width: 96px; height: 68px; flex: none; box-sizing: border-box; border: 1px solid #dbe3ee; border-radius: 9px; overflow: hidden; background: #f2f5fa; }
-.mini-thumb svg { display: block; width: 100%; height: 100%; }
-.news li { grid-template-columns: 26px minmax(0, 1fr) 108px; }
+/* 부평구 이번 주 소식 1~4: 썸네일 없이 번호·배지·제목·언론사/날짜만 카드 전체 너비로 (#레터 테스트) */
+.news li { grid-template-columns: 26px minmax(0, 1fr); padding: 14px 0; }
 .news li::before { grid-row: 1 / span 4; align-self: start; }
 .news .topic { grid-column: 2; }
 .news a { grid-column: 2; }
 .news small { grid-column: 2; }
-.news .news-thumb { grid-column: 3; grid-row: 1 / span 4; margin-left: 12px; align-self: start; }
 .chm-src { margin: 9px 0 0; font-size: 12px; color: var(--reed); line-height: 1.45; }
 @media (max-width: 420px) {
   .chm-back { padding: 12px; }
@@ -1154,9 +1152,6 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 /* ═══════════════════════════════════════════════════════════════
    레터 테스트 링크 — 실사 썸네일 · 단순 실거래/평당가 · 분양 유튜브형 · 1초 예산 계산기 · 모바일 풀폭 밴드
    ═══════════════════════════════════════════════════════════════ */
-
-/* 오늘의 뉴스 1~4 실사 사진 썸네일 (96×68) */
-img.mini-thumb { object-fit: cover; padding: 0; border: 1px solid #dbe3ee; background: #e9edf2; }
 
 /* ── 부평구 최근 실거래: 단지명·층 크게 / 아래 왼쪽 동·면적, 오른쪽 날짜·거래가 / 등락 오른쪽 한 줄 ── */
 .re-row { padding: 15px 0 12px; border-top: 1px solid var(--rule); }
@@ -1308,25 +1303,12 @@ img.mini-thumb { object-fit: cover; padding: 0; border: 1px solid #dbe3ee; backg
 
 <section class="hero">
   <div class="wrap">
-    <svg viewBox="0 0 150 120" aria-hidden="true">
-      <rect x="18" y="96" width="114" height="6" rx="3" fill="var(--brand-marker)"/>
-      <path d="M30 56 62 30l32 26v40H30z" fill="var(--brand)"/>
-      <path d="M24 58 62 26l38 32" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="54" y="70" width="16" height="26" rx="3" fill="#fff"/>
-      <rect x="38" y="62" width="10" height="10" rx="2" fill="#fff" opacity=".8"/>
-      <rect x="76" y="62" width="10" height="10" rx="2" fill="#fff" opacity=".8"/>
-      <g transform="rotate(-8 118 50)">
-        <rect x="96" y="36" width="44" height="30" rx="5" fill="#fff" stroke="var(--ink)" stroke-width="3"/>
-        <path d="m98 39 20 15 20-15" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round"/>
-      </g>
-      <g fill="var(--brand)"><rect x="106" y="80" width="6" height="16" rx="2"/><rect x="116" y="72" width="6" height="24" rx="2"/><rect x="126" y="64" width="6" height="32" rx="2"/></g>
-    </svg>
+    <img class="hero-logo" src="assets/joonggaetalk-logo.png" alt="중개톡" width="232" height="72">
     
-    <p class="tl-hero">고객과 중개사를 잇다<b>중개톡</b></p>
+    <p class="tl-hero">고객과 중개사를 잇다,<b>중개톡</b></p>
     
-    <span class="pill"><em>신청 없이 바로</em></span>
-    <h1>우리 동네 실거래가,<br><em class="hl">한눈에</em> 정리해 드려요</h1>
-    <p>관심 아파트 실거래와 동네 부동산 소식을<br>지금 바로 확인해 보세요.</p>
+    <h1>우리 동네 실거래와 소식을<br><em class="hl">매주 한눈에</em></h1>
+    <p>관심 아파트 실거래와 동네 소식을 바로 확인해 보세요.</p>
     <a class="btn" href="#open-letter">우리 동네 실거래 보기</a>
     
   </div>
@@ -1663,10 +1645,10 @@ img.mini-thumb { object-fit: cover; padding: 0; border: 1px solid #dbe3ee; backg
   <div class="block">
     <h3><span class="ol-icon" aria-hidden="true">📰</span>부평구 이번 주 소식</h3>
     <ol class="news">
-      <li><span class="topic topic-mine">중개사 추천</span><a href="https://www.vegannews.co.kr/news/article.html?no=386356" target="_blank" rel="noopener">고객과 중개사를 잇다, 중개톡</a><small>www.vegannews.co.kr · 11.12</small><img class="mini-thumb news-thumb" src="assets/news-1.jpg" width="96" height="68" alt="" loading="lazy"></li>
-      <li><a href="https://www.incheontoday.com/news/articleView.html?idxno=327916" target="_blank" rel="noopener">캠프마켓 품은 인천 부평구, 근현대문화유산지구 지원 대상 선정</a><small>incheontoday.com · 12.16</small><img class="mini-thumb news-thumb" src="assets/news-2.jpg" width="96" height="68" alt="" loading="lazy"></li>
-      <li><a href="https://www.newsis.com/view/NISX20261215_0003908869" target="_blank" rel="noopener">청주·밀양·부평·철원·서천, 근현대문화유산 5곳 발굴</a><small>뉴시스 · 12.15</small><img class="mini-thumb news-thumb" src="assets/news-3.jpg" width="96" height="68" alt="" loading="lazy"></li>
-      <li><a href="https://www.kyeonggi.com/article/20261217580458" target="_blank" rel="noopener">1988년생 아파트 두 달 새 1억2천 껑충…인천 원도심 구축에 돈 몰리는 ...</a><small>경기일보 · 12.20</small><img class="mini-thumb news-thumb" src="assets/news-4.jpg" width="96" height="68" alt="" loading="lazy"></li>
+      <li><span class="topic topic-mine">중개사 추천</span><a href="https://www.vegannews.co.kr/news/article.html?no=386356" target="_blank" rel="noopener">고객과 중개사를 잇다, 중개톡</a><small>www.vegannews.co.kr · 11.12</small></li>
+      <li><a href="https://www.incheontoday.com/news/articleView.html?idxno=327916" target="_blank" rel="noopener">캠프마켓 품은 인천 부평구, 근현대문화유산지구 지원 대상 선정</a><small>incheontoday.com · 12.16</small></li>
+      <li><a href="https://www.newsis.com/view/NISX20261215_0003908869" target="_blank" rel="noopener">청주·밀양·부평·철원·서천, 근현대문화유산 5곳 발굴</a><small>뉴시스 · 12.15</small></li>
+      <li><a href="https://www.kyeonggi.com/article/20261217580458" target="_blank" rel="noopener">1988년생 아파트 두 달 새 1억2천 껑충…인천 원도심 구축에 돈 몰리는 ...</a><small>경기일보 · 12.20</small></li>
     </ol>
   </div>
   <div class="block" id="sale-board">
