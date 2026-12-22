@@ -56,11 +56,9 @@ a { color: inherit; }
 .top .logo-name { min-width: 0; font-size: 13.5px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: #112240;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .top .btn-share { flex: none; height: 32px; padding: 0 13px; font-size: 13.5px; font-weight: 600; }
-/* 오프닝 도입부 — 웜아이보리(#fdf8f6) 바탕, '🏡 부평구 주간 브리핑' 알약 + 작은 편지 스탬프 일러스트 + 2줄 타이틀 (대표님 12-22 최종) */
-.letter-open { padding: 32px 20px 30px; background: #fdf8f6; border-bottom: 1px solid #efe1db; }
-.lo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
-.lo-kicker { display: inline-flex; align-items: center; gap: 4px; padding: 6px 13px; border-radius: 999px; background: #f7e6dd; color: #7b0a0a;
-  font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; white-space: nowrap; }
+/* 오프닝 도입부 — 웜아이보리(#fdf8f6) 바탕, 작은 편지 스탬프 일러스트 + 2줄 타이틀 (대표님 12-22, 알약 배지 제거) */
+.letter-open { padding: 22px 20px 26px; background: #fdf8f6; border-bottom: 1px solid #efe1db; }
+.lo-head { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin: 0 0 4px; }
 .lo-ill { flex: none; display: block; width: 52px; height: 52px; }
 .lo-ill svg { display: block; width: 100%; height: 100%; }
 .lo-title { margin: 0; font-size: clamp(23px, 6.5vw, 27px); font-weight: 800; line-height: 1.4; letter-spacing: -0.035em; color: #112240; word-break: keep-all; }
@@ -79,13 +77,6 @@ a { color: inherit; }
 .btn:disabled { background: var(--rule); color: var(--fog); cursor: default; }
 .btn-ghost { background: var(--card); color: var(--ink); border: 1px solid var(--rule); }
 .btn-line { background: var(--card); color: var(--brand); border: 1.5px solid var(--brand); }  /* 보조 버튼 — 브랜드 색 테두리·글씨 (#123) */
-.btn-request { background: #1a2668; color: #fff; }  /* 매물·상담 의뢰 — 중개톡 로고 남색, 주 버튼(브랜드색)과 구분 (#15) */
-/* '고객과 중개사를 잇다, 중개톡' — C 레터 머리 · D 하단 띠 (의뢰인 확인 후 일부 제외 예정) */
-.tl-letter { font-size: 13px; color: var(--reed); }
-.tl-letter b { color: var(--brand); }
-.tl-band { display: block; background: var(--brand); color: #fff; text-align: center; padding: 16px 0; font-size: 16px; font-weight: 600; text-decoration: none; }
-.tl-band b { font-weight: 800; }
-.tl-band-cta { display: inline-block; margin-left: 6px; padding: 2px 12px; border-radius: 999px; background: #fff; color: var(--brand); font-weight: 800; }  /* 대표님 요청 (#133) */
 .pill { display: inline-flex; align-items: center; gap: 6px; height: var(--h-pill); padding: 0 14px; border-radius: 999px;
         background: var(--brand-soft); font-size: 14px; font-weight: 600; }
 .pill em { font-style: normal; color: var(--brand); }
@@ -213,7 +204,6 @@ body.no-request-sticky .foot { padding-bottom: 32px; }
 .private-box { margin-top: 0; padding-top: 0; border-top: 0; }
 #private-card { margin-top: 14px; }
 .private-box h3 { display: block; margin: 0; font-size: 16px; font-weight: 700; line-height: inherit; }
-#request-card > p.muted,
 #private-card .private-box > p.muted { color: var(--reed); font-size: 14px; font-weight: 400; line-height: inherit; }
 #private-card .btn-lock,
 #private-card .btn-ghost { font-size: 17px; font-weight: 700; }
@@ -672,17 +662,12 @@ input[type=color] { width: 64px; height: 40px; padding: 2px; border: 1px solid v
 #open-letter .sec-title { margin-top: 28px; }  /* 바로가기 카드와 제목 사이 = 제목과 고르기 카드 사이(아래 24px) */
 #open-letter { padding-bottom: 0; }  /* 마지막 소식 카드와 다음 칸 사이 = 카드끼리 간격(아래 14px) */
 #open-letter + section .board-latest { margin-top: 0; }
-section:has(#request-card):not(:last-of-type) { padding-bottom: 0; }
-section:has(#request-card) + section .members-latest,
-section:has(#request-card) + section .weekly-picks,
-section:has(#request-card) + section .kakao-review { margin-top: 14px; }
 section:has(+ section .kakao-review) { padding-bottom: 0; }  /* 회원 중개사와 카카오맵 후기 사이 = 14px */
 section:has(.kakao-review) .kakao-review { margin-top: 14px; }
 #open-letter ~ section:not(:last-of-type) { padding-bottom: 0; }  /* 아래 칸들 사이 48px 여백 제거 */
 #open-letter ~ section + section .board-latest,
 #open-letter ~ section .members-latest,
-#open-letter ~ section .weekly-picks,
-#open-letter ~ section #request-card { margin-top: 14px; }
+#open-letter ~ section .weekly-picks { margin-top: 14px; }
 .open-pick { margin-bottom: 14px; }
 .open-pick-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 10px; }
 /* 실거래 지역 선택 서랍: 시·도/시·군·구 50:50, 단지 선택까지 44px 높이·같은 테두리·글씨로 통일 (#레터 테스트) */
@@ -1278,7 +1263,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 .qp-btns.is-voted .qp-btn.qp-buy[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #c9302c; }
 .qp-btns.is-voted .qp-btn.qp-wait[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1e4682; }
 .qp-preview { margin-top: 16px; }
-.qp-preview[hidden], .qp-result[hidden], .qp-hint[hidden] { display: none; }
+.qp-preview[hidden], .qp-result[hidden] { display: none; }
 .qp-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #e8ecf1; }
 .qp-bar span { display: block; height: 100%; transition: width .55s cubic-bezier(.22,.61,.36,1); }
 .qp-preview .qp-bar .qp-bar-buy { width: 50%; background: #b6bfc9; }
@@ -1291,9 +1276,8 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 .qp-nums b { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .qp-nums .qp-n-buy b { color: #c9302c; }
 .qp-nums .qp-n-wait b { color: #1e4682; }
-.qp-hint { margin: 12px 0 0; font-size: 14.5px; font-weight: 500; letter-spacing: -0.01em; color: #64748b; }
-.qp-count { margin: 10px 0 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: #111827; }
-.qp-count b { font-size: 18px; font-weight: 800; color: #111827; font-variant-numeric: tabular-nums; }
+.qp-count { margin: 10px 0 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: #475569; line-height: 1.4; white-space: nowrap; }
+.qp-count b { font-size: 16px; font-weight: 800; color: #111827; font-variant-numeric: tabular-nums; }
 .qp-plus { display: inline-block; margin-left: 5px; padding: 1px 7px; border-radius: 999px; font-size: 12px; font-weight: 800; line-height: 1.5; vertical-align: 1px; }
 .qp-plus[hidden] { display: none; }
 .qp-plus[data-v="buy"] { background: #fbe9e8; color: #c9302c; }
@@ -1324,7 +1308,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   .qp-btn { font-size: 14.5px; height: 44px; }
   .qp-nums { font-size: 13.5px; }
   .qp-nums b { font-size: 19px; }
-  .qp-count { font-size: 15.5px; }
+  .qp-count { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .qp-btn, .qp-bar span { transition: none; } .qp-badge i, .qp-plus.qp-pop { animation: none; } }
 
@@ -1411,7 +1395,6 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 <div class="wrap">
   <div class="letter-open">
     <div class="lo-head">
-      <span class="lo-kicker"><span aria-hidden="true">🏡</span> 부평구 주간 브리핑</span>
       <span class="lo-ill" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="58" height="58" rx="17" fill="#fbe8dd"/><rect x="3" y="3" width="58" height="58" rx="17" fill="none" stroke="#e3b7a0" stroke-width="1.6" stroke-dasharray="2.5 3.5"/><rect x="13" y="21" width="38" height="28" rx="6" fill="#fff" stroke="#b0765d" stroke-width="1.8"/><path d="M14 24.5 32 37l18-12.5" fill="none" stroke="#b0765d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 45.5c-3.4-3.9-8.2-6.4-8.2-10.6a4.3 4.3 0 0 1 8.2-1.9 4.3 4.3 0 0 1 8.2 1.9c0 4.2-4.8 6.7-8.2 10.6Z" fill="#7b0a0a"/></svg></span>
     </div>
     <h1 class="lo-title">우리 동네 소식을 알려주는<br><span class="lo-point">반가운 지역 레터</span> 💌</h1>
@@ -1797,8 +1780,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
         </div>
         <div class="qp-bar" role="img" aria-label="지금 매수 58%, 조금 더 관망 42%"><span class="qp-bar-buy"></span><span class="qp-bar-wait"></span></div>
       </div>
-      <p class="qp-hint">한 표 던지면 현재 판세가 공개돼요</p>
-      <p class="qp-count">전국 고객 <b id="qp-count-num">24</b>명 참여 중<span class="qp-plus" id="qp-plus" hidden>+1</span></p>
+      <p class="qp-count">지금 전국에서 <b id="qp-count-num">24</b>명이 함께 투표 중이에요<span class="qp-plus" id="qp-plus" hidden>+1</span></p>
     </div>
   </div>
       </div>
@@ -2051,15 +2033,6 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 </section>
 
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="card form" id="request-card">
-      <b>상담이 필요하신가요?</b>
-      <p class="muted" style="margin:4px 0 0">구독하지 않아도 부동산 판(더샵부평점)공인중개사사무소에 바로 남길 수 있어요.</p>
-      <a class="btn btn-request" style="margin-top:12px" href="https://joonggaetalk.co.kr/r/budongsanpan/request">매물·상담 의뢰하기</a>
-    </div>
-  </div>
-</section>
 
 
 
@@ -2098,7 +2071,6 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   </div>
 </section>
 
-<a class="tl-band" href="https://joonggaetalk.co.kr/join" target="_blank" rel="noopener"><div class="wrap">고객과 중개사를 잇다, <b>중개톡</b> <span class="tl-band-cta">가입하기</span></div></a>
 
 <footer class="foot">
   <div class="wrap">
@@ -2244,7 +2216,6 @@ document.addEventListener('click', function (e) {
   var btns = box.querySelector('.qp-btns');
   var result = box.querySelector('.qp-result');
   var preview = box.querySelector('.qp-preview');
-  var hint = box.querySelector('.qp-hint');
   var bar = result.querySelector('.qp-bar');
   var barBuy = result.querySelector('.qp-bar-buy');
   var barWait = result.querySelector('.qp-bar-wait');
@@ -2255,8 +2226,6 @@ document.addEventListener('click', function (e) {
   var vote = null;
   try { vote = localStorage.getItem(KEY); } catch (e) {}
   if (vote !== 'buy' && vote !== 'wait') vote = null;
-  var HINT0 = '한 표 던지면 현재 판세가 공개돼요';
-  var NAME = { buy: '지금 매수', wait: '조금 더 관망' };
 
   function calc(v) {
     var buy = BASE.buy + (v === 'buy' ? 1 : 0);
@@ -2272,7 +2241,6 @@ document.addEventListener('click', function (e) {
     rowWait.querySelector('.qp-row-cnt').textContent = c.wait + '표';
     countNum.textContent = c.total;
     bar.setAttribute('aria-label', '지금 매수 ' + c.bp + '%, 조금 더 관망 ' + c.wp + '%');
-    hint.textContent = "'" + NAME[v] + "'에 한 표 던지셨어요 · 다른 편을 누르면 바꿀 수 있어요";
   }
   function bars(c) {
     barBuy.style.width = c.bp + '%';
@@ -2293,13 +2261,11 @@ document.addEventListener('click', function (e) {
     result.hidden = !show;
     btns.hidden = show;
     if (preview) preview.hidden = show;
-    hint.hidden = false;
     if (show) {
       paint(vote);
       bars(calc(vote));
       nums(calc(vote), vote);
     } else {
-      hint.textContent = HINT0;
       countNum.textContent = BASE.buy + BASE.wait;
     }
   }
