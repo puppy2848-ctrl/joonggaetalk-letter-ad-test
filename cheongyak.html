@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>인천 청약 공고 전체 | 나는중개사 레터</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root {
+  --brand: #7b0a0a;
+  --navy: #112240;
+  --ink: #111827;
+  --sub: #475569;
+  --reed: #64748b;
+  --line: #e5e9ee;
+  --rule: #eef1f5;
+  --bg: #f3f5f7;
+  --card: #fff;
+  --sans: "Pretendard Variable", "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.55; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button { font-family: inherit; }
+
+.top { position: sticky; top: 0; z-index: 20; background: #fffffff5; backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 52px; max-width: 560px; margin: 0 auto; padding: 0 16px; }
+.top .logo { display: flex; align-items: center; gap: 8px; min-width: 0; text-decoration: none; }
+.top .logo img.brand-logo { height: 20px; width: auto; object-fit: contain; }
+.top .logo-div { width: 1px; height: 14px; background: #cfd8e3; flex: none; }
+.top .logo-name { min-width: 0; font-size: 13.5px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top .back { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--navy); font-size: 13px; font-weight: 700; text-decoration: none; }
+.top .back:active { opacity: .7; }
+
+.wrap { max-width: 560px; margin: 0 auto; padding: 0 16px 40px; }
+.page-head { padding: 22px 2px 14px; }
+.page-head h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; color: var(--navy); }
+.page-head h1 .pt { color: var(--brand); }
+.page-head p { margin: 8px 0 0; font-size: 14px; color: var(--sub); line-height: 1.55; }
+.page-head p b { color: var(--navy); font-weight: 700; }
+
+.summary { display: flex; gap: 8px; margin: 14px 0 0; }
+.summary div { flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; text-align: center; }
+.summary b { display: block; font-size: 20px; font-weight: 800; color: var(--navy); line-height: 1.2; letter-spacing: -0.02em; }
+.summary b.red { color: var(--brand); }
+.summary span { display: block; margin-top: 2px; font-size: 12px; color: var(--reed); font-weight: 600; }
+
+.filters { position: sticky; top: 52px; z-index: 10; background: var(--bg); padding: 10px 0 12px; }
+.filters .row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.filters .row::-webkit-scrollbar { display: none; }
+.filters button { flex: none; height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--sub); font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; cursor: pointer; white-space: nowrap; }
+.filters button.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.filters button .n { margin-left: 3px; font-weight: 700; opacity: .75; }
+
+.sec-head { display: flex; align-items: baseline; gap: 8px; margin: 14px 2px 10px; }
+.sec-head h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); }
+.sec-head span { font-size: 13px; color: var(--reed); font-weight: 600; }
+
+.list { display: flex; flex-direction: column; gap: 12px; }
+.cy-card { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; cursor: pointer; box-shadow: 0 1px 3px rgba(17,34,64,.045); -webkit-tap-highlight-color: transparent; }
+.cy-card:active { opacity: .82; }
+.cy-card.is-live { border: 1.5px solid var(--navy); }
+.cy-card[hidden] { display: none; }
+.cy-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.cy-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; white-space: nowrap; }
+.tag-cat { background: #eef3fa; color: var(--navy); }
+.tag-area { background: #fff; color: var(--sub); border: 1px solid var(--line); }
+.tag-closed { background: #f1f3f6; color: #475569; }
+.tag-open { background: var(--brand); color: #fff; }
+.cy-name { margin: 0; font-size: 17.5px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; color: var(--navy); }
+.cy-addr { margin: 5px 0 0; font-size: 13px; color: var(--sub); line-height: 1.45; }
+.cy-rows { margin: 11px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); display: grid; gap: 4px; }
+.cy-rows div { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 6px; align-items: baseline; }
+.cy-rows dt { font-size: 12.5px; color: var(--reed); font-weight: 600; }
+.cy-rows dd { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+.cy-more { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--brand); }
+.cy-dday { flex: none; width: 62px; border-radius: 10px; overflow: hidden; border: 1px solid #fecdd3; background: #fff; text-align: center; }
+.cy-dday .cap { display: block; background: #fb7185; color: #fff; font-size: 10.5px; font-weight: 700; padding: 3px 0; letter-spacing: .04em; }
+.cy-dday .big { display: block; font-size: 20px; font-weight: 800; color: #e11d48; padding: 6px 0 5px; letter-spacing: -0.02em; line-height: 1.1; }
+.cy-dday.done { border-color: var(--line); }
+.cy-dday.done .cap { background: #94a3b8; }
+.cy-dday.done .big { color: #475569; font-size: 13px; padding: 9px 0; }
+
+.src { margin: 22px 2px 0; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-size: 12.5px; color: var(--sub); line-height: 1.55; }
+.src b { color: var(--navy); }
+.src a { color: var(--brand); font-weight: 700; text-decoration: none; }
+.src a:hover { text-decoration: underline; }
+.foot-links { display: flex; gap: 10px; margin-top: 14px; }
+.foot-links a { flex: 1; display: flex; align-items: center; justify-content: center; height: 46px; border-radius: 12px; font-size: 14.5px; font-weight: 700; text-decoration: none; }
+.foot-links .back2 { background: var(--navy); color: #fff; }
+.foot-links .home { background: #fff; color: var(--navy); border: 1px solid var(--line); }
+
+/* 상세 모달 */
+.modal-back { position: fixed; inset: 0; z-index: 50; background: rgba(15,23,42,.48); display: flex; align-items: flex-end; justify-content: center; }
+.modal-back[hidden] { display: none; }
+.modal { width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; background: #fff; border-radius: 20px 20px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 30px rgba(15,23,42,.2); }
+@media (min-width: 641px) { .modal-back { align-items: center; } .modal { border-radius: 20px; } }
+.m-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.m-x { flex: none; width: 34px; height: 34px; border-radius: 999px; border: 0; background: #f1f3f6; color: var(--navy); font-size: 16px; font-weight: 700; cursor: pointer; }
+.m-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 8px; }
+.m-title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.32; color: var(--navy); }
+.m-sub { margin: 6px 0 0; font-size: 13.5px; color: var(--sub); }
+.m-rows { margin: 14px 0 0; border-top: 1px solid var(--rule); }
+.m-rows > div { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.m-rows dt { font-size: 13px; color: var(--reed); font-weight: 600; }
+.m-rows dd { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.5; }
+.m-rows dd a { color: var(--navy); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+.m-sched { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.m-sched li { display: flex; gap: 6px; }
+.m-sched li b { min-width: 52px; color: var(--sub); font-weight: 700; font-size: 13px; }
+.m-note { margin: 10px 0 0; padding: 10px 12px; background: #fdf8f6; border-radius: 10px; font-size: 13px; color: #7c2d12; font-weight: 600; line-height: 1.5; }
+.m-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 14px; }
+.m-actions a { display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 12px; font-size: 14.5px; font-weight: 800; text-decoration: none; letter-spacing: -0.02em; text-align: center; padding: 0 6px; }
+.m-actions .doc { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+.m-actions .apply { background: var(--brand); color: #fff; }
+.m-actions a[hidden] { display: none; }
+.m-actions.single { grid-template-columns: minmax(0, 1fr); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="중개톡 부동산 판(더샵부평점) 레터">
+      <img class="brand-logo" src="assets/joonggaetalk-logo.png" alt="중개톡" width="232" height="72">
+      <span class="logo-div" aria-hidden="true"></span>
+      <span class="logo-name">부동산 판(더샵부평점)</span>
+    </a>
+    <a class="back" href="index.html" id="back-link">← 레터로</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>📋 <span class="pt">인천</span> 청약 공고 전체</h1>
+    <p>한국부동산원 <b>청약홈(applyhome.co.kr)</b>에서 <b>2026.12.22</b> 조회한 인천 지역 청약 공고예요. 2026년 10~12월 모집공고 기준으로 접수 중·예정인 공고부터 최근 마감된 공고까지 유형별로 모았습니다.</p>
+    <p style="margin-top:6px">오늘(12.22) 기준 접수 중인 공고는 없고, <b>12.28(월) 접수 예정인 아파트 2건</b>이 있어요.</p>
+    <div class="summary">
+      <div><b class="red" id="sum-live">2</b><span>접수 예정</span></div>
+      <div><b>7</b><span>아파트</span></div>
+      <div><b>1</b><span>오피스텔</span></div>
+      <div><b>17</b><span>무순위·임의공급</span></div>
+    </div>
+  </div>
+
+  <div class="filters" role="group" aria-label="청약 공고 유형 필터">
+    <div class="row" id="filter-row">
+      <button type="button" class="on" data-filter="all">전체 <span class="n">25</span></button>
+      <button type="button" data-filter="live">접수 예정 <span class="n">2</span></button>
+      <button type="button" data-filter="apt">아파트 <span class="n">7</span></button>
+      <button type="button" data-filter="other">오피스텔 <span class="n">1</span></button>
+      <button type="button" data-filter="remndr">무순위·임의공급 <span class="n">17</span></button>
+    </div>
+  </div>
+
+  <section id="sec-live">
+    <div class="sec-head"><h2>지금 접수 중·예정</h2><span id="live-cnt"></span></div>
+    <div class="list" id="list-live"></div>
+  </section>
+
+  <section id="sec-closed" style="margin-top:22px">
+    <div class="sec-head"><h2>최근 인천 청약 공고</h2><span id="closed-cnt"></span></div>
+    <div class="list" id="list-closed"></div>
+  </section>
+
+  <div class="src">
+    <b>출처</b> · 한국부동산원 청약홈(applyhome.co.kr) · 2026.12.22 조회 기준<br>
+    청약 일정·분양가·공급 세대는 변경될 수 있으니 신청 전에 청약홈 원문과 모집공고문을 꼭 확인하세요.<br>
+    <a href="https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancListView.do" target="_blank" rel="noopener">청약홈에서 인천 공고 직접 보기 →</a>
+  </div>
+  <div class="foot-links">
+    <a class="back2" href="index.html" id="back-link2">← 레터로 돌아가기</a>
+    <a class="home" href="https://joonggaetalk.co.kr/board" target="_blank" rel="noopener">중개톡 게시판</a>
+  </div>
+</main>
+
+<div class="modal-back" id="modal-back" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="m-top">
+      <div class="m-tags" id="m-tags"></div>
+      <button type="button" class="m-x" id="m-close" aria-label="닫기">✕</button>
+    </div>
+    <h2 class="m-title" id="m-title"></h2>
+    <p class="m-sub" id="m-sub"></p>
+    <dl class="m-rows" id="m-rows"></dl>
+    <p class="m-note" id="m-note" hidden></p>
+    <div class="m-actions" id="m-actions">
+      <a class="doc" id="m-doc" href="#" target="_blank" rel="noopener">모집공고문 보기</a>
+      <a class="apply" id="m-apply" href="#" target="_blank" rel="noopener">청약홈에서 보기 →</a>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="cy-data">[{"cat": "apt", "type": "민영", "kind": "분양주택", "name": "영종에테르자이르네", "company": "자이에스앤디(주)", "tel": "1551-4852", "telRaw": "1551-4852", "announce": "2026-12-18", "period": "2026-12-28 ~ 2026-12-30", "periodStart": "2026-12-28", "periodEnd": "2026-12-30", "winner": "2027-01-07", "pbno": "2026000628", "hmno": "2026000628", "hsecd": "", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000628&pblancNo=2026000628", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do", "address": "인천광역시 영종구 운남동 1695-1번지 (영종하늘도시 A18BL)", "scale": "438세대", "announceFull": "2026-12-18 (아시아경제)", "winnerFull": "2027-01-07 ( https://영종에테르자이르네.com )", "contract": "2027-01-18 ~ 2027-01-20", "specials": [["특별공급", "2026-12-28"], ["1순위", "2026-12-29"], ["2순위", "2026-12-30"]], "moveIn": "2029.09", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000628&pblancNo=2026000628&atchmnflSeqNo=2050263&atchmnflSn=5", "note": "분양가상한제, 대규모택지개발지구", "priceMin": 58670, "priceMax": 78078, "status": "upcoming", "dday": 6, "region": "인천 영종구", "catLabel": "아파트", "typeLabel": "민영", "telDigits": "15514852", "telText": "1551-4852"}, {"cat": "apt", "type": "민영", "kind": "분양주택", "name": "검단 서해그랑블 라비에", "company": "(주)서해종합건설", "tel": "1844-0620", "telRaw": "1844-0620", "announce": "2026-12-18", "period": "2026-12-28 ~ 2026-12-30", "periodStart": "2026-12-28", "periodEnd": "2026-12-30", "winner": "2027-01-07", "pbno": "2026000616", "hmno": "2026000616", "hsecd": "", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000616&pblancNo=2026000616", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do", "address": "인천광역시 검단구 왕길동 산136번지 일원", "scale": "620세대", "announceFull": "2026-12-18 (문화일보)", "winnerFull": "2027-01-07 ( https://www.검단서해그랑블라비에.com )", "contract": "2027-01-18 ~ 2027-01-20", "specials": [["특별공급", "2026-12-28"], ["1순위", "2026-12-29"], ["2순위", "2026-12-30"]], "moveIn": "2030.10", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000616&pblancNo=2026000616&atchmnflSeqNo=2050508&atchmnflSn=6", "priceMin": 59180, "priceMax": 59980, "status": "upcoming", "dday": 6, "region": "인천 검단구", "catLabel": "아파트", "typeLabel": "민영", "telDigits": "18440620", "telText": "1844-0620"}, {"cat": "remndr", "type": "무순위(사후)", "kind": "무순위(사후)", "name": "청라 아크원 푸르지오", "company": "(주)청라스마트시티", "tel": "", "telRaw": "", "announce": "2026-12-08", "period": "2026-12-14 ~ 2026-12-14", "periodStart": "2026-12-14", "periodEnd": "2026-12-14", "winner": "2026-12-17", "pbno": "2026910321", "hmno": "2026910321", "hsecd": "04", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910321&pblancNo=2026910321", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do", "address": "인천광역시 서해구 청라동 86-1번지 (청라국제업무단지 M5BL)", "scale": "324세대", "announceFull": "2026-12-08", "winnerFull": "2026-12-17", "contract": "2026-12-23 ~ 2026-12-23", "moveIn": "2031.08", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910321&pblancNo=2026910321&atchmnflSeqNo=2050056&atchmnflSn=2", "priceNote": "사업주체 문의", "status": "closed", "dday": -8, "region": "인천 서해구", "catLabel": "무순위(사후)", "typeLabel": "무순위(사후)", "telDigits": "", "telText": ""}, {"cat": "remndr", "type": "임의공급", "kind": "임의공급", "name": "숭의역 라온프라이빗 스카이브(2차)", "company": "인천 신흥동3가 지역주택조합", "tel": "", "telRaw": "", "announce": "2026-12-10", "period": "2026-12-14 ~ 2026-12-14", "periodStart": "2026-12-14", "periodEnd": "2026-12-14", "winner": "2026-12-17", "pbno": "2026940272", "hmno": "2026940272", "hsecd": "11", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026940272&pblancNo=2026940272", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do", "address": "인천광역시 제물포구 신흥동3가 7-79번지 일원", "scale": "5세대", "announceFull": "2026-12-10", "winnerFull": "2026-12-17", "contract": "2026-12-18 ~ 2026-12-20", "moveIn": "2027.09", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026940272&pblancNo=2026940272&atchmnflSeqNo=2045144&atchmnflSn=4", "priceMin": 43070, "priceMax": 43190, "status": "closed", "dday": -8, "region": "인천 제물포구", "catLabel": "임의공급", "typeLabel": "임의공급", "telDigits": "", "telText": ""}, {"cat": "remndr", "type": "무순위(사후)", "kind": "무순위(사후)", "name": "계양신도시 카이브 유보라(AC4BL)", "company": "(주)반도건설", "tel": "", "telRaw": "", "announce": "2026-12-04", "period": "2026-12-09 ~ 2026-12-09", "periodStart": "2026-12-09", "periodEnd": "2026-12-09", "winner": "2026-12-14", "pbno": "2026910309", "hmno": "2026910309", "hsecd": "04", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910309&pblancNo=2026910309", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do", "address": "인천광역시 계양구 동양동 420-3번지 일원 (인천계양 테크노밸리 공공주택지구 AC4블록)", "scale": "176세대", "announceFull": "2026-12-04", "winnerFull": "2026-12-14", "contract": "2026-12-17 ~ 2026-12-17", "moveIn": "2029.08", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910309&pblancNo=2026910309&atchmnflSeqNo=2043047&atchmnflSn=3", "priceNote": "사업주체 문의", "status": "closed", "dday": -13, "region": "인천 계양구", "catLabel": "무순위(사후)", "typeLabel": "무순위(사후)", "telDigits": "", "telText": ""}, {"cat": "remndr", "type": "무순위(사후)", "kind": "무순위(사후)", "name": "계양신도시 카이브 유보라(AC3BL)", "company": "(주)반도건설", "tel": "", "telRaw": "", "announce": "2026-12-04", "period": "2026-12-09 ~ 2026-12-09", "periodStart": "2026-12-09", "periodEnd": "2026-12-09", "winner": "2026-12-14", "pbno": "2026910310", "hmno": "2026910310", "hsecd": "04", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910310&pblancNo=2026910310", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do", "address": "인천광역시 계양구 동양동 458-3번지 일원 (인천계양 테크노밸리 공공주택지구 AC3블록)", "scale": "190세대", "announceFull": "2026-12-04", "winnerFull": "2026-12-14", "contract": "2026-12-17 ~ 2026-12-17", "moveIn": "2029.08", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910310&pblancNo=2026910310&atchmnflSeqNo=2043036&atchmnflSn=3", "priceNote": "사업주체 문의", "status": "closed", "dday": -13, "region": "인천 계양구", "catLabel": "무순위(사후)", "typeLabel": "무순위(사후)", "telDigits": "", "telText": ""}, {"cat": "other", "type": "오피스텔", "kind": "오피스텔", "name": "청라 아크원 푸르지오", "company": "(주)청라스마트시티", "tel": "1551-6881", "telRaw": "(1551-6881)", "announce": "2026-11-20", "period": "2026-12-07 ~ 2026-12-07", "periodStart": "2026-12-07", "periodEnd": "2026-12-07", "winner": "2026-12-11", "pbno": "2026950089", "hmno": "2026950089", "hsecd": "02", "detail": "https://www.applyhome.co.kr/ai/aia/selectPRMOLttotPblancDetailView.do?houseManageNo=2026950089&pblancNo=2026950089&houseSecd=02", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectPRMOLttotPblancDetailView.do", "address": "인천광역시 서해구 청라동 86-1번지(인천경제자유구역 청라국제도시 M5BL)", "scale": "987세대", "announceFull": "2026-11-20 (아시아경제)", "winnerFull": "2026-12-11 (https://www.arkone-prugio.com)", "contract": "2026-12-12 ~ 2026-12-13", "moveIn": "2031-08", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026950089&pblancNo=2026950089&atchmnflSeqNo=2013062&atchmnflSn=6", "priceMin": 98890, "priceMax": 140500, "status": "closed", "dday": -15, "region": "인천 서해구", "catLabel": "오피스텔", "typeLabel": "오피스텔", "telDigits": "15516881", "telText": "1551-6881"}, {"cat": "apt", "type": "민영", "kind": "분양주택", "name": "송도 대광로제비앙 모아엘가", "company": "주식회사 대광건영,모아건설산업(주)", "tel": "1551-3300", "telRaw": "1551-3300", "announce": "2026-11-27", "period": "2026-12-07 ~ 2026-12-09", "periodStart": "2026-12-07", "periodEnd": "2026-12-09", "winner": "2026-12-15", "pbno": "2026000574", "hmno": "2026000574", "hsecd": "", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000574&pblancNo=2026000574", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do", "address": "인천광역시 연수구 송도동 544 (송도국제도시 11공구 RC2BL)", "scale": "592세대", "announceFull": "2026-11-27 (아시아경제)", "winnerFull": "2026-12-15 ( https://www.송도대광로제비앙모아엘가.com )", "contract": "2026-12-28 ~ 2026-12-30", "specials": [["특별공급", "2026-12-07"], ["1순위", "2026-12-08"], ["2순위", "2026-12-09"]], "moveIn": "2030.01", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000574&pblancNo=2026000574&atchmnflSeqNo=2014088&atchmnflSn=8", "note": "대규모택지개발지구", "priceMin": 88200, "priceMax": 88800, "status": "closed", "dday": -15, "region": "인천 연수구", "catLabel": "아파트", "typeLabel": "민영", "telDigits": "15513300", "telText": "1551-3300"}, {"cat": "remndr", "type": "무순위(사후)", "kind": "무순위(사후)", "name": "인천 검단신도시 AB13블록 호반써밋Ⅲ", "company": "티에스리빙 주식회사", "tel": "", "telRaw": "", "announce": "2026-11-19", "period": "2026-11-24 ~ 2026-11-24", "periodStart": "2026-11-24", "periodEnd": "2026-11-24", "winner": "2026-11-27", "pbno": "2026910307", "hmno": "2026910307", "hsecd": "04", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910307&pblancNo=2026910307", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do", "address": "인천 검단신도시 AB13블록 호반써밋 아라 (인천광역시 검단구 이음4로 101)", "scale": "1세대", "announceFull": "2026-11-19", "winnerFull": "2026-11-27", "contract": "2026-12-07 ~ 2026-12-07", "moveIn": "2026.12", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910307&pblancNo=2026910307&atchmnflSeqNo=2027111&atchmnflSn=5", "priceNote": "사업주체 문의", "status": "closed", "dday": -28, "region": "인천 검단구", "catLabel": "무순위(사후)", "typeLabel": "무순위(사후)", "telDigits": "", "telText": ""}, {"cat": "remndr", "type": "무순위(사후)", "kind": "무순위(사후)", "name": "산곡역자이힐스테이트앤하늘채", "company": "산곡6주택재개발정비사업조합", "tel": "", "telRaw": "", "announce": "2026-11-19", "period": "2026-11-24 ~ 2026-11-24", "periodStart": "2026-11-24", "periodEnd": "2026-11-24", "winner": "2026-11-27", "pbno": "2026910300", "hmno": "2026910300", "hsecd": "04", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910300&pblancNo=2026910300", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do", "address": "인천광역시 부평구 산곡동 10번지 일원(산곡6 주택재개발정비사업)", "scale": "550세대", "announceFull": "2026-11-19", "winnerFull": "2026-11-27", "contract": "2026-12-01 ~ 2026-12-01", "moveIn": "2029.12", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910300&pblancNo=2026910300&atchmnflSeqNo=2027185&atchmnflSn=2", "priceNote": "사업주체 문의", "status": "closed", "dday": -28, "region": "인천 부평구", "catLabel": "무순위(사후)", "typeLabel": "무순위(사후)", "telDigits": "", "telText": ""}, {"cat": "remndr", "type": "무순위(사후)", "kind": "무순위(사후)", "name": "검암역 푸르지오 프라베뉴 (B-1BL) 공공분양주택", "company": "인천도시공사,(주)대우건설,동부건설(주),(주)비에스한양,경화건설(주),브니엘네이처(주)", "tel": "", "telRaw": "", "announce": "2026-11-18", "period": "2026-11-23 ~ 2026-11-23", "periodStart": "2026-11-23", "periodEnd": "2026-11-23", "winner": "2026-11-30", "pbno": "2026910292", "hmno": "2026910292", "hsecd": "04", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910292&pblancNo=2026910292", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do", "address": "인천광역시 서해구 인천검암역세권 공공주택지구 내 B-1BL", "scale": "9세대", "announceFull": "2026-11-18", "winnerFull": "2026-11-30", "contract": "2026-12-04 ~ 2026-12-04", "moveIn": "2029.07", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910292&pblancNo=2026910292&atchmnflSeqNo=2021049&atchmnflSn=2", "priceNote": "사업주체 문의", "status": "closed", "dday": -29, "region": "인천 서해구", "catLabel": "무순위(사후)", "typeLabel": "무순위(사후)", "telDigits": "", "telText": ""}, {"cat": "remndr", "type": "임의공급", "kind": "임의공급", "name": "리아츠 더 인천(24차)", "company": "송림6구역재개발정비사업조합", "tel": "", "telRaw": "", "announce": "2026-11-16", "period": "2026-11-18 ~ 2026-11-20", "periodStart": "2026-11-18", "periodEnd": "2026-11-20", "winner": "2026-11-25", "pbno": "2026940262", "hmno": "2026940262", "hsecd": "11", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026940262&pblancNo=2026940262", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do", "address": "인천광역시 제물포구 송림동 31-3번지 일원", "scale": "7세대", "announceFull": "2026-11-16", "winnerFull": "2026-11-25", "contract": "2026-11-28 ~ 2026-11-28", "moveIn": "2027.10", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026940262&pblancNo=2026940262&atchmnflSeqNo=2024029&atchmnflSn=3", "priceMin": 36800, "priceMax": 54500, "status": "closed", "dday": -34, "region": "인천 제물포구", "catLabel": "임의공급", "typeLabel": "임의공급", "telDigits": "", "telText": ""}, {"cat": "remndr", "type": "무순위(사후)", "kind": "무순위(사후)", "name": "송도자이 더 스타(3차)", "company": "주식회사 무궁화신탁", "tel": "", "telRaw": "", "announce": "2026-11-11", "period": "2026-11-16 ~ 2026-11-16", "periodStart": "2026-11-16", "periodEnd": "2026-11-16", "winner": "2026-11-19", "pbno": "2026910291", "hmno": "2026910291", "hsecd": "04", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910291&pblancNo=2026910291", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do", "address": "인천광역시 연수구 송도동 396-11 (A17블록)", "scale": "1세대", "announceFull": "2026-11-11", "winnerFull": "2026-11-19", "contract": "2026-11-24 ~ 2026-11-24", "moveIn": "2027.03", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910291&pblancNo=2026910291&atchmnflSeqNo=2022000&atchmnflSn=2", "priceNote": "사업주체 문의", "status": "closed", "dday": -36, "region": "인천 연수구", "catLabel": "무순위(사후)", "typeLabel": "무순위(사후)", "telDigits": "", "telText": ""}, {"cat": "remndr", "type": "임의공급", "kind": "임의공급", "name": "송도자이 더 스타", "company": "주식회사 무궁화신탁", "tel": "", "telRaw": "", "announce": "2026-11-11", "period": "2026-11-13 ~ 2026-11-13", "periodStart": "2026-11-13", "periodEnd": "2026-11-13", "winner": "2026-11-18", "pbno": "2026940253", "hmno": "2026940253", "hsecd": "11", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026940253&pblancNo=2026940253", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do", "address": "인천광역시 연수구 송도동 396-11 (A17블록)", "scale": "1세대", "announceFull": "2026-11-11", "winnerFull": "2026-11-18", "contract": "2026-11-24 ~ 2026-11-24", "moveIn": "2027.03", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026940253&pblancNo=2026940253&atchmnflSeqNo=2021010&atchmnflSn=2", "priceMin": 105820, "priceMax": 105820, "status": "closed", "dday": -39, "region": "인천 연수구", "catLabel": "임의공급", "typeLabel": "임의공급", "telDigits": "", "telText": ""}, {"cat": "remndr", "type": "무순위(사후)", "kind": "무순위(사후)", "name": "인천 영종하늘도시 A25블록 대성베르힐(5차)", "company": "주식회사 인천영종피에프브이", "tel": "", "telRaw": "", "announce": "2026-11-06", "period": "2026-11-11 ~ 2026-11-11", "periodStart": "2026-11-11", "periodEnd": "2026-11-11", "winner": "2026-11-16", "pbno": "2026910283", "hmno": "2026910283", "hsecd": "04", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910283&pblancNo=2026910283", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do", "address": "인천광역시 영종구 운남동 1709-1번지(영종 A25블록)", "scale": "1세대", "announceFull": "2026-11-06", "winnerFull": "2026-11-16", "contract": "2026-11-19 ~ 2026-11-19", "moveIn": "2026.12", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910283&pblancNo=2026910283&atchmnflSeqNo=2014053&atchmnflSn=3", "priceNote": "사업주체 문의", "status": "closed", "dday": -41, "region": "인천 영종구", "catLabel": "무순위(사후)", "typeLabel": "무순위(사후)", "telDigits": "", "telText": ""}, {"cat": "remndr", "type": "무순위(사후)", "kind": "무순위(사후)", "name": "인천 검단신도시 AB20-2블록 중흥S-클래스 에듀파크", "company": "중흥건설(주)", "tel": "", "telRaw": "", "announce": "2026-11-06", "period": "2026-11-11 ~ 2026-11-11", "periodStart": "2026-11-11", "periodEnd": "2026-11-11", "winner": "2026-11-16", "pbno": "2026910276", "hmno": "2026910276", "hsecd": "04", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910276&pblancNo=2026910276", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do", "address": "인천광역시 검단지구 공동주택용지 AB20-2BL", "scale": "1세대", "announceFull": "2026-11-06", "winnerFull": "2026-11-16", "contract": "2026-11-23 ~ 2026-11-23", "moveIn": "2027.06", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910276&pblancNo=2026910276&atchmnflSeqNo=2008508&atchmnflSn=2", "priceNote": "사업주체 문의", "status": "closed", "dday": -41, "region": "인천 검단지구", "catLabel": "무순위(사후)", "typeLabel": "무순위(사후)", "telDigits": "", "telText": ""}, {"cat": "remndr", "type": "무순위(사후)", "kind": "무순위(사후)", "name": "더샵 송도그란테르 G5-6블록", "company": "케이비부동산신탁(주)", "tel": "", "telRaw": "", "announce": "2026-11-04", "period": "2026-11-09 ~ 2026-11-09", "periodStart": "2026-11-09", "periodEnd": "2026-11-09", "winner": "2026-11-12", "pbno": "2026910285", "hmno": "2026910285", "hsecd": "04", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910285&pblancNo=2026910285", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do", "address": "인천광역시 연수구 송도동 32-3,-6 (G5-6BL)", "scale": "1세대", "announceFull": "2026-11-04", "winnerFull": "2026-11-12", "contract": "2026-11-19 ~ 2026-11-19", "moveIn": "2030.01", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910285&pblancNo=2026910285&atchmnflSeqNo=2013052&atchmnflSn=1", "priceNote": "사업주체 문의", "status": "closed", "dday": -43, "region": "인천 연수구", "catLabel": "무순위(사후)", "typeLabel": "무순위(사후)", "telDigits": "", "telText": ""}, {"cat": "apt", "type": "민영", "kind": "분양주택", "name": "청라 아크원 푸르지오", "company": "(주)대우건설", "tel": "1551-6881", "telRaw": "1551-6881", "announce": "2026-10-22", "period": "2026-11-02 ~ 2026-11-04", "periodStart": "2026-11-02", "periodEnd": "2026-11-04", "winner": "2026-11-10", "pbno": "2026000496", "hmno": "2026000496", "hsecd": "", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000496&pblancNo=2026000496", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do", "address": "인천광역시 서해구 청라동 86-1번지 (청라국제업무단지 M5BL)", "scale": "868세대", "announceFull": "2026-10-22 (아시아경제)", "winnerFull": "2026-11-10 ( https://www.arkone-prugio.com )", "contract": "2026-11-22 ~ 2026-11-24", "specials": [["특별공급", "2026-11-02"], ["1순위", "2026-11-03"], ["2순위", "2026-11-04"]], "moveIn": "2031.08", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000496&pblancNo=2026000496&atchmnflSeqNo=1999033&atchmnflSn=21", "note": "분양가상한제, 대규모택지개발지구", "priceMin": 90050, "priceMax": 117100, "status": "closed", "dday": -50, "region": "인천 서해구", "catLabel": "아파트", "typeLabel": "민영", "telDigits": "15516881", "telText": "1551-6881"}, {"cat": "remndr", "type": "무순위(사후)", "kind": "무순위(사후)", "name": "숭의역 노르웨이숲 더 스카이", "company": "숭의역2단지지역주택조합", "tel": "", "telRaw": "", "announce": "2026-10-28", "period": "2026-11-02 ~ 2026-11-02", "periodStart": "2026-11-02", "periodEnd": "2026-11-02", "winner": "2026-11-05", "pbno": "2026910278", "hmno": "2026910278", "hsecd": "04", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910278&pblancNo=2026910278", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do", "address": "인천광역시 미추홀구 숭의동 350-1번지 일원", "scale": "13세대", "announceFull": "2026-10-28", "winnerFull": "2026-11-05", "contract": "2026-11-06 ~ 2026-11-06", "moveIn": "2030.05", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910278&pblancNo=2026910278&atchmnflSeqNo=2010115&atchmnflSn=3", "priceNote": "사업주체 문의", "status": "closed", "dday": -50, "region": "인천 미추홀구", "catLabel": "무순위(사후)", "typeLabel": "무순위(사후)", "telDigits": "", "telText": ""}, {"cat": "apt", "type": "민영", "kind": "분양주택", "name": "계양신도시 카이브 유보라(AC4BL)", "company": "(주)반도건설", "tel": "1800-0320", "telRaw": "1800-0320", "announce": "2026-10-23", "period": "2026-11-02 ~ 2026-11-04", "periodStart": "2026-11-02", "periodEnd": "2026-11-04", "winner": "2026-11-11", "pbno": "2026000532", "hmno": "2026000532", "hsecd": "", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000532&pblancNo=2026000532", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do", "address": "인천광역시 계양구 동양동 420-3번지 일원 (인천계양 테크노밸리 공공주택지구 AC4블록)", "scale": "496세대", "announceFull": "2026-10-23 (헤럴드경제신문)", "winnerFull": "2026-11-11 ( https://www.gy-bando.com )", "contract": "2026-11-23 ~ 2026-11-25", "specials": [["특별공급", "2026-11-02"], ["1순위", "2026-11-03"], ["2순위", "2026-11-04"]], "moveIn": "2029.08", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000532&pblancNo=2026000532&atchmnflSeqNo=2002309&atchmnflSn=4", "note": "분양가상한제, 공공주택지구, 대규모택지개발지구, 수도권내민영공공주택지구", "priceMin": 80800, "priceMax": 90600, "status": "closed", "dday": -50, "region": "인천 계양구", "catLabel": "아파트", "typeLabel": "민영", "telDigits": "18000320", "telText": "1800-0320"}, {"cat": "apt", "type": "민영", "kind": "분양주택", "name": "계양신도시 카이브 유보라(AC3BL)", "company": "(주)반도건설", "tel": "1800-0320", "telRaw": "1800-0320", "announce": "2026-10-23", "period": "2026-11-02 ~ 2026-11-04", "periodStart": "2026-11-02", "periodEnd": "2026-11-04", "winner": "2026-11-10", "pbno": "2026000530", "hmno": "2026000530", "hsecd": "", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000530&pblancNo=2026000530", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do", "address": "인천광역시 계양구 동양동 458-3번지 일원 (인천계양 테크노밸리 공공주택지구 AC3블록)", "scale": "614세대", "announceFull": "2026-10-23 (헤럴드경제신문)", "winnerFull": "2026-11-10 ( https://www.gy-bando.com )", "contract": "2026-11-23 ~ 2026-11-25", "specials": [["특별공급", "2026-11-02"], ["1순위", "2026-11-03"], ["2순위", "2026-11-04"]], "moveIn": "2029.08", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000530&pblancNo=2026000530&atchmnflSeqNo=2002308&atchmnflSn=5", "note": "분양가상한제, 공공주택지구, 대규모택지개발지구, 수도권내민영공공주택지구", "priceMin": 81200, "priceMax": 91200, "status": "closed", "dday": -50, "region": "인천 계양구", "catLabel": "아파트", "typeLabel": "민영", "telDigits": "18000320", "telText": "1800-0320"}, {"cat": "remndr", "type": "무순위(사후)", "kind": "무순위(사후)", "name": "힐스테이트 레이크 송도 4차(2차)", "company": "송도랜드마크시티 유한회사", "tel": "", "telRaw": "", "announce": "2026-10-22", "period": "2026-10-27 ~ 2026-10-28", "periodStart": "2026-10-27", "periodEnd": "2026-10-28", "winner": "2026-11-02", "pbno": "2026910271", "hmno": "2026910271", "hsecd": "04", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910271&pblancNo=2026910271", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do", "address": "인천광역시 연수구 송도동 397-2", "scale": "8세대", "announceFull": "2026-10-22", "winnerFull": "2026-11-02", "contract": "2026-11-04 ~ 2026-11-05", "moveIn": "2026.11", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910271&pblancNo=2026910271&atchmnflSeqNo=2001042&atchmnflSn=3", "priceNote": "사업주체 문의", "status": "closed", "dday": -56, "region": "인천 연수구", "catLabel": "무순위(사후)", "typeLabel": "무순위(사후)", "telDigits": "", "telText": ""}, {"cat": "remndr", "type": "임의공급", "kind": "임의공급", "name": "엘리프 검단 포레듀(AA32블록)(4차)", "company": "계룡건설산업(주)", "tel": "", "telRaw": "", "announce": "2026-10-19", "period": "2026-10-21 ~ 2026-10-26", "periodStart": "2026-10-21", "periodEnd": "2026-10-26", "winner": "2026-10-29", "pbno": "2026940225", "hmno": "2026940225", "hsecd": "11", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026940225&pblancNo=2026940225", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do", "address": "인천광역시 검단구 검단신도시 AA32BL(마전동)", "scale": "23세대", "announceFull": "2026-10-19", "winnerFull": "2026-10-29", "contract": "2026-11-05 ~ 2026-11-05", "moveIn": "2028.03", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026940225&pblancNo=2026940225&atchmnflSeqNo=1997027&atchmnflSn=3", "priceMin": 57800, "priceMax": 69200, "status": "closed", "dday": -62, "region": "인천 검단구", "catLabel": "임의공급", "typeLabel": "임의공급", "telDigits": "", "telText": ""}, {"cat": "remndr", "type": "무순위(사후)", "kind": "무순위(사후)", "name": "시티오씨엘 9단지 오션파크뷰", "company": "코리아신탁(주)", "tel": "", "telRaw": "", "announce": "2026-10-12", "period": "2026-10-19 ~ 2026-10-19", "periodStart": "2026-10-19", "periodEnd": "2026-10-19", "winner": "2026-10-22", "pbno": "2026910259", "hmno": "2026910259", "hsecd": "04", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910259&pblancNo=2026910259", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do", "address": "인천광역시 미추홀구 학익동 인천 용현·학익 1블록 도시개발구역 공동3BL", "scale": "68세대", "announceFull": "2026-10-12", "winnerFull": "2026-10-22", "contract": "2026-10-23 ~ 2026-10-23", "moveIn": "2030.04", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026910259&pblancNo=2026910259&atchmnflSeqNo=1992035&atchmnflSn=3", "priceNote": "사업주체 문의", "status": "closed", "dday": -64, "region": "인천 미추홀구", "catLabel": "무순위(사후)", "typeLabel": "무순위(사후)", "telDigits": "", "telText": ""}, {"cat": "apt", "type": "민영", "kind": "분양주택", "name": "산곡역자이힐스테이트앤하늘채", "company": "지에스건설(주), 현대건설(주), 코오롱글로벌(주)", "tel": "1833-2563", "telRaw": "1833-2563", "announce": "2026-10-08", "period": "2026-10-19 ~ 2026-10-21", "periodStart": "2026-10-19", "periodEnd": "2026-10-21", "winner": "2026-10-27", "pbno": "2026000458", "hmno": "2026000458", "hsecd": "", "detail": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000458&pblancNo=2026000458", "detailPost": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do", "address": "인천광역시 부평구 산곡동 10번지 일원(산곡6 주택재개발정비사업)", "scale": "1289세대", "announceFull": "2026-10-08 (아시아경제)", "winnerFull": "2026-10-27 ( https://www.xi.co.kr/sangokxi )", "contract": "2026-11-09 ~ 2026-11-11", "specials": [["특별공급", "2026-10-19"], ["1순위", "2026-10-20"], ["2순위", "2026-10-21"]], "moveIn": "2029.12", "docUrl": "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?houseManageNo=2026000458&pblancNo=2026000458&atchmnflSeqNo=1995089&atchmnflSn=2", "note": "정비사업", "priceMin": 55600, "priceMax": 103200, "status": "closed", "dday": -64, "region": "인천 부평구", "catLabel": "아파트", "typeLabel": "민영", "telDigits": "18332563", "telText": "1833-2563"}]</script>
+<script>
+(function () {
+  var ITEMS = JSON.parse(document.getElementById('cy-data').textContent);
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  var WD = ['일','월','화','수','목','금','토'];
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var m = String(iso).match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return iso;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return m[1] + '.' + m[2] + '.' + m[3] + '(' + WD[d.getDay()] + ')';
+  }
+  function fmtPeriod(a, b) {
+    if (!a) return '';
+    if (!b || a === b) return fmtDate(a);
+    var ma = a.match(/(\d{4})-(\d{2})-(\d{2})/), mb = b.match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (ma && mb && ma[1] === mb[1]) {
+      var d2 = new Date(+mb[1], +mb[2] - 1, +mb[3]);
+      return fmtDate(a) + ' ~ ' + (+mb[2]) + '.' + (+mb[3]) + '(' + WD[d2.getDay()] + ')';
+    }
+    return fmtDate(a) + ' ~ ' + fmtDate(b);
+  }
+  function fmtPrice(it) {
+    if (it.priceMin && it.priceMax) {
+      var f = function (v) {
+        var eok = Math.floor(v / 10000), man = v % 10000;
+        return eok ? (eok + '억' + (man ? ' ' + man.toLocaleString() + '만원' : '')) : (man.toLocaleString() + '만원');
+      };
+      return it.priceMin === it.priceMax ? f(it.priceMin) : f(it.priceMin) + ' ~ ' + f(it.priceMax);
+    }
+    if (it.priceNote) return it.priceNote;
+    return '모집공고문 참고';
+  }
+  function statusHtml(it) {
+    if (it.status === 'upcoming' || it.status === 'open') {
+      var big = it.status === 'open' ? '접수중' : ('D-' + it.dday);
+      return '<span class="cy-dday"><span class="cap">' + (it.status === 'open' ? '접수중' : '접수') + '</span><span class="big">' + big + '</span></span>';
+    }
+    return '';
+  }
+  function cardHtml(it, idx) {
+    var live = it.status === 'open' || it.status === 'upcoming';
+    var tags = '<span class="tag tag-cat">' + esc(it.catLabel) + (it.cat === 'apt' ? ' · ' + esc(it.typeLabel) : '') + '</span>'
+             + '<span class="tag tag-area">' + esc(it.region) + '</span>'
+             + (live ? '<span class="tag tag-open">' + (it.status === 'open' ? '접수 중' : '접수 예정') + '</span>' : '<span class="tag tag-closed">마감</span>');
+    var rows = '<div><dt>청약접수</dt><dd>' + esc(fmtPeriod(it.periodStart, it.periodEnd)) + '</dd></div>'
+             + '<div><dt>당첨발표</dt><dd>' + esc(fmtDate(it.winner)) + '</dd></div>'
+             + '<div><dt>' + (it.cat === 'apt' ? '분양가' : '공급규모') + '</dt><dd>' + esc(it.cat === 'apt' ? fmtPrice(it) : (it.scale || fmtPrice(it))) + '</dd></div>';
+    return '<button type="button" class="cy-card' + (live ? ' is-live' : '') + '" data-idx="' + idx + '" data-cat="' + it.cat + '" data-status="' + it.status + '">'
+         + '<div class="cy-top"><div style="min-width:0"><div class="cy-tags">' + tags + '</div>'
+         + '<h3 class="cy-name">' + esc(it.name) + '</h3>'
+         + '<p class="cy-addr">' + esc(it.address || '') + '</p></div>' + statusHtml(it) + '</div>'
+         + '<dl class="cy-rows">' + rows + '</dl>'
+         + '<span class="cy-more">상세 보기 →</span></button>';
+  }
+  var liveList = [], closedList = [];
+  ITEMS.forEach(function (it, i) {
+    if (it.status === 'open' || it.status === 'upcoming') liveList.push(cardHtml(it, i));
+    else closedList.push(cardHtml(it, i));
+  });
+  $('#list-live').innerHTML = liveList.join('');
+  $('#list-closed').innerHTML = closedList.join('');
+  $('#live-cnt').textContent = liveList.length + '건';
+  $('#closed-cnt').textContent = closedList.length + '건';
+
+  // 필터
+  var filter = 'all';
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('#filter-row button'));
+  function applyFilter() {
+    buttons.forEach(function (b) { b.classList.toggle('on', b.dataset.filter === filter); });
+    var cards = document.querySelectorAll('.cy-card');
+    Array.prototype.forEach.call(cards, function (c) {
+      var show = filter === 'all' || (filter === 'live' ? (c.dataset.status === 'open' || c.dataset.status === 'upcoming') : c.dataset.cat === filter);
+      c.hidden = !show;
+    });
+    var liveShown = document.querySelectorAll('#list-live .cy-card:not([hidden])').length;
+    var closedShown = document.querySelectorAll('#list-closed .cy-card:not([hidden])').length;
+    $('#sec-live').hidden = liveShown === 0;
+    $('#sec-closed').hidden = closedShown === 0;
+    $('#sec-closed').style.marginTop = liveShown === 0 ? '0' : '22px';
+    $('#live-cnt').textContent = liveShown + '건';
+    $('#closed-cnt').textContent = closedShown + '건';
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { filter = b.dataset.filter; applyFilter(); }); });
+
+  // 상세 모달
+  var back = $('#modal-back'), lastFocus = null;
+  function openModal(idx) {
+    var it = ITEMS[idx];
+    if (!it) return;
+    lastFocus = document.activeElement;
+    var live = it.status === 'open' || it.status === 'upcoming';
+    $('#m-tags').innerHTML = '<span class="tag tag-cat">' + esc(it.catLabel) + (it.cat === 'apt' ? ' · ' + esc(it.typeLabel) : '') + '</span>'
+      + '<span class="tag tag-area">' + esc(it.region) + '</span>'
+      + (live ? '<span class="tag tag-open">' + (it.status === 'open' ? '접수 중' : '접수 예정 · D-' + it.dday) + '</span>' : '<span class="tag tag-closed">마감</span>');
+    $('#m-title').textContent = it.name;
+    $('#m-sub').textContent = (it.company || '') + (it.scale ? ' · ' + it.scale : '');
+    var rows = '';
+    rows += '<div><dt>공급위치</dt><dd>' + esc(it.address || '-') + '</dd></div>';
+    rows += '<div><dt>공급규모</dt><dd>' + esc(it.scale || '-') + '</dd></div>';
+    if (it.cat === 'apt') rows += '<div><dt>분양가</dt><dd>' + esc(fmtPrice(it)) + '</dd></div>';
+    else rows += '<div><dt>공급금액</dt><dd>' + esc(fmtPrice(it)) + '</dd></div>';
+    rows += '<div><dt>모집공고일</dt><dd>' + esc(fmtDate(it.announce)) + '</dd></div>';
+    if (it.specials && it.specials.length) {
+      var sch = '<ul class="m-sched">' + it.specials.map(function (s) { return '<li><b>' + esc(s[0]) + '</b><span>' + esc(fmtDate(s[1])) + '</span></li>'; }).join('') + '</ul>';
+      rows += '<div><dt>청약접수</dt><dd>' + sch + '</dd></div>';
+    } else {
+      rows += '<div><dt>청약접수</dt><dd>' + esc(fmtPeriod(it.periodStart, it.periodEnd)) + '</dd></div>';
+    }
+    rows += '<div><dt>당첨발표</dt><dd>' + esc(fmtDate(it.winner)) + '</dd></div>';
+    if (it.contract) { var cp = String(it.contract).split('~'); rows += '<div><dt>계약일</dt><dd>' + esc(fmtPeriod(cp[0].trim(), cp[1] ? cp[1].trim() : '')) + '</dd></div>'; }
+    if (it.moveIn) rows += '<div><dt>입주예정</dt><dd>' + esc(it.moveIn) + '</dd></div>';
+    if (it.telDigits) rows += '<div><dt>문의처</dt><dd><a href="tel:' + esc(it.telDigits) + '">☎ ' + esc(it.telText) + '</a></dd></div>';
+    if (it.company) rows += '<div><dt>시행·시공</dt><dd>' + esc(it.company) + '</dd></div>';
+    $('#m-rows').innerHTML = rows;
+    if (it.note) { $('#m-note').hidden = false; $('#m-note').textContent = '특이사항 · ' + it.note; } else { $('#m-note').hidden = true; }
+    var doc = $('#m-doc');
+    if (it.docUrl) { doc.hidden = false; doc.href = it.docUrl; } else { doc.hidden = true; }
+    var apply = $('#m-apply');
+    apply.href = it.detail || 'https://www.applyhome.co.kr/';
+    $('#m-actions').classList.toggle('single', !it.docUrl);
+    back.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('#m-close').focus();
+  }
+  function closeModal() {
+    back.hidden = true; document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var card = e.target.closest ? e.target.closest('.cy-card') : null;
+    if (card) { openModal(+card.dataset.idx); return; }
+    if (e.target === back || e.target.id === 'm-close') closeModal();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !back.hidden) closeModal(); });
+  // 뒤로가기: 레터에서 들어왔으면 history.back()
+  Array.prototype.forEach.call(document.querySelectorAll('#back-link, #back-link2'), function (a) {
+    a.addEventListener('click', function (e) {
+      if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) { e.preventDefault(); history.back(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
