@@ -8,14 +8,14 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root {
-  --brand: #7b0a0a;
+  --brand: #112240;
   --navy: #112240;
   --ink: #111827;
   --sub: #475569;
-  --reed: #64748b;
-  --line: #e5e9ee;
-  --rule: #eef1f5;
-  --bg: #f3f5f7;
+  --reed: #6b665f;
+  --line: #ece3d8;
+  --rule: #f0e8dd;
+  --bg: #f8f6f2;
   --card: #fff;
   --sans: "Pretendard Variable", "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
@@ -25,26 +25,28 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--s
 a { color: inherit; }
 button { font-family: inherit; }
 
-.top { position: sticky; top: 0; z-index: 20; background: #fffffff5; backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 20; background: #fffdf9f5; backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 52px; max-width: 560px; margin: 0 auto; padding: 0 16px; }
 .top .logo { display: flex; align-items: center; gap: 8px; min-width: 0; text-decoration: none; }
 .top .logo img.brand-logo { height: 20px; width: auto; object-fit: contain; }
-.top .logo-div { width: 1px; height: 14px; background: #cfd8e3; flex: none; }
+.top .logo-div { width: 1px; height: 14px; background: #e3d8c9; flex: none; }
 .top .logo-name { min-width: 0; font-size: 13.5px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .top .back { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--navy); font-size: 13px; font-weight: 700; text-decoration: none; }
 .top .back:active { opacity: .7; }
 
 .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px 40px; }
 .page-head { padding: 22px 2px 14px; }
-.page-head h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; color: var(--navy); }
-.page-head h1 .pt { color: var(--brand); }
+.page-head h1 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; color: var(--navy); }
+.page-head h1 .h1-ico { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #f6efe4; border: 1px solid #eadfce; }
+.page-head h1 .h1-ico svg { display: block; width: 22px; height: 22px; }
+.page-head h1 .pt { color: #2f5d9e; }
 .page-head p { margin: 8px 0 0; font-size: 14px; color: var(--sub); line-height: 1.55; }
 .page-head p b { color: var(--navy); font-weight: 700; }
 
 .summary { display: flex; gap: 8px; margin: 14px 0 0; }
-.summary div { flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; text-align: center; }
+.summary div { flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 6px; text-align: center; }
 .summary b { display: block; font-size: 20px; font-weight: 800; color: var(--navy); line-height: 1.2; letter-spacing: -0.02em; }
-.summary b.red { color: var(--brand); }
+.summary b.red { color: #2f5d9e; }
 .summary span { display: block; margin-top: 2px; font-size: 12px; color: var(--reed); font-weight: 600; }
 
 .filters { position: sticky; top: 52px; z-index: 10; background: var(--bg); padding: 10px 0 12px; }
@@ -59,16 +61,16 @@ button { font-family: inherit; }
 .sec-head span { font-size: 13px; color: var(--reed); font-weight: 600; }
 
 .list { display: flex; flex-direction: column; gap: 12px; }
-.cy-card { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; cursor: pointer; box-shadow: 0 1px 3px rgba(17,34,64,.045); -webkit-tap-highlight-color: transparent; }
+.cy-card { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; cursor: pointer; box-shadow: 0 2px 8px rgba(120, 86, 48, .06); -webkit-tap-highlight-color: transparent; }
 .cy-card:active { opacity: .82; }
 .cy-card.is-live { border: 1.5px solid var(--navy); }
 .cy-card[hidden] { display: none; }
 .cy-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .cy-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
 .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; white-space: nowrap; }
-.tag-cat { background: #eef3fa; color: var(--navy); }
+.tag-cat { background: #e8eef6; color: var(--navy); }
 .tag-area { background: #fff; color: var(--sub); border: 1px solid var(--line); }
-.tag-closed { background: #f1f3f6; color: #475569; }
+.tag-closed { background: #f0ebe2; color: #57544f; }
 .tag-open { background: var(--brand); color: #fff; }
 .cy-name { margin: 0; font-size: 17.5px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; color: var(--navy); }
 .cy-addr { margin: 5px 0 0; font-size: 13px; color: var(--sub); line-height: 1.45; }
@@ -77,14 +79,14 @@ button { font-family: inherit; }
 .cy-rows dt { font-size: 12.5px; color: var(--reed); font-weight: 600; }
 .cy-rows dd { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
 .cy-more { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--brand); }
-.cy-dday { flex: none; width: 62px; border-radius: 10px; overflow: hidden; border: 1px solid #fecdd3; background: #fff; text-align: center; }
-.cy-dday .cap { display: block; background: #fb7185; color: #fff; font-size: 10.5px; font-weight: 700; padding: 3px 0; letter-spacing: .04em; }
-.cy-dday .big { display: block; font-size: 20px; font-weight: 800; color: #e11d48; padding: 6px 0 5px; letter-spacing: -0.02em; line-height: 1.1; }
+.cy-dday { flex: none; width: 62px; border-radius: 10px; overflow: hidden; border: 1px solid #d9cfc0; background: #fff; text-align: center; }
+.cy-dday .cap { display: block; background: #1e3a5f; color: #fff; font-size: 10.5px; font-weight: 700; padding: 3px 0; letter-spacing: .04em; }
+.cy-dday .big { display: block; font-size: 20px; font-weight: 800; color: #112240; padding: 6px 0 5px; letter-spacing: -0.02em; line-height: 1.1; }
 .cy-dday.done { border-color: var(--line); }
-.cy-dday.done .cap { background: #94a3b8; }
-.cy-dday.done .big { color: #475569; font-size: 13px; padding: 9px 0; }
+.cy-dday.done .cap { background: #b3a99b; }
+.cy-dday.done .big { color: #57544f; font-size: 13px; padding: 9px 0; }
 
-.src { margin: 22px 2px 0; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-size: 12.5px; color: var(--sub); line-height: 1.55; }
+.src { margin: 22px 2px 0; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; font-size: 12.5px; color: var(--sub); line-height: 1.55; }
 .src b { color: var(--navy); }
 .src a { color: var(--brand); font-weight: 700; text-decoration: none; }
 .src a:hover { text-decoration: underline; }
@@ -99,7 +101,7 @@ button { font-family: inherit; }
 .modal { width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; background: #fff; border-radius: 20px 20px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 30px rgba(15,23,42,.2); }
 @media (min-width: 641px) { .modal-back { align-items: center; } .modal { border-radius: 20px; } }
 .m-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.m-x { flex: none; width: 34px; height: 34px; border-radius: 999px; border: 0; background: #f1f3f6; color: var(--navy); font-size: 16px; font-weight: 700; cursor: pointer; }
+.m-x { flex: none; width: 34px; height: 34px; border-radius: 999px; border: 0; background: #f0ebe2; color: var(--navy); font-size: 16px; font-weight: 700; cursor: pointer; }
 .m-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 8px; }
 .m-title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.32; color: var(--navy); }
 .m-sub { margin: 6px 0 0; font-size: 13.5px; color: var(--sub); }
@@ -111,7 +113,7 @@ button { font-family: inherit; }
 .m-sched { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
 .m-sched li { display: flex; gap: 6px; }
 .m-sched li b { min-width: 52px; color: var(--sub); font-weight: 700; font-size: 13px; }
-.m-note { margin: 10px 0 0; padding: 10px 12px; background: #fdf8f6; border-radius: 10px; font-size: 13px; color: #7c2d12; font-weight: 600; line-height: 1.5; }
+.m-note { margin: 10px 0 0; padding: 10px 12px; background: #fbf1e3; border-radius: 10px; font-size: 13px; color: #6d5340; font-weight: 600; line-height: 1.5; }
 .m-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 14px; }
 .m-actions a { display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 12px; font-size: 14.5px; font-weight: 800; text-decoration: none; letter-spacing: -0.02em; text-align: center; padding: 0 6px; }
 .m-actions .doc { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
@@ -134,7 +136,7 @@ button { font-family: inherit; }
 
 <main class="wrap">
   <div class="page-head">
-    <h1>📋 <span class="pt">인천</span> 청약 공고 전체</h1>
+    <h1><span class="h1-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#112240" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="15.5" rx="2.4"/><path d="M9 5V4.2A1.2 1.2 0 0 1 10.2 3h3.6A1.2 1.2 0 0 1 15 4.2V5"/><path d="M8.7 10h6.6M8.7 13.4h6.6M8.7 16.8h4"/></svg></span><span><span class="pt">인천</span> 청약 공고 전체</span></h1>
     <p>한국부동산원 <b>청약홈(applyhome.co.kr)</b>에서 <b>2026.12.22</b> 조회한 인천 지역 청약 공고예요. 2026년 10~12월 모집공고 기준으로 접수 중·예정인 공고부터 최근 마감된 공고까지 유형별로 모았습니다.</p>
     <p style="margin-top:6px">오늘(12.22) 기준 접수 중인 공고는 없고, <b>12.28(월) 접수 예정인 아파트 2건</b>이 있어요.</p>
     <div class="summary">
@@ -307,7 +309,7 @@ button { font-family: inherit; }
     rows += '<div><dt>당첨발표</dt><dd>' + esc(fmtDate(it.winner)) + '</dd></div>';
     if (it.contract) { var cp = String(it.contract).split('~'); rows += '<div><dt>계약일</dt><dd>' + esc(fmtPeriod(cp[0].trim(), cp[1] ? cp[1].trim() : '')) + '</dd></div>'; }
     if (it.moveIn) rows += '<div><dt>입주예정</dt><dd>' + esc(it.moveIn) + '</dd></div>';
-    if (it.telDigits) rows += '<div><dt>문의처</dt><dd><a href="tel:' + esc(it.telDigits) + '">☎ ' + esc(it.telText) + '</a></dd></div>';
+    if (it.telDigits) rows += '<div><dt>문의처</dt><dd><a href="tel:' + esc(it.telDigits) + '">' + esc(it.telText) + '</a></dd></div>';
     if (it.company) rows += '<div><dt>시행·시공</dt><dd>' + esc(it.company) + '</dd></div>';
     $('#m-rows').innerHTML = rows;
     if (it.note) { $('#m-note').hidden = false; $('#m-note').textContent = '특이사항 · ' + it.note; } else { $('#m-note').hidden = true; }
