@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>고객 목록 버튼 정리 시안 — 중개톡</title>
+<link rel="stylesheet" href="assets/app.css">
+<style>
+/* ══ 글꼴 (저장소에 함께 넣은 Pretendard woff2) ══════════════════════════ */
+@font-face { font-family: 'Pretendard'; src: url('assets/fonts/Pretendard-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Pretendard'; src: url('assets/fonts/Pretendard-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Pretendard'; src: url('assets/fonts/Pretendard-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Pretendard'; src: url('assets/fonts/Pretendard-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Pretendard'; src: url('assets/fonts/Pretendard-ExtraBold.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   고객 목록 상단 버튼 영역 — 초심플 2줄 정리 시안 (2026-12-22)
+     · 1줄: [전체 고객 37,438명] [검색창] [검색] [그룹: 전체 ▾] [수신: 전체 ▾] [초기화]
+            (오른쪽 끝) [양식 다운로드] [엑셀 대량등록]
+     · 2줄: 역할 필터(전체·매수인·매도인·임차인·임대인·잠재고객·기타)
+            (오른쪽 끝) [☐ 삭제된 고객도 보기] | [전체 삭제]
+     · 고객 체크박스를 1명 이상 선택했을 때만 파스텔/네이비 선택 바가 나타난다
+            N명 선택됨 · [수신동의] · [비수신] · [선택 삭제] · [선택 해제]
+     · 이모지 없음 · 딥네이비(#1f3a5f)·화이트 고대비 · 글씨는 굵기보다 선명하게
+   ══════════════════════════════════════════════════════════════════════════ */
+:root {
+    --cl-ink: #16283d;
+    --cl-navy: #1f3a5f;
+    --cl-navy-dark: #132a49;
+    --cl-text: #243449;
+    --cl-muted: #4f5e70;
+    --cl-line: #c4cedb;
+    --cl-line-soft: #e4e9f0;
+    --cl-danger: #a13028;
+    --cl-danger-bg: #fbecea;
+}
+html, body {
+    margin: 0; padding: 0;
+    background: #f4f6f9;
+    color: var(--cl-ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+.mock-wrap { max-width: 1400px; margin: 0 auto; padding: 20px 24px 30px; }
+.mock-note { margin-top: 16px; text-align: right; color: #6b7787; font-size: 12.5px; }
+
+/* ── 제목 ─────────────────────────────────────────────────────────── */
+.cl-title { margin: 0 0 12px; font-size: 23px; font-weight: 800; letter-spacing: -.5px; line-height: 1.2; color: var(--cl-ink); }
+
+/* ── 공통 줄 ─────────────────────────────────────────────────────── */
+.cl-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cl-row1 { margin-bottom: 8px; }
+.cl-row2 { margin-bottom: 12px; }
+
+/* 건수 — 1줄 맨 왼쪽 */
+.cl-count { display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap; margin-right: 6px; }
+.cl-count-label { font-size: 15px; font-weight: 600; color: #3a4a5e; }
+.cl-count-num { font-size: 23px; font-weight: 800; color: var(--cl-ink); line-height: 1.1; letter-spacing: -.3px; font-variant-numeric: tabular-nums; }
+.cl-count-unit { font-size: 15px; font-weight: 700; color: var(--cl-ink); margin-left: -2px; }
+
+/* 검색창 */
+.cl-search { position: relative; width: 232px; flex: 0 1 250px; display: flex; }
+.cl-input {
+    width: 100%; height: 38px; padding: 0 32px 0 12px;
+    border: 1px solid var(--cl-line); border-radius: 7px; background: #fff;
+    font-family: inherit; font-size: 14.5px; font-weight: 500; color: #1c2b3d;
+}
+.cl-input::placeholder { color: #7a8696; font-weight: 400; }
+.cl-input:focus { outline: none; border-color: var(--cl-navy); box-shadow: 0 0 0 2px rgba(31, 58, 95, .16); }
+.cl-search-clear {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%;
+    background: #e3e9f1; color: #3f4f62; font-size: 15px; line-height: 1; font-weight: 600;
+    cursor: pointer; display: none; align-items: center; justify-content: center;
+}
+.cl-search-clear.on { display: inline-flex; }
+
+/* 버튼·드롭다운 — 높이 38px 로 통일 */
+.cl-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 38px; padding: 0 14px; border-radius: 7px;
+    border: 1px solid var(--cl-line); background: #fff; color: var(--cl-text);
+    font-family: inherit; font-size: 14px; font-weight: 600; letter-spacing: -.01em;
+    white-space: nowrap; cursor: pointer;
+    transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+}
+.cl-btn:hover { background: #f1f5f9; }
+.cl-btn:focus-visible, .cl-role:focus-visible, .cl-select:focus-visible, .cl-selbar-btn:focus-visible,
+.cl-textbtn-danger:focus-visible, .cl-pg:focus-visible, .cl-mini:focus-visible { outline: 2px solid #2f6fb5; outline-offset: 2px; }
+.cl-btn-primary { background: var(--cl-navy); border-color: var(--cl-navy); color: #fff; font-weight: 700; padding: 0 18px; }
+.cl-btn-primary:hover { background: var(--cl-navy-dark); border-color: var(--cl-navy-dark); }
+.cl-btn-navy { border-color: var(--cl-navy); color: var(--cl-navy); font-weight: 700; }
+.cl-btn-navy:hover { background: #eaf1f8; }
+.cl-btn-quiet { color: #33465e; }
+
+.cl-select {
+    height: 38px; padding: 0 30px 0 12px; border-radius: 7px;
+    border: 1px solid var(--cl-line); background-color: #fff; color: var(--cl-text);
+    font-family: inherit; font-size: 14px; font-weight: 600; letter-spacing: -.01em;
+    appearance: none; -webkit-appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%2333465e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat; background-position: right 10px center; background-size: 11px 8px;
+}
+.cl-select:hover { background-color: #f6f8fb; }
+#cl_group { min-width: 122px; }
+#cl_consent { min-width: 122px; }
+
+.cl-row1-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+
+/* ── 2줄: 역할 필터 · 삭제 보기 · 전체 삭제 ────────────────────────── */
+.cl-roles { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cl-role {
+    height: 36px; padding: 0 16px; border-radius: 18px;
+    border: 1px solid var(--cl-line); background: #fff; color: #33465e;
+    font-family: inherit; font-size: 14.5px; font-weight: 600; letter-spacing: -.01em;
+    white-space: nowrap; cursor: pointer;
+    transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+}
+.cl-role:hover { background: #f1f5f9; }
+.cl-role.is-on { background: var(--cl-navy); border-color: var(--cl-navy); color: #fff; font-weight: 700; }
+
+.cl-row2-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.cl-deleted { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #33465e; white-space: nowrap; cursor: pointer; }
+.cl-deleted input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--cl-navy); cursor: pointer; }
+.cl-vsep { width: 1px; height: 16px; background: #cfd8e3; }
+.cl-textbtn-danger {
+    padding: 5px 8px; border: 0; border-radius: 6px; background: transparent;
+    font-family: inherit; font-size: 13.5px; font-weight: 600; color: var(--cl-danger);
+    cursor: pointer; white-space: nowrap;
+}
+.cl-textbtn-danger:hover { background: var(--cl-danger-bg); color: #8a241d; }
+
+/* ── 선택 바 — 체크 1명 이상일 때만 나타난다 ──────────────────────── */
+.cl-selbar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin: 0 0 10px; padding: 7px 12px;
+    background: #e9f0f8; border: 1px solid #b3c7de; border-left: 4px solid var(--cl-navy); border-radius: 8px;
+}
+.cl-selbar[hidden] { display: none; }
+.cl-selbar-count { font-size: 15px; font-weight: 800; color: var(--cl-ink); font-variant-numeric: tabular-nums; letter-spacing: -.2px; }
+.cl-selbar-sep { width: 1px; height: 18px; background: #b3c7de; margin: 0 2px; }
+.cl-selbar-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 32px; padding: 0 13px; border-radius: 6px;
+    border: 1px solid #9db4cf; background: #fff; color: var(--cl-navy);
+    font-family: inherit; font-size: 13.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+}
+.cl-selbar-btn:hover { background: #f5f8fc; }
+.cl-selbar-primary { background: var(--cl-navy); border-color: var(--cl-navy); color: #fff; }
+.cl-selbar-primary:hover { background: var(--cl-navy-dark); border-color: var(--cl-navy-dark); }
+.cl-selbar-danger { border-color: #d9aca6; color: var(--cl-danger); }
+.cl-selbar-danger:hover { background: var(--cl-danger-bg); }
+.cl-selbar-plain { border-color: transparent; background: transparent; color: #33465e; }
+.cl-selbar-plain:hover { background: rgba(255, 255, 255, .75); }
+
+/* ── 고객 목록 표 ─────────────────────────────────────────────────── */
+.cl-table-wrap { background: #fff; border: 1px solid #ccd6e2; border-radius: 8px; overflow-x: auto; }
+.cl-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13.5px; }
+.cl-table thead th {
+    padding: 10px 8px !important; font-size: 13.5px !important; font-weight: 600 !important;
+    white-space: nowrap; letter-spacing: -.01em;
+}
+.cl-table tbody td {
+    padding: 8px 8px; border-bottom: 1px solid var(--cl-line-soft);
+    font-size: 13.5px; color: #1f2d3f; vertical-align: middle;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cl-table tbody tr:last-child td { border-bottom: 0; }
+.cl-table tbody tr:hover { background: #f5f8fc; }
+.cl-table tbody tr.is-selected { background: #eaf1f9; }
+.cl-table tbody tr.is-deleted { background: #fcf0ee; }
+.cl-table td.cl-c { text-align: center; }
+.cl-table td.cl-l { text-align: left; }
+.cl-table input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--cl-navy); cursor: pointer; vertical-align: middle; }
+.cl-table .cl-seq { color: #5a6a7d; font-variant-numeric: tabular-nums; }
+.cl-table .cl-name { font-weight: 700; color: var(--cl-ink); }
+.cl-table .cl-none { color: #7b8797; }
+
+.cl-badge-no {
+    display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 4px;
+    font-size: 11px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; vertical-align: 1px;
+    color: #963a2c; background: #fbeeea; border: 1px solid #e7c8c1;
+}
+.cl-gtag { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 12.5px; font-weight: 600; background: #eef2f7; color: #33465e; }
+.cl-rolechip {
+    display: inline-block; padding: 2px 9px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; border: 1px solid #b7c9df; background: #f2f6fb; color: var(--cl-navy);
+}
+.cl-appt {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+    border: 1px solid #b8d0ea; background: #e8f1fb; color: #1d4f8f;
+}
+.cl-mini {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 27px; padding: 0 8px; margin: 0 1px; border-radius: 5px;
+    border: 1px solid var(--cl-line); background: #fff; color: var(--cl-text);
+    font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.cl-mini:hover { background: #f1f5f9; }
+.cl-mini-danger { color: var(--cl-danger); border-color: #dbb0aa; }
+.cl-mini-danger:hover { background: var(--cl-danger-bg); }
+
+/* ── 아래 페이지 이동 ─────────────────────────────────────────────── */
+.cl-foot { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.cl-foot-info { font-size: 13px; font-weight: 500; color: var(--cl-muted); }
+.cl-pager { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.cl-pg {
+    min-width: 32px; height: 32px; padding: 0 9px; border-radius: 6px;
+    border: 1px solid var(--cl-line); background: #fff; color: var(--cl-text);
+    font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.cl-pg:hover { background: #f1f5f9; }
+.cl-pg.is-on { background: var(--cl-navy); border-color: var(--cl-navy); color: #fff; font-weight: 700; }
+.cl-pg:disabled { color: #9aa6b5; cursor: default; background: #f6f8fa; }
+.cl-pg:disabled:hover { background: #f6f8fa; }
+
+/* ── 확인 창 · 안내 토스트 ────────────────────────────────────────── */
+.cl-modal { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 23, 42, .45); }
+.cl-modal[hidden] { display: none; }
+.cl-modal-box { width: 100%; max-width: 430px; background: #fff; border-radius: 12px; padding: 22px 24px 18px; box-shadow: 0 18px 48px rgba(15, 30, 55, .28); }
+.cl-modal-title { margin: 0 0 8px; font-size: 18px; font-weight: 800; color: var(--cl-ink); letter-spacing: -.3px; }
+.cl-modal-msg { margin: 0; font-size: 14.5px; line-height: 1.6; color: #33465e; white-space: pre-line; }
+.cl-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.cl-modal-ok.is-danger { background: var(--cl-danger); border-color: var(--cl-danger); color: #fff; }
+.cl-modal-ok.is-danger:hover { background: #8a241d; border-color: #8a241d; }
+
+.cl-toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 8px); z-index: 2100;
+    max-width: 92vw; padding: 10px 18px; border-radius: 8px; background: var(--cl-ink); color: #fff;
+    font-size: 14px; font-weight: 600; text-align: center; box-shadow: 0 8px 22px rgba(15, 30, 55, .28);
+    opacity: 0; pointer-events: none; transition: opacity .16s ease, transform .16s ease;
+}
+.cl-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 1080px) {
+    .cl-row1-right { margin-left: 0; }
+    .cl-row2-right { margin-left: 0; }
+    .cl-search { flex: 1 1 220px; }
+}
+</style>
+</head>
+<body>
+<div class="mock-wrap">
+    <h2 class="cl-title">고객 목록</h2>
+
+    <!-- ══ 1줄: 건수 · 검색 · 그룹 · 수신 · 초기화 | 양식 다운로드 · 엑셀 대량등록 ══ -->
+    <div class="cl-row cl-row1">
+        <div class="cl-count" id="cl_count">
+            <span class="cl-count-label" id="cl_count_label">전체 고객</span>
+            <span class="cl-count-num" id="cl_count_num">37,438</span><span class="cl-count-unit">명</span>
+        </div>
+        <div class="cl-search">
+            <input type="text" id="cl_q" class="cl-input" placeholder="고객명·전화번호·물건지 검색" autocomplete="off" aria-label="고객 검색">
+            <button type="button" class="cl-search-clear" id="cl_q_clear" aria-label="검색어 지우기" title="검색어 지우기">×</button>
+        </div>
+        <button type="button" class="cl-btn cl-btn-primary" id="cl_search_btn">검색</button>
+        <select id="cl_group" class="cl-select" aria-label="그룹 선택">
+            <option value="">그룹: 전체</option>
+            <option value="VIP">그룹: VIP</option>
+            <option value="일반관심">그룹: 일반관심</option>
+            <option value="재개발">그룹: 재개발</option>
+            <option value="미분류">그룹: 미분류</option>
+        </select>
+        <select id="cl_consent" class="cl-select" aria-label="수신 상태 선택">
+            <option value="">수신: 전체</option>
+            <option value="agree">수신: 수신동의</option>
+            <option value="no">수신: 비수신</option>
+        </select>
+        <button type="button" class="cl-btn" id="cl_reset_btn" title="검색·그룹·수신·역할·삭제 보기를 모두 되돌립니다">초기화</button>
+
+        <div class="cl-row1-right">
+            <button type="button" class="cl-btn cl-btn-quiet" id="cl_tpl_btn" title="대량등록에 쓰는 양식을 내려받습니다">양식 다운로드</button>
+            <button type="button" class="cl-btn cl-btn-navy" id="cl_bulk_btn" title="엑셀 파일로 고객을 한꺼번에 등록합니다">엑셀 대량등록</button>
+            <input type="file" id="cl_bulk_file" accept=".xlsx,.xls,.csv" hidden>
+        </div>
+    </div>
+
+    <!-- ══ 2줄: 역할 필터 | 삭제된 고객도 보기 · 전체 삭제 ══ -->
+    <div class="cl-row cl-row2">
+        <div class="cl-roles" id="cl_roles" role="tablist" aria-label="고객 유형별 보기">
+            <button type="button" class="cl-role is-on" data-role="">전체</button>
+            <button type="button" class="cl-role" data-role="매수인">매수인</button>
+            <button type="button" class="cl-role" data-role="매도인">매도인</button>
+            <button type="button" class="cl-role" data-role="임차인">임차인</button>
+            <button type="button" class="cl-role" data-role="임대인">임대인</button>
+            <button type="button" class="cl-role" data-role="잠재고객">잠재고객</button>
+            <button type="button" class="cl-role" data-role="기타">기타</button>
+        </div>
+        <div class="cl-row2-right">
+            <label class="cl-deleted"><input type="checkbox" id="cl_show_deleted"> 삭제된 고객도 보기</label>
+            <span class="cl-vsep" aria-hidden="true"></span>
+            <button type="button" class="cl-textbtn-danger" id="cl_delete_all" title="현재 목록의 고객을 전부 삭제합니다. 두 번 확인 후 진행됩니다.">전체 삭제</button>
+        </div>
+    </div>
+
+    <!-- ══ 선택 바 — 고객을 1명 이상 체크했을 때만 보인다 ══ -->
+    <div class="cl-selbar" id="cl_selbar" hidden role="region" aria-label="선택한 고객 일괄 작업">
+        <b class="cl-selbar-count" id="cl_selbar_count">0명 선택됨</b>
+        <span class="cl-selbar-sep" aria-hidden="true"></span>
+        <button type="button" class="cl-selbar-btn cl-selbar-primary" id="cl_sel_consent" title="선택한 고객을 알림톡 수신동의로 바꿉니다">수신동의</button>
+        <button type="button" class="cl-selbar-btn" id="cl_sel_noconsent" title="선택한 고객을 알림톡 비수신으로 바꿉니다">비수신</button>
+        <button type="button" class="cl-selbar-btn cl-selbar-danger" id="cl_sel_delete" title="선택한 고객을 삭제합니다">선택 삭제</button>
+        <button type="button" class="cl-selbar-btn cl-selbar-plain" id="cl_sel_clear" title="체크를 모두 해제합니다">선택 해제</button>
+    </div>
+
+    <!-- ══ 고객 목록 표 ══ -->
+    <div class="cl-table-wrap">
+        <table class="grid cl-table" id="cl_table">
+            <colgroup>
+                <col style="width:38px;">
+                <col style="width:46px;">
+                <col style="width:90px;">
+                <col style="width:84px;">
+                <col style="width:122px;">
+                <col style="width:132px;">
+                <col style="width:92px;">
+                <col style="width:96px;">
+                <col style="width:94px;">
+                <col style="width:218px;">
+                <col>
+                <col style="width:104px;">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th style="text-align:center;"><input type="checkbox" id="cl_check_all" aria-label="이 페이지 전체 선택"></th>
+                    <th>순번</th>
+                    <th>등록일</th>
+                    <th>그룹</th>
+                    <th>고객명</th>
+                    <th>휴대전화번호</th>
+                    <th>고객 유형</th>
+                    <th>약속</th>
+                    <th>최근 알림톡</th>
+                    <th>물건지</th>
+                    <th>특이사항 · 현재 상태</th>
+                    <th>관리</th>
+                </tr>
+            </thead>
+            <tbody id="cl_tbody">
+                <tr><td colspan="12" style="text-align:center; color:#5a6a7d;">불러오는 중...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="cl-foot">
+        <span class="cl-foot-info" id="cl_foot_info"></span>
+        <div class="cl-pager" id="cl_pager"></div>
+    </div>
+
+    <div class="mock-note">시안용 예시 데이터입니다 — 실제 회원·고객 정보 없음 (이름·번호 가상, 총 건수·페이지 수는 예시)</div>
+</div>
+
+<!-- 확인 창 -->
+<div class="cl-modal" id="cl_modal" hidden>
+    <div class="cl-modal-box" role="dialog" aria-modal="true" aria-labelledby="cl_modal_title">
+        <h3 class="cl-modal-title" id="cl_modal_title">확인</h3>
+        <p class="cl-modal-msg" id="cl_modal_msg"></p>
+        <div class="cl-modal-actions">
+            <button type="button" class="cl-btn" id="cl_modal_cancel">취소</button>
+            <button type="button" class="cl-btn cl-btn-primary cl-modal-ok" id="cl_modal_ok">확인</button>
+        </div>
+    </div>
+</div>
+
+<div class="cl-toast" id="cl_toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ══ 고객 목록 버튼 정리 시안 — 브라우저 안에서만 도는 가상 샘플 ══════════════
+   · 실제 회원·고객 개인정보 0건. 이름·번호·물건지는 모두 가상(○)이다.
+   · 서버·DB 없이 브라우저 안에서 검색·필터·체크·선택 바만 흉내 낸다.
+   · 맨 처음 건수는 실제 화면과 같은 예시 숫자(37,438명)를 보여 주고,
+     검색·필터를 쓰면 가상 샘플 26명 안에서 걸러진 건수를 보여 준다. */
+const FAKE_TOTAL = 37438;   // 예시 총 건수 (실제 화면 스크린샷과 같은 숫자)
+const PAGE_SIZE = 12;
+
+const CUSTOMERS = [
+    { id: 1,  createdAt: '26/12/20', group: 'VIP',      name: '김○○', phone: '010-0000-0001', role: '매수인',  appt: '12/24 (목)', alimtalk: '12/21', property: '샘플아파트 101동 1201호', memo: '잔금 1월 말 · 대출 상담 예정', agree: true,  deleted: false },
+    { id: 2,  createdAt: '26/12/19', group: 'VIP',      name: '이○○', phone: '010-0000-0002', role: '매도인',  appt: '',            alimtalk: '12/18', property: '샘플아파트 102동 804호',  memo: '시세 조정 후 재등록 예정',     agree: true,  deleted: false },
+    { id: 3,  createdAt: '26/12/19', group: '일반관심', name: '박○○', phone: '010-0000-0003', role: '임차인',  appt: '12/26 (토)', alimtalk: '12/20', property: '샘플빌라 302호',          memo: '보증금 협의 중',               agree: false, deleted: false },
+    { id: 4,  createdAt: '26/12/18', group: '재개발',   name: '정○○', phone: '010-0000-0004', role: '잠재고객', appt: '',           alimtalk: '12/15', property: '샘플구역 A-12',           memo: '재개발 지분 문의',             agree: true,  deleted: false },
+    { id: 5,  createdAt: '26/12/17', group: '일반관심', name: '최○○', phone: '010-0000-0005', role: '임대인',  appt: '12/28 (월)', alimtalk: '12/17', property: '샘플오피스텔 805호',      memo: '월세 인상 조건 확인 필요',     agree: false, deleted: false },
+    { id: 6,  createdAt: '26/12/16', group: '미분류',   name: '한○○', phone: '010-0000-0006', role: '기타',    appt: '',            alimtalk: '',      property: '샘플상가 1층 3호',        memo: '법인 명의 계약 문의',          agree: true,  deleted: false },
+    { id: 7,  createdAt: '26/12/15', group: '일반관심', name: '오○○', phone: '010-0000-0007', role: '매수인',  appt: '12/23 (수)', alimtalk: '12/19', property: '샘플아파트 103동 502호',  memo: '신혼부부 · 대출 한도 확인',    agree: true,  deleted: false },
+    { id: 8,  createdAt: '26/12/15', group: 'VIP',      name: '서○○', phone: '010-0000-0008', role: '매수인',  appt: '',            alimtalk: '12/16', property: '샘플아파트 101동 1502호', memo: '갭투자 가능 매물 요청',        agree: true,  deleted: false },
+    { id: 9,  createdAt: '26/12/14', group: '미분류',   name: '강○○', phone: '010-0000-0009', role: '임차인',  appt: '',            alimtalk: '',      property: '샘플오피스텔 603호',      memo: '전세 2억 이내',                agree: false, deleted: false },
+    { id: 10, createdAt: '26/12/13', group: '재개발',   name: '신○○', phone: '010-0000-0010', role: '매도인',  appt: '12/29 (화)', alimtalk: '12/12', property: '샘플구역 B-07',           memo: '감정평가 일정 조율 중',        agree: true,  deleted: false },
+    { id: 11, createdAt: '26/12/12', group: '일반관심', name: '윤○○', phone: '010-0000-0011', role: '임대인',  appt: '',            alimtalk: '12/13', property: '샘플빌라 501호',          memo: '1월 입주 희망',                agree: true,  deleted: false },
+    { id: 12, createdAt: '26/12/12', group: '미분류',   name: '장○○', phone: '010-0000-0012', role: '기타',    appt: '',            alimtalk: '',      property: '샘플상가 2층 7호',        memo: '임대차 갱신 문의',             agree: true,  deleted: false },
+    { id: 13, createdAt: '26/12/11', group: 'VIP',      name: '임○○', phone: '010-0000-0013', role: '매수인',  appt: '12/24 (목)', alimtalk: '12/21', property: '샘플아파트 102동 1103호', memo: '전세대출 사전 승인 완료',      agree: true,  deleted: false },
+    { id: 14, createdAt: '26/12/11', group: '일반관심', name: '조○○', phone: '010-0000-0014', role: '매도인',  appt: '',            alimtalk: '12/14', property: '샘플아파트 103동 1204호', memo: '만기 후 매각 예정',            agree: false, deleted: false },
+    { id: 15, createdAt: '26/12/10', group: '재개발',   name: '백○○', phone: '010-0000-0015', role: '잠재고객', appt: '',           alimtalk: '',      property: '샘플구역 C-03',           memo: '지분 매입 알아보는 중',        agree: true,  deleted: false },
+    { id: 16, createdAt: '26/12/09', group: '미분류',   name: '허○○', phone: '010-0000-0016', role: '임차인',  appt: '12/30 (수)', alimtalk: '12/10', property: '샘플오피스텔 402호',      memo: '보증금 반환 후 재계약',        agree: true,  deleted: false },
+    { id: 17, createdAt: '26/12/09', group: '일반관심', name: '유○○', phone: '010-0000-0017', role: '임대인',  appt: '',            alimtalk: '12/11', property: '샘플빌라 201호',          memo: '반려동물 가능 문의',           agree: false, deleted: false },
+    { id: 18, createdAt: '26/12/08', group: 'VIP',      name: '남○○', phone: '010-0000-0018', role: '매도인',  appt: '',            alimtalk: '12/09', property: '샘플아파트 101동 902호',  memo: '가격 조정 완료',               agree: true,  deleted: false },
+    { id: 19, createdAt: '26/12/08', group: '미분류',   name: '심○○', phone: '010-0000-0019', role: '기타',    appt: '',            alimtalk: '',      property: '샘플상가 1층 5호',        memo: '공동명의 계약 예정',           agree: true,  deleted: false },
+    { id: 20, createdAt: '26/12/07', group: '일반관심', name: '노○○', phone: '010-0000-0020', role: '매수인',  appt: '12/22 (화)', alimtalk: '12/18', property: '샘플아파트 102동 301호',  memo: '즉시 입주 조건',               agree: true,  deleted: false },
+    { id: 21, createdAt: '26/12/06', group: '재개발',   name: '하○○', phone: '010-0000-0021', role: '매도인',  appt: '',            alimtalk: '12/06', property: '샘플구역 A-05',           memo: '소유권 이전 진행 중',          agree: false, deleted: false },
+    { id: 22, createdAt: '26/12/05', group: '미분류',   name: '곽○○', phone: '010-0000-0022', role: '잠재고객', appt: '',           alimtalk: '',      property: '',                        memo: '관심 단지 알림 요청',          agree: true,  deleted: false },
+    { id: 23, createdAt: '26/12/04', group: '일반관심', name: '성○○', phone: '010-0000-0023', role: '임차인',  appt: '',            alimtalk: '12/05', property: '샘플오피스텔 1102호',     memo: '2월 입주 희망',                agree: true,  deleted: false },
+    { id: 24, createdAt: '26/12/03', group: 'VIP',      name: '차○○', phone: '010-0000-0024', role: '임대인',  appt: '',            alimtalk: '12/04', property: '샘플아파트 103동 1501호', memo: '전세 재계약 검토',             agree: true,  deleted: false },
+    { id: 25, createdAt: '26/11/28', group: '미분류',   name: '송○○', phone: '010-0000-0025', role: '기타',    appt: '',            alimtalk: '11/28', property: '',                        memo: '삭제된 고객 예시',             agree: false, deleted: true  },
+    { id: 26, createdAt: '26/11/27', group: '일반관심', name: '나○○', phone: '010-0000-0026', role: '매수인',  appt: '',            alimtalk: '',      property: '샘플빌라 101호',          memo: '삭제된 고객 예시',             agree: true,  deleted: true  }
+];
+
+const state = { q: '', group: '', consent: '', role: '', showDeleted: false, page: 1 };
+const selected = new Set();
+
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function fmtNum(n) { return Number(n).toLocaleString('ko-KR'); }
+
+/* ── 검색·필터 ───────────────────────────────────────────────────── */
+function hasFilter() { return !!(state.q || state.group || state.consent || state.role); }
+
+function filteredRows() {
+    const q = state.q.trim().toLowerCase();
+    return CUSTOMERS.filter(c => {
+        if (!state.showDeleted && c.deleted) return false;
+        if (state.role && c.role !== state.role) return false;
+        if (state.group && c.group !== state.group) return false;
+        if (state.consent === 'agree' && !c.agree) return false;
+        if (state.consent === 'no' && c.agree) return false;
+        if (q) {
+            const hay = [c.name, c.phone, c.property, c.memo, c.group, c.role].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+        }
+        return true;
+    });
+}
+
+let _toastTimer = null;
+function toast(msg) {
+    const t = $('cl_toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(_toastTimer);
+    _toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ── 확인 창 ─────────────────────────────────────────────────────── */
+let _modalOk = null;
+function askConfirm(title, msg, okLabel, danger, onOk) {
+    $('cl_modal_title').textContent = title;
+    $('cl_modal_msg').textContent = msg;
+    const ok = $('cl_modal_ok');
+    ok.textContent = okLabel || '확인';
+    ok.classList.toggle('is-danger', !!danger);
+    _modalOk = onOk;
+    $('cl_modal').hidden = false;
+    ok.focus();
+}
+function closeModal() { $('cl_modal').hidden = true; _modalOk = null; }
+$('cl_modal_cancel').addEventListener('click', closeModal);
+$('cl_modal_ok').addEventListener('click', () => {
+    const fn = _modalOk;
+    closeModal();
+    if (fn) fn();
+});
+$('cl_modal').addEventListener('click', (e) => { if (e.target === $('cl_modal')) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('cl_modal').hidden) closeModal(); });
+
+/* ── 선택 바 ─────────────────────────────────────────────────────── */
+function selectedVisible() {
+    return filteredRows().filter(c => selected.has(c.id));
+}
+function updateSelectionBar() {
+    // 현재 목록에 보이지 않는(필터로 빠진) 고객은 선택에서 뺀다
+    const visibleIds = new Set(filteredRows().map(c => c.id));
+    for (const id of Array.from(selected)) if (!visibleIds.has(id)) selected.delete(id);
+
+    const n = selected.size;
+    const bar = $('cl_selbar');
+    bar.hidden = n === 0;
+    $('cl_selbar_count').textContent = fmtNum(n) + '명 선택됨';
+
+    const pageRows = currentPageRows();
+    const checkedOnPage = pageRows.filter(c => selected.has(c.id)).length;
+    const all = $('cl_check_all');
+    all.checked = pageRows.length > 0 && checkedOnPage === pageRows.length;
+    all.indeterminate = checkedOnPage > 0 && checkedOnPage < pageRows.length;
+    all.disabled = pageRows.length === 0;
+
+    document.querySelectorAll('#cl_tbody .cl-rowcheck').forEach(cb => {
+        const tr = cb.closest('tr');
+        if (tr) tr.classList.toggle('is-selected', cb.checked);
+    });
+}
+
+/* ── 그리기 ──────────────────────────────────────────────────────── */
+function currentPageRows() {
+    const rows = filteredRows();
+    const start = (state.page - 1) * PAGE_SIZE;
+    return rows.slice(start, start + PAGE_SIZE);
+}
+
+function render() {
+    const rows = filteredRows();
+    const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+    if (state.page > totalPages) state.page = totalPages;
+
+    // 1) 건수 — 필터 없을 때는 예시 총 건수(37,438명), 필터를 쓰면 샘플에서 걸러진 수
+    if (hasFilter()) {
+        $('cl_count_label').textContent = '조회 결과';
+        $('cl_count_num').textContent = fmtNum(rows.length);
+    } else {
+        $('cl_count_label').textContent = '전체 고객';
+        $('cl_count_num').textContent = fmtNum(FAKE_TOTAL);
+    }
+
+    // 2) 표
+    const pageRows = currentPageRows();
+    const tbody = $('cl_tbody');
+    if (pageRows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="12" style="text-align:center; color:#5a6a7d; padding:28px 8px;">조건에 맞는 고객이 없습니다.</td></tr>';
+    } else {
+        const startSeq = (state.page - 1) * PAGE_SIZE;
+        tbody.innerHTML = pageRows.map((c, i) => {
+            const checked = selected.has(c.id) ? ' checked' : '';
+            const rowCls = [];
+            if (c.deleted) rowCls.push('is-deleted');
+            if (checked) rowCls.push('is-selected');
+            const nameCell = '<span class="cl-name">' + esc(c.name) + '</span>'
+                + (c.agree ? '' : '<span class="cl-badge-no" title="알림톡 수신 비동의">비수신</span>');
+            const roleCell = c.role ? '<span class="cl-rolechip">' + esc(c.role) + '</span>' : '<span class="cl-none">-</span>';
+            const apptCell = c.appt ? '<span class="cl-appt">' + esc(c.appt) + '</span>' : '<span class="cl-none">-</span>';
+            const talkCell = c.alimtalk ? esc(c.alimtalk) : '<span class="cl-none">-</span>';
+            const propCell = c.property ? esc(c.property) : '<span class="cl-none">-</span>';
+            const memoCell = c.memo ? esc(c.memo) : '<span class="cl-none">-</span>';
+            const manage = c.deleted
+                ? '<button type="button" class="cl-mini" data-act="restore" data-id="' + c.id + '">삭제취소</button>'
+                : '<button type="button" class="cl-mini" data-act="edit" data-id="' + c.id + '">수정</button>'
+                  + '<button type="button" class="cl-mini cl-mini-danger" data-act="del" data-id="' + c.id + '">삭제</button>';
+            return '<tr data-cid="' + c.id + '" class="' + rowCls.join(' ') + '">'
+                + '<td class="cl-c"><input type="checkbox" class="cl-rowcheck" data-id="' + c.id + '" aria-label="' + esc(c.name) + ' 선택"' + checked + '></td>'
+                + '<td class="cl-c cl-seq">' + (startSeq + i + 1) + '</td>'
+                + '<td class="cl-c">' + esc(c.createdAt) + '</td>'
+                + '<td class="cl-c"><span class="cl-gtag">' + esc(c.group) + '</span></td>'
+                + '<td class="cl-l" title="' + esc(c.name) + '">' + nameCell + '</td>'
+                + '<td class="cl-c">' + esc(c.phone) + '</td>'
+                + '<td class="cl-c">' + roleCell + '</td>'
+                + '<td class="cl-c">' + apptCell + '</td>'
+                + '<td class="cl-c">' + talkCell + '</td>'
+                + '<td class="cl-l" title="' + esc(c.property) + '">' + propCell + '</td>'
+                + '<td class="cl-l" title="' + esc(c.memo) + '">' + memoCell + '</td>'
+                + '<td class="cl-c">' + manage + '</td>'
+                + '</tr>';
+        }).join('');
+    }
+
+    // 3) 아래 안내와 페이지 버튼
+    const start = rows.length ? (state.page - 1) * PAGE_SIZE + 1 : 0;
+    const end = Math.min(rows.length, state.page * PAGE_SIZE);
+    const scope = state.showDeleted ? '샘플 ' + rows.length + '명(삭제 포함)' : '샘플 ' + rows.length + '명';
+    if (rows.length === 0) {
+        $('cl_foot_info').textContent = '표시할 샘플 행이 없습니다.';
+    } else if (!hasFilter()) {
+        $('cl_foot_info').textContent = scope + ' 중 ' + start + '–' + end + '행 표시 · 전체 ' + fmtNum(FAKE_TOTAL) + '명은 시안 예시';
+    } else {
+        $('cl_foot_info').textContent = '조건에 맞는 ' + scope + ' 중 ' + start + '–' + end + '행 표시';
+    }
+
+    const pager = $('cl_pager');
+    let ph = '<button type="button" class="cl-pg" data-page="prev"' + (state.page <= 1 ? ' disabled' : '') + '>이전</button>';
+    for (let p = 1; p <= totalPages; p++) {
+        ph += '<button type="button" class="cl-pg' + (p === state.page ? ' is-on' : '') + '" data-page="' + p + '">' + p + '</button>';
+    }
+    ph += '<button type="button" class="cl-pg" data-page="next"' + (state.page >= totalPages ? ' disabled' : '') + '>다음</button>';
+    pager.innerHTML = ph;
+
+    updateSelectionBar();
+}
+
+/* ── 검색·필터 동작 ──────────────────────────────────────────────── */
+function applyFilters() {
+    state.page = 1;
+    selected.clear();
+    render();
+}
+function clearSearchKeyword() {
+    $('cl_q').value = '';
+    $('cl_q_clear').classList.remove('on');
+    state.q = '';
+    applyFilters();
+}
+
+$('cl_q').addEventListener('input', () => { $('cl_q_clear').classList.toggle('on', $('cl_q').value.length > 0); });
+$('cl_q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { state.q = $('cl_q').value; applyFilters(); } });
+$('cl_q_clear').addEventListener('click', clearSearchKeyword);
+$('cl_search_btn').addEventListener('click', () => { state.q = $('cl_q').value; applyFilters(); });
+$('cl_group').addEventListener('change', (e) => { state.group = e.target.value; applyFilters(); });
+$('cl_consent').addEventListener('change', (e) => { state.consent = e.target.value; applyFilters(); });
+$('cl_show_deleted').addEventListener('change', (e) => { state.showDeleted = e.target.checked; applyFilters(); });
+
+$('cl_roles').addEventListener('click', (e) => {
+    const btn = e.target.closest('.cl-role');
+    if (!btn) return;
+    state.role = btn.dataset.role || '';
+    document.querySelectorAll('#cl_roles .cl-role').forEach(b => b.classList.toggle('is-on', b === btn));
+    applyFilters();
+});
+
+$('cl_reset_btn').addEventListener('click', () => {
+    $('cl_q').value = ''; $('cl_q_clear').classList.remove('on');
+    $('cl_group').value = ''; $('cl_consent').value = ''; $('cl_show_deleted').checked = false;
+    document.querySelectorAll('#cl_roles .cl-role').forEach(b => b.classList.toggle('is-on', b.dataset.role === ''));
+    state.q = ''; state.group = ''; state.consent = ''; state.role = ''; state.showDeleted = false;
+    applyFilters();
+    toast('검색 조건을 모두 초기화했습니다.');
+});
+
+/* ── 체크박스 ────────────────────────────────────────────────────── */
+$('cl_tbody').addEventListener('change', (e) => {
+    const cb = e.target.closest('.cl-rowcheck');
+    if (!cb) return;
+    const id = Number(cb.dataset.id);
+    if (cb.checked) selected.add(id); else selected.delete(id);
+    updateSelectionBar();
+});
+$('cl_check_all').addEventListener('change', (e) => {
+    const pageRows = currentPageRows();
+    if (e.target.checked) pageRows.forEach(c => selected.add(c.id));
+    else pageRows.forEach(c => selected.delete(c.id));
+    document.querySelectorAll('#cl_tbody .cl-rowcheck').forEach(cb => { cb.checked = e.target.checked; });
+    updateSelectionBar();
+});
+
+/* ── 표 안의 수정·삭제·삭제취소 ───────────────────────────────────── */
+$('cl_tbody').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const id = Number(btn.dataset.id);
+    const c = CUSTOMERS.find(x => x.id === id);
+    if (!c) return;
+    if (btn.dataset.act === 'edit') {
+        toast('테스트 시안입니다 — 실제 수정 창은 열리지 않습니다.');
+    } else if (btn.dataset.act === 'del') {
+        askConfirm('고객 삭제', '「' + c.name + '」 고객을 삭제할까요?\n삭제한 고객은 「삭제된 고객도 보기」에서 되돌릴 수 있습니다.', '삭제', true, () => {
+            c.deleted = true;
+            selected.delete(c.id);
+            render();
+            toast('1명을 삭제했습니다. (시안)');
+        });
+    } else if (btn.dataset.act === 'restore') {
+        c.deleted = false;
+        render();
+        toast('삭제를 되돌렸습니다. (시안)');
+    }
+});
+
+/* ── 선택 바 동작 ────────────────────────────────────────────────── */
+function setSelectedConsent(agree) {
+    const ids = selectedVisible();
+    if (ids.length === 0) { toast('먼저 고객을 선택해 주세요.'); return; }
+    ids.forEach(c => { c.agree = agree; });
+    const word = agree ? '수신동의' : '비수신';
+    render();
+    toast(fmtNum(ids.length) + '명을 ' + word + '로 변경했습니다. (시안)');
+}
+$('cl_sel_consent').addEventListener('click', () => setSelectedConsent(true));
+$('cl_sel_noconsent').addEventListener('click', () => setSelectedConsent(false));
+$('cl_sel_clear').addEventListener('click', () => { selected.clear(); render(); });
+
+$('cl_sel_delete').addEventListener('click', () => {
+    const ids = selectedVisible();
+    if (ids.length === 0) return;
+    askConfirm('선택 고객 삭제', '선택한 고객 ' + fmtNum(ids.length) + '명을 삭제할까요?\n삭제한 고객은 「삭제된 고객도 보기」에서 되돌릴 수 있습니다.', '삭제', true, () => {
+        ids.forEach(c => { c.deleted = true; });
+        selected.clear();
+        render();
+        toast(fmtNum(ids.length) + '명을 삭제했습니다. (시안)');
+    });
+});
+
+/* ── 전체 삭제 (두 번 확인) ─────────────────────────────────────── */
+$('cl_delete_all').addEventListener('click', () => {
+    const rows = filteredRows().filter(c => !c.deleted);
+    if (rows.length === 0) { toast('삭제할 고객이 없습니다.'); return; }
+    askConfirm('목록 전체 삭제', '현재 목록의 고객 ' + fmtNum(rows.length) + '명을 모두 삭제합니다.\n계속할까요?', '계속', true, () => {
+        askConfirm('목록 전체 삭제', '정말 삭제할까요?\n삭제한 고객은 「삭제된 고객도 보기」에서 되돌릴 수 있습니다.', '삭제', true, () => {
+            rows.forEach(c => { c.deleted = true; });
+            selected.clear();
+            render();
+            toast(fmtNum(rows.length) + '명을 삭제했습니다. (시안)');
+        });
+    });
+});
+
+/* ── 양식 다운로드 · 엑셀 대량등록 ────────────────────────────────── */
+$('cl_tpl_btn').addEventListener('click', () => {
+    const csv = '\uFEFF이름,휴대전화번호,그룹,고객 유형,특이사항\r\n홍○○,010-0000-0000,일반관심,매수인,샘플 양식 행\r\n';
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '고객_대량등록_양식_시안.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    toast('양식 예시 파일을 내려받았습니다. (시안 · 실제 양식 아님)');
+});
+$('cl_bulk_btn').addEventListener('click', () => $('cl_bulk_file').click());
+$('cl_bulk_file').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    toast('「' + f.name + '」 선택됨 — 테스트 시안이라 실제로 등록되지 않습니다.');
+});
+
+/* ── 페이지 이동 ─────────────────────────────────────────────────── */
+$('cl_pager').addEventListener('click', (e) => {
+    const btn = e.target.closest('.cl-pg');
+    if (!btn || btn.disabled) return;
+    const rows = filteredRows();
+    const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+    const v = btn.dataset.page;
+    if (v === 'prev') state.page = Math.max(1, state.page - 1);
+    else if (v === 'next') state.page = Math.min(totalPages, state.page + 1);
+    else state.page = Number(v);
+    selected.clear();
+    render();
+});
+
+/* ── 시작 ────────────────────────────────────────────────────────── */
+render();
+</script>
+</body>
+</html>
