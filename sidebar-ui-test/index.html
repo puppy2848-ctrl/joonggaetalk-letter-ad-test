@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="ko" translate="no" class="jgt-dash-pinned">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex, nofollow">
+<title>좌측 사이드바 메뉴 순서 개편 시안 — 중개톡 테스트 링크</title>
+<link rel="icon" href="data:,">
+<style id="pv-reset">
+/* style.css 의 기본값만 옮겨 왔다 — 이 테스트 페이지는 style.css 를 싣지 않는다 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; line-height: 1.5; }
+</style>
+<link rel="stylesheet" href="assets/sidebar.css">
+<style id="jgt-sidebar-structure-v2">
+/* ══════════════════════════════════════════════════════════════════════
+   왼쪽 남색 바 — 사진 모양 (2026-12-12 · 대표님 지시 #93366)
+
+   대표님이 보내 주신 3장 사진에서 뽑은 값
+     · 바탕        rgb(16, 36, 63)   = #10243F (지금 쓰는 #0F2342 와 사실상 같은 색)
+     · 강조 버튼   rgb(37, 99, 234)  = #2563EB (지금 활성 알약과 같은 파랑)
+     · 섹션 제목   rgb(150, 185, 227) = #96B9E3 (연한 강청색)
+     · 메뉴 글씨   흰색, 구분선 rgba(255,255,255,.16)
+
+   사진과 지금 화면이 다른 점 세 가지를 이 블록에서 바로잡는다
+     ① 맨 위 강조 버튼 — [대시보드] 하나만 두고, 지금 화면일 때 파랗게 채운다
+     ② 섹션 제목 — 지금은 흰 막대 버튼인데, 사진은 남색 바탕에 연한 파랑 글씨 + ⌄
+     ③ 섹션 사이 — 얇은 가로 구분선
+
+   ─ 왜 !important 와 #dash_side 를 겹쳐 쓰나 ────────────────────────────────
+   이 파일은 partials/prod-shell.html 보다 **먼저** 화면에 들어간다(본 서버 기준
+   패치가 사이드바 뒤에 온다). 그 블록이 섹션 제목을 흰 막대로, 메뉴 줄 여백을
+   !important 로 잡아 두었으므로, 같은 !important 로 이기려면 선택자를 더
+   구체적으로 써야 한다(예: #dash_side .dside-nav > details.dside-group > summary).
+
+   ─ 동호수 배치도 '단지 상세' 화면은 건드리지 않는다 ─────────────────────────
+   그 화면은 body.apt-detail-collapsed 에서 사이드바를 아이콘만 남기고 접는다
+   (live-sidebar.css). 그래서 모든 규칙 앞에 body:not(.apt-detail-collapsed) 를
+   붙여, 접힌 모드에서는 예전 규칙이 그대로 먹게 둔다.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── 0) 바탕 여백 — 메뉴가 한 줄에 들어오도록 좌우를 조금 줄인다 ────────── */
+aside#dash_side { padding: 18px 10px 14px !important; }
+
+/* ── 0-1) 맨 아래 나의 정보·도움말·로그아웃은 늘 보이게, 가운데 메뉴만 스크롤 ──
+   본 서버 기준 패치가 바 전체를 스크롤(overflow-y:auto)로 바꿔 두어서, 메뉴가
+   길어지면 하단 세 줄이 화면 아래로 밀려 사라졌다. 사진처럼 '하단 고정'이 되도록
+   바는 고정하고 메뉴 묶음(.dside-nav)만 스크롤한다. */
+aside#dash_side { overflow: hidden !important; }
+aside#dash_side .dside-nav {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+/* ── 1) 대시보드 — 다른 메뉴와 같은 줄. 회색 상자는 두지 않는다 ──────── */
+body:not(.apt-detail-collapsed) aside#dash_side .dside-nav > a.dside-row.dside-primary {
+    display: flex !important; align-items: center !important; gap: 10px !important;
+    width: auto !important; box-sizing: border-box !important;
+    margin: 10px 0 1px !important; padding: 9px 10px !important;
+    border: 0 !important; border-radius: 10px !important;
+    background: transparent !important;
+    color: #FFFFFF !important;
+    font-size: 15.5px !important; font-weight: 500 !important;
+    letter-spacing: -.02em !important; line-height: 1.32 !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+}
+body:not(.apt-detail-collapsed) aside#dash_side .dside-nav > a.dside-row.dside-primary:hover {
+    background: rgba(255, 255, 255, .10) !important;
+    border-color: transparent !important;
+    color: #FFFFFF !important;
+}
+body:not(.apt-detail-collapsed) aside#dash_side .dside-nav > a.dside-row.dside-primary.active {
+    background: #2563EB !important;
+    border: 0 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 6px 16px rgba(3, 10, 22, .32) !important;
+    font-weight: 500 !important;
+}
+body:not(.apt-detail-collapsed) aside#dash_side .dside-nav > a.dside-row.dside-primary .dside-i {
+    width: 19px !important; height: 19px !important; color: #FFFFFF !important;
+}
+body:not(.apt-detail-collapsed) aside#dash_side .dside-nav > a.dside-row.dside-primary + details.dside-group {
+    border-top: 0 !important;
+    margin-top: 6px !important;
+    padding-top: 0 !important;
+}
+
+/* ── 2) 섹션 — 위에 얇은 구분선, 제목은 남색 바탕에 연한 파랑 글씨 ─────── */
+body:not(.apt-detail-collapsed) aside#dash_side .dside-nav > details.dside-group {
+    margin: 0 !important;
+    padding: 6px 0 0 !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(255, 255, 255, .16) !important;
+}
+body:not(.apt-detail-collapsed) aside#dash_side .dside-nav > details.dside-group > summary,
+body:not(.apt-detail-collapsed) aside#dash_side .dside-nav > details.dside-group > summary:hover {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    width: 100% !important; box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 12px 10px 8px !important;
+    color: #96B9E3 !important;
+    font-size: 16.5px !important;   /* 사진처럼 메뉴 이름보다 한 단계 크게 */
+    font-weight: 700 !important;
+    letter-spacing: -.01em !important;
+}
+body:not(.apt-detail-collapsed) aside#dash_side .dside-nav > details.dside-group > summary:hover {
+    color: #C7DCF5 !important;
+}
+body:not(.apt-detail-collapsed) aside#dash_side .dside-nav > details.dside-group > summary::after {
+    width: 7px !important; height: 7px !important;
+    border-right: 2px solid #96B9E3 !important;
+    border-bottom: 2px solid #96B9E3 !important;
+    border-radius: 0 !important;
+}
+
+/* ── 3) 메뉴 한 줄 ─────────────────────────────────────────────────────── */
+body:not(.apt-detail-collapsed) aside#dash_side .dside-nav a.dside-row {
+    padding: 9px 10px !important;
+    margin: 1px 0 !important;
+    border-radius: 10px !important;
+    gap: 10px !important;
+    /* 240px 폭에서 '전국 중개톡 회원 지도'·'중개톡 가입 현황+NEW'가 두 줄로
+       접히지 않는 크기 — 글꼴이 늦게 뜨는 순간에도 여유가 남는다 */
+    font-size: 15.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.32 !important;
+    letter-spacing: -.02em !important;
+    color: #FFFFFF !important;
+    word-break: keep-all !important;
+}
+body:not(.apt-detail-collapsed) aside#dash_side .dside-nav a.dside-row:hover {
+    background: rgba(255, 255, 255, .10) !important;
+    color: #FFFFFF !important;
+}
+body:not(.apt-detail-collapsed) aside#dash_side .dside-nav a.dside-row .dside-i {
+    width: 19px !important; height: 19px !important;
+    color: #FFFFFF !important; opacity: .92;
+}
+/* '핵심'·'NEW' 같은 작은 표시 — 240px 폭에서 메뉴 이름을 밀어내지 않게 살짝 줄인다 */
+body:not(.apt-detail-collapsed) aside#dash_side .dside-nav a.dside-row .dside-tag {
+    flex: none !important;
+    padding: 1px 6px !important;
+    font-size: 10.5px !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0 !important;
+}
+body:not(.apt-detail-collapsed) aside#dash_side .dside-nav a.dside-row.active {
+    background: #2563EB !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 6px 16px rgba(3, 10, 22, .32) !important;
+}
+body:not(.apt-detail-collapsed) aside#dash_side .dside-nav a.dside-row.active .dside-i {
+    color: #FFFFFF !important; opacity: 1; stroke-width: 1.9;
+}
+
+/* ── 4) 하단 고정 — 나의 정보 · 도움말 · 로그아웃 ──────────────────────── */
+aside#dash_side .dside-foot { flex: 0 0 auto !important; padding: 4px 0 0 !important; }
+aside#dash_side .dside-foot .dside-sep {
+    background: rgba(255, 255, 255, .16) !important;
+    margin: 12px 8px 8px !important;
+}
+body:not(.apt-detail-collapsed) aside#dash_side .dside-foot a.dside-row {
+    padding: 9px 10px !important;
+    font-size: 16px !important;
+    color: #FFFFFF !important;
+}
+</style>
+<style id="jgt-sidebar-navy-white">
+/* ══════════════════════════════════════════════════════════════════════
+   왼쪽 남색 바 — 대시보드 상단 배너와 같은 딥네이비 · 완전 흰색 글씨
+   2026-12-09 · SIDEBAR_NAVY_WHITE_V1
+   대표님 지시(#71227 · #71264)
+     "왼쪽 남색 바가 대시보드 위에 있는 그 진한 남색처럼 색깔을 맞춰주고,
+      글씨 색도 … 완전 흰색으로 같이 바꿔 봐. 글씨체도 동일하게 해 줘."
+     "대시보드에 중개톡 로고가 들어가야 하는데 중개톡 앞에 건물 그림 들어갔어."
+   · 배경 : 배너와 같은 한 색 딥네이비 #0F2342 (그라데이션 없음)
+   · 글씨 : #FFFFFF (반투명 회색 없음) · Pretendard · 자간 -0.02em
+   · 로고 : 건물 아이콘 → 중개톡 공식 흰색 마크(sidebar-logo-mark.png)
+   ─ sidebar.css 뒤에 오는 덮어쓰기 블록입니다. 원래 규칙은 지우지 않습니다.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── 1) 바탕 — 대시보드 배너와 같은 진한 남색 한 색 ─────────────────── */
+.dside { background: #0F2342; border-right: 1px solid rgba(255, 255, 255, .10); }
+.dside-scrim { background: rgba(8, 18, 34, .46); }
+
+/* ── 2) 글씨체 — 대시보드와 같은 Pretendard · 자간 -0.02em ──────────── */
+.dside, .dmobilebar,
+.dside .dside-brand b, .dside .dside-brand .dside-sub,
+.dside .dside-row, .dside .dside-group > summary, .dside .dside-back,
+.dside .dside-me-btn, .dside .dside-tag,
+.dmobilebar-title, .dmobilebar-sub, .dmobilebar-me, .dmobilebar-btn {
+    font-family: 'Pretendard', 'Pretendard Variable', 'Noto Sans KR', 'Malgun Gothic',
+                 -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Segoe UI',
+                 Roboto, sans-serif;
+    letter-spacing: -0.02em;
+}
+
+/* ── 3) 메뉴 글씨 — 모두 완전 흰색(#FFFFFF) ─────────────────────────── */
+.dside .dside-row,
+.dside .dside-row:hover,
+.dside .dside-row.active { color: #FFFFFF; }
+.dside .dside-foot .dside-row,
+.dside .dside-foot .dside-row:hover { color: #FFFFFF; }
+.dside .dside-group > summary,
+.dside .dside-group > summary:hover { color: #FFFFFF; }
+.dside .dside-brand b { color: #FFFFFF; }
+.dside .dside-brand .dside-sub { color: #FFFFFF; }
+.dside .dside-i,
+.dside .dside-row:hover .dside-i,
+.dside .dside-row.active .dside-i { color: #FFFFFF; }
+
+/* 지금 화면 표시(활성 알약) — 흰 글씨가 또렷하게 보이도록 남색 위 파란 알약 */
+.dside .dside-row.active {
+    background: #2563EB; color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(3, 10, 22, .32);
+}
+
+/* '핵심' 같은 작은 표시 — 반투명 파란 테두리 → 흰 테두리 */
+.dside .dside-tag {
+    background: rgba(255, 255, 255, .16);
+    border-color: rgba(255, 255, 255, .42); color: #FFFFFF;
+}
+
+/* [뒤로 가기] — 흰 글씨 · 같은 결의 반투명 테두리 */
+.dside .dside-back {
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, .22);
+    background: rgba(255, 255, 255, .08);
+}
+.dside .dside-back:hover {
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, .34);
+    background: rgba(255, 255, 255, .16);
+}
+.dside .dside-back:active { background: rgba(255, 255, 255, .22); }
+
+/* [나의 정보] — 흰 알약 하나만 남기지 않고, 남색 바에 잠기는 반투명 흰 버튼으로 */
+.dside-brandrow .dside-me-btn {
+    background: rgba(255, 255, 255, .12); color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, .30);
+    box-shadow: 0 2px 10px rgba(3, 10, 22, .28);
+}
+.dside-brandrow .dside-me-btn .dside-me-i { stroke: #FFFFFF; }
+.dside-brandrow .dside-me-btn:hover {
+    background: rgba(255, 255, 255, .20); color: #FFFFFF;
+    border-color: rgba(255, 255, 255, .44);
+    box-shadow: 0 4px 14px rgba(3, 10, 22, .34);
+}
+.dside-brandrow .dside-me-btn:focus-visible { outline-color: #FFFFFF; }
+
+/* ── 4) 맨 위 중개톡 공식 로고 (파란 네모 + 건물 → 흰색 말풍선 마크) ── */
+.dside .dside-logo {
+    background: transparent; box-shadow: none; border-radius: 0;
+    display: flex; align-items: center; justify-content: center;
+}
+.dside .dside-logo-img {
+    display: block; width: 100%; height: 100%;
+    object-fit: contain; object-position: center;
+}
+
+/* ── 5) 휴대폰 상단 바 — 흰 바탕 → 같은 딥네이비 + 흰 글씨 ───────────── */
+.dmobilebar {
+    background: #0F2342; border-bottom: 1px solid rgba(255, 255, 255, .12);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.dmobilebar-title { color: #FFFFFF; }
+.dmobilebar-sub { color: #FFFFFF; }
+.dmobilebar-btn { background: rgba(255, 255, 255, .10); color: #FFFFFF; }
+.dmobilebar-btn:active { background: rgba(255, 255, 255, .18); }
+.dmobilebar-back { background: rgba(255, 255, 255, .10); color: #FFFFFF; }
+.dmobilebar-back:active { background: rgba(255, 255, 255, .18); }
+.dmobilebar-back:focus-visible,
+.dmobilebar-btn:focus-visible { outline-color: #FFFFFF; }
+.dmobilebar-me {
+    background: rgba(255, 255, 255, .14); color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, .30); box-shadow: none;
+}
+.dmobilebar-me svg { stroke: #FFFFFF; }
+</style>
+<style id="jgt-page-bg-light">
+/* ══════════════════════════════════════════════════════════════════════════════
+   모든 페이지 바깥 바탕 — 아주 밝은 옅은 회색(#F5F7FA)
+   2026-12-09 · PAGE_BG_LIGHT_V1
+   대표님 지시 #71784
+     "전체 대시보드 모든 페이지에 열리는 그 바탕색이 너무 좀 진한 회색빛이야.
+      너무 어두워 보이거든? 조금 더, 완전 하얀색은 아니지만 조금 더 밝은,
+      옅은 회색으로 변경해 줘."
+   ─────────────────────────────────────────────────────────────────────────────
+   · 바꾸는 것은 **바깥 바탕색 하나뿐**입니다.
+       html · body                     → #F5F7FA
+       대시보드 캔버스 .content-dashboard → #F5F7FA  (지금 #E4EBF3 로 진한 회색)
+   · 흰 카드 패널(.content)은 그대로 둡니다 — 회색 바탕 위에 흰 카드가 떠 보이게.
+   · 왼쪽 사이드바(.dside) 색·글씨·로고는 **한 줄도 건드리지 않습니다.**
+   · 사이드바 partial 은 모든 화면에 들어가므로, 여기서 한 번 정하면 전 화면이 같이 밝아집니다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+html, body { background-color: #F5F7FA; }
+
+.content.content-dashboard,
+.content-dashboard { background-color: #F5F7FA; }
+</style>
+<style id="jgt-sidebar-toggle">
+/* ══════════════════════════════════════════════════════════════════════
+   왼쪽 남색 바 열었다 닫았다 — SIDEBAR_TOGGLE_V1 (2026-12-09, 지시 #74405)
+   ─ sidebar.css 뒤에 오는 덮어쓰기 블록입니다. 원랜 규칙은 지우지 않습니다.
+   ─ 1,081px 이상(사이드바가 늘 붙어 있는 PC 화면)에서만 동작합니다.
+     1,080px 이하의 ☰ 서랍(모바일)은 이 블록의 영향을 받지 않습니다.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* 기본은 둘 다 숨김 — PC 미디어쿼리 안에서만 보입니다 */
+.dside-collapse-row { display: none; }
+.dside-reopen { display: none; }
+
+@media (min-width: 1081px) {
+
+    /* ── 접힌 상태 — 사이드바 폭을 0 으로 ─────────────────────────────
+       sidebar.css 의 --jgt-side-w 하나만 0 으로 바꾸면
+       .dside 폭과 본문 여백(calc(var(--jgt-side-w) + 26px))이 함께 따라옵니다. */
+    body.jgt-side-collapsed:not(.apt-detail-collapsed):not(.no-top-header) { --jgt-side-w: 0px; }
+
+    /* ── [◀ 접기] — 사이드바 위쪽, [뒤로 가기] 바로 위 ───────────────── */
+    body:not(.no-top-header):not(.apt-detail-collapsed) .dside-collapse-row {
+        display: none !important;
+        margin: 0;
+        height: 0;
+        padding: 0;
+    }
+    .dside-collapse {
+        display: inline-flex; align-items: center; gap: 5px;
+        height: 26px; padding: 0 10px 0 8px; border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, .22);
+        background: rgba(255, 255, 255, .08); color: #dbeafe;
+        font-family: inherit; font-size: 12.5px; font-weight: 700;
+        letter-spacing: -0.02em; line-height: 1; cursor: pointer;
+        transition: background .12s, color .12s, border-color .12s;
+    }
+    .dside-collapse:hover {
+        background: rgba(255, 255, 255, .18); color: #fff;
+        border-color: rgba(255, 255, 255, .38);
+    }
+    .dside-collapse:active { background: rgba(255, 255, 255, .24); }
+    .dside-collapse:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+    .dside-collapse svg {
+        width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor;
+        stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ── 접히고 펴지는 움직임 — 화면이 튀지 않게 0.2초 ───────────────── */
+    .dside {
+        transition: width .2s cubic-bezier(.22, 1, .36, 1),
+                    padding .2s cubic-bezier(.22, 1, .36, 1),
+                    opacity .16s ease, visibility 0s;
+    }
+    .content { transition: margin-left .2s cubic-bezier(.22, 1, .36, 1); }
+
+    body.jgt-side-collapsed:not(.apt-detail-collapsed) .dside {
+        width: 0 !important;
+        padding-left: 0 !important; padding-right: 0 !important;
+        border-right: 0 !important;
+        opacity: 0; overflow: hidden; pointer-events: none;
+        visibility: hidden;
+        transition-delay: 0s, 0s, 0s, .2s;     /* 다 접힌 뒤에 감춘다 */
+    }
+    /* 접혀도 표가 화면 끝에 딱 붙지 않게 왼쪽 여백 30px 은 남긴다 — [☰ 메뉴] 손잡이 자리 */
+    body.jgt-side-collapsed:not(.apt-detail-collapsed) .content { margin-left: 30px !important; max-width: none !important; }
+
+    /* ── [☰ 메뉴] — 접혔을 때만, 화면 왼쪽 가장자리 가운데에 붙은 손잡이 ── */
+    body.jgt-side-collapsed:not(.no-top-header):not(.apt-detail-collapsed) .dside-reopen {
+        display: inline-flex; align-items: center; justify-content: center;
+        position: fixed; left: 0; top: 50%; transform: translateY(-50%);
+        z-index: 1150; width: 28px; height: 66px; padding: 0;
+        border: 0; border-radius: 0 12px 12px 0;
+        background: #0F2342; color: #fff; font-family: inherit; cursor: pointer;
+        box-shadow: 0 8px 20px rgba(8, 18, 34, .26);
+        transition: background .12s, box-shadow .12s, width .12s;
+    }
+    .dside-reopen svg {
+        width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor;
+        stroke-width: 2.2; stroke-linecap: round;
+    }
+    .dside-reopen span {
+        position: absolute; width: 1px; height: 1px; overflow: hidden;
+        clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    .dside-reopen:hover { background: #162F59; width: 32px; box-shadow: 0 10px 24px rgba(8, 18, 34, .34); }
+    .dside-reopen:active { background: #1d4ed8; }
+    .dside-reopen:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+
+    /* 움직임을 줄여 달라고 한 기기(접근성 설정)에서는 곧바로 접고 편다 */
+    @media (prefers-reduced-motion: reduce) {
+        .dside, .content { transition: none; }
+    }
+}
+</style>
+<style id="jgt-sidebar-hover-slide-css">
+/* [나의 정보] 버튼 크기 확대 + 딥네이비 위에서 확 눈에 띄는 밝은 화이트-네이비 스타일 */
+.dside-brandrow .dside-me-btn {
+    flex: 1 1 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    background: #ffffff !important;
+    color: #0f2444 !important;
+    border: 1.5px solid #93c5fd !important;
+    padding: 10px 16px !important;
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24) !important;
+    white-space: nowrap !important;
+}
+.dmobilebar .dmobilebar-me {
+    background: #ffffff !important;
+    color: #0f2444 !important;
+    border: 1.5px solid #93c5fd !important;
+    padding: 8px 14px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    border-radius: 999px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+    white-space: nowrap !important;
+}
+.dside-brandrow .dside-me-btn:hover,
+.dmobilebar .dmobilebar-me:hover {
+    background: #eff6ff !important;
+    border-color: #ffffff !important;
+}
+.dside-brandrow .dside-me-btn svg,
+.dmobilebar .dmobilebar-me svg {
+    color: #1d4ed8 !important;
+    stroke: #1d4ed8 !important;
+    width: 16px !important;
+    height: 16px !important;
+}
+/* 사이드바 섹션 제목(업무 관리 · 알림톡 · 소통/지원 등)을 남색과 어울리는 구분 버튼 바 형태로 */
+#dash_side .dside-group > summary,
+#dash_side .dside-sec-title {
+    background: #ffffff !important;
+    color: #1d4ed8 !important;
+    border: 1.5px solid #93c5fd !important;
+    border-radius: 10px !important;
+    padding: 9px 14px !important;
+    margin: 11px 0 6px 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em !important;
+    box-shadow: 0 2px 8px rgba(15, 36, 68, 0.22) !important;
+}
+#dash_side .dside-group > summary:hover {
+    background: #eff6ff !important;
+    color: #1e40af !important;
+}
+/* 사이드바 상단 여백·버튼 간격·메뉴 행 높이를 여유 있게 (답답함 해소) */
+#dash_side {
+    padding: 24px 14px 20px !important;
+    box-sizing: border-box !important;
+}
+#dash_side .dside-brandrow {
+    margin: 0 0 16px 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+#dash_side .dside-me-btn {
+    margin-right: 0 !important;
+}
+#dash_side .dside-back {
+    margin: 0 0 16px 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+#dash_side .dside-group {
+    margin-bottom: 12px !important;
+}
+#dash_side .dside-group > summary,
+#dash_side .dside-sec-title {
+    margin: 6px 0 10px 0 !important;
+}
+#dash_side .dside-nav a {
+    padding: 10px 12px !important;
+    margin: 3px 0 !important;
+    line-height: 1.35 !important;
+}
+/* 사이드바 상단 '중개톡' 세로 잘림 텍스트 제거 — 집 로고 + [나의 정보] 버튼만 깔끔하게 */
+.dside-brand > span:not(.dside-logo),
+.dside-brand > b,
+.dside-brand .dside-sub {
+    display: none !important;
+}
+.dside-brandrow {
+    position: static !important;
+    width: 100% !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 0 0 10px 0 !important;
+}
+.dside-back {
+    position: static !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 0 10px 0 !important;
+    z-index: auto !important;
+}
+#dash_side .dside-nav {
+    position: static !important;
+    margin-top: 2px !important;
+}
+.jgt-side-edge { display: none; }
+@media (min-width: 1081px) {
+    /* 대시보드가 아닌 화면 — 왼쪽 5px 남색 선만 남긴다.
+       펼칠 때는 본문 위를 덮는다. 본문 여백은 그대로라 표가 흔들리지 않는다. */
+    html:not(.jgt-dash-pinned) { --jgt-side-w: 0px; }
+
+    html:not(.jgt-dash-pinned) #dash_side {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        z-index: 1200 !important;
+        width: 288px !important;
+        min-width: 288px !important;
+        max-width: 288px !important;
+        transform: translate3d(-283px, 0, 0) !important;
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease !important;
+        overflow: hidden !important;
+        scrollbar-width: none !important;
+        box-shadow: none !important;
+    }
+    html:not(.jgt-dash-pinned) #dash_side::-webkit-scrollbar { width: 0 !important; height: 0 !important; }
+    html:not(.jgt-dash-pinned):not(.jgt-side-peek) #dash_side .dside-nav { overflow: hidden !important; }
+
+    html.jgt-side-peek #dash_side {
+        transform: translate3d(0, 0, 0) !important;
+        box-shadow: 8px 0 28px rgba(15, 36, 68, 0.28) !important;
+    }
+    html.jgt-side-peek #dash_side .dside-nav {
+        overflow-y: auto !important;
+        scrollbar-width: thin !important;
+    }
+
+    html:not(.jgt-dash-pinned) .jgt-side-edge {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        left: 5px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1260;
+        width: 22px;
+        height: 42px;
+        padding: 0;
+        border: 0;
+        border-radius: 0 8px 8px 0;
+        background: #0F2342;
+        color: #fff;
+        cursor: pointer;
+        box-shadow: 0 6px 16px rgba(8, 18, 34, .22);
+    }
+    html:not(.jgt-dash-pinned) .jgt-side-edge svg {
+        width: 14px; height: 14px; display: block;
+        fill: none; stroke: currentColor; stroke-width: 2.4;
+        stroke-linecap: round; stroke-linejoin: round;
+    }
+    html:not(.jgt-dash-pinned) .jgt-side-edge .arr-left { display: none; }
+    html.jgt-side-peek .jgt-side-edge .arr-right { display: none; }
+    html.jgt-side-peek .jgt-side-edge .arr-left { display: block; }
+    html:not(.jgt-dash-pinned) .jgt-side-edge:hover { background: #162F59; }
+    html:not(.jgt-dash-pinned) .jgt-side-edge:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+        html:not(.jgt-dash-pinned) #dash_side { transition: none !important; }
+    }
+}
+</style>
+<style id="jgt-sidebar-welcome-logo-css">
+/* ══════════════════════════════════════════════════════════════════════
+   사이드바 맨 위 — 집 로고(파랑 체크) + 중개톡 + 'OOO 대표님 환영합니다'
+   2026-12-10 · JGT-SIDEBAR-WELCOME-LOGO-V1
+   대표님 확정 시안(scratch/sidebar-preview/bluecheck.html) 그대로
+   · [나의 정보] 흰 알약 버튼 · [← 뒤로 가기] 버튼 자리에 환영 문구
+   · 맨 아래 '나의 정보' 행과 휴대폰 상단 바 [나의 정보] 는 그대로 둔다
+   · 12/9 v11 블록은 한 줄도 고치지 않고, 이 블록에서 필요한 것만 덮어쓴다
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* 12/9 v11 이 감춘 로고 옆 '중개톡' 이름을 다시 보이게 (사무소 이름은 접힌 채 그대로) */
+.dside-brandrow .dside-brand > span:last-child { display: block !important; }
+
+/* 환영 문구 — 로고 바로 아래·메뉴 위, 흰 글씨 한 줄 */
+.dside .dside-greet {
+    margin: 0 0 8px;
+    padding: 0 8px 0 8px;
+    font-size: 17.5px; font-weight: 500; line-height: 1.4;
+    color: rgba(255, 255, 255, .93);
+    letter-spacing: -.03em;
+    /* 이름이 아주 길어도 잘리지 않게 — 한 줄에 안 들어가면 다음 줄로 내려간다 */
+    overflow-wrap: break-word;
+}
+.dside .dside-greet b { font-weight: 800; color: #fff; }
+.dside .dside-greet b:empty { display: none; }
+
+/* 혹시 마크업이 남아 있는 경우에도 예전 두 버튼은 보이지 않게 (이중 안전장치) */
+.dside-brandrow .dside-me-btn { display: none !important; }
+#dash_side .dside-back { display: none !important; }
+
+@media (max-width: 1080px) {
+    /* 휴대폰 서랍에서는 조금 크게 — 330px 서랍에서 네 글자 이름도 한 줄 */
+    .dside .dside-greet { font-size: 19px; }
+}
+</style>
+<style id="jgt-sidebar-brand-20261212">
+.dside-brandrow .dside-me-btn{display:none!important;}
+#dash_side .dside-back,.dside-back{display:none!important;}
+.dside-brandrow .dside-brand>span:last-child{display:block!important;}
+.dside-brand .dside-sub{display:block!important;font-size:11.5px!important;color:rgba(255,255,255,0.75)!important;margin-top:2px!important;}
+</style>
+<style id="jgt-sidebar-top-unify">
+/* 로고 · 환영 문구 · 메뉴 왼쪽 줄을 맞추고, 환영 문구만 14px 회청색으로 둔다 */
+#dash_side .dside-brandrow { margin: 0 !important; padding: 0 !important; }
+#dash_side .dside-brandrow .dside-brand { padding: 0 0 0 10px !important; gap: 11px !important; }
+#dash_side .dside-greet {
+    margin: 12px 0 0 !important;
+    padding: 0 10px 12px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.45 !important;
+    color: #96B9E3 !important;
+    letter-spacing: -0.02em !important;
+    border-bottom: 1px solid rgba(255, 255, 255, .16) !important;
+}
+#dash_side .dside-greet b { font-size: 14px !important; font-weight: 500 !important; color: inherit !important; }
+</style>
+<style id="pv-test">
+
+/* ══════════════════════════════════════════════════════════════════════════
+   사이드바 메뉴 카테고리·순서 개편 — 테스트 링크 (2026-12-22)
+
+   왼쪽 딥네이비 바 = 본 서버 사이드바(partials/sidebar.html + static/css/sidebar.css)
+   의 스타일·마크업을 그대로 가져와, <nav> 안의 묶음·순서만 새 구성으로 바꿨다.
+   오른쪽 시안 영역 = 누른 메뉴의 이름·주소를 보여 주고, 전체 순서를 요약한다.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+html, body { margin: 0; padding: 0; }
+body.pv-body { background-color: #F5F7FA; color: #152238; }
+
+/* style.css 의 .content 기본값 (이 페이지는 style.css 를 싣지 않는다) */
+.content { padding: 26px; background-color: #fff; min-height: 400px; }
+main.pv-main { padding: 20px 28px 24px; }
+
+/* ── 접기 버튼 줄 — 본 서버 접기 블록은 이 줄을 숨겨 두었다.
+      테스트 링크에서는 PC 에서만 보이도록 같은 선택자로 뒤에서 다시 켠다 ── */
+@media (min-width: 1081px) {
+    body:not(.no-top-header):not(.apt-detail-collapsed) .dside-collapse-row {
+        display: flex !important;
+        justify-content: flex-end;
+        align-items: center;
+        height: auto !important;
+        margin: 8px 0 2px !important;
+        padding: 0 4px !important;
+    }
+    /* 접힘 — 본 서버 구조 블록의 aside#dash_side 패딩(10px 좌우)이 남아 폭이 20px 되던 것을 0 으로 */
+    body.jgt-side-collapsed:not(.apt-detail-collapsed) aside#dash_side {
+        width: 0 !important;
+        min-width: 0 !important;
+        max-width: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        border-right: 0 !important;
+    }
+}
+
+/* ── 머리글 ─────────────────────────────────────────────────────────────── */
+.pv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+.pv-head-l { flex: 1 1 560px; min-width: 0; }
+.pv-kicker { font-size: 13px; font-weight: 700; color: #2563EB; letter-spacing: .01em; }
+.pv-title { margin: 3px 0 5px; font-size: 25px; font-weight: 800; letter-spacing: -.03em; color: #0F2342; line-height: 1.2; }
+.pv-lead { margin: 0; font-size: 14.5px; font-weight: 500; line-height: 1.5; color: #33465E; }
+.pv-lead b { color: #0F2342; font-weight: 800; }
+.pv-head-r { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.pv-badge-test { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #0F2342; color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.pv-badge-mock { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #EAF1FB; border: 1px solid #B9CDE7; color: #1D3F73; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+
+/* ── 선택한 메뉴 미리보기 ──────────────────────────────────────────────── */
+.pv-preview { border: 1.5px solid #B9CDE7; border-left: 6px solid #2563EB; border-radius: 14px; background: #F3F7FD; padding: 10px 20px 10px 18px; margin-bottom: 12px; }
+.pv-preview-head { display: flex; align-items: center; gap: 10px; }
+.pv-preview-kicker { font-size: 12.5px; font-weight: 800; color: #2563EB; letter-spacing: .02em; }
+.pv-preview-pos { font-size: 12.5px; font-weight: 700; color: #fff; background: #0F2342; border-radius: 999px; padding: 2px 10px; }
+.pv-preview-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 6px; }
+.pv-preview-name { margin: 0; font-size: 27px; font-weight: 800; letter-spacing: -.03em; color: #0F2342; line-height: 1.25; }
+.pv-preview-tags { display: inline-flex; gap: 6px; }
+.pv-preview-tag { display: inline-block; border: 1.5px solid #2563EB; color: #1D4ED8; background: #fff; border-radius: 999px; padding: 1px 10px; font-size: 12px; font-weight: 800; }
+.pv-url { margin-left: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; font-weight: 700; color: #0F2342; background: #FFFFFF; border: 1.5px solid #C5D5EA; border-radius: 8px; padding: 5px 12px; }
+.pv-move { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 7px; border-top: 1px solid #D5E0EF; font-size: 13.5px; }
+.pv-move-item { display: inline-flex; align-items: center; gap: 7px; }
+.pv-move-k { font-size: 12px; font-weight: 700; color: #4B5D76; }
+.pv-move-v { font-weight: 800; color: #16283D; }
+.pv-move-arrow { color: #2563EB; font-weight: 800; }
+.pv-move-state { margin-left: auto; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 2px 10px; background: #E6EEFB; color: #1D4ED8; border: 1px solid #B9CDE7; }
+
+/* ── 전체 메뉴 순서 ─────────────────────────────────────────────────────── */
+.pv-all-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.pv-all-title { margin: 0; font-size: 18px; font-weight: 800; color: #0F2342; letter-spacing: -.02em; }
+.pv-all-meta { font-size: 12.5px; font-weight: 700; color: #475A73; }
+.pv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.pv-group { border: 1.5px solid #CFDBEA; border-radius: 12px; padding: 7px 12px 6px; background: #fff; }
+.pv-group-head { display: flex; align-items: baseline; gap: 8px; padding-bottom: 4px; margin-bottom: 3px; border-bottom: 1.5px solid #E1E8F2; }
+.pv-group-name { margin: 0; font-size: 15.5px; font-weight: 800; color: #0F2342; letter-spacing: -.02em; }
+.pv-group-count { margin-left: auto; font-size: 12px; font-weight: 700; color: #4B5D76; }
+.pv-item { display: flex; width: 100%; align-items: center; gap: 7px; padding: 2px 6px; margin: 1px 0; border: 0; border-radius: 7px; background: transparent; font-family: inherit; text-align: left; cursor: pointer; }
+.pv-item:hover { background: #EEF4FD; }
+.pv-item:focus-visible { outline: 2px solid #2563EB; outline-offset: 1px; }
+.pv-item.is-active { background: #E3EEFF; box-shadow: inset 0 0 0 1.5px #2563EB; }
+.pv-item-name { font-size: 14px; font-weight: 700; color: #16283D; letter-spacing: -.01em; white-space: nowrap; }
+.pv-item-tag { flex: none; font-size: 10.5px; font-weight: 800; color: #1D4ED8; background: #EFF6FF; border: 1px solid #9DBEEE; border-radius: 999px; padding: 0 6px; line-height: 1.5; }
+.pv-item-url { margin-left: auto; font-size: 12px; font-weight: 500; color: #4A5D76; white-space: nowrap; }
+.pv-item-dash { border: 1.5px solid #C5D5EA; border-radius: 10px; background: #F8FBFF; padding: 5px 12px; margin-bottom: 8px; }
+.pv-item-side { font-size: 11.5px; font-weight: 800; color: #1D4ED8; background: #E6EEFB; border: 1px solid #B9CDE7; border-radius: 999px; padding: 0 8px; line-height: 1.6; }
+.pv-footrow { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 8px; padding-top: 6px; border-top: 1.5px solid #E1E8F2; }
+.pv-footrow-label { font-size: 12.5px; font-weight: 800; color: #0F2342; margin-right: 4px; }
+.pv-item-sm { width: auto; }
+.pv-note { margin: 5px 0 0; font-size: 12.5px; line-height: 1.55; color: #33465E; }
+.pv-note b { color: #0F2342; font-weight: 800; }
+.pv-note-dim { color: #5A6C84; }
+
+@media (max-width: 760px) {
+    main.pv-main { padding: 16px 14px 22px; }
+    .pv-title { font-size: 21px; }
+    .pv-lead { font-size: 13.5px; }
+    .pv-head-r { flex-direction: row; align-items: center; }
+    .pv-preview { padding: 11px 14px 11px 12px; }
+    .pv-preview-name { font-size: 23px; }
+    .pv-url { margin-left: 0; font-size: 14px; }
+    .pv-grid { grid-template-columns: 1fr; }
+    .pv-item-name { font-size: 13.5px; }
+    .pv-item-url { font-size: 11.5px; }
+    .pv-footrow .pv-item { width: 100%; }
+}
+
+</style>
+</head>
+<body class="pv-body">
+
+<aside class="dside notranslate" id="dash_side" aria-label="중개톡 메뉴" translate="no">
+<svg width="0" height="0" style="position:absolute;" aria-hidden="true" focusable="false"><defs>
+        <symbol id="di-building" viewBox="0 0 24 24"><path d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V21"/><path d="M15 10h3.5A1.5 1.5 0 0 1 20 11.5V21"/><path d="M2 21h20"/><path d="M7 8h5M7 12h5M7 16h5"/></symbol>
+        <symbol id="di-home" viewBox="0 0 24 24"><path d="M3.5 10.6 12 3.8l8.5 6.8"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M10 20v-5h4v5"/></symbol>
+        <symbol id="di-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.1"/><path d="M3.5 20c0-3 2.5-5.1 5.5-5.1s5.5 2.1 5.5 5.1"/><path d="M16.2 5.4a2.9 2.9 0 0 1 0 5.6"/><path d="M17.6 14.4c1.9.6 3.2 2.3 3.2 4.4"/></symbol>
+        <symbol id="di-property" viewBox="0 0 24 24"><path d="M4 20V6.2L12 3l8 3.2V20"/><path d="M2.5 20h19"/><path d="M9.2 20v-4.6h5.6V20"/><path d="M8.6 8.6h1.8M13.6 8.6h1.8M8.6 12.4h1.8M13.6 12.4h1.8"/></symbol>
+        <symbol id="di-doc" viewBox="0 0 24 24"><path d="M6.5 3.5h7l5 5V20a.8.8 0 0 1-.8.8H6.5a.8.8 0 0 1-.8-.8V4.3a.8.8 0 0 1 .8-.8Z"/><path d="M13.2 3.6V9h5"/><path d="M8.6 13h7M8.6 16.6h5"/></symbol>
+        <symbol id="di-cal" viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="2"/><path d="M3.6 9.6h16.8"/><path d="M8 3.4v3.6M16 3.4v3.6"/><path d="M8 13.4h2.2M13.8 13.4H16M8 17h2.2M13.8 17H16"/></symbol>
+        <symbol id="di-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.4"/><rect x="13" y="4" width="7" height="7" rx="1.4"/><rect x="4" y="13" width="7" height="7" rx="1.4"/><rect x="13" y="13" width="7" height="7" rx="1.4"/></symbol>
+        <symbol id="di-shield" viewBox="0 0 24 24"><path d="M12 3.4 19 6v5.4c0 4.2-2.9 7.5-7 9.2-4.1-1.7-7-5-7-9.2V6l7-2.6Z"/><path d="m9.2 11.8 2 2 3.6-3.8"/></symbol>
+        <symbol id="di-book" viewBox="0 0 24 24"><path d="M4 5.4c2.6-1.1 5.2-1.1 8 0v13.4c-2.8-1.1-5.4-1.1-8 0V5.4Z"/><path d="M20 5.4c-2.6-1.1-5.2-1.1-8 0v13.4c2.8-1.1 5.4-1.1 8 0V5.4Z"/></symbol>
+        <symbol id="di-bell" viewBox="0 0 24 24"><path d="M18 16.4V11a6 6 0 1 0-12 0v5.4L4.4 18.6h15.2L18 16.4Z"/><path d="M10 21h4"/></symbol>
+        <symbol id="di-layers" viewBox="0 0 24 24"><path d="m12 3.6 8.4 4.2L12 12 3.6 7.8 12 3.6Z"/><path d="m3.6 12.2 8.4 4.2 8.4-4.2"/><path d="m3.6 16.4 8.4 4.2 8.4-4.2"/></symbol>
+        <symbol id="di-sliders" viewBox="0 0 24 24"><path d="M4 7.2h16M4 16.8h16"/><circle cx="9" cy="7.2" r="2.1"/><circle cx="15.6" cy="16.8" r="2.1"/></symbol>
+        <symbol id="di-send" viewBox="0 0 24 24"><path d="M20.4 4.2 3.9 10.6l6.1 2.4 2.4 6.1 8-14.9Z"/><path d="m10 13 4.6-4.6"/></symbol>
+        <symbol id="di-repeat" viewBox="0 0 24 24"><path d="M4.4 9.6A8 8 0 0 1 19 7.2"/><path d="M19.6 3.8v3.8h-3.8"/><path d="M19.6 14.4A8 8 0 0 1 5 16.8"/><path d="M4.4 20.2v-3.8h3.8"/></symbol>
+        <symbol id="di-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.2 2"/></symbol>
+        <symbol id="di-chat" viewBox="0 0 24 24"><path d="M20 12.4c0 3.9-3.6 7-8 7-1 0-2-.2-2.9-.5L4 20.4l1.4-3.6A6.6 6.6 0 0 1 4 12.4c0-3.9 3.6-7 8-7s8 3.1 8 7Z"/><path d="M8.6 10.6h6.8M8.6 13.8h4.4"/></symbol>
+        <symbol id="di-mega" viewBox="0 0 24 24"><path d="M4 10v4a1.4 1.4 0 0 0 1.4 1.4H8l7.6 4V4.6L8 8.6H5.4A1.4 1.4 0 0 0 4 10Z"/><path d="M8 15.4V19a1 1 0 0 0 1 1h1.6a1 1 0 0 0 1-1v-1.6"/><path d="M18.6 9.2a3.6 3.6 0 0 1 0 5.6"/></symbol>
+        <symbol id="di-user" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.6"/><path d="M5 20.4c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></symbol>
+        <symbol id="di-card" viewBox="0 0 24 24"><rect x="3.4" y="5.6" width="17.2" height="12.8" rx="2.2"/><path d="M3.4 10h17.2"/><path d="M6.8 14.6h3.4"/></symbol>
+        <symbol id="di-list" viewBox="0 0 24 24"><path d="M9 6.6h11M9 12h11M9 17.4h11"/><path d="M4.6 6.6h.01M4.6 12h.01M4.6 17.4h.01"/></symbol>
+        <symbol id="di-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.2.9-1.2 1.8"/><path d="M12 16.8h.01"/></symbol>
+        <symbol id="di-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.1l2-1.5-2-3.4-2.3 1a7 7 0 0 0-1.9-1.1L14.4 3h-4.8l-.3 2.9a7 7 0 0 0-1.9 1.1l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .7.1 1.1l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 1.9 1.1l.3 2.9h4.8l.3-2.9a7 7 0 0 0 1.9-1.1l2.3 1 2-3.4-2-1.5c.1-.4.1-.7.1-1.1Z"/></symbol>
+        <symbol id="di-map" viewBox="0 0 24 24"><path d="M12 21s6.4-5.4 6.4-10a6.4 6.4 0 1 0-12.8 0C5.6 15.6 12 21 12 21Z"/><circle cx="12" cy="10.6" r="2.3"/></symbol>
+        <symbol id="di-out" viewBox="0 0 24 24"><path d="M14.4 5.6V4.4a1 1 0 0 0-1-1H5.4a1 1 0 0 0-1 1v15.2a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1.2"/><path d="M10.6 12h9.2"/><path d="m17.4 9 3 3-3 3"/></symbol>
+        <symbol id="di-phone" viewBox="0 0 24 24"><path d="M7.2 3.8 9.6 8l-1.9 1.9a13 13 0 0 0 6.4 6.4l1.9-1.9 4.2 2.4v3a1.6 1.6 0 0 1-1.8 1.6A17.6 17.6 0 0 1 3.6 5.6 1.6 1.6 0 0 1 5.2 3.8Z"/></symbol>
+    </defs></svg>
+    <div class="dside-brandrow">
+    <a class="dside-brand" href="/dashboard" title="대시보드로 이동">
+        <span class="dside-logo"><img class="dside-logo-img" src="assets/images/sidebar-logo-mark-bluecheck.png" alt="중개톡" width="42" height="42" decoding="async"></span>
+        <span><b>중개톡</b><span class="dside-sub" id="dside_company">부동산판 공인중개사사무소</span></span>
+    </a>
+    </div>
+    <div class="dside-greet"><b id="dside_welcome_name">최명자</b> 대표님 환영합니다</div>
+
+    <div class="dside-collapse-row">
+        <button type="button" class="dside-collapse" id="jgt_side_collapse" aria-controls="dash_side" aria-expanded="true" title="메뉴 접기 — 왼쪽 사이드바를 접습니다">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>메뉴 접기
+        </button>
+    </div>
+
+<nav class="dside-nav" translate="no">
+    <a class="dside-row dside-primary" href="/dashboard" title="대시보드 — 오늘의 중개톡 현황">
+        <svg class="dside-i"><use href="#di-home"/></svg>대시보드
+    </a>
+
+    <details class="dside-group" open>
+        <summary>중개 실무</summary>
+        <a class="dside-row" href="/properties-page"><svg class="dside-i"><use href="#di-property"/></svg>물건 관리</a>
+        <a class="dside-row" href="/customers-page"><svg class="dside-i"><use href="#di-users"/></svg>고객 관리</a>
+        <a class="dside-row" href="/deals-page"><svg class="dside-i"><use href="#di-doc"/></svg>계약 관리</a>
+        <a class="dside-row" href="/appointments-page"><svg class="dside-i"><use href="#di-cal"/></svg>약속 관리</a>
+    </details>
+
+    <details class="dside-group" open>
+        <summary>고객관리 자동화</summary>
+        <a class="dside-row" href="/instant-send-page"><svg class="dside-i"><use href="#di-send"/></svg>지금 발송</a>
+        <a class="dside-row" href="/campaigns-page"><svg class="dside-i"><use href="#di-repeat"/></svg>정기 발송</a>
+        <a class="dside-row" href="/schedules-page"><svg class="dside-i"><use href="#di-clock"/></svg>발송 일정</a>
+        <a class="dside-row" href="/send-rules-page"><svg class="dside-i"><use href="#di-sliders"/></svg>자동 발송 설정</a>
+        <a class="dside-row" href="/templates-page" title="알림톡 템플릿 — 카카오에 승인받은 문구를 등록"><svg class="dside-i"><use href="#di-layers"/></svg>알림톡 템플릿</a>
+    </details>
+
+    <details class="dside-group" open>
+        <summary>매물 탐색·공동중개</summary>
+        <a class="dside-row" href="/apt-layout-page" title="동호수 배치도 — 우리 단지 물건을 한눈에"><svg class="dside-i"><use href="#di-grid"/></svg>동호수 배치도<span class="dside-tag">핵심</span></a>
+        <a class="dside-row" href="/naver-watch-page" title="네이버 부동산 매칭 — 새 매물과 대기 고객 매칭을 한 화면에서 (3시간마다 확인)"> <svg class="dside-i"><use href="#di-bell"/></svg>네이버 부동산 매칭 <span class="dside-tag" id="dside_waitlist_badge" style="display:none;background:#e11d48;color:#fff;border-color:#e11d48;">0</span> </a>
+        <a class="dside-row" href="/co-brokerage-board-page" title="공동중개 매물 지도 — 물건 폼에서 스위치를 켜면 자동으로 올라가는 매물"><svg class="dside-i"><use href="#di-map"/></svg>공동중개 매물 지도<span class="dside-tag">NEW</span></a>
+        <a class="dside-row" href="/co-brokerage-radar-page" title="공동중개 레이더 — 가까운 중개사에게 내 물건 의뢰"><svg class="dside-i"><use href="#di-chat"/></svg>공동중개 레이더<span class="dside-tag">NEW</span></a>
+    </details>
+
+    <details class="dside-group" open>
+        <summary>부동산 업무지원</summary>
+        <a class="dside-row" href="/registry-page" title="등기부 감시 현황 — 변동 감지·만기 알림"><svg class="dside-i"><use href="#di-shield"/></svg>등기부 감시</a>
+        <a class="dside-row" href="/gongbu-page" title="토지이음·세움터·등기소·일사편리 바로가기 + 건축물대장 요약"><svg class="dside-i"><use href="#di-book"/></svg>각종 공부</a>
+    </details>
+
+    <details class="dside-group" open>
+        <summary>중개톡 커뮤니티</summary>
+        <a class="dside-row" href="/agents-map-page" title="전국 중개톡 회원 사무실 위치를 지도에서"><svg class="dside-i"><use href="#di-map"/></svg>전국 중개톡 회원 지도</a>
+        <a class="dside-row" href="/apt-slots-page" title="내 주변 700m 실제 가입 사무소와 전국 아파트 단지 입점 현황"><svg class="dside-i"><use href="#di-building"/></svg>중개톡 가입 현황<span class="dside-tag">NEW</span></a>
+        <a class="dside-row" href="/community-page"><svg class="dside-i"><use href="#di-chat"/></svg>자유 게시판</a>
+    </details>
+
+    <details class="dside-group" open>
+        <summary>서비스 관리</summary>
+        <a class="dside-row" href="/announcements-page"><svg class="dside-i"><use href="#di-mega"/></svg>공지사항</a>
+        <a class="dside-row" href="/inquiries-page"><svg class="dside-i"><use href="#di-help"/></svg>문의/제안</a>
+        <a class="dside-row" href="/purchase-history-page"><svg class="dside-i"><use href="#di-card"/></svg>구매 내역</a>
+        <a class="dside-row" href="/audit-logs-page"><svg class="dside-i"><use href="#di-list"/></svg>작업 로그</a>
+    </details>
+
+    <details class="dside-group" id="dash_side_admin" style="display:none;">
+        <summary>운영자</summary>
+        <a class="dside-row" href="/admin-members-page"><svg class="dside-i"><use href="#di-users"/></svg>회원 관리</a>
+        <a class="dside-row" href="/admin-member-overview-page" title="발송킹·카카오채널 연결과 알림톡·CRM 사용량"><svg class="dside-i"><use href="#di-grid"/></svg>회원 현황</a>
+        <a class="dside-row" href="/admin-settings-page"><svg class="dside-i"><use href="#di-gear"/></svg>시스템 설정</a>
+        <a class="dside-row" href="/public-templates-page"><svg class="dside-i"><use href="#di-layers"/></svg>공용 템플릿 관리</a>
+        <a class="dside-row" href="/admin-monitor-page"><svg class="dside-i"><use href="#di-list"/></svg>실시간 서버 모니터링</a>
+        <a class="dside-row" href="/admin-alimtalk-stats-page"><svg class="dside-i"><use href="#di-layers"/></svg>알림톡 현황</a>
+        <a class="dside-row" href="/admin-regular-send-page"><svg class="dside-i"><use href="#di-repeat"/></svg>정기발송 유무</a>
+        <a class="dside-row" href="/inquiry-admin-page"><svg class="dside-i"><use href="#di-chat"/></svg>문의 관리</a>
+        <a class="dside-row" href="/admin/callback-page"><svg class="dside-i"><use href="#di-phone"/></svg>콜백 서비스 관리</a>
+    </details>
+</nav>
+
+<div class="dside-foot">
+    <div class="dside-sep"></div>
+    <a class="dside-row" href="/myinfo-page" title="사무소 정보·주소·연락처 고치기"><svg class="dside-i"><use href="#di-user"/></svg>나의 정보</a>
+    <a class="dside-row" href="#" id="side_help_row" style="display:none;"><svg class="dside-i"><use href="#di-help"/></svg>도움말</a>
+    <a class="dside-row" href="/direct-chat-page" title="1:1 대화 — 중개톡 회원과 바로 이야기하고, 나눈 대화는 그대로 남습니다"><svg class="dside-i"><use href="#di-chat"/></svg>1:1 대화<span class="dside-tag" id="dside_chat_badge" style="display:none;background:#e11d48;color:#fff;border-color:#e11d48;">0</span></a>
+    <a class="dside-row" href="#" id="pv_logout_row"><svg class="dside-i"><use href="#di-out"/></svg>로그아웃</a>
+</div>
+</aside>
+
+<button type="button" class="dside-reopen" id="jgt_side_reopen" aria-controls="dash_side" aria-expanded="false" title="메뉴 열기 — 왼쪽 남색 바를 다시 폅니다">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span>메뉴</span>
+</button>
+
+<div class="dside-scrim" id="dash_side_scrim"></div>
+
+<header class="dmobilebar">
+    <button type="button" class="dmobilebar-btn" id="dash_side_btn" aria-label="메뉴 열기" aria-expanded="false" onclick="dashSideToggle()">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <span class="dmobilebar-title">중개톡</span>
+    <span class="dmobilebar-sub" id="dmobilebar_sub">사이드바 메뉴 시안</span>
+    <a class="dmobilebar-me" href="/myinfo-page" title="나의 정보 — 사무소 정보·주소·연락처 고치기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="3.6"/><path d="M5 20.4c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg>
+        <span>나의 정보</span>
+    </a>
+</header>
+
+<main class="content pv-main" id="pv_main">
+    <header class="pv-head">
+        <div class="pv-head-l">
+            <div class="pv-kicker">중개톡 · 좌측 사이드바 메뉴 개편 시안</div>
+            <h1 class="pv-title">메뉴 카테고리 · 순서 개편안</h1>
+            <p class="pv-lead">왼쪽 메뉴를 누르면 이 자리에 <b>메뉴 이름</b>과 <b>주소(URL)</b>가 나타납니다. PC에서는 왼쪽 <b>메뉴 접기</b>로 사이드바를 접었다 펼 수 있습니다.</p>
+        </div>
+        <div class="pv-head-r">
+            <span class="pv-badge-test">테스트 링크</span>
+            <span class="pv-badge-mock">가상 데이터만 · 실제 서버에는 아직 적용 전</span>
+        </div>
+    </header>
+
+    <section class="pv-preview" id="pv_preview" aria-live="polite">
+        <div class="pv-preview-head">
+            <span class="pv-preview-kicker">선택한 메뉴</span>
+            <span class="pv-preview-pos" id="pv_pos">단독 상단</span>
+        </div>
+        <div class="pv-preview-row">
+            <h2 class="pv-preview-name" id="pv_name">대시보드</h2>
+            <span class="pv-preview-tags" id="pv_tags"></span>
+            <code class="pv-url" id="pv_url">/dashboard</code>
+        </div>
+        <div class="pv-move">
+            <span class="pv-move-item"><span class="pv-move-k">이전 위치</span><span class="pv-move-v" id="pv_old">단독 상단</span></span>
+            <span class="pv-move-arrow" aria-hidden="true">→</span>
+            <span class="pv-move-item"><span class="pv-move-k">새 위치</span><span class="pv-move-v" id="pv_new">단독 상단</span></span>
+            <span class="pv-move-state" id="pv_state">그대로</span>
+        </div>
+    </section>
+
+    <section class="pv-all" aria-labelledby="pv_all_title">
+        <div class="pv-all-head">
+            <h2 class="pv-all-title" id="pv_all_title">새 사이드바 메뉴 구성</h2>
+            <span class="pv-all-meta">대시보드 + 6개 묶음 · 22개 메뉴</span>
+        </div>
+
+        <button type="button" class="pv-item pv-item-dash" data-href="/dashboard">
+            <span class="pv-item-name">대시보드</span>
+            <span class="pv-item-side">단독 상단</span>
+            <span class="pv-item-url">/dashboard</span>
+        </button>
+
+        <div class="pv-grid">
+      <article class="pv-group">
+        <div class="pv-group-head"><h3 class="pv-group-name">중개 실무</h3><span class="pv-group-count">4개 메뉴</span></div>
+        <button type="button" class="pv-item" data-href="/properties-page"><span class="pv-item-name">물건 관리</span><span class="pv-item-url">/properties-page</span></button>
+        <button type="button" class="pv-item" data-href="/customers-page"><span class="pv-item-name">고객 관리</span><span class="pv-item-url">/customers-page</span></button>
+        <button type="button" class="pv-item" data-href="/deals-page"><span class="pv-item-name">계약 관리</span><span class="pv-item-url">/deals-page</span></button>
+        <button type="button" class="pv-item" data-href="/appointments-page"><span class="pv-item-name">약속 관리</span><span class="pv-item-url">/appointments-page</span></button>
+      </article>
+      <article class="pv-group">
+        <div class="pv-group-head"><h3 class="pv-group-name">고객관리 자동화</h3><span class="pv-group-count">5개 메뉴</span></div>
+        <button type="button" class="pv-item" data-href="/instant-send-page"><span class="pv-item-name">지금 발송</span><span class="pv-item-url">/instant-send-page</span></button>
+        <button type="button" class="pv-item" data-href="/campaigns-page"><span class="pv-item-name">정기 발송</span><span class="pv-item-url">/campaigns-page</span></button>
+        <button type="button" class="pv-item" data-href="/schedules-page"><span class="pv-item-name">발송 일정</span><span class="pv-item-url">/schedules-page</span></button>
+        <button type="button" class="pv-item" data-href="/send-rules-page"><span class="pv-item-name">자동 발송 설정</span><span class="pv-item-url">/send-rules-page</span></button>
+        <button type="button" class="pv-item" data-href="/templates-page"><span class="pv-item-name">알림톡 템플릿</span><span class="pv-item-url">/templates-page</span></button>
+      </article>
+      <article class="pv-group">
+        <div class="pv-group-head"><h3 class="pv-group-name">매물 탐색·공동중개</h3><span class="pv-group-count">4개 메뉴</span></div>
+        <button type="button" class="pv-item" data-href="/apt-layout-page"><span class="pv-item-name">동호수 배치도</span><span class="pv-item-tag">핵심</span><span class="pv-item-url">/apt-layout-page</span></button>
+        <button type="button" class="pv-item" data-href="/naver-watch-page"><span class="pv-item-name">네이버 부동산 매칭</span><span class="pv-item-url">/naver-watch-page</span></button>
+        <button type="button" class="pv-item" data-href="/co-brokerage-board-page"><span class="pv-item-name">공동중개 매물 지도</span><span class="pv-item-tag">NEW</span><span class="pv-item-url">/co-brokerage-board-page</span></button>
+        <button type="button" class="pv-item" data-href="/co-brokerage-radar-page"><span class="pv-item-name">공동중개 레이더</span><span class="pv-item-tag">NEW</span><span class="pv-item-url">/co-brokerage-radar-page</span></button>
+      </article>
+      <article class="pv-group">
+        <div class="pv-group-head"><h3 class="pv-group-name">부동산 업무지원</h3><span class="pv-group-count">2개 메뉴</span></div>
+        <button type="button" class="pv-item" data-href="/registry-page"><span class="pv-item-name">등기부 감시</span><span class="pv-item-url">/registry-page</span></button>
+        <button type="button" class="pv-item" data-href="/gongbu-page"><span class="pv-item-name">각종 공부</span><span class="pv-item-url">/gongbu-page</span></button>
+      </article>
+      <article class="pv-group">
+        <div class="pv-group-head"><h3 class="pv-group-name">중개톡 커뮤니티</h3><span class="pv-group-count">3개 메뉴</span></div>
+        <button type="button" class="pv-item" data-href="/agents-map-page"><span class="pv-item-name">전국 중개톡 회원 지도</span><span class="pv-item-url">/agents-map-page</span></button>
+        <button type="button" class="pv-item" data-href="/apt-slots-page"><span class="pv-item-name">중개톡 가입 현황</span><span class="pv-item-tag">NEW</span><span class="pv-item-url">/apt-slots-page</span></button>
+        <button type="button" class="pv-item" data-href="/community-page"><span class="pv-item-name">자유 게시판</span><span class="pv-item-url">/community-page</span></button>
+      </article>
+      <article class="pv-group">
+        <div class="pv-group-head"><h3 class="pv-group-name">서비스 관리</h3><span class="pv-group-count">4개 메뉴</span></div>
+        <button type="button" class="pv-item" data-href="/announcements-page"><span class="pv-item-name">공지사항</span><span class="pv-item-url">/announcements-page</span></button>
+        <button type="button" class="pv-item" data-href="/inquiries-page"><span class="pv-item-name">문의/제안</span><span class="pv-item-url">/inquiries-page</span></button>
+        <button type="button" class="pv-item" data-href="/purchase-history-page"><span class="pv-item-name">구매 내역</span><span class="pv-item-url">/purchase-history-page</span></button>
+        <button type="button" class="pv-item" data-href="/audit-logs-page"><span class="pv-item-name">작업 로그</span><span class="pv-item-url">/audit-logs-page</span></button>
+      </article>
+        </div>
+
+        <div class="pv-footrow"><span class="pv-footrow-label">하단 고정 메뉴</span><button type="button" class="pv-item pv-item-sm" data-href="/myinfo-page"><span class="pv-item-name">나의 정보</span><span class="pv-item-url">/myinfo-page</span></button><button type="button" class="pv-item pv-item-sm" data-href="/direct-chat-page"><span class="pv-item-name">1:1 대화</span><span class="pv-item-url">/direct-chat-page</span></button><button type="button" class="pv-item pv-item-sm" data-href="__logout"><span class="pv-item-name">로그아웃</span></button></div>
+
+        <p class="pv-note"><b>운영자</b> 묶음(관리자 계정에만 보임) — 회원 관리 · 회원 현황 · 시스템 설정 · 공용 템플릿 관리 · 실시간 서버 모니터링 · 알림톡 현황 · 정기발송 유무 · 문의 관리 · 콜백 서비스 관리 <span class="pv-note-dim">기존 그대로, 접힌 채로 둠</span><br><b>도움말</b> — 시스템 설정에 도움말 주소가 있을 때만 보임 <span class="pv-note-dim">기존 그대로</span></p>
+    </section>
+</main>
+
+<script>
+window.PV_MENUS = {
+ "/dashboard": {
+  "name": "대시보드",
+  "group": "단독 상단",
+  "old": "단독 상단",
+  "tags": [],
+  "url": "/dashboard"
+ },
+ "/properties-page": {
+  "name": "물건 관리",
+  "group": "중개 실무",
+  "old": "중개 실무",
+  "tags": [],
+  "url": "/properties-page"
+ },
+ "/customers-page": {
+  "name": "고객 관리",
+  "group": "중개 실무",
+  "old": "중개 실무",
+  "tags": [],
+  "url": "/customers-page"
+ },
+ "/deals-page": {
+  "name": "계약 관리",
+  "group": "중개 실무",
+  "old": "중개 실무",
+  "tags": [],
+  "url": "/deals-page"
+ },
+ "/appointments-page": {
+  "name": "약속 관리",
+  "group": "중개 실무",
+  "old": "중개 실무",
+  "tags": [],
+  "url": "/appointments-page"
+ },
+ "/instant-send-page": {
+  "name": "지금 발송",
+  "group": "고객관리 자동화",
+  "old": "고객관리 자동화",
+  "tags": [],
+  "url": "/instant-send-page"
+ },
+ "/campaigns-page": {
+  "name": "정기 발송",
+  "group": "고객관리 자동화",
+  "old": "고객관리 자동화",
+  "tags": [],
+  "url": "/campaigns-page"
+ },
+ "/schedules-page": {
+  "name": "발송 일정",
+  "group": "고객관리 자동화",
+  "old": "고객관리 자동화",
+  "tags": [],
+  "url": "/schedules-page"
+ },
+ "/send-rules-page": {
+  "name": "자동 발송 설정",
+  "group": "고객관리 자동화",
+  "old": "고객관리 자동화",
+  "tags": [],
+  "url": "/send-rules-page"
+ },
+ "/templates-page": {
+  "name": "알림톡 템플릿",
+  "group": "고객관리 자동화",
+  "old": "고객관리 자동화",
+  "tags": [],
+  "url": "/templates-page"
+ },
+ "/apt-layout-page": {
+  "name": "동호수 배치도",
+  "group": "매물 탐색·공동중개",
+  "old": "중개 실무",
+  "tags": [
+   "핵심"
+  ],
+  "url": "/apt-layout-page"
+ },
+ "/naver-watch-page": {
+  "name": "네이버 부동산 매칭",
+  "group": "매물 탐색·공동중개",
+  "old": "중개 실무",
+  "tags": [],
+  "url": "/naver-watch-page"
+ },
+ "/co-brokerage-board-page": {
+  "name": "공동중개 매물 지도",
+  "group": "매물 탐색·공동중개",
+  "old": "중개 실무",
+  "tags": [
+   "NEW"
+  ],
+  "url": "/co-brokerage-board-page"
+ },
+ "/co-brokerage-radar-page": {
+  "name": "공동중개 레이더",
+  "group": "매물 탐색·공동중개",
+  "old": "사이드바에 없음 (대시보드에서만 자동 추가)",
+  "tags": [
+   "NEW"
+  ],
+  "url": "/co-brokerage-radar-page"
+ },
+ "/registry-page": {
+  "name": "등기부 감시",
+  "group": "부동산 업무지원",
+  "old": "부동산 업무지원",
+  "tags": [],
+  "url": "/registry-page"
+ },
+ "/gongbu-page": {
+  "name": "각종 공부",
+  "group": "부동산 업무지원",
+  "old": "부동산 업무지원",
+  "tags": [],
+  "url": "/gongbu-page"
+ },
+ "/agents-map-page": {
+  "name": "전국 중개톡 회원 지도",
+  "group": "중개톡 커뮤니티",
+  "old": "중개톡 현황",
+  "tags": [],
+  "url": "/agents-map-page"
+ },
+ "/apt-slots-page": {
+  "name": "중개톡 가입 현황",
+  "group": "중개톡 커뮤니티",
+  "old": "중개톡 현황",
+  "tags": [
+   "NEW"
+  ],
+  "url": "/apt-slots-page"
+ },
+ "/community-page": {
+  "name": "자유 게시판",
+  "group": "중개톡 커뮤니티",
+  "old": "소통 · 지원",
+  "tags": [],
+  "url": "/community-page"
+ },
+ "/announcements-page": {
+  "name": "공지사항",
+  "group": "서비스 관리",
+  "old": "소통 · 지원",
+  "tags": [],
+  "url": "/announcements-page"
+ },
+ "/inquiries-page": {
+  "name": "문의/제안",
+  "group": "서비스 관리",
+  "old": "소통 · 지원",
+  "tags": [],
+  "url": "/inquiries-page"
+ },
+ "/purchase-history-page": {
+  "name": "구매 내역",
+  "group": "서비스 관리",
+  "old": "서비스 관리",
+  "tags": [],
+  "url": "/purchase-history-page"
+ },
+ "/audit-logs-page": {
+  "name": "작업 로그",
+  "group": "서비스 관리",
+  "old": "서비스 관리",
+  "tags": [],
+  "url": "/audit-logs-page"
+ },
+ "/myinfo-page": {
+  "name": "나의 정보",
+  "group": "하단 고정",
+  "old": "하단 고정",
+  "tags": [],
+  "url": "/myinfo-page"
+ },
+ "/direct-chat-page": {
+  "name": "1:1 대화",
+  "group": "하단 고정",
+  "old": "하단 고정",
+  "tags": [],
+  "url": "/direct-chat-page"
+ },
+ "__logout": {
+  "name": "로그아웃",
+  "group": "하단 고정",
+  "old": "하단 고정",
+  "tags": [],
+  "url": "—"
+ }
+};
+</script>
+<script>
+
+(function () {
+    'use strict';
+    var MENUS = window.PV_MENUS || {};
+    var KEY_LOGOUT = '__logout';
+    var body = document.body;
+
+    /* 모바일(≤1080px) 서랍 열고 닫기 — 본 서버 dashSideToggle 과 같은 동작 */
+    window.dashSideToggle = function dashSideToggle(open) {
+        var next = (open === undefined)
+            ? !(body.classList.contains('jgt-side-open') || body.classList.contains('dash-side-open'))
+            : !!open;
+        body.classList.toggle('jgt-side-open', next);
+        body.classList.toggle('dash-side-open', next);
+        var btn = document.getElementById('dash_side_btn');
+        if (btn) btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+    };
+
+    /* PC 사이드바 접기·펼치기 */
+    function collapseSide(on) {
+        body.classList.toggle('jgt-side-collapsed', on);
+        var c = document.getElementById('jgt_side_collapse');
+        var r = document.getElementById('jgt_side_reopen');
+        var side = document.getElementById('dash_side');
+        if (c) c.setAttribute('aria-expanded', on ? 'false' : 'true');
+        if (r) r.setAttribute('aria-expanded', on ? 'true' : 'false');
+        if (side) side.setAttribute('aria-hidden', on ? 'true' : 'false');
+        try { (on ? r : c).focus({ preventScroll: true }); } catch (e) {}
+    }
+    var cbtn = document.getElementById('jgt_side_collapse');
+    var rbtn = document.getElementById('jgt_side_reopen');
+    if (cbtn) cbtn.addEventListener('click', function () { collapseSide(true); });
+    if (rbtn) rbtn.addEventListener('click', function () { collapseSide(false); });
+
+    function isMobile() {
+        return !!(window.matchMedia && window.matchMedia('(max-width: 1080px)').matches);
+    }
+    function keyOf(a) {
+        var h = a.getAttribute('href') || '';
+        return h === '#' ? KEY_LOGOUT : h;
+    }
+    var sideRows = Array.prototype.slice.call(document.querySelectorAll('#dash_side a.dside-row'));
+    var pvItems = Array.prototype.slice.call(document.querySelectorAll('.pv-item[data-href]'));
+
+    function setText(id, txt) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = txt;
+    }
+
+    function select(key) {
+        var info = MENUS[key];
+        if (!info) return;
+        sideRows.forEach(function (a) { a.classList.toggle('active', keyOf(a) === key); });
+        pvItems.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-href') === key); });
+
+        setText('pv_pos', info.group);
+        setText('pv_name', info.name);
+        setText('pv_url', info.url || key);
+        setText('pv_old', info.old);
+        setText('pv_new', info.group);
+
+        var state = '그대로';
+        if (info.old !== info.group) {
+            state = info.old.indexOf('사이드바에 없음') === 0 ? '새로 추가' : '자리 이동';
+        }
+        setText('pv_state', state);
+
+        var tagsEl = document.getElementById('pv_tags');
+        if (tagsEl) {
+            tagsEl.innerHTML = '';
+            (info.tags || []).forEach(function (t) {
+                var s = document.createElement('span');
+                s.className = 'pv-preview-tag';
+                s.textContent = t;
+                tagsEl.appendChild(s);
+            });
+        }
+        setText('dmobilebar_sub', info.name);
+
+        if (isMobile()) window.dashSideToggle(false);
+        try { document.title = info.name + ' — 좌측 사이드바 메뉴 개편 시안 · 중개톡'; } catch (e) {}
+    }
+
+    /* 메뉴 클릭 — 실제 화면으로 가지 않고 이 자리에 이름·주소만 보여 준다 */
+    document.addEventListener('click', function (ev) {
+        var t = ev.target;
+        if (!t || !t.closest) return;
+        var a = t.closest('a.dside-row');
+        if (a) { ev.preventDefault(); select(keyOf(a)); return; }
+        var brand = t.closest('.dside-brand');
+        if (brand) { ev.preventDefault(); select('/dashboard'); return; }
+        var me = t.closest('.dmobilebar-me');
+        if (me) { ev.preventDefault(); select('/myinfo-page'); return; }
+        var b = t.closest('.pv-item[data-href]');
+        if (b) { ev.preventDefault(); select(b.getAttribute('data-href')); return; }
+        var scrim = t.closest('#dash_side_scrim');
+        if (scrim) { window.dashSideToggle(false); }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isMobile()) window.dashSideToggle(false);
+    });
+
+    /* 처음에는 대시보드 자리를 보여 준다 (본 서버에서 대시보드 화면일 때와 같음) */
+    select('/dashboard');
+})();
+
+</script>
+</body>
+</html>
