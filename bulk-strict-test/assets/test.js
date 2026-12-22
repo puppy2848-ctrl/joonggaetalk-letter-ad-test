@@ -121,6 +121,201 @@ async function readAoA(arrayBuffer) {
 }
 
 /* ══════════════════════════════════════════════════════════════════
+   구글 시트 링크 · 표 바로 붙여넣기 (Ctrl+V) — 테스트 링크용 (브라우저에서만 처리)
+   ══════════════════════════════════════════════════════════════════ */
+var SHEET_URL_BAD_MSG = '구글 시트 주소를 확인해 주세요.\nhttps://docs.google.com/spreadsheets/d/... 형식의 주소를 붙여넣어 주세요.';
+var SHEET_PRIVATE_MSG = '구글 시트를 불러오지 못했습니다.\n시트 오른쪽 위 [공유 → 링크가 있는 모든 사용자]로 변경한 뒤 주소를 다시 붙여넣어 주세요.';
+var SHEET_FAIL_MSG = '구글 시트를 불러오지 못했습니다.\n인터넷 연결을 확인한 뒤 다시 시도해 주세요.';
+var PASTE_COLS_MSG = {
+  customer: '붙여넣은 표의 열이 전용 고객 양식(5열)과 다릅니다.\n고객 전용 양식 5열: 고객명 · 휴대전화번호 · 통신사 · 고객 유형 · 특이사항·현재 상태\n머리글까지 함께 복사해 붙여넣거나, 양식을 내려받아 작성해 주세요.',
+  property: '붙여넣은 표의 열이 전용 물건 양식(10열)과 다릅니다.\n물건 전용 양식 10열: 상태 · 물건 구분 · 유형 · 주소 · 특이사항 · 매도/임대인 · 매수/임차인 · 계약방식 · 금액 · 만기일\n머리글까지 함께 복사해 붙여넣거나, 양식을 내려받아 작성해 주세요.'
+};
+
+/* 구글 시트 주소 → 시트 ID (…/spreadsheets/d/{ID}/edit · /copy 등) */
+var GS_ID_RE = /\/spreadsheets(?:\/u\/\d+)?\/d\/([a-zA-Z0-9_-]{20,})/;
+function parseGoogleSheetId(raw) {
+  var s = String(raw === null || raw === undefined ? '' : raw).trim();
+  if (!s) return '';
+  var m = s.match(GS_ID_RE);
+  if (m) return m[1];
+  if (/^[a-zA-Z0-9_-]{20,}$/.test(s)) return s;
+  return '';
+}
+
+/* 공개 구글 시트(링크가 있는 모든 사용자)를 GViz JSONP 로 읽어 AoA(행 배열)로 돌려준다.
+   — 테스트 링크는 서버가 없어 브라우저에서만 읽는다. 비공개 시트는 불러오지 못한다. */
+function fetchGoogleSheetAoA(sheetId) {
+  return new Promise(function (resolve, reject) {
+    var done = false, script = null, timer = null;
+    function finish(err, aoa) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      if (script && script.parentNode) script.parentNode.removeChild(script);
+      if (err) reject(err); else resolve(aoa);
+    }
+    try {
+      window.google = window.google || {};
+      window.google.visualization = window.google.visualization || {};
+      window.google.visualization.Query = window.google.visualization.Query || {};
+      window.google.visualization.Query.setResponse = function (resp) {
+        if (resp && resp.status === 'ok' && resp.table) finish(null, gvizTableToAoA(resp.table));
+        else finish({ kind: 'private' });
+      };
+      script = document.createElement('script');
+      script.async = true;
+      script.onerror = function () { finish({ kind: 'private' }); };
+      script.src = 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(sheetId) + '/gviz/tq?tqx=out:json&t=' + Date.now();
+      timer = setTimeout(function () { finish({ kind: 'network' }); }, 9000);
+      document.head.appendChild(script);
+    } catch (e) {
+      finish({ kind: 'network' });
+    }
+  });
+}
+function gvizTableToAoA(table) {
+  var ncols = (table.cols || []).length || 0;
+  var rows = table.rows || [];
+  var out = [];
+  for (var r = 0; r < rows.length; r++) {
+    var cells = rows[r].c || [];
+    var arr = [];
+    for (var c = 0; c < ncols; c++) {
+      var cell = cells[c];
+      if (cell && cell.f !== undefined && cell.f !== null) arr.push(cell.f);
+      else if (cell && cell.v !== undefined && cell.v !== null) arr.push(cell.v);
+      else arr.push('');
+    }
+    out.push(arr);
+  }
+  return out;
+}
+
+/* 탭 구분(TSV) 텍스트 파싱 — 엑셀·구글 시트에서 복사(Ctrl+C)한 내용 */
+function parseTsv(text) {
+  var s = String(text === null || text === undefined ? '' : text).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  var rows = [], row = [], cell = '', inQ = false;
+  for (var i = 0; i < s.length; i++) {
+    var ch = s[i];
+    if (inQ) {
+      if (ch === '"') {
+        if (s[i + 1] === '"') { cell += '"'; i++; } else inQ = false;
+      } else cell += ch;
+    } else if (ch === '"' && cell === '') {
+      inQ = true;
+    } else if (ch === '\t') {
+      row.push(cell); cell = '';
+    } else if (ch === '\n') {
+      row.push(cell); cell = ''; rows.push(row); row = [];
+    } else cell += ch;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+function pasteRowIsBlank(cells) {
+  for (var i = 0; i < (cells || []).length; i++) if (normHeaderText(cells[i]) !== '') return false;
+  return true;
+}
+function pasteRowExtent(cells) {
+  for (var i = (cells || []).length - 1; i >= 0; i--) if (normHeaderText(cells[i]) !== '') return i + 1;
+  return 0;
+}
+var PASTE_TITLE_HINTS = ['양식', '안내', '다운로드', '대량등록', '작성 방법', '입력 방법', '붙여넣', '참고', '예시'];
+/* 데이터가 시작되기 전에 나오는 제목·안내 문구 행(한 칸에만 글이 있는 행) — 자동 건너뛰기 */
+function looksLikeSingleTitle(cells) {
+  var idxs = [];
+  for (var i = 0; i < cells.length; i++) if (normHeaderText(cells[i]) !== '') idxs.push(i);
+  if (idxs.length !== 1 || idxs[0] !== 0) return false;
+  var t = normHeaderText(cells[0]);
+  for (var k = 0; k < PASTE_TITLE_HINTS.length; k++) if (t.indexOf(PASTE_TITLE_HINTS[k]) >= 0) return true;
+  return t.length >= 10;
+}
+function rowHasHeaderTokens(cells, headers, minHits) {
+  var norm = (cells || []).map(normHeaderText);
+  var hits = 0;
+  for (var i = 0; i < headers.length; i++) if (norm.indexOf(headers[i]) >= 0) hits++;
+  return hits >= minHits;
+}
+
+/* 붙여넣은 글 → 고객 전용 양식 AoA (머리글·빈 줄·안내 문구·제목 행은 건너뜀) */
+function customerRowsFromPaste(text) {
+  var rows = parseTsv(text);
+  var headerIdx = -1;
+  for (var i = 0; i < rows.length; i++) {
+    if (headersMatch(rows[i], CUST_HEADERS)) { headerIdx = i; break; }
+  }
+  if (headerIdx < 0) {
+    for (var j = 0; j < rows.length; j++) {
+      if (headersMatch(rows[j], PROP_HEADERS)) return { kind: 'cols' };
+      if (rowHasHeaderTokens(rows[j], CUST_HEADERS, 2)) return { kind: 'cols' };
+    }
+  }
+  var start = headerIdx >= 0 ? headerIdx + 1 : 0;
+  var aoa = [CUST_HEADERS.slice()];
+  var count = 0, started = false;
+  for (var r = start; r < rows.length; r++) {
+    var row = rows[r] || [];
+    if (pasteRowIsBlank(row)) continue;
+    var texts = [0, 1, 2, 3, 4].map(function (c) { return cellText(row[c]).trim(); });
+    if (isCustomerGuideRow(texts)) continue;
+    if (!started && looksLikeSingleTitle(row)) continue;
+    if (pasteRowExtent(row) > CUST_HEADERS.length) return { kind: 'cols' };
+    aoa.push(texts);
+    count++; started = true;
+  }
+  if (!count) return { kind: 'empty' };
+  return { kind: 'ok', aoa: aoa };
+}
+/* 붙여넣은 글 → 물건 전용 양식 AoA (머리글·빈 줄·제목 행은 건너뜀) */
+function propertyRowsFromPaste(text) {
+  var rows = parseTsv(text);
+  var headerIdx = -1;
+  for (var i = 0; i < rows.length; i++) {
+    if (headersMatch(rows[i], PROP_HEADERS)) { headerIdx = i; break; }
+  }
+  if (headerIdx < 0) {
+    for (var j = 0; j < rows.length; j++) {
+      if (headersMatch(rows[j], CUST_HEADERS)) return { kind: 'cols' };
+      if (rowHasHeaderTokens(rows[j], PROP_HEADERS, 2)) return { kind: 'cols' };
+    }
+  }
+  var start = headerIdx >= 0 ? headerIdx + 1 : 0;
+  var aoa = [PROP_HEADERS.slice()];
+  var count = 0, started = false;
+  for (var r = start; r < rows.length; r++) {
+    var row = rows[r] || [];
+    if (pasteRowIsBlank(row)) continue;
+    if (!started && looksLikeSingleTitle(row)) continue;
+    if (pasteRowExtent(row) > PROP_HEADERS.length) return { kind: 'cols' };
+    var texts = [];
+    for (var c = 0; c < PROP_HEADERS.length; c++) texts.push(cellText(row[c]).trim());
+    aoa.push(texts);
+    count++; started = true;
+  }
+  if (!count) return { kind: 'empty' };
+  return { kind: 'ok', aoa: aoa };
+}
+
+/* 안내 창 — 작성한 내용 불러오기 탭 (표 붙여넣기 · 구글 시트 링크 · 파일) */
+function setGuideTab(rootId, name) {
+  var root = $(rootId); if (!root) return;
+  Array.prototype.forEach.call(root.querySelectorAll('.guide-tab'), function (t) {
+    var on = t.getAttribute('data-gtab') === name;
+    t.classList.toggle('is-active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  Array.prototype.forEach.call(root.querySelectorAll('.guide-pane'), function (p) {
+    p.classList.toggle('is-active', p.getAttribute('data-gpane') === name);
+  });
+}
+function initGuideTabs(rootId) {
+  var root = $(rootId); if (!root) return;
+  Array.prototype.forEach.call(root.querySelectorAll('.guide-tab'), function (tab) {
+    tab.addEventListener('click', function () { setGuideTab(rootId, tab.getAttribute('data-gtab')); });
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════════
    1) 고객 대량등록 — 전용 5열 양식 (CUSTOMER_EXCEL_STRICT_V1)
    ══════════════════════════════════════════════════════════════════ */
 var CUST_HEADERS = ['고객명', '휴대전화번호', '통신사', '고객 유형', '특이사항·현재 상태'];
@@ -218,6 +413,9 @@ function isCustomerGuideRow(texts) {
 
 async function parseCustomerFile(arrayBuffer) {
   var aoa = await readAoA(arrayBuffer);
+  return parseCustomerAoA(aoa);
+}
+function parseCustomerAoA(aoa) {
   var header = aoa.length ? aoa[0] : [];
   if (!headersMatch(header, CUST_HEADERS)) return { mismatch: true };
 
@@ -381,6 +579,7 @@ function confirmBulkUpload() {
 /* 고객 안내 창 · 다운로드 · 파일 선택 */
 function openCustomerGuide() {
   var m = $('bulk_guide_modal');
+  setGuideTab('bulk_guide_modal', 'paste');
   m.style.display = '';
   m.classList.add('show');
 }
@@ -448,6 +647,45 @@ async function handleCustomerFile(file) {
   }
   closeBulkGuideModal();
   showBulkPreview(out);
+}
+
+/* 고객 — 표 내용 바로 붙여넣기 (Ctrl+V) → 미리보기 */
+function bulkGuidePastePreview() {
+  var ta = $('bulk_guide_paste');
+  var txt = ta ? ta.value : '';
+  if (!String(txt || '').trim()) {
+    bstNotice('붙여넣은 내용이 없습니다.\n엑셀이나 구글 시트에서 표를 복사(Ctrl+C)한 뒤 위 칸에 붙여넣기(Ctrl+V)해 주세요.');
+    return;
+  }
+  var res = customerRowsFromPaste(txt);
+  if (res.kind === 'cols') { bstNotice(PASTE_COLS_MSG.customer); return; }
+  if (res.kind === 'empty') { bstNotice('붙여넣은 내용에서 등록할 고객 행을 찾지 못했습니다.\n머리글 아래 3행부터 고객을 적어 복사해 주세요.'); return; }
+  var out = parseCustomerAoA(res.aoa);
+  if (out.mismatch) { bstNotice(TEMPLATE_MSG.customer); return; }
+  if (!out.rows.length) { bstNotice('양식은 확인했지만 등록할 고객이 없습니다. 3행부터 고객을 적어 주세요.'); return; }
+  closeBulkGuideModal();
+  showBulkPreview(out);
+}
+/* 고객 — 구글 시트 공개 링크 불러오기 */
+async function bulkGuideLoadSheet() {
+  var inp = $('bulk_guide_sheet_url');
+  var id = parseGoogleSheetId(inp ? inp.value : '');
+  if (!id) { bstNotice(SHEET_URL_BAD_MSG); return; }
+  var btn = $('bulk_guide_sheet_load');
+  var oldLabel = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = '불러오는 중…'; }
+  try {
+    var aoa = await fetchGoogleSheetAoA(id);
+    var out = parseCustomerAoA(aoa);
+    if (out.mismatch) { bstNotice(TEMPLATE_MSG.customer); return; }
+    if (!out.rows.length) { bstNotice('양식은 확인했지만 등록할 고객이 없습니다. 3행부터 고객을 적어 주세요.'); return; }
+    closeBulkGuideModal();
+    showBulkPreview(out);
+  } catch (e) {
+    bstNotice(e && e.kind === 'private' ? SHEET_PRIVATE_MSG : SHEET_FAIL_MSG);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+  }
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -950,6 +1188,9 @@ function matchComplex(rec) {
 
 async function parsePropertyFile(arrayBuffer) {
   var aoa = await readAoA(arrayBuffer);
+  return parsePropertyAoA(aoa);
+}
+function parsePropertyAoA(aoa) {
   var header = aoa.length ? aoa[0] : [];
   if (!headersMatch(header, PROP_HEADERS)) return { mismatch: true };
 
@@ -1284,6 +1525,7 @@ function pbulkOpen() {
   $('pbulk_error').style.display = 'none';
   $('pbulk_file_list').innerHTML = '';
   var done = $('pbulk_tpl_done'); if (done) done.style.display = 'none';
+  setGuideTab('pbulk_input_modal', 'paste');
   pbulkShow('pbulk_input_modal');
 }
 function pbulkShow(id) { var m = $(id); if (m) { m.classList.add('show'); m.style.display = 'flex'; } }
@@ -1362,6 +1604,49 @@ async function handlePropertyFile(file, openInput) {
   await pbulkReadFile(file);
 }
 
+/* 물건 — 표 내용 바로 붙여넣기 (Ctrl+V) → 미리보기 */
+function pbulkPastePreview() {
+  var ta = $('pbulk_guide_paste');
+  var txt = ta ? ta.value : '';
+  if (!String(txt || '').trim()) {
+    bstNotice('붙여넣은 내용이 없습니다.\n엑셀이나 구글 시트에서 표를 복사(Ctrl+C)한 뒤 위 칸에 붙여넣기(Ctrl+V)해 주세요.');
+    return;
+  }
+  var res = propertyRowsFromPaste(txt);
+  if (res.kind === 'cols') { bstNotice(PASTE_COLS_MSG.property); return; }
+  if (res.kind === 'empty') { bstNotice('붙여넣은 내용에서 등록할 물건 행을 찾지 못했습니다.\n머리글 아래 2행부터 물건을 적어 복사해 주세요.'); return; }
+  var out = parsePropertyAoA(res.aoa);
+  if (out.mismatch) { bstNotice(TEMPLATE_MSG.property); return; }
+  if (!out.rows.length) { bstNotice('양식은 확인했지만 등록할 물건이 없습니다. 2행부터 물건을 적어 주세요.'); return; }
+  state.pbRows = out.rows;
+  pbulkHide('pbulk_input_modal');
+  renderPropertyPreview();
+  pbulkShow('pbulk_preview_modal');
+}
+/* 물건 — 구글 시트 공개 링크 불러오기 */
+async function pbulkLoadSheet() {
+  var inp = $('pbulk_sheet_url');
+  var id = parseGoogleSheetId(inp ? inp.value : '');
+  if (!id) { bstNotice(SHEET_URL_BAD_MSG); return; }
+  var btn = $('pbulk_sheet_load');
+  var oldLabel = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = '불러오는 중…'; }
+  try {
+    var aoa = await fetchGoogleSheetAoA(id);
+    var out = parsePropertyAoA(aoa);
+    if (out.mismatch) { bstNotice(TEMPLATE_MSG.property); return; }
+    if (!out.rows.length) { bstNotice('양식은 확인했지만 등록할 물건이 없습니다. 2행부터 물건을 적어 주세요.'); return; }
+    state.pbRows = out.rows;
+    pbulkHide('pbulk_input_modal');
+    renderPropertyPreview();
+    pbulkShow('pbulk_preview_modal');
+  } catch (e) {
+    bstNotice(e && e.kind === 'private' ? SHEET_PRIVATE_MSG : SHEET_FAIL_MSG);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+  }
+}
+
 /* ══════════════════════════════════════════════════════════════════
    3) 화면 전환 · 상단 체험 버튼 · 공통
    ══════════════════════════════════════════════════════════════════ */
@@ -1423,6 +1708,9 @@ async function uploadOwnFile(file) {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
+  /* 안내 창 — 작성한 내용 불러오기 탭(표 붙여넣기 · 구글 시트 링크 · 파일) */
+  initGuideTabs('bulk_guide_modal');
+  initGuideTabs('pbulk_input_modal');
   /* 화면 전환 */
   Array.prototype.forEach.call(document.querySelectorAll('.bst-switch-btn'), function (b) {
     b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
