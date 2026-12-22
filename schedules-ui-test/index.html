@@ -32,6 +32,32 @@
 .sch-stab:hover { background:#f3f6fa; }
 .sch-stab.is-active { border-color:#2f6fb5; color:#123f74; background:#eef4fc; font-weight:700; }
 
+/* 오늘 발송·정기발송 예약 배지 — 실제 화면(2026-12-05) 그대로 유지 (2026-12-22 병합) */
+.sch-today-badge { display:flex; align-items:stretch; gap:6px; flex-wrap:wrap; margin:0 0 10px; }
+.sch-today-badge .tb-main,
+.sch-today-badge .tb-camp {
+    display:inline-flex; flex-direction:row; align-items:center; gap:0;
+    box-sizing:border-box; min-height:40px;
+    font-size:14px; font-weight:800; line-height:1.25;
+    padding:6px 13px; border-radius:9px; white-space:nowrap;
+    box-shadow:0 1px 2px rgba(20, 40, 70, .08);
+}
+.sch-today-badge .tb-main { color:#123f74; background:#ffffff; border:1.5px solid #2f6fb5; border-left:5px solid #2f6fb5; }
+.sch-today-badge .tb-main .tb-num { font-size:18px; font-weight:900; color:#1565b3; letter-spacing:-.3px; }
+.sch-today-badge .tb-main-line { display:inline; }
+.sch-today-badge .tb-camp { color:#6b4400; background:#fff8e6; border:1.5px solid #e2b64a; border-left:5px solid #e2a72b; }
+.sch-today-badge .tb-camp .tb-num { font-size:18px; font-weight:900; color:#96620a; letter-spacing:-.3px; }
+.sch-today-badge .tb-sub,
+.sch-today-badge .tb-camp-today { display:inline; font-size:13px; font-weight:600; color:#5d6774; white-space:nowrap; }
+.sch-today-badge .tb-sub b { color:#1f7a4a; font-weight:800; }
+.sch-today-badge .tb-sub .tb-fail b { color:#c0392b; }
+.sch-today-badge .tb-camp-today { color:#8a5d12; }
+.sch-today-badge a.tb-camp { cursor:pointer; text-decoration:none; transition:background-color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+.sch-today-badge a.tb-camp:hover { background:#fff1c9; border-color:#d1a032; box-shadow:0 3px 9px rgba(20, 40, 70, .16); transform:translateY(-1px); }
+.sch-today-badge a.tb-camp:active { transform:translateY(0); box-shadow:0 1px 2px rgba(20, 40, 70, .12); }
+.sch-today-badge a.tb-camp:focus-visible { outline:3px solid #f0c469; outline-offset:2px; }
+.sch-today-badge .tb-go { font-size:15px; font-weight:900; color:#b07c14; margin-left:1px; }
+
 .sch-tools { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:0 0 8px; }
 .sch-ctl { height:36px; box-sizing:border-box; padding:0 10px; border:1px solid #c4ccd6; border-radius:6px;
     font-size:14px; color:#2b2f36; background:#fff; }
@@ -106,6 +132,13 @@
 @media (max-width: 768px) {
     .sch-title { font-size:19px; }
     .sch-search { max-width:none; }
+    .sch-today-badge { flex:1 1 100%; margin:2px 0 10px; align-items:flex-start; gap:6px; }
+    .sch-today-badge .tb-main,
+    .sch-today-badge .tb-camp { font-size:13.5px; padding:6px 12px; min-height:44px; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+    .sch-today-badge .tb-main .tb-num,
+    .sch-today-badge .tb-camp .tb-num { font-size:16px; }
+    .sch-today-badge .tb-sub,
+    .sch-today-badge .tb-camp-today { font-size:12.5px; white-space:normal; }
     .schedule-table { display:block; border:0; }
     .schedule-table colgroup, .schedule-table thead { display:none; }
     .schedule-table tbody { display:block; }
@@ -159,6 +192,9 @@ html,body{margin:0;padding:0;background:#f4f6f9;color:#1a2a3d;font-family:Preten
     <button type="button" class="sch-stab" data-status="failed">실패 <b id="cnt_failed">0</b></button>
     <button type="button" class="sch-stab" data-status="cancelled">취소 <b id="cnt_cancelled">0</b></button>
 </div>
+
+<!-- 오늘 발송 현황 · 정기발송 예약 — 실제 화면 그대로 유지 (정기발송 예약은 /campaigns-page 연결) -->
+<div id="today_send_badge" class="sch-today-badge" style="display:none;"></div>
 
 <div class="sch-tools">
     <select id="sch_template" class="sch-ctl" aria-label="템플릿 필터" style="min-width:150px; max-width:230px;">
@@ -453,7 +489,38 @@ document.getElementById('sch_deposit').style.display = 'flex';
 document.getElementById('sch_deposit_amt').textContent = '13,635원';
 function purgeFailed(){ alert('시안입니다 — 실제 화면에서는 실패건 전체삭제 확인창이 뜹니다.'); }
 function purgeCancelled(){ alert('시안입니다 — 실제 화면에서는 취소건 전체삭제 확인창이 뜹니다.'); }
-paintTabs(); paintSort(); reload();
+/* 오늘 발송 / 정기발송 예약 배지 — 실제 화면의 /schedules/today-stats 값을 가상 자료로 계산해 같은 모양으로 그린다 */
+function mockCampaignsClick(e){
+  e.preventDefault();
+  alert('시안입니다 — 실제 화면에서는 정기발송 화면(/campaigns-page)으로 이동합니다.');
+}
+function renderMockTodayBadge(){
+  const el = document.getElementById('today_send_badge');
+  if (!el) return;
+  const today = '2026-12-22';
+  const sent = DATA.filter(function(s){ return s.status === 'sent' && s.sent_at && s.sent_at.substring(0,10) === today; }).length;
+  const planned = DATA.filter(function(s){ return s.status === 'pending' && s.send_at && s.send_at.substring(0,10) === today; }).length;
+  const failed = DATA.filter(function(s){ return s.status === 'failed' && ((s.sent_at || s.send_at) || '').substring(0,10) === today; }).length;
+  const campTotal = DATA.filter(function(s){ return s.send_kind === 'campaign' && s.status === 'pending'; }).length;
+  const campToday = DATA.filter(function(s){ return s.send_kind === 'campaign' && s.status === 'pending' && s.send_at && s.send_at.substring(0,10) === today; }).length;
+  const sub = [];
+  if (planned) sub.push('예정 <b>' + planned + '</b>건');
+  if (failed) sub.push('<span class="tb-fail">실패 <b>' + failed + '</b>건</span>');
+  let html = '<span class="tb-main" title="오늘 00:00부터 지금까지 발송이 성공한 건수">'
+    + '<span class="tb-main-line">📨 오늘 발송: 성공 <span class="tb-num">' + sent + '</span>건';
+  if (sub.length) html += '<span class="tb-sub"> · ' + sub.join(' · ') + '</span>';
+  html += '</span></span>';
+  const tip = '정기발송으로 예약된 알림톡 중 아직 나가지 않은 건수'
+    + (campToday > 0 ? ' (그중 오늘 ' + campToday + '건)' : '')
+    + ' — 누르면 정기발송 화면으로 이동합니다';
+  html += '<a class="tb-camp" href="/campaigns-page" title="' + tip + '" onclick="mockCampaignsClick(event)">'
+    + '<span>🔁 정기발송 예약: <span class="tb-num">' + campTotal + '</span>건'
+    + ' <span class="tb-go" aria-hidden="true">›</span>'
+    + (campToday > 0 ? ' <span class="tb-camp-today">(오늘 ' + campToday + '건)</span>' : '') + '</span></a>';
+  el.innerHTML = html;
+  el.style.display = 'flex';
+}
+paintTabs(); paintSort(); reload(); renderMockTodayBadge();
 </script>
 </body>
 </html>
