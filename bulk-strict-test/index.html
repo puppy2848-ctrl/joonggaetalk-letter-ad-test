@@ -97,11 +97,11 @@
       </div>
       <div class="bst-table-wrap">
         <table class="bst-grid">
-          <thead><tr><th style="width:48px;">순번</th><th>등록일</th><th>유형</th><th>주소</th><th>동</th><th>호</th><th>거래</th><th>가격(만원)</th><th style="width:96px;">관리</th></tr></thead>
+          <thead><tr><th style="width:48px;">순번</th><th>등록일</th><th>상태</th><th>물건 구분</th><th>유형</th><th>주소</th><th>특이사항</th><th>매도/임대인</th><th>매수/임차인</th><th>계약방식</th><th>금액</th><th>만기일</th><th style="width:60px;">관리</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td>26/12/22</td><td>아파트</td><td>인천광역시 부평구 십정동 630</td><td>101</td><td>802</td><td>매매</td><td class="bst-num">45,000</td><td><span class="bst-mini">수정</span></td></tr>
-            <tr><td>2</td><td>26/12/22</td><td>상가</td><td>인천광역시 부평구 부평동 123-4</td><td></td><td>1</td><td>월세</td><td class="bst-num">1,000 / 50</td><td><span class="bst-mini">수정</span></td></tr>
-            <tr><td>3</td><td>26/12/22</td><td>토지</td><td>인천광역시 부평구 부평동 555</td><td></td><td></td><td>매매</td><td class="bst-num">80,000</td><td><span class="bst-mini">수정</span></td></tr>
+            <tr><td>1</td><td>26/12/22</td><td>진행 중</td><td>내 물건</td><td>아파트</td><td>인천광역시 부평구 십정동 630 더샵부평센트럴시티 101동 802호</td><td>남향 · 즉시 입주 가능</td><td class="bst-tel">010-5555-1111</td><td class="bst-tel">010-5555-2222</td><td>매매</td><td class="bst-num">45,000</td><td></td><td><span class="bst-mini">수정</span></td></tr>
+            <tr><td>2</td><td>26/12/22</td><td>진행 중</td><td>타사 물건</td><td>상가</td><td>인천광역시 부평구 부평동 123-4 1호</td><td>1층 코너 상가</td><td class="bst-tel"></td><td class="bst-tel"></td><td>월세</td><td class="bst-num">1,000 / 50</td><td>2027-05-31</td><td><span class="bst-mini">수정</span></td></tr>
+            <tr><td>3</td><td>26/12/22</td><td>보류</td><td>내 물건</td><td>토지</td><td>인천광역시 부평구 부평동 555</td><td>답 500평</td><td class="bst-tel"></td><td class="bst-tel"></td><td>매매</td><td class="bst-num">80,000</td><td></td><td><span class="bst-mini">수정</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -201,7 +201,7 @@
             <div class="pbulk-guide-hero">
                 <div class="pbulk-guide-icon">📥</div>
                 <div class="pbulk-guide-title">중개톡 전용 물건 대량등록 양식을 다운로드하여 작성해 주세요.</div>
-                <div class="pbulk-guide-sub">1행 머리글(상태·유형·주소·동·호수·면적(㎡)·특이사항·매도/임대인 전화번호·매수/임차인 전화번호·계약방식·매매가·보증금·월세)은 그대로 두고 2행부터 물건을 적어 주세요.<br>양식의 머리글 이름과 열 순서가 다르면 등록되지 않습니다.</div>
+                <div class="pbulk-guide-sub">1행 머리글(상태·물건 구분·유형·주소·특이사항·매도/임대인·매수/임차인·계약방식·금액·만기일)은 그대로 두고 2행부터 물건을 적어 주세요.<br>양식의 머리글 이름과 열 순서가 다르면 등록되지 않습니다.</div>
             </div>
             <div class="pbulk-guide-btns">
                 <button type="button" class="btn btn-primary pbulk-guide-btn" id="pbulk_tpl_btn" onclick="pbulkDownloadTemplate()">📥 전용 양식 다운로드</button>
@@ -210,7 +210,7 @@
             <input type="file" id="pbulk_file" style="display:none;" accept=".xlsx,.xlsm" onchange="pbulkPickFiles(this.files)">
             <div class="pbulk-files" id="pbulk_file_list"></div>
             <div class="pbulk-tip" id="pbulk_tpl_done" style="display:none; color:#1b6b3a; font-weight:700;">✅ 양식을 내려받았습니다. 작성한 뒤 <b>[작성한 파일 올리기]</b>를 눌러 주세요.</div>
-            <div class="pbulk-tip">💡 유형별 필수값 — 아파트·빌라·상가주택은 동·호수, 원룸/투룸·오피스텔·상가·사무실·지식산업센터는 호수, 토지·공장·창고·건물·전원주택은 면적(㎡).<br>📞 매도/임대인·매수/임차인 전화번호는 각각의 전화번호 칸에 적습니다.</div>
+            <div class="pbulk-tip">💡 주소 칸에 동·호·면적을 함께 적습니다 — 예: 인천 부평구 십정동 630 101동 802호 84.5㎡ · 인천 부평구 부평동 555 면적 1653㎡. (아파트·빌라·상가주택은 동·호, 원룸/투룸·오피스텔·상가·사무실·지식산업센터는 호, 토지·공장·창고·건물·전원주택은 면적(㎡) 필수)<br>💰 금액 칸 — 매매·전세는 숫자 하나(45000 · 20000), 월세는 보증금/월세(1000/50, 보증금 0이면 0/50). · 📅 만기일은 전월세 계약 만기일을 2027-02-28 형식으로 적습니다(비워도 됨). · 📞 매도/임대인·매수/임차인은 전화번호를 적습니다.</div>
             <div class="pbulk-error" id="pbulk_error" style="display:none;"></div>
         </div>
         <div class="modal-footer pbulk-footer">
@@ -219,7 +219,7 @@
     </div>
 </div>
 
-<!-- 물건 — 대량등록 미리보기 모달 (물건 목록 제목줄 기준 13열 양식 · 등록일 제외) -->
+<!-- 물건 — 대량등록 미리보기 모달 (물건 목록 제목줄과 100% 일치하는 10열 양식 · 순번·등록일·관리 제외) -->
 <div class="modal-overlay" id="pbulk_preview_modal" style="display:none;">
     <div class="modal-box pbulk-box pbulk-box-preview">
         <div class="modal-header">
@@ -245,16 +245,16 @@
                     <thead>
                         <tr>
                             <th style="width:34px; text-align:center;"><input type="checkbox" id="pbulk_check_all" onclick="pbulkSelectAll(this.checked)" title="전체 선택"></th>
-                            <th style="width:76px;">상태</th>
-                            <th style="width:90px;">유형</th>
-                            <th style="width:238px;" title="주소를 누르면 주소·단지 검색이 열립니다">주소 <span class="pbulk-th-sub">눌러서 검색</span></th>
-                            <th style="width:146px;">동/호/면적</th>
+                            <th style="width:78px;">상태</th>
+                            <th style="width:88px;">물건 구분</th>
+                            <th style="width:92px;">유형</th>
+                            <th style="width:240px;" title="주소를 누르면 주소·단지 검색이 열립니다. 동·호·면적은 주소 칸 아래 작은 줄에 적습니다.">주소</th>
                             <th style="width:150px;">특이사항</th>
-                            <th style="width:120px;">매도/임대인<br><span class="pbulk-th-sub">전화번호</span></th>
-                            <th style="width:120px;">매수/임차인<br><span class="pbulk-th-sub">전화번호</span></th>
-                            <th style="width:80px;">계약방식</th>
-                            <th style="width:66px;">매매가<br><span class="pbulk-th-sub">만원</span></th>
-                            <th style="width:146px;">전월세가<br><span class="pbulk-th-sub">보증금 / 월세 (만원)</span></th>
+                            <th style="width:112px;" title="매도/임대인 전화번호">매도/임대인</th>
+                            <th style="width:112px;" title="매수/임차인 전화번호">매수/임차인</th>
+                            <th style="width:84px;">계약방식</th>
+                            <th style="width:104px;" title="매매·전세는 숫자 하나(만원), 월세는 보증금/월세 (만원)">금액</th>
+                            <th style="width:128px;" title="전월세 계약 만기일 (YYYY-MM-DD)">만기일</th>
                         </tr>
                     </thead>
                     <tbody id="pbulk_preview_body"></tbody>

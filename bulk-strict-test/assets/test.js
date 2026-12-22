@@ -451,14 +451,20 @@ async function handleCustomerFile(file) {
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   2) 물건 대량등록 — 전용 13열 양식 (물건 목록 제목줄 기준 · 2026-12-22 개편)
-      상태 · 유형 · 주소 · 동 · 호수 · 면적(㎡) · 특이사항 ·
-      매도/임대인 전화번호 · 매수/임차인 전화번호 · 계약방식 · 매매가 · 보증금 · 월세
+   2) 물건 대량등록 — 전용 10열 양식 (물건 목록 제목줄과 100% 일치 · 2026-12-22)
+      상태 · 물건 구분 · 유형 · 주소 · 특이사항 ·
+      매도/임대인 · 매수/임차인 · 계약방식 · 금액 · 만기일
+      · 주소 칸: "인천 부평구 십정동 630 101동 802호 84.5㎡" 처럼 주소·동·호·면적을
+        함께 적으면 파서가 동·호·면적을 자동으로 나눈다 (미리보기 주소 칸 아래 작은 줄).
+      · 금액 칸: 매매·전세는 숫자 하나(예: 45000·20000), 월세는 "보증금/월세"(예: 1000/50, 0/50) → 자동 분리.
+      · 만기일 칸: 전월세 계약 만기일 YYYY-MM-DD (예: 2027-02-28), 비워도 됨.
+      · 물건 구분: 내 물건(기본, 비우면 내 물건) · 타사 물건. 공동중개 자동 공개는 0건.
    ══════════════════════════════════════════════════════════════════ */
-var PROP_HEADERS = ['상태', '유형', '주소', '동', '호수', '면적(㎡)', '특이사항',
-  '매도/임대인 전화번호', '매수/임차인 전화번호', '계약방식', '매매가', '보증금', '월세'];
-var PROP_KEYS = ['status', 'property_type', 'address', 'dong', 'ho', 'area_sqm', 'memo',
-  'owner_phone', 'buyer_phone', 'trade_type', 'sale_price', 'deposit', 'rent_price'];
+var PROP_HEADERS = ['상태', '물건 구분', '유형', '주소', '특이사항',
+  '매도/임대인', '매수/임차인', '계약방식', '금액', '만기일'];
+var PROP_KEYS = ['status', 'goods_kind', 'property_type', 'address', 'memo',
+  'owner_phone', 'buyer_phone', 'trade_type', 'amount', 'expiry_date'];
+var GOODS_KINDS = ['내 물건', '타사 물건'];
 var PROPERTY_TYPES = ['아파트', '빌라', '원룸/투룸', '다가구주택', '단독주택', '상가주택', '오피스텔', '상가', '사무실', '지식산업센터',
   '공장', '창고', '건물', '토지', '분양권', '입주권', '전원주택', '도시형생활주택', '고시원', '기타'];
 var TYPE_ALIASES = {
@@ -521,6 +527,14 @@ function canonicalType(raw) {
     if (key.indexOf(k) >= 0 && (best === null || k.length > best[0].length)) best = [k, TYPE_ALIASES[alias]];
   });
   return best ? best[1] : null;
+}
+/* 물건 구분 — 내 물건(기본) · 타사 물건. 비우면 '' (→ 내 물건), 잘못된 값은 null */
+function canonicalGoodsKind(raw) {
+  var key = normHeaderText(raw).replace(/\s+/g, '');
+  if (!key) return '';
+  if (key === '내물건') return '내 물건';
+  if (key === '타사물건' || key === '타사') return '타사 물건';
+  return null;
 }
 function parseTradeStrict(raw) {
   var text = textOf(raw);
@@ -660,58 +674,187 @@ function amountError(label, raw, parsed, required, allowZero) {
 }
 function amountReasons(values, rec, trade) {
   var reasons = [];
-  var checks = [['매매가', values.sale_price, rec.sale_price, false],
-                ['보증금', values.deposit, rec.deposit, true],
-                ['월세', values.rent_price, rec.rent_price, false]];
-  checks.forEach(function (c) {
-    if (textOf(c[1])) {
-      var err = amountError(c[0], c[1], c[2], false, c[3]);
-      if (err && reasons.indexOf(err) < 0) reasons.push(err);
-    }
-  });
   var parts = (trade || '').split(',').filter(Boolean);
-  function need(part, amount, raw) {
+  function need(part, amount) {
     if (parts.indexOf(part) < 0) return;
     if (amount !== null && amount !== undefined && amount > 0) return;
-    if (!textOf(raw)) {
-      var msg = { '매매': '매매 거래는 매매가를 입력해 주세요.', '전세': '전세 거래는 보증금을 입력해 주세요.', '월세': '월세 거래는 월세를 입력해 주세요.' }[part];
-      if (reasons.indexOf(msg) < 0) reasons.push(msg);
+    var msg = {
+      '매매': '매매 거래는 금액에 매매가를 입력해 주세요 (예: 45000).',
+      '전세': '전세 거래는 금액에 보증금을 입력해 주세요 (예: 20000).',
+      '월세': '월세 거래는 금액을 보증금/월세 형식으로 적어 주세요 (예: 1000/50).'
+    }[part];
+    if (reasons.indexOf(msg) < 0) reasons.push(msg);
+  }
+  need('매매', rec.sale_price);
+  need('전세', rec.deposit);
+  need('월세', rec.rent_price);
+  return reasons;
+}
+
+/* 금액 0 허용(보증금 0) — parseMoney 는 0 을 null 로 본다 */
+function parseMoneyAllowZero(v) {
+  if (v === null || v === undefined || v === '' || typeof v === 'boolean') return null;
+  if (typeof v === 'number') { if (v === 0) return 0; return parseMoney(v); }
+  var s = textOf(v).replace(/,/g, '').replace(/\s+/g, '');
+  if (!s) return null;
+  if (/^0(?:원)?$/.test(s)) return 0;
+  return parseMoney(v);
+}
+/* 금액 칸 — 계약방식에 맞게 한 칸에 적는다 (2026-12-22 최종)
+     매매: 숫자 하나(예: 45000) · 전세: 숫자 하나(예: 20000) · 월세: '보증금/월세'(예: 1000/50, 0/50)
+     매매,전세: '매매가/전세보증금'(예: 45000/20000) */
+function parseAmountCell(raw, trade) {
+  var out = { sale_price: null, deposit: null, rent_price: null, err: '' };
+  var rawText = textOf(raw).trim();
+  if (!rawText) return out;
+  if (/[-−﹣]/.test(rawText)) {
+    out.err = '금액은 0보다 큰 금액이어야 합니다 (입력값: ' + rawText.slice(0, 30) + ').';
+    return out;
+  }
+  var s = rawText.normalize ? rawText.normalize('NFKC') : rawText;
+  s = s.replace(/／/g, '/').replace(/\s+/g, '');
+  var parts = (trade || '').split(',').filter(Boolean);
+  var hasSale = parts.indexOf('매매') >= 0, hasJeonse = parts.indexOf('전세') >= 0, hasMonthly = parts.indexOf('월세') >= 0;
+  if (s.indexOf('/') >= 0) {
+    var sp = s.split('/');
+    if (sp.length > 2) {
+      out.err = "금액은 '보증금/월세' 형식으로 적어 주세요 (예: 1000/50).";
+      return out;
+    }
+    var l = sp[0], r = sp[1];
+    var lv = l === '' ? null : parseMoneyAllowZero(l);
+    var rv = r === '' ? null : parseMoneyAllowZero(r);
+    if ((l !== '' && lv === null) || (r !== '' && rv === null) || (l === '' && r === '')) {
+      out.err = "금액을 읽을 수 없습니다 (입력값: " + rawText.slice(0, 30) + "). 월세는 '1000/50'(보증금/월세) 형식으로 적어 주세요.";
+      return out;
+    }
+    if (hasMonthly) { out.deposit = lv; out.rent_price = rv; return out; }
+    if (hasSale && hasJeonse) { out.sale_price = lv; out.deposit = rv; return out; }
+    if (hasSale) { out.err = '매매 거래의 금액은 숫자 하나로 적어 주세요 (예: 45000).'; return out; }
+    if (hasJeonse) { out.err = '전세 거래의 금액은 숫자 하나로 적어 주세요 (예: 20000).'; return out; }
+    out.deposit = lv; out.rent_price = rv;
+    return out;
+  }
+  var single = parseMoneyAllowZero(s);
+  if (single === null) {
+    out.err = "금액을 읽을 수 없습니다 (입력값: " + rawText.slice(0, 30) + "). 매매·전세는 숫자 하나(예: 45000), 월세는 '1000/50'(보증금/월세) 형식으로 적어 주세요.";
+    return out;
+  }
+  if (hasMonthly) { out.deposit = single; return out; }
+  if (hasSale) out.sale_price = single;
+  if (hasJeonse) out.deposit = single;
+  if (!hasSale && !hasJeonse && !hasMonthly) out.sale_price = single;
+  return out;
+}
+/* 금액 칸 표시 문자열 — 매매·전세 '45000' / 월세 '1000 / 50' / 매매,전세 '45000 / 20000' */
+function amountDisplay(trade, sale, deposit, rent, rawText) {
+  var parts = (trade || '').split(',');
+  if (parts.indexOf('월세') >= 0) {
+    if (deposit !== null || rent !== null) {
+      return (deposit === null ? '' : deposit) + ' / ' + (rent === null ? '' : rent);
     }
   }
-  need('매매', rec.sale_price, values.sale_price);
-  need('전세', rec.deposit, values.deposit);
-  need('월세', rec.rent_price, values.rent_price);
-  return reasons;
+  if (sale !== null && deposit !== null && sale !== deposit) return sale + ' / ' + deposit;
+  if (sale !== null) return String(sale);
+  if (deposit !== null) return String(deposit);
+  if (rent !== null) return String(rent);
+  return rawText || '';
+}
+/* 만기일 — YYYY-MM-DD (YYYY.MM.DD · YYYY/MM/DD · YYYYMMDD · 2027년 2월 28일 · 엑셀 날짜 일련번호도 허용) */
+function parseExpiryDate(raw) {
+  var rawText = textOf(raw).trim();
+  if (!rawText) return { value: '', err: '' };
+  var errMsg = "만기일은 YYYY-MM-DD 형식의 날짜로 적어 주세요 (예: 2027-02-28). (입력값: " + rawText.slice(0, 30) + ')';
+  var s = rawText.normalize ? rawText.normalize('NFKC') : rawText;
+  s = s.trim();
+  function makeDate(y, m, d) {
+    if (m < 1 || m > 12 || d < 1 || d > 31) return '';
+    var dt = new Date(y, m - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return '';
+    if (y < 1990 || y > 2100) return '';
+    return y + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2);
+  }
+  if (/^\d{5}$/.test(s)) {
+    var n = parseInt(s, 10);
+    if (n >= 20000 && n <= 80000) {
+      var dt = new Date(Date.UTC(1899, 11, 30) + n * 86400000);
+      var iso = makeDate(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+      if (iso) return { value: iso, err: '' };
+    }
+    return { value: '', err: errMsg };
+  }
+  var m = s.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/)
+       || s.match(/^(\d{4})(\d{2})(\d{2})$/)
+       || s.match(/^(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일$/);
+  if (!m) return { value: '', err: errMsg };
+  var iso2 = makeDate(parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10));
+  if (!iso2) return { value: '', err: errMsg };
+  return { value: iso2, err: '' };
+}
+/* 주소 칸에 함께 적은 동·호·면적을 자동으로 나눈다 (예: … 101동 802호 84.5㎡ · … 면적 1653㎡) */
+function parseAddressExtras(raw) {
+  var s = textOf(raw);
+  var out = { address: s, dong: '', ho: '', areaRaw: '', areaErr: '' };
+  if (!s) return out;
+  var m;
+  m = s.match(/(?:면적\s*)?(\d+(?:\.\d+)?)\s*(?:㎡|m2|m²|제곱미터)/i);
+  if (m) {
+    out.areaRaw = m[1];
+    s = s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length);
+  } else {
+    m = s.match(/(?:면적\s*)?(\d+(?:\.\d+)?)\s*평/);
+    if (m) {
+      out.areaRaw = m[1] + '평';
+      s = s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length);
+    } else {
+      m = s.match(/면적\s*(\d+(?:\.\d+)?)/);
+      if (m) {
+        out.areaRaw = m[1];
+        s = s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length);
+      } else if (/면적|㎡|m2|m²|제곱미터/i.test(s)) {
+        out.areaErr = '면적(㎡)을 숫자로 읽을 수 없습니다 (예: … 면적 1653㎡ 또는 … 84.5㎡).';
+      }
+    }
+  }
+  m = s.match(/(\d{1,3}[A-Za-z]?|[A-Za-z]\d?)\s*동\s*(?:제\s*)?(\d{1,4})\s*호/);
+  if (m) {
+    out.dong = m[1].toUpperCase(); out.ho = m[2];
+    s = s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length);
+  } else {
+    m = s.match(/(\d{1,3}[A-Za-z]?)\s*동(?![\w가-힣])/);
+    if (m) { out.dong = m[1].toUpperCase(); s = s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length); }
+    m = s.match(/(?:제\s*)?(\d{1,4})\s*호(?![\w가-힣])/);
+    if (m) { out.ho = m[1]; s = s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length); }
+  }
+  out.address = s.replace(/\s+/g, ' ').trim().replace(/[,·]+$/, '').trim();
+  return out;
 }
 
 function buildPropertyRecord(values) {
   var prepared = {};
   PROP_KEYS.forEach(function (k) { prepared[k] = values[k] || ''; });
-  prepared.dong = normalizeUnit(values.dong, '동');
-  prepared.ho = normalizeUnit(values.ho, '호');
   var tr = parseTradeStrict(values.trade_type);
   if (tr.value) prepared.trade_type = tr.value;
-  if ((tr.value === '전세' || tr.value === '월세') && !textOf(prepared.deposit) && textOf(prepared.sale_price)
-      && (tr.value === '전세' || textOf(prepared.rent_price))) {
-    prepared.deposit = prepared.sale_price; prepared.sale_price = '';
-  }
   var canonical = canonicalType(values.property_type);
   if (canonical) prepared.property_type = canonical;
+  var goodsKind = canonicalGoodsKind(values.goods_kind);
+  if (goodsKind === null) goodsKind = textOf(values.goods_kind).trim();
 
-  var address = cleanText(prepared.address, 200);
-  var dong = cleanText(prepared.dong, 10) || '';
-  var ho = cleanText(prepared.ho, 10) || '';
-  if (!dong || !ho) {
-    var ex = extractDongHo(address || '');
-    dong = dong || ex.dong; ho = ho || ex.ho;
-  }
-  var sale = parseMoney(prepared.sale_price);
-  var deposit = parseMoney(prepared.deposit);
-  var rent = parseMoney(prepared.rent_price);
+  /* 주소 칸에 함께 적은 동·호·면적을 자동으로 나눈다 */
+  var extras = parseAddressExtras(prepared.address);
+  var address = cleanText(extras.address, 200);
+  var dong = cleanText(extras.dong, 10) || '';
+  var ho = cleanText(extras.ho, 10) || '';
   var trade = tr.value || '';
-  var area = parseArea(prepared.area_sqm);
+  /* 금액 — 계약방식에 맞게 한 칸: 매매·전세는 숫자 하나, 월세는 보증금/월세 */
+  var amount = parseAmountCell(prepared.amount, trade);
+  var sale = amount.sale_price;
+  var deposit = amount.deposit;
+  var rent = amount.rent_price;
+  /* 만기일 — YYYY-MM-DD, 비워도 됨 */
+  var expiry = parseExpiryDate(prepared.expiry_date);
+  var area = parseArea(extras.areaRaw);
 
-  address = stripUnitFromAddress(address, dong, ho);
   var auto = autoName(address, dong, ho, canonical);
 
   /* 전화번호 — 매도/임대인 · 매수/임차인 (형식이 맞으면 010-0000-0000 으로 정리) */
@@ -729,9 +872,13 @@ function buildPropertyRecord(values) {
     name: auto || '', auto_name: auto || '', property_type: canonical || '', address: address || '',
     dong: dong || '', ho: ho || '', trade_type: trade,
     sale_price: sale, deposit: deposit, rent_price: rent,
+    amount_text: amountDisplay(trade, sale, deposit, rent, textOf(prepared.amount).trim()),
+    expiry_date: expiry.value, expiry_raw: textOf(prepared.expiry_date).trim(),
     area_sqm: area.sqm, area_pyeong: area.pyeong,
     memo: cleanText(prepared.memo, 1000) || '',
     owner_phone: ownerPhone, buyer_phone: buyerPhone, prop_status: propStatus,
+    goods_kind: goodsKind || '내 물건',
+    _area_err: extras.areaErr || '', _amount_err: amount.err || '', _expiry_err: expiry.err || '',
     _source: '중개톡 전용 물건 대량등록 양식'
   };
 }
@@ -739,38 +886,42 @@ function buildPropertyRecord(values) {
 function validatePropertyRow(values, rec, extraFilled) {
   var reasons = [];
   if (extraFilled) reasons.push('양식에 없는 열(' + (PROP_KEYS.length + 1) + '열 이후)에 값이 있습니다.');
+  var gkRaw = textOf(values.goods_kind).trim();
+  if (gkRaw && canonicalGoodsKind(gkRaw) === null) {
+    reasons.push("물건 구분은 '내 물건'·'타사 물건' 중 하나로 입력해 주세요 (입력값: " + gkRaw.slice(0, 20) + ').');
+  }
   var ptype = canonicalType(values.property_type);
   if (!textOf(values.property_type)) reasons.push('유형을 입력해 주세요 (예: 아파트, 빌라, 상가, 토지).');
   else if (!ptype) reasons.push('유형을 알 수 없습니다: ' + textOf(values.property_type).slice(0, 30) + ' (가능한 값: ' + PROPERTY_TYPES.join(', ') + ')');
 
   var tr = parseTradeStrict(values.trade_type);
   if (tr.err) reasons.push(tr.err);
+  if (rec._area_err) reasons.push(rec._area_err);
+  if (rec._amount_err) reasons.push(rec._amount_err);
+  if (rec._expiry_err) reasons.push(rec._expiry_err);
   if (tr.value) reasons = reasons.concat(amountReasons(values, rec, tr.value));
 
   var address = (rec.address || '').trim();
   if (!address && !textOf(values.address)) reasons.push('주소를 입력해 주세요.');
   if (address.length > 200) reasons.push('주소는 200자 이하로 입력해 주세요.');
-  if (textOf(values.dong).length > 10) reasons.push('동은 10자 이하로 입력해 주세요.');
-  if (textOf(values.ho).length > 10) reasons.push('호수는 10자 이하로 입력해 주세요.');
+  if ((rec.dong || '').length > 10) reasons.push('동은 10자 이하로 입력해 주세요.');
+  if ((rec.ho || '').length > 10) reasons.push('호수는 10자 이하로 입력해 주세요.');
   if (textOf(values.memo).length > 1000) reasons.push('특이사항은 1,000자 이하로 입력해 주세요 (현재 ' + textOf(values.memo).length + '자).');
 
   if (ptype) {
     var dong = (rec.dong || '').trim(), ho = (rec.ho || '').trim();
     (TYPE_DONG_HO_REQUIRED[ptype] || []).forEach(function (field) {
-      if (field === '동' && !dong) reasons.push(ptype + josa(ptype, '은', '는') + ' 동을 입력해 주세요.');
-      else if (field === '호수' && !ho) reasons.push(ptype + josa(ptype, '은', '는') + ' 호수를 입력해 주세요.');
+      if (field === '동' && !dong) reasons.push(ptype + josa(ptype, '은', '는') + ' 동을 주소 칸에 함께 적어 주세요 (예: … 101동 802호).');
+      else if (field === '호수' && !ho) reasons.push(ptype + josa(ptype, '은', '는') + ' 호수를 주소 칸에 함께 적어 주세요 (예: … 101동 802호).');
     });
     (TYPE_HO_REQUIRED[ptype] || []).forEach(function (field) {
-      if (field === '호수' && !ho) reasons.push(ptype + josa(ptype, '은', '는') + ' 호수를 입력해 주세요.');
+      if (field === '호수' && !ho) reasons.push(ptype + josa(ptype, '은', '는') + ' 호수를 주소 칸에 함께 적어 주세요 (예: … 802호).');
     });
   }
 
-  if (textOf(values.area_sqm)) {
-    if (rec.area_sqm === null || rec.area_sqm <= 0) reasons.push('면적(㎡)은 0보다 큰 숫자로 입력해 주세요 (입력값: ' + textOf(values.area_sqm).slice(0, 30) + ').');
-  }
   if (ptype && TYPE_AREA_ANY_REQUIRED[ptype]) {
     var hasArea = rec.area_sqm !== null && rec.area_sqm !== undefined && rec.area_sqm > 0;
-    if (!hasArea) reasons.push(ptype + josa(ptype, '은', '는') + ' ' + TYPE_AREA_ANY_REQUIRED[ptype] + '을 입력해 주세요.');
+    if (!hasArea) reasons.push(ptype + josa(ptype, '은', '는') + ' 면적(㎡)을 주소 칸에 함께 적어 주세요 (예: … 면적 1653㎡).');
   }
 
   Object.keys(PHONE_LABELS).forEach(function (key) {
@@ -860,9 +1011,10 @@ async function parsePropertyFile(arrayBuffer) {
       source: rec._source, name: name, auto_name: rec.auto_name, property_type: rec.property_type, address: address,
       address_matched: addressMatched, dong: rec.dong, ho: rec.ho, trade_type: rec.trade_type,
       sale_price: rec.sale_price, deposit: rec.deposit, rent_price: rec.rent_price,
+      amount_text: rec.amount_text, expiry_date: rec.expiry_date, expiry_raw: rec.expiry_raw,
       area_sqm: rec.area_sqm, area_pyeong: rec.area_pyeong,
       memo: rec.memo, owner_phone: rec.owner_phone, buyer_phone: rec.buyer_phone,
-      prop_status: rec.prop_status,
+      prop_status: rec.prop_status, goods_kind: rec.goods_kind,
       complex: cx, _complexWarnOnly: complexWarnOnly
     });
     if (rows.length >= 500) break;
@@ -917,13 +1069,19 @@ function cxBoxHtml(i, r) {
     + '<a href="javascript:void(0)" onclick="pbulkSearchComplex(' + i + ')">🔎 다시 검색</a></div></div>';
 }
 
-/* 주소 칸 — 누르면 바로 주소·단지 검색 창이 열린다 (2026-12-22 대표님 지시) */
+/* 주소 칸 — 누르면 바로 주소·단지 검색 창이 열린다 (2026-12-22 대표님 지시)
+   동·호·면적은 별도 열 없이 이 주소 셀 아래 작은 줄에 적는다 (머리글은 물건 목록 제목줄 10열 그대로) */
 function pbulkAddrCell(i, r) {
   var addr = (r.address || '').trim();
   return '<button type="button" class="pbulk-addr' + (addr ? '' : ' is-empty') + '" id="pbulk_addr_' + i + '"'
     + ' onclick="pbulkSearchComplex(' + i + ')" title="눌러서 주소·단지 검색">'
     + '<span class="pbulk-addr-text">' + (addr ? esc(addr) : '주소 검색') + '</span>'
     + '<span class="pbulk-addr-ico" aria-hidden="true">🔎</span></button>'
+    + '<div class="pbulk-addr-extra">'
+    + '<input class="pbulk-cell pbulk-short" placeholder="동" title="동 (주소 칸에 함께 적음)" value="' + esc(r.dong) + '" maxlength="10" oninput="pbulkSet(' + i + ',\'dong\',this.value)">'
+    + '<input class="pbulk-cell pbulk-short" placeholder="호" title="호수 (주소 칸에 함께 적음)" value="' + esc(r.ho) + '" maxlength="10" oninput="pbulkSet(' + i + ',\'ho\',this.value)">'
+    + '<input class="pbulk-cell pbulk-num" placeholder="㎡" title="면적(㎡) (주소 칸에 함께 적음)" inputmode="decimal" value="' + esc(pbulkNumVal(r.area_sqm)) + '" oninput="pbulkSet(' + i + ',\'area_sqm\',this.value)">'
+    + '</div>'
     + cxBoxHtml(i, r);
 }
 
@@ -933,6 +1091,26 @@ function pbulkPropStatusOptions(cur) {
   var c = cur || '진행 중';
   if (sts.indexOf(c) < 0) sts.push(c);
   return sts.map(function (t) {
+    return '<option value="' + esc(t) + '"' + (t === c ? ' selected' : '') + '>' + esc(t) + '</option>';
+  }).join('');
+}
+
+/* 만기일 칸 — 날짜 고르개(type=date) · 형식이 틀린 값은 빨간 글자 입력칸으로 보여 준다 */
+function pbulkExpiryCell(i, r) {
+  var raw = r.expiry_raw || '';
+  var val = r.expiry_date || '';
+  if (raw && !val) {
+    return '<input type="text" class="pbulk-cell pbulk-date is-invalid" placeholder="YYYY-MM-DD" title="만기일 (YYYY-MM-DD)" value="' + esc(raw) + '" maxlength="20" oninput="pbulkSet(' + i + ',\'expiry_raw\',this.value)">';
+  }
+  return '<input type="date" class="pbulk-cell pbulk-date" title="만기일 (YYYY-MM-DD)" value="' + esc(val) + '" onchange="pbulkSet(' + i + ',\'expiry_date\',this.value)">';
+}
+
+/* 물건 구분 드롭다운 — 내 물건(기본, 비우면 내 물건) · 타사 물건 */
+function pbulkGoodsKindOptions(cur) {
+  var c = cur || '내 물건';
+  var kinds = GOODS_KINDS.slice();
+  if (kinds.indexOf(c) < 0) kinds.push(c);
+  return kinds.map(function (t) {
     return '<option value="' + esc(t) + '"' + (t === c ? ' selected' : '') + '>' + esc(t) + '</option>';
   }).join('');
 }
@@ -947,20 +1125,15 @@ function renderPropertyPreview() {
     html.push('<tr class="' + cls + '" id="pbulk_row_' + i + '">'
       + '<td style="text-align:center;"><input type="checkbox" ' + (r.selected ? 'checked' : '') + ' onchange="pbulkToggle(' + i + ', this.checked)"></td>'
       + '<td><select class="pbulk-select" title="상태" onchange="pbulkSet(' + i + ',\'prop_status\',this.value)">' + pbulkPropStatusOptions(r.prop_status) + '</select></td>'
-      + '<td><select class="pbulk-select" onchange="pbulkSet(' + i + ',\'property_type\',this.value)">' + pbulkTypeOptions(r.property_type) + '</select></td>'
+      + '<td><select class="pbulk-select" title="물건 구분" onchange="pbulkSet(' + i + ',\'goods_kind\',this.value)">' + pbulkGoodsKindOptions(r.goods_kind) + '</select></td>'
+      + '<td><select class="pbulk-select" title="유형" onchange="pbulkSet(' + i + ',\'property_type\',this.value)">' + pbulkTypeOptions(r.property_type) + '</select></td>'
       + '<td>' + pbulkAddrCell(i, r) + '</td>'
-      + '<td><div class="pbulk-dha">'
-      + '<input class="pbulk-cell pbulk-short" placeholder="동" title="동" value="' + esc(r.dong) + '" maxlength="10" oninput="pbulkSet(' + i + ',\'dong\',this.value)">'
-      + '<input class="pbulk-cell pbulk-short" placeholder="호" title="호수" value="' + esc(r.ho) + '" maxlength="10" oninput="pbulkSet(' + i + ',\'ho\',this.value)">'
-      + '<input class="pbulk-cell pbulk-num" placeholder="㎡" title="면적(㎡)" inputmode="decimal" value="' + esc(pbulkNumVal(r.area_sqm)) + '" oninput="pbulkSet(' + i + ',\'area_sqm\',this.value)"></div></td>'
       + '<td><input class="pbulk-cell" placeholder="특이사항" value="' + esc(r.memo) + '" maxlength="1000" oninput="pbulkSet(' + i + ',\'memo\',this.value)"></td>'
       + '<td><input class="pbulk-cell" inputmode="tel" placeholder="010-0000-0000" value="' + esc(r.owner_phone) + '" maxlength="20" oninput="pbulkSet(' + i + ',\'owner_phone\',this.value)"></td>'
       + '<td><input class="pbulk-cell" inputmode="tel" placeholder="010-0000-0000" value="' + esc(r.buyer_phone) + '" maxlength="20" oninput="pbulkSet(' + i + ',\'buyer_phone\',this.value)"></td>'
-      + '<td><select class="pbulk-select" onchange="pbulkSet(' + i + ',\'trade_type\',this.value)">' + pbulkTradeOptions(r.trade_type) + '</select></td>'
-      + '<td><input class="pbulk-cell pbulk-num" inputmode="numeric" value="' + esc(pbulkNumVal(r.sale_price)) + '" oninput="pbulkSet(' + i + ',\'sale_price\',this.value)"></td>'
-      + '<td><div class="pbulk-rent"><input class="pbulk-cell pbulk-num" inputmode="numeric" placeholder="보증금" title="보증금(만원)" value="' + esc(pbulkNumVal(r.deposit)) + '" oninput="pbulkSet(' + i + ',\'deposit\',this.value)">'
-      + '<span class="pbulk-rent-sep">/</span>'
-      + '<input class="pbulk-cell pbulk-num" inputmode="numeric" placeholder="월세" title="월세(만원)" value="' + esc(pbulkNumVal(r.rent_price)) + '" oninput="pbulkSet(' + i + ',\'rent_price\',this.value)"></div></td>'
+      + '<td><select class="pbulk-select" title="계약방식" onchange="pbulkSet(' + i + ',\'trade_type\',this.value)">' + pbulkTradeOptions(r.trade_type) + '</select></td>'
+      + '<td><input class="pbulk-cell pbulk-num" inputmode="text" title="금액 (만원) — 매매·전세는 숫자 하나, 월세는 보증금/월세" placeholder="45000 · 1000/50" value="' + esc(r.amount_text || '') + '" oninput="pbulkSet(' + i + ',\'amount_text\',this.value)"></td>'
+      + '<td>' + pbulkExpiryCell(i, r) + '</td>'
       + '</tr>');
     if (note) {
       html.push('<tr class="pbulk-msg' + reasonCls + '" id="pbulk_msg_' + i + '"><td colspan="11">'
@@ -975,6 +1148,7 @@ function renderPropertyPreview() {
   var bad = rows.filter(function (r) { return r.status === 'invalid'; }).length;
   var warn = rows.filter(function (r) { return r.status === 'warning'; }).length;
   var matched = rows.filter(function (r) { return r.address_matched; }).length;
+  var otherKind = rows.filter(function (r) { return r.goods_kind === '타사 물건'; }).length;
   var ownerPhone = rows.filter(function (r) { return r.owner_phone; }).length;
   var buyerPhone = rows.filter(function (r) { return r.buyer_phone; }).length;
 
@@ -983,6 +1157,7 @@ function renderPropertyPreview() {
     + (dup ? '<span class="pbulk-chip pbulk-chip-dup">중복 ' + dup + '건</span>' : '')
     + (bad ? '<span class="pbulk-chip pbulk-chip-bad">확인 필요 ' + bad + '건</span>' : '')
     + ' <span style="color:#6a7480;font-size:12.5px;">주소관리 연결 ' + matched + '건'
+    + (otherKind ? ' · 타사 물건 ' + otherKind + '건' : '')
     + (ownerPhone ? ' · 매도/임대인 전화번호 ' + ownerPhone + '건(기존 고객 0건)' : '')
     + (buyerPhone ? ' · 매수/임차인 전화번호 ' + buyerPhone + '건(기존 고객 0건)' : '')
     + (warn ? ' · 확인 ' + warn + '건' : '') + '</span>';
