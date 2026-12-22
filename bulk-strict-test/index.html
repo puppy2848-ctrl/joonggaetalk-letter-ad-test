@@ -111,54 +111,47 @@
 </main>
 
 <!-- ══════════════════════════════════════════════════════════════
-     고객 — 엑셀 대량등록 안내 창 (실제 customers.html 의 #bulk_guide_modal 그대로)
+     고객 — 엑셀 대량등록 안내 창 (초심플·고대비 — 1단계 양식 받기 → 2단계 내용 올리기)
      ══════════════════════════════════════════════════════════════ -->
 <div class="modal-overlay" id="bulk_guide_modal" style="display:none;">
-    <div class="modal-box" style="max-width:480px;">
-        <div class="modal-header">
-            <h3 style="margin:0;">엑셀 대량등록</h3>
+    <div class="modal-box guide-box">
+        <div class="modal-header guide-header">
+            <h3 class="guide-title">엑셀 대량등록</h3>
             <button class="modal-close" onclick="closeBulkGuideModal()" title="닫기">&times;</button>
         </div>
-        <div class="modal-body" style="text-align:center; padding:22px 20px 10px;">
-            <div id="bulk_guide_message" style="font-size:17px; font-weight:700; color:#0f2342; line-height:1.55; word-break:keep-all;">
-                중개톡 전용 고객 대량등록 양식을 다운로드하여 작성해 주세요.
+        <div class="modal-body guide-body">
+            <div class="guide-step"><span class="guide-step-num">1</span>양식 받기</div>
+            <div class="guide-row2">
+                <button type="button" class="guide-btn guide-btn-navy" id="bulk_guide_download" onclick="bulkGuideDownload()">📥 엑셀 양식 받기 (.xlsx)</button>
+                <a class="guide-btn guide-btn-white" id="bulk_guide_gss" href="https://docs.google.com/spreadsheets/d/14ZUDgkIpzs87sgFSGk3KtE3yTM2G5IJgXi-sUY6XI4Y/copy" target="_blank" rel="noopener" title="구글 시트 사본이 새 탭에서 열립니다.">📊 구글 시트로 열기</a>
             </div>
-            <div style="margin-top:8px; font-size:13px; color:#5a6573; line-height:1.65; word-break:keep-all;">
-                고객 엑셀 대량등록은 중개톡 전용 5열 양식으로만 등록됩니다.<br>
-                (고객명 · 휴대전화번호 · 통신사 · 고객 유형 · 특이사항·현재 상태)
-            </div>
-            <div class="guide-stack">
-                <div class="guide-step">1. 양식 준비</div>
-                <div class="guide-btn-stack">
-                    <button type="button" class="btn btn-primary" id="bulk_guide_download" onclick="bulkGuideDownload()">📥 엑셀 양식 다운로드 (.xlsx)</button>
-                    <a class="btn guide-btn-link" id="bulk_guide_gss" href="https://docs.google.com/spreadsheets/d/14ZUDgkIpzs87sgFSGk3KtE3yTM2G5IJgXi-sUY6XI4Y/copy" target="_blank" rel="noopener" title="엑셀이 없으면 구글 시트 사본이 새 탭에서 열립니다. 작성 후 [파일 → 다운로드 → Microsoft Excel(.xlsx)]로 저장해 올려 주세요.">📊 엑셀이 없으면 구글 시트로 열기</a>
-                    <div class="guide-gs-note">작성 후 [파일 → 다운로드 → Microsoft Excel(.xlsx)]로 저장해 올려 주세요.</div>
-                </div>
+            <p class="guide-hint">구글 시트에 적은 뒤 ① 전체 복사(Ctrl+A→C)해서 아래에 붙여넣거나 ② 공유 링크로 불러오세요.</p>
 
-                <div class="guide-step">2. 작성한 내용 불러오기 — 편한 방법 하나</div>
-                <div class="guide-tabs" role="tablist" aria-label="작성한 내용 불러오기 방법">
-                    <button type="button" class="guide-tab is-active" data-gtab="paste" role="tab" aria-selected="true">📋 표 붙여넣기 (Ctrl+V)</button>
-                    <button type="button" class="guide-tab" data-gtab="link" role="tab" aria-selected="false">🔗 구글 시트 링크</button>
-                    <button type="button" class="guide-tab" data-gtab="file" role="tab" aria-selected="false">📄 파일 올리기</button>
+            <div class="guide-step"><span class="guide-step-num">2</span>내용 올리기 <span class="guide-step-sub">미리보기로 이동</span></div>
+            <div class="guide-tabs" role="tablist" aria-label="작성한 내용 불러오기 방법">
+                <button type="button" class="guide-tab is-active" data-gtab="paste" role="tab" aria-selected="true">📋 복사해서 붙여넣기</button>
+                <button type="button" class="guide-tab" data-gtab="link" role="tab" aria-selected="false">🔗 구글 시트 링크</button>
+                <button type="button" class="guide-tab" data-gtab="file" role="tab" aria-selected="false">📄 엑셀 파일 올리기</button>
+            </div>
+            <div class="guide-pane is-active" data-gpane="paste">
+                <textarea id="bulk_guide_paste" class="guide-paste-area" rows="5" spellcheck="false" placeholder="구글 시트나 엑셀에서 Ctrl+A → Ctrl+C 한 뒤 여기를 눌러 Ctrl+V 하세요."></textarea>
+                <button type="button" class="guide-btn guide-btn-blue guide-cta" id="bulk_guide_paste_btn" onclick="bulkGuidePastePreview()">다음: 미리보기 확인하기 →</button>
+            </div>
+            <div class="guide-pane" data-gpane="link">
+                <div class="guide-link-steps">
+                    <div><b>①</b> 시트 오른쪽 위 <b>[공유]</b> → <b>'링크가 있는 모든 사용자'</b>로 변경</div>
+                    <div><b>②</b> 아래 칸에 시트 주소 붙여넣기 → <b>[다음: 시트 불러오기 →]</b> 클릭</div>
                 </div>
-                <div class="guide-pane is-active" data-gpane="paste">
-                    <textarea id="bulk_guide_paste" class="guide-paste-area" rows="4" spellcheck="false" placeholder="엑셀이나 구글 시트에서 표를 드래그해 Ctrl+C 한 뒤, 여기를 눌러 Ctrl+V로 붙여넣으세요."></textarea>
-                    <button type="button" class="btn btn-primary guide-pane-btn" id="bulk_guide_paste_btn" onclick="bulkGuidePastePreview()">📋 붙여넣기 미리보기</button>
-                    <div class="guide-pane-note">고객 전용 양식 5열 기준으로 검사합니다. 머리글·빈 줄·안내 문구가 함께 붙어도 자동으로 건너뜁니다.</div>
-                </div>
-                <div class="guide-pane" data-gpane="link">
-                    <input type="url" id="bulk_guide_sheet_url" class="guide-sheet-input" placeholder="https://docs.google.com/spreadsheets/d/..." autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter'){bulkGuideLoadSheet();}">
-                    <button type="button" class="btn btn-primary guide-pane-btn" id="bulk_guide_sheet_load" onclick="bulkGuideLoadSheet()">🔗 구글 시트 불러오기</button>
-                    <div class="guide-pane-note">시트 오른쪽 위 [공유 → 링크가 있는 모든 사용자]로 변경 후 주소를 붙여넣어 주세요. (비공개 시 안내 팝업 표시)</div>
-                </div>
-                <div class="guide-pane" data-gpane="file">
-                    <button type="button" class="btn bulk-guide-upload guide-pane-btn" id="bulk_guide_upload" onclick="bulkGuidePickFile()">📄 작성한 파일 올리기 (.xlsx)</button>
-                    <div class="guide-pane-note">파일 선택 창이 열리면 왼쪽 [다운로드] 폴더에서 받은 .xlsx 파일을 고르세요.</div>
-                </div>
+                <input type="url" id="bulk_guide_sheet_url" class="guide-sheet-input" placeholder="https://docs.google.com/spreadsheets/d/..." autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter'){bulkGuideLoadSheet();}">
+                <button type="button" class="guide-btn guide-btn-blue guide-cta is-wait" id="bulk_guide_sheet_load" onclick="bulkGuideLoadSheet()">다음: 시트 불러오기 →</button>
+            </div>
+            <div class="guide-pane" data-gpane="file">
+                <button type="button" class="guide-btn guide-btn-green guide-cta" id="bulk_guide_upload" onclick="bulkGuidePickFile()">📂 작성한 .xlsx 파일 선택하기</button>
+                <p class="guide-hint guide-hint-center">파일 창이 열리면 왼쪽 <b>[다운로드]</b> 폴더에서 고르세요.</p>
             </div>
         </div>
-        <div class="modal-footer" style="text-align:center; padding:4px 14px 16px;">
-            <button type="button" class="btn btn-gray" onclick="closeBulkGuideModal()">닫기</button>
+        <div class="modal-footer guide-footer">
+            <button type="button" class="guide-close" onclick="closeBulkGuideModal()">닫기</button>
         </div>
     </div>
 </div>
@@ -215,57 +208,55 @@
 </div>
 
 <!-- ══════════════════════════════════════════════════════════════
-     물건 — 대량등록 안내 창 (실제 properties.html 의 #pbulk_input_modal 그대로)
+     물건 — 대량등록 안내 창 (초심플·고대비 — 1단계 양식 받기 → 2단계 내용 올리기)
      ══════════════════════════════════════════════════════════════ -->
 <div class="modal-overlay" id="pbulk_input_modal" style="display:none;">
-    <div class="modal-box pbulk-box pbulk-box-input">
-        <div class="modal-header">
-            <h3 style="margin:0;">📤 물건 대량등록</h3>
+    <div class="modal-box guide-box pbulk-box-input">
+        <div class="modal-header guide-header">
+            <h3 class="guide-title">물건 대량등록</h3>
             <button class="modal-close" onclick="pbulkCloseInput()" title="닫기">&times;</button>
         </div>
-        <div class="modal-body">
-            <div class="pbulk-guide-hero">
-                <div class="pbulk-guide-icon">📥</div>
-                <div class="pbulk-guide-title">중개톡 전용 물건 대량등록 양식을 다운로드하여 작성해 주세요.</div>
-                <div class="pbulk-guide-sub">1행 머리글(상태·물건 구분·유형·주소·특이사항·매도/임대인·매수/임차인·계약방식·금액·만기일)은 그대로 두고 2행부터 물건을 적어 주세요.<br>양식의 머리글 이름과 열 순서가 다르면 등록되지 않습니다.</div>
+        <div class="modal-body guide-body">
+            <div class="guide-step"><span class="guide-step-num">1</span>양식 받기</div>
+            <div class="guide-row2">
+                <button type="button" class="guide-btn guide-btn-navy" id="pbulk_tpl_btn" onclick="pbulkDownloadTemplate()">📥 엑셀 양식 받기 (.xlsx)</button>
+                <a class="guide-btn guide-btn-white" id="pbulk_gss_btn" href="https://docs.google.com/spreadsheets/d/1xNfC_Dt8DePLnPIMDqV9_1qWk_2u9XBL3a50WbB4oU4/copy" target="_blank" rel="noopener" title="구글 시트 사본이 새 탭에서 열립니다.">📊 구글 시트로 열기</a>
             </div>
-            <div class="guide-stack">
-                <div class="guide-step">1. 양식 준비</div>
-                <div class="guide-btn-stack">
-                    <button type="button" class="btn btn-primary" id="pbulk_tpl_btn" onclick="pbulkDownloadTemplate()">📥 엑셀 양식 다운로드 (.xlsx)</button>
-                    <a class="btn guide-btn-link" id="pbulk_gss_btn" href="https://docs.google.com/spreadsheets/d/1xNfC_Dt8DePLnPIMDqV9_1qWk_2u9XBL3a50WbB4oU4/copy" target="_blank" rel="noopener" title="엑셀이 없으면 구글 시트 사본이 새 탭에서 열립니다. 작성 후 [파일 → 다운로드 → Microsoft Excel(.xlsx)]로 저장해 올려 주세요.">📊 엑셀이 없으면 구글 시트로 열기</a>
-                    <div class="guide-gs-note">작성 후 [파일 → 다운로드 → Microsoft Excel(.xlsx)]로 저장해 올려 주세요.</div>
-                </div>
+            <p class="guide-hint">구글 시트에 적은 뒤 ① 전체 복사(Ctrl+A→C)해서 아래에 붙여넣거나 ② 공유 링크로 불러오세요.</p>
 
-                <div class="guide-step">2. 작성한 내용 불러오기 — 편한 방법 하나</div>
-                <div class="guide-tabs" role="tablist" aria-label="작성한 내용 불러오기 방법">
-                    <button type="button" class="guide-tab is-active" data-gtab="paste" role="tab" aria-selected="true">📋 표 붙여넣기 (Ctrl+V)</button>
-                    <button type="button" class="guide-tab" data-gtab="link" role="tab" aria-selected="false">🔗 구글 시트 링크</button>
-                    <button type="button" class="guide-tab" data-gtab="file" role="tab" aria-selected="false">📄 파일 올리기</button>
+            <div class="guide-step"><span class="guide-step-num">2</span>내용 올리기 <span class="guide-step-sub">미리보기로 이동</span></div>
+            <div class="guide-tabs" role="tablist" aria-label="작성한 내용 불러오기 방법">
+                <button type="button" class="guide-tab is-active" data-gtab="paste" role="tab" aria-selected="true">📋 복사해서 붙여넣기</button>
+                <button type="button" class="guide-tab" data-gtab="link" role="tab" aria-selected="false">🔗 구글 시트 링크</button>
+                <button type="button" class="guide-tab" data-gtab="file" role="tab" aria-selected="false">📄 엑셀 파일 올리기</button>
+            </div>
+            <div class="guide-pane is-active" data-gpane="paste">
+                <textarea id="pbulk_guide_paste" class="guide-paste-area" rows="5" spellcheck="false" placeholder="구글 시트나 엑셀에서 Ctrl+A → Ctrl+C 한 뒤 여기를 눌러 Ctrl+V 하세요."></textarea>
+                <button type="button" class="guide-btn guide-btn-blue guide-cta" id="pbulk_guide_paste_btn" onclick="pbulkPastePreview()">다음: 미리보기 확인하기 →</button>
+            </div>
+            <div class="guide-pane" data-gpane="link">
+                <div class="guide-link-steps">
+                    <div><b>①</b> 시트 오른쪽 위 <b>[공유]</b> → <b>'링크가 있는 모든 사용자'</b>로 변경</div>
+                    <div><b>②</b> 아래 칸에 시트 주소 붙여넣기 → <b>[다음: 시트 불러오기 →]</b> 클릭</div>
                 </div>
-                <div class="guide-pane is-active" data-gpane="paste">
-                    <textarea id="pbulk_guide_paste" class="guide-paste-area" rows="4" spellcheck="false" placeholder="엑셀이나 구글 시트에서 표를 드래그해 Ctrl+C 한 뒤, 여기를 눌러 Ctrl+V로 붙여넣으세요."></textarea>
-                    <button type="button" class="btn btn-primary guide-pane-btn" id="pbulk_guide_paste_btn" onclick="pbulkPastePreview()">📋 붙여넣기 미리보기</button>
-                    <div class="guide-pane-note">물건 전용 양식 10열 기준으로 검사합니다. 머리글·빈 줄·안내 문구가 함께 붙어도 자동으로 건너뜁니다.</div>
-                </div>
-                <div class="guide-pane" data-gpane="link">
-                    <input type="url" id="pbulk_sheet_url" class="guide-sheet-input" placeholder="https://docs.google.com/spreadsheets/d/..." autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter'){pbulkLoadSheet();}">
-                    <button type="button" class="btn btn-primary guide-pane-btn" id="pbulk_sheet_load" onclick="pbulkLoadSheet()">🔗 구글 시트 불러오기</button>
-                    <div class="guide-pane-note">시트 오른쪽 위 [공유 → 링크가 있는 모든 사용자]로 변경 후 주소를 붙여넣어 주세요. (비공개 시 안내 팝업 표시)</div>
-                </div>
-                <div class="guide-pane" data-gpane="file">
-                    <button type="button" class="btn btn-primary guide-pane-btn" id="pbulk_pick_btn" onclick="document.getElementById('pbulk_file').click()">📄 작성한 파일 올리기 (.xlsx)</button>
-                    <div class="guide-pane-note">파일 선택 창이 열리면 왼쪽 [다운로드] 폴더에서 받은 .xlsx 파일을 고르세요.</div>
-                </div>
+                <input type="url" id="pbulk_sheet_url" class="guide-sheet-input" placeholder="https://docs.google.com/spreadsheets/d/..." autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter'){pbulkLoadSheet();}">
+                <button type="button" class="guide-btn guide-btn-blue guide-cta is-wait" id="pbulk_sheet_load" onclick="pbulkLoadSheet()">다음: 시트 불러오기 →</button>
+            </div>
+            <div class="guide-pane" data-gpane="file">
+                <button type="button" class="guide-btn guide-btn-green guide-cta" id="pbulk_pick_btn" onclick="document.getElementById('pbulk_file').click()">📂 작성한 .xlsx 파일 선택하기</button>
+                <p class="guide-hint guide-hint-center">파일 창이 열리면 왼쪽 <b>[다운로드]</b> 폴더에서 고르세요.</p>
+                <div class="pbulk-files" id="pbulk_file_list"></div>
             </div>
             <input type="file" id="pbulk_file" style="display:none;" accept=".xlsx,.xlsm" onchange="pbulkPickFiles(this.files)">
-            <div class="pbulk-files" id="pbulk_file_list"></div>
-            <div class="pbulk-tip" id="pbulk_tpl_done" style="display:none; color:#1b6b3a; font-weight:700;">✅ 양식을 내려받았습니다. 작성한 내용을 2번 방법(붙여넣기 · 구글 시트 링크 · 파일) 중 하나로 올려 주세요.</div>
-            <div class="pbulk-tip">💡 주소 칸에 동·호·면적을 함께 적습니다 — 예: 인천 부평구 십정동 630 101동 802호 84.5㎡ · 인천 부평구 부평동 555 면적 1653㎡. (아파트·빌라·상가주택은 동·호, 원룸/투룸·오피스텔·상가·사무실·지식산업센터는 호, 토지·공장·창고·건물·전원주택은 면적(㎡) 필수)<br>💰 금액 칸 — 매매·전세는 숫자 하나(45000 · 20000), 월세는 보증금/월세(1000/50, 보증금 0이면 0/50). · 📅 만기일은 전월세 계약 만기일을 2027-02-28 형식으로 적습니다(비워도 됨). · 📞 매도/임대인·매수/임차인은 전화번호를 적습니다.</div>
+            <div class="pbulk-tpl-done" id="pbulk_tpl_done" style="display:none;">✅ 양식을 내려받았습니다. 작성한 내용을 위 2단계에서 올려 주세요.</div>
             <div class="pbulk-error" id="pbulk_error" style="display:none;"></div>
+            <details class="guide-more">
+                <summary>입력 방법 보기 (주소·금액·만기일 형식)</summary>
+                <div class="guide-more-body">주소 칸에 동·호·면적을 함께 적습니다 — 예: 인천 부평구 십정동 630 101동 802호 84.5㎡ · 인천 부평구 부평동 555 면적 1653㎡. (아파트·빌라·상가주택은 동·호, 원룸/투룸·오피스텔·상가·사무실·지식산업센터는 호, 토지·공장·창고·건물·전원주택은 면적(㎡) 필수)<br>💰 금액 칸 — 매매·전세는 숫자 하나(45000 · 20000), 월세는 보증금/월세(1000/50, 보증금 0이면 0/50). · 📅 만기일은 전월세 계약 만기일을 2027-02-28 형식으로 적습니다(비워도 됨). · 📞 매도/임대인·매수/임차인은 전화번호를 적습니다.</div>
+            </details>
         </div>
-        <div class="modal-footer pbulk-footer">
-            <button class="btn btn-gray" onclick="pbulkCloseInput()">닫기</button>
+        <div class="modal-footer guide-footer">
+            <button type="button" class="guide-close" onclick="pbulkCloseInput()">닫기</button>
         </div>
     </div>
 </div>

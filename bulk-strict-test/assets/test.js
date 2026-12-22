@@ -314,6 +314,21 @@ function initGuideTabs(rootId) {
     tab.addEventListener('click', function () { setGuideTab(rootId, tab.getAttribute('data-gtab')); });
   });
 }
+/* 구글 시트 링크 입력칸 — 주소가 들어가면 [다음: 시트 불러오기 →] 버튼을 바로 선명하게 강조 */
+function updateSheetBtnState(inputId, btnId) {
+  var inp = $(inputId), btn = $(btnId);
+  if (!inp || !btn) return;
+  var ready = !!parseGoogleSheetId(inp.value);
+  if (!btn.disabled) btn.classList.toggle('is-wait', !ready);
+}
+function initGuideLinkState(inputId, btnId) {
+  var inp = $(inputId);
+  if (!inp) return;
+  var sync = function () { updateSheetBtnState(inputId, btnId); };
+  inp.addEventListener('input', sync);
+  inp.addEventListener('change', sync);
+  sync();
+}
 
 /* ══════════════════════════════════════════════════════════════════
    1) 고객 대량등록 — 전용 5열 양식 (CUSTOMER_EXCEL_STRICT_V1)
@@ -580,6 +595,7 @@ function confirmBulkUpload() {
 function openCustomerGuide() {
   var m = $('bulk_guide_modal');
   setGuideTab('bulk_guide_modal', 'paste');
+  updateSheetBtnState('bulk_guide_sheet_url', 'bulk_guide_sheet_load');
   m.style.display = '';
   m.classList.add('show');
 }
@@ -673,7 +689,7 @@ async function bulkGuideLoadSheet() {
   if (!id) { bstNotice(SHEET_URL_BAD_MSG); return; }
   var btn = $('bulk_guide_sheet_load');
   var oldLabel = btn ? btn.textContent : '';
-  if (btn) { btn.disabled = true; btn.textContent = '불러오는 중…'; }
+  if (btn) { btn.disabled = true; btn.classList.remove('is-wait'); btn.textContent = '불러오는 중…'; }
   try {
     var aoa = await fetchGoogleSheetAoA(id);
     var out = parseCustomerAoA(aoa);
@@ -684,7 +700,7 @@ async function bulkGuideLoadSheet() {
   } catch (e) {
     bstNotice(e && e.kind === 'private' ? SHEET_PRIVATE_MSG : SHEET_FAIL_MSG);
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+    if (btn) { btn.disabled = false; btn.textContent = oldLabel; updateSheetBtnState('bulk_guide_sheet_url', 'bulk_guide_sheet_load'); }
   }
 }
 
@@ -1526,6 +1542,7 @@ function pbulkOpen() {
   $('pbulk_file_list').innerHTML = '';
   var done = $('pbulk_tpl_done'); if (done) done.style.display = 'none';
   setGuideTab('pbulk_input_modal', 'paste');
+  updateSheetBtnState('pbulk_sheet_url', 'pbulk_sheet_load');
   pbulkShow('pbulk_input_modal');
 }
 function pbulkShow(id) { var m = $(id); if (m) { m.classList.add('show'); m.style.display = 'flex'; } }
@@ -1630,7 +1647,7 @@ async function pbulkLoadSheet() {
   if (!id) { bstNotice(SHEET_URL_BAD_MSG); return; }
   var btn = $('pbulk_sheet_load');
   var oldLabel = btn ? btn.textContent : '';
-  if (btn) { btn.disabled = true; btn.textContent = '불러오는 중…'; }
+  if (btn) { btn.disabled = true; btn.classList.remove('is-wait'); btn.textContent = '불러오는 중…'; }
   try {
     var aoa = await fetchGoogleSheetAoA(id);
     var out = parsePropertyAoA(aoa);
@@ -1643,7 +1660,7 @@ async function pbulkLoadSheet() {
   } catch (e) {
     bstNotice(e && e.kind === 'private' ? SHEET_PRIVATE_MSG : SHEET_FAIL_MSG);
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+    if (btn) { btn.disabled = false; btn.textContent = oldLabel; updateSheetBtnState('pbulk_sheet_url', 'pbulk_sheet_load'); }
   }
 }
 
@@ -1711,6 +1728,8 @@ document.addEventListener('DOMContentLoaded', function () {
   /* 안내 창 — 작성한 내용 불러오기 탭(표 붙여넣기 · 구글 시트 링크 · 파일) */
   initGuideTabs('bulk_guide_modal');
   initGuideTabs('pbulk_input_modal');
+  initGuideLinkState('bulk_guide_sheet_url', 'bulk_guide_sheet_load');
+  initGuideLinkState('pbulk_sheet_url', 'pbulk_sheet_load');
   /* 화면 전환 */
   Array.prototype.forEach.call(document.querySelectorAll('.bst-switch-btn'), function (b) {
     b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
