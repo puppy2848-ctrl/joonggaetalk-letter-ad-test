@@ -25,7 +25,9 @@
 .sch-tab:hover { background:#f3f6fa; }
 .sch-tab.is-active { background:#1f3a5f; border-color:#1f3a5f; color:#fff; }
 
-.sch-stabs { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 10px; }
+.sch-stabrow { display:flex; align-items:center; gap:6px 10px; flex-wrap:nowrap; margin:0 0 10px; }
+.sch-stabrow .sch-stabs { flex:0 0 auto; flex-wrap:nowrap; margin:0; }
+.sch-stabs { display:flex; gap:6px; flex-wrap:wrap; margin:0; }
 .sch-stab { height:32px; padding:0 12px; border:1px solid #d4dbe4; border-radius:999px; background:#fff;
     color:#3c4653; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
 .sch-stab b { font-weight:800; }
@@ -33,7 +35,7 @@
 .sch-stab.is-active { border-color:#2f6fb5; color:#123f74; background:#eef4fc; font-weight:700; }
 
 /* 오늘 발송·정기발송 예약 배지 — 실제 화면(2026-12-05) 그대로 유지 (2026-12-22 병합) */
-.sch-today-badge { display:flex; align-items:stretch; gap:6px; flex-wrap:wrap; margin:0 0 10px; }
+.sch-today-badge { display:flex; align-items:center; gap:6px; flex-wrap:nowrap; margin:0; flex:0 1 auto; min-width:0; }
 .sch-today-badge .tb-main,
 .sch-today-badge .tb-camp {
     display:inline-flex; flex-direction:row; align-items:center; gap:0;
@@ -128,11 +130,21 @@
 .sch-rst.sent { color:#2f6fb5; } .sch-rst.failed { color:#c0392b; } .sch-rst.pending { color:#1f3a5f; }
 .sch-rst.processing { color:#8a6d00; } .sch-rst.cancelled, .sch-rst.excluded { color:#7a8494; }
 
+/* 상태 탭 + 오늘 발송·정기발송 예약 한 줄(2026-12-22 대표님 지시 — 취소 오른쪽, PC에서 줄바꿈 없이) */
+/* 사이드바가 남아 있어 한 줄이 폭에 안 들어가는 중간 크기에서는 자연스럽게 감싼다 */
+@media (max-width: 1280px) {
+    .sch-stabrow { flex-wrap:wrap; row-gap:8px; }
+    .sch-stabrow .sch-stabs { flex-wrap:wrap; }
+    .sch-today-badge { flex-wrap:wrap; }
+}
+
 /* 좁은 화면 — 표 대신 카드형 (칸 이름을 ::before 로 붙인다) */
 @media (max-width: 768px) {
     .sch-title { font-size:19px; }
     .sch-search { max-width:none; }
-    .sch-today-badge { flex:1 1 100%; margin:2px 0 10px; align-items:flex-start; gap:6px; }
+    .sch-stabrow { flex-wrap:wrap; row-gap:8px; }
+    .sch-stabrow .sch-stabs { flex:1 1 100%; flex-wrap:wrap; }
+    .sch-today-badge { flex:1 1 100%; margin:0; align-items:flex-start; gap:6px; flex-wrap:wrap; }
     .sch-today-badge .tb-main,
     .sch-today-badge .tb-camp { font-size:13.5px; padding:6px 12px; min-height:44px; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
     .sch-today-badge .tb-main .tb-num,
@@ -185,16 +197,18 @@ html,body{margin:0;padding:0;background:#f4f6f9;color:#1a2a3d;font-family:Preten
     <button type="button" class="sch-tab" data-type="auto">자동발송</button>
 </div>
 
-<div class="sch-stabs" id="sch_status_tabs" role="tablist" aria-label="발송 상태">
+<div class="sch-stabrow">
+    <div class="sch-stabs" id="sch_status_tabs" role="tablist" aria-label="발송 상태">
     <button type="button" class="sch-stab is-active" data-status="">전체 <b id="cnt_all">0</b></button>
     <button type="button" class="sch-stab" data-status="pending">예정 <b id="cnt_pending">0</b></button>
     <button type="button" class="sch-stab" data-status="sent">완료 <b id="cnt_sent">0</b></button>
     <button type="button" class="sch-stab" data-status="failed">실패 <b id="cnt_failed">0</b></button>
     <button type="button" class="sch-stab" data-status="cancelled">취소 <b id="cnt_cancelled">0</b></button>
-</div>
+    </div>
 
-<!-- 오늘 발송 현황 · 정기발송 예약 — 실제 화면 그대로 유지 (정기발송 예약은 /campaigns-page 연결) -->
-<div id="today_send_badge" class="sch-today-badge" style="display:none;"></div>
+    <!-- 오늘 발송 현황 · 정기발송 예약 — 상태 탭(취소) 오른쪽 같은 줄. 정기발송 예약은 /campaigns-page 연결 -->
+    <div id="today_send_badge" class="sch-today-badge" style="display:none;"></div>
+</div>
 
 <div class="sch-tools">
     <select id="sch_template" class="sch-ctl" aria-label="템플릿 필터" style="min-width:150px; max-width:230px;">
