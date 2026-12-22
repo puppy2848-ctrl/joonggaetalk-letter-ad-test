@@ -119,7 +119,7 @@
             <h3 style="margin:0;">엑셀 대량등록</h3>
             <button class="modal-close" onclick="closeBulkGuideModal()" title="닫기">&times;</button>
         </div>
-        <div class="modal-body" style="text-align:center; padding:26px 22px 16px;">
+        <div class="modal-body" style="text-align:center; padding:24px 22px 12px;">
             <div id="bulk_guide_message" style="font-size:17px; font-weight:700; color:#0f2342; line-height:1.55; word-break:keep-all;">
                 중개톡 전용 고객 대량등록 양식을 다운로드하여 작성해 주세요.
             </div>
@@ -128,10 +128,14 @@
                 (고객명 · 휴대전화번호 · 통신사 · 고객 유형 · 특이사항·현재 상태)<br>
                 양식을 내려받아 작성한 뒤 <b>[작성한 파일 올리기]</b>로 올려 주세요.
             </div>
+            <div class="guide-btn-stack">
+                <button type="button" class="btn btn-primary" id="bulk_guide_download" onclick="bulkGuideDownload()">📥 엑셀 양식 다운로드</button>
+                <a class="btn guide-btn-link" id="bulk_guide_gss" href="https://docs.google.com/spreadsheets/d/14ZUDgkIpzs87sgFSGk3KtE3yTM2G5IJgXi-sUY6XI4Y/copy" target="_blank" rel="noopener" title="엑셀이 없으면 구글 시트 사본이 새 탭에서 열립니다. 작성 후 [파일 → 다운로드 → Microsoft Excel(.xlsx)]로 저장해 올려 주세요.">📊 엑셀이 없으면 구글 시트로 열기</a>
+                <div class="guide-gs-note">작성 후 [파일 → 다운로드 → Microsoft Excel(.xlsx)]로 저장해 올려 주세요.</div>
+                <button type="button" class="btn bulk-guide-upload" id="bulk_guide_upload" onclick="bulkGuidePickFile()">📄 작성한 파일 올리기</button>
+            </div>
         </div>
-        <div class="modal-footer" style="text-align:center; padding:8px 14px 18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" id="bulk_guide_download" onclick="bulkGuideDownload()">전용 양식 다운로드</button>
-            <button type="button" class="btn bulk-guide-upload" id="bulk_guide_upload" onclick="bulkGuidePickFile()">작성한 파일 올리기</button>
+        <div class="modal-footer" style="text-align:center; padding:4px 14px 16px;">
             <button type="button" class="btn btn-gray" onclick="closeBulkGuideModal()">닫기</button>
         </div>
     </div>
@@ -203,8 +207,10 @@
                 <div class="pbulk-guide-title">중개톡 전용 물건 대량등록 양식을 다운로드하여 작성해 주세요.</div>
                 <div class="pbulk-guide-sub">1행 머리글(상태·물건 구분·유형·주소·특이사항·매도/임대인·매수/임차인·계약방식·금액·만기일)은 그대로 두고 2행부터 물건을 적어 주세요.<br>양식의 머리글 이름과 열 순서가 다르면 등록되지 않습니다.</div>
             </div>
-            <div class="pbulk-guide-btns">
-                <button type="button" class="btn btn-primary pbulk-guide-btn" id="pbulk_tpl_btn" onclick="pbulkDownloadTemplate()">📥 전용 양식 다운로드</button>
+            <div class="guide-btn-stack pbulk-guide-stack">
+                <button type="button" class="btn btn-primary pbulk-guide-btn" id="pbulk_tpl_btn" onclick="pbulkDownloadTemplate()">📥 엑셀 양식 다운로드</button>
+                <a class="btn guide-btn-link pbulk-guide-btn" id="pbulk_gss_btn" href="https://docs.google.com/spreadsheets/d/1xNfC_Dt8DePLnPIMDqV9_1qWk_2u9XBL3a50WbB4oU4/copy" target="_blank" rel="noopener" title="엑셀이 없으면 구글 시트 사본이 새 탭에서 열립니다. 작성 후 [파일 → 다운로드 → Microsoft Excel(.xlsx)]로 저장해 올려 주세요.">📊 엑셀이 없으면 구글 시트로 열기</a>
+                <div class="guide-gs-note">작성 후 [파일 → 다운로드 → Microsoft Excel(.xlsx)]로 저장해 올려 주세요.</div>
                 <button type="button" class="btn btn-primary pbulk-guide-btn" id="pbulk_pick_btn" onclick="document.getElementById('pbulk_file').click()">📄 작성한 파일 올리기</button>
             </div>
             <input type="file" id="pbulk_file" style="display:none;" accept=".xlsx,.xlsm" onchange="pbulkPickFiles(this.files)">
