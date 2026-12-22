@@ -3,7 +3,8 @@
 중개톡 고객관리 화면의 **엑셀 대량등록 항목 연결 미리보기**(2026-12-22 UI 시안)를 PC 브라우저에서
 직접 눌러 보기 위한 정적 테스트 페이지입니다.
 
-- 주소: https://puppy2848-ctrl.github.io/joonggaetalk-excel-preview-test/
+- 주소: https://puppy2848-ctrl.github.io/joonggaetalk-letter-ad-test/excel-preview-test/
+  (연결된 GitHub 권한으로는 새 저장소를 만들 수 없어(403), 기존 공개 테스트 저장소 `joonggaetalk-letter-ad-test` 안 `excel-preview-test/` 폴더로 배포했습니다.)
 - **실제 회원·고객 개인정보는 전혀 없습니다.** 화면의 이름·번호는 모두 가상 샘플입니다
   (김미리, 이복수, 박잠재, 최혼용, 한슬래, 기존고객 / 010-1234-5678 등).
 - 서버·DB가 없는 정적 페이지라 **실제 등록은 되지 않습니다.** 미리보기 계산은 브라우저 안에서만
