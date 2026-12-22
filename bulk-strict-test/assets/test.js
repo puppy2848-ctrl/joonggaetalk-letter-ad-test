@@ -451,13 +451,14 @@ async function handleCustomerFile(file) {
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   2) 물건 대량등록 — 전용 19열 양식 (PROPERTY_BULK_STRICT_V1)
+   2) 물건 대량등록 — 전용 13열 양식 (물건 목록 제목줄 기준 · 2026-12-22 개편)
+      상태 · 유형 · 주소 · 동 · 호수 · 면적(㎡) · 특이사항 ·
+      매도/임대인 전화번호 · 매수/임차인 전화번호 · 계약방식 · 매매가 · 보증금 · 월세
    ══════════════════════════════════════════════════════════════════ */
-var PROP_HEADERS = ['명칭', '유형', '주소', '동', '호수', '거래유형', '매매가', '보증금', '월세', '면적(㎡)',
-  '매도/임대인 전화번호', '공동 매도/임대인 전화번호', '매수/임차인 전화번호', '공동 매수/임차인 전화번호',
-  '의뢰인 유형', '의뢰인 전화번호', '대지면적', '건물면적', '상태'];
-var PROP_KEYS = ['name', 'property_type', 'address', 'dong', 'ho', 'trade_type', 'sale_price', 'deposit', 'rent_price', 'area_sqm',
-  'owner_phone', 'co_owner_phone', 'buyer_phone', 'co_tenant_phone', 'requester_kind', 'requester_phone', 'land_area', 'building_area', 'status'];
+var PROP_HEADERS = ['상태', '유형', '주소', '동', '호수', '면적(㎡)', '특이사항',
+  '매도/임대인 전화번호', '매수/임차인 전화번호', '계약방식', '매매가', '보증금', '월세'];
+var PROP_KEYS = ['status', 'property_type', 'address', 'dong', 'ho', 'area_sqm', 'memo',
+  'owner_phone', 'buyer_phone', 'trade_type', 'sale_price', 'deposit', 'rent_price'];
 var PROPERTY_TYPES = ['아파트', '빌라', '원룸/투룸', '다가구주택', '단독주택', '상가주택', '오피스텔', '상가', '사무실', '지식산업센터',
   '공장', '창고', '건물', '토지', '분양권', '입주권', '전원주택', '도시형생활주택', '고시원', '기타'];
 var TYPE_ALIASES = {
@@ -478,23 +479,27 @@ var TYPE_ALIASES = {
 var TRADE_TOKEN_MAP = { '매매': '매매', '매도': '매매', '전세': '전세', '월세': '월세', '반전세': '월세', '임대': '월세', '보증부월세': '월세' };
 var TRADE_ORDER = ['매매', '전세', '월세'];
 var ALLOWED_STATUSES = ['진행 중', '보류', '계약 완료'];
-var REQUESTER_KINDS = ['매도/임대인', '기존 임차인', '가족/대리인', '기타'];
-var PHONE_LABELS = {
-  owner_phone: '매도/임대인 전화번호', co_owner_phone: '공동 매도/임대인 전화번호',
-  buyer_phone: '매수/임차인 전화번호', co_tenant_phone: '공동 매수/임차인 전화번호', requester_phone: '의뢰인 전화번호'
-};
+var PHONE_LABELS = { owner_phone: '매도/임대인 전화번호', buyer_phone: '매수/임차인 전화번호' };
 var PHONE_RE = /(?:01[016789]|02|0[3-6][1-5]|070)[\s.\-]*\d{3,4}[\s.\-]*\d{4}/;
 var TYPE_DONG_HO_REQUIRED = { '아파트': ['동', '호수'], '빌라': ['동', '호수'], '상가주택': ['동', '호수'] };
 var TYPE_HO_REQUIRED = { '원룸/투룸': ['호수'], '오피스텔': ['호수'], '상가': ['호수'], '사무실': ['호수'], '지식산업센터': ['호수'] };
-var TYPE_AREA_ANY_REQUIRED = { '토지': '대지면적', '공장': '대지면적·건물면적', '창고': '대지면적·건물면적', '건물': '대지면적·건물면적', '전원주택': '대지면적·건물면적' };
+var TYPE_AREA_ANY_REQUIRED = { '토지': '면적(㎡)', '공장': '면적(㎡)', '창고': '면적(㎡)', '건물': '면적(㎡)', '전원주택': '면적(㎡)' };
 
 /* 테스트 링크용 가상 배치도 단지 — 실제 단지 정보 아님 */
 var FAKE_COMPLEXES = [
-  { name: '더샵부평센트럴시티', address: '인천광역시 부평구 십정동 630 더샵부평센트럴시티', keys: ['부평센트럴시티', '더샵부평'] },
-  { name: '부평아이파크', address: '인천광역시 부평구 부평동 456 부평아이파크', keys: ['부평아이파크', '부평동 456'] },
-  { name: '십정동 힐스테이트', address: '인천광역시 부평구 십정동 500 십정동힐스테이트', keys: ['십정힐스테이트', '십정동 500'] },
-  { name: '부평동 래미안', address: '인천광역시 부평구 부평동 777 부평래미안', keys: ['부평래미안', '부평동 777'] }
+  { name: '더샵부평센트럴시티', kind: '단지', address: '인천광역시 부평구 십정동 630 더샵부평센트럴시티', keys: ['부평센트럴시티', '더샵부평'] },
+  { name: '부평아이파크', kind: '단지', address: '인천광역시 부평구 부평동 456 부평아이파크', keys: ['부평아이파크', '부평동 456'] },
+  { name: '십정동 힐스테이트', kind: '단지', address: '인천광역시 부평구 십정동 500 십정동힐스테이트', keys: ['십정힐스테이트', '십정동 500'] },
+  { name: '부평동 래미안', kind: '단지', address: '인천광역시 부평구 부평동 777 부평래미안', keys: ['부평래미안', '부평동 777'] }
 ];
+/* 테스트 링크용 가상 일반 주소 — 주소·단지 검색에서 함께 보여 준다 */
+var FAKE_ADDRESSES = [
+  { name: '부평동 123-4 (가상 주소)', kind: '주소', address: '인천광역시 부평구 부평동 123-4', keys: ['부평동 123-4', '123-4'] },
+  { name: '부평동 555 (가상 주소)', kind: '주소', address: '인천광역시 부평구 부평동 555', keys: ['부평동 555'] },
+  { name: '십정동 777 (가상 주소)', kind: '주소', address: '인천광역시 부평구 십정동 777', keys: ['십정동 777'] },
+  { name: '십정동 778 (가상 주소)', kind: '주소', address: '인천광역시 부평구 십정동 778', keys: ['십정동 778'] }
+];
+var FAKE_PLACES = FAKE_COMPLEXES.concat(FAKE_ADDRESSES);
 
 function normKey(v) {
   return normHeaderText(v).replace(/\s+/g, '').toLowerCase().replace(/\//g, '').replace(/·/g, '').replace(/-/g, '');
@@ -519,7 +524,7 @@ function canonicalType(raw) {
 }
 function parseTradeStrict(raw) {
   var text = textOf(raw);
-  if (!text) return { value: null, err: '거래유형을 입력해 주세요 (매매·전세·월세).' };
+  if (!text) return { value: null, err: '계약방식을 입력해 주세요 (매매·전세·월세).' };
   var tokens = text.split(/[,/·\s]+/).filter(Boolean);
   var out = [], unknown = [];
   tokens.forEach(function (t) {
@@ -527,21 +532,10 @@ function parseTradeStrict(raw) {
     if (hit) { if (out.indexOf(hit) < 0) out.push(hit); }
     else if (unknown.indexOf(t) < 0) unknown.push(t);
   });
-  if (unknown.length) return { value: null, err: '거래유형을 알 수 없습니다: ' + unknown.slice(0, 4).join(', ') + ' (가능한 값: 매매, 전세, 월세)' };
-  if (!out.length) return { value: null, err: '거래유형을 입력해 주세요 (매매·전세·월세).' };
+  if (unknown.length) return { value: null, err: '계약방식을 알 수 없습니다: ' + unknown.slice(0, 4).join(', ') + ' (가능한 값: 매매, 전세, 월세)' };
+  if (!out.length) return { value: null, err: '계약방식을 입력해 주세요 (매매·전세·월세).' };
   out.sort(function (a, b) { return TRADE_ORDER.indexOf(a) - TRADE_ORDER.indexOf(b); });
   return { value: out.join(','), err: '' };
-}
-function normalizeRequesterKind(raw) {
-  var raw2 = textOf(raw);
-  if (REQUESTER_KINDS.indexOf(raw2) >= 0) return raw2;
-  var compact = raw2.replace(/ /g, '').replace(/·/g, '/');
-  var aliases = {
-    '매도/임대인': '매도/임대인', '매도임대인': '매도/임대인', '매도인': '매도/임대인', '임대인': '매도/임대인',
-    '기존임차인': '기존 임차인', '기존/임차인': '기존 임차인', '가족/대리인': '가족/대리인',
-    '가족대리인': '가족/대리인', '대리인': '가족/대리인', '기타': '기타'
-  };
-  return aliases[compact] || '';
 }
 function toFloat(v) {
   if (v === null || v === undefined || v === '' || typeof v === 'boolean') return null;
@@ -708,7 +702,7 @@ function buildPropertyRecord(values) {
   var dong = cleanText(prepared.dong, 10) || '';
   var ho = cleanText(prepared.ho, 10) || '';
   if (!dong || !ho) {
-    var ex = extractDongHo((prepared.name || '') + ' ' + (address || ''));
+    var ex = extractDongHo(address || '');
     dong = dong || ex.dong; ho = ho || ex.ho;
   }
   var sale = parseMoney(prepared.sale_price);
@@ -717,28 +711,34 @@ function buildPropertyRecord(values) {
   var trade = tr.value || '';
   var area = parseArea(prepared.area_sqm);
 
-  var name = cleanText(prepared.name, 100) || '';
   address = stripUnitFromAddress(address, dong, ho);
   var auto = autoName(address, dong, ho, canonical);
-  if (!name) name = auto;
 
-  var ownerPhone = textOf(prepared.owner_phone).trim();
-  if (ownerPhone && !PHONE_RE.test(ownerPhone)) ownerPhone = '';
-  if (ownerPhone) { var m = ownerPhone.match(PHONE_RE); ownerPhone = m ? formatPhone(normDigits(m[0])) : ownerPhone; }
+  /* 전화번호 — 매도/임대인 · 매수/임차인 (형식이 맞으면 010-0000-0000 으로 정리) */
+  function cleanPhone(raw) {
+    var s = textOf(raw).trim();
+    if (!s || !PHONE_RE.test(s)) return '';
+    var m = s.match(PHONE_RE);
+    return m ? formatPhone(normDigits(m[0])) : s;
+  }
+  var ownerPhone = cleanPhone(prepared.owner_phone);
+  var buyerPhone = cleanPhone(prepared.buyer_phone);
+  var propStatus = textOf(prepared.status).trim() || '진행 중';
 
   return {
-    name: name || '', auto_name: auto || '', property_type: canonical || '', address: address || '',
+    name: auto || '', auto_name: auto || '', property_type: canonical || '', address: address || '',
     dong: dong || '', ho: ho || '', trade_type: trade,
     sale_price: sale, deposit: deposit, rent_price: rent,
     area_sqm: area.sqm, area_pyeong: area.pyeong,
-    floor: null, total_floor: null, memo: cleanText(prepared.memo, 1000) || '',
-    owner_phone: ownerPhone, owner_name: '', _source: '중개톡 전용 물건 대량등록 양식'
+    memo: cleanText(prepared.memo, 1000) || '',
+    owner_phone: ownerPhone, buyer_phone: buyerPhone, prop_status: propStatus,
+    _source: '중개톡 전용 물건 대량등록 양식'
   };
 }
 
 function validatePropertyRow(values, rec, extraFilled) {
   var reasons = [];
-  if (extraFilled) reasons.push('양식에 없는 열(오른쪽 20열 이후)에 값이 있습니다.');
+  if (extraFilled) reasons.push('양식에 없는 열(' + (PROP_KEYS.length + 1) + '열 이후)에 값이 있습니다.');
   var ptype = canonicalType(values.property_type);
   if (!textOf(values.property_type)) reasons.push('유형을 입력해 주세요 (예: 아파트, 빌라, 상가, 토지).');
   else if (!ptype) reasons.push('유형을 알 수 없습니다: ' + textOf(values.property_type).slice(0, 30) + ' (가능한 값: ' + PROPERTY_TYPES.join(', ') + ')');
@@ -749,12 +749,10 @@ function validatePropertyRow(values, rec, extraFilled) {
 
   var address = (rec.address || '').trim();
   if (!address && !textOf(values.address)) reasons.push('주소를 입력해 주세요.');
-  var name = (rec.name || '').trim();
-  if (!name && !address) reasons.push('명칭 또는 주소를 입력해 주세요.');
-  if (name.length > 100) reasons.push('명칭은 100자 이하로 입력해 주세요.');
   if (address.length > 200) reasons.push('주소는 200자 이하로 입력해 주세요.');
   if (textOf(values.dong).length > 10) reasons.push('동은 10자 이하로 입력해 주세요.');
   if (textOf(values.ho).length > 10) reasons.push('호수는 10자 이하로 입력해 주세요.');
+  if (textOf(values.memo).length > 1000) reasons.push('특이사항은 1,000자 이하로 입력해 주세요 (현재 ' + textOf(values.memo).length + '자).');
 
   if (ptype) {
     var dong = (rec.dong || '').trim(), ho = (rec.ho || '').trim();
@@ -770,29 +768,16 @@ function validatePropertyRow(values, rec, extraFilled) {
   if (textOf(values.area_sqm)) {
     if (rec.area_sqm === null || rec.area_sqm <= 0) reasons.push('면적(㎡)은 0보다 큰 숫자로 입력해 주세요 (입력값: ' + textOf(values.area_sqm).slice(0, 30) + ').');
   }
-  if (textOf(values.land_area)) {
-    var ln = toFloat(values.land_area);
-    if (ln === null || ln <= 0) reasons.push('대지면적은 0보다 큰 숫자로 입력해 주세요 (입력값: ' + textOf(values.land_area).slice(0, 30) + ').');
-  }
-  if (textOf(values.building_area)) {
-    var bn = toFloat(values.building_area);
-    if (bn === null || bn <= 0) reasons.push('건물면적은 0보다 큰 숫자로 입력해 주세요 (입력값: ' + textOf(values.building_area).slice(0, 30) + ').');
-  }
   if (ptype && TYPE_AREA_ANY_REQUIRED[ptype]) {
-    var land = toFloat(values.land_area), build = toFloat(values.building_area);
-    var hasArea = [rec.area_sqm, land, build].some(function (v) { return v !== null && v !== undefined && v > 0; });
-    if (!hasArea) reasons.push(ptype + josa(ptype, '은', '는') + ' ' + TYPE_AREA_ANY_REQUIRED[ptype] + ' 중 하나를 입력해 주세요.');
+    var hasArea = rec.area_sqm !== null && rec.area_sqm !== undefined && rec.area_sqm > 0;
+    if (!hasArea) reasons.push(ptype + josa(ptype, '은', '는') + ' ' + TYPE_AREA_ANY_REQUIRED[ptype] + '을 입력해 주세요.');
   }
 
   Object.keys(PHONE_LABELS).forEach(function (key) {
     var raw = textOf(values[key]);
     if (raw && !PHONE_RE.test(raw)) reasons.push(PHONE_LABELS[key] + ' 형식이 올바르지 않습니다 (입력값: ' + raw.slice(0, 30) + ').');
   });
-  var kindRaw = textOf(values.requester_kind);
-  if (kindRaw && !normalizeRequesterKind(kindRaw)) {
-    reasons.push('의뢰인 유형을 알 수 없습니다: ' + kindRaw.slice(0, 30) + ' (가능한 값: ' + REQUESTER_KINDS.join(', ') + ')');
-  }
-  var st = textOf(values.status);
+  var st = textOf(values.status).trim();
   if (st && ALLOWED_STATUSES.indexOf(st) < 0) {
     reasons.push("상태는 '진행 중'·'보류'·'계약 완료' 중 하나로 입력해 주세요 (입력값: " + st.slice(0, 20) + ').');
   }
@@ -807,8 +792,8 @@ function matchComplex(rec) {
     return c.keys.some(function (k) { return hay.indexOf(normKey(k)) >= 0; });
   });
   if (hits.length === 1) return { status: 'confirmed', chosen: hits[0], keyword: hits[0].name, candidates: [] };
-  if (hits.length > 1) return { status: 'ambiguous', keyword: rec.name || rec.address, candidates: hits };
-  var kw = (rec.name && rec.name !== rec.auto_name) ? rec.name : (rec.address || rec.name || '');
+  if (hits.length > 1) return { status: 'ambiguous', keyword: rec.address || rec.name, candidates: hits };
+  var kw = rec.address || rec.name || '';
   return { status: 'none', keyword: kw, candidates: [] };
 }
 
@@ -850,7 +835,7 @@ async function parsePropertyFile(arrayBuffer) {
       warnReasons.push('비슷한 이름의 단지가 ' + cx.candidates.length + '곳입니다 — 이 아파트가 맞나요?');
     } else if (cx.status === 'none' && cx.keyword) {
       if (status === 'normal') { status = 'warning'; complexWarnOnly = true; }
-      warnReasons.push("배치도에 '" + cx.keyword + "' 단지가 없습니다 — 단지를 골라 주세요.");
+      warnReasons.push("배치도에 '" + cx.keyword + "' 단지가 없습니다 — 주소를 눌러 주소·단지 검색으로 골라 주세요.");
     }
 
     /* 같은 파일 안 중복 — 주소·동·호 */
@@ -875,8 +860,9 @@ async function parsePropertyFile(arrayBuffer) {
       source: rec._source, name: name, auto_name: rec.auto_name, property_type: rec.property_type, address: address,
       address_matched: addressMatched, dong: rec.dong, ho: rec.ho, trade_type: rec.trade_type,
       sale_price: rec.sale_price, deposit: rec.deposit, rent_price: rec.rent_price,
-      area_sqm: rec.area_sqm, area_pyeong: rec.area_pyeong, floor: rec.floor, total_floor: rec.total_floor,
-      memo: rec.memo, owner_phone: rec.owner_phone, owner_name: rec.owner_name,
+      area_sqm: rec.area_sqm, area_pyeong: rec.area_pyeong,
+      memo: rec.memo, owner_phone: rec.owner_phone, buyer_phone: rec.buyer_phone,
+      prop_status: rec.prop_status,
       complex: cx, _complexWarnOnly: complexWarnOnly
     });
     if (rows.length >= 500) break;
@@ -917,8 +903,7 @@ function cxBoxHtml(i, r) {
   if (r.status === 'invalid' || r.status === 'duplicate') return '';
   if (cx.status === 'none') {
     return '<div class="pbulk-cx"><div class="pbulk-cx-q">🏢 배치도에서 이 단지를 찾지 못했습니다</div>'
-      + '<div class="pbulk-cx-note">주소를 직접 넣거나, <b>단지 검색</b>으로 찾아 주세요.</div>'
-      + '<button type="button" class="btn-small" onclick="pbulkSearchComplex(' + i + ')">🔎 단지 검색</button></div>';
+      + '<div class="pbulk-cx-note">주소를 눌러 <b>주소·단지 검색</b>으로 찾아 주세요.</div></div>';
   }
   var cands = cx.candidates || [];
   var opts = '<option value="">— 단지를 골라 주세요 —</option>';
@@ -932,6 +917,26 @@ function cxBoxHtml(i, r) {
     + '<a href="javascript:void(0)" onclick="pbulkSearchComplex(' + i + ')">🔎 다시 검색</a></div></div>';
 }
 
+/* 주소 칸 — 누르면 바로 주소·단지 검색 창이 열린다 (2026-12-22 대표님 지시) */
+function pbulkAddrCell(i, r) {
+  var addr = (r.address || '').trim();
+  return '<button type="button" class="pbulk-addr' + (addr ? '' : ' is-empty') + '" id="pbulk_addr_' + i + '"'
+    + ' onclick="pbulkSearchComplex(' + i + ')" title="눌러서 주소·단지 검색">'
+    + '<span class="pbulk-addr-text">' + (addr ? esc(addr) : '주소 검색') + '</span>'
+    + '<span class="pbulk-addr-ico" aria-hidden="true">🔎</span></button>'
+    + cxBoxHtml(i, r);
+}
+
+/* 상태 드롭다운 — 진행 중 · 보류 · 계약 완료 */
+function pbulkPropStatusOptions(cur) {
+  var sts = ['진행 중', '보류', '계약 완료'];
+  var c = cur || '진행 중';
+  if (sts.indexOf(c) < 0) sts.push(c);
+  return sts.map(function (t) {
+    return '<option value="' + esc(t) + '"' + (t === c ? ' selected' : '') + '>' + esc(t) + '</option>';
+  }).join('');
+}
+
 function renderPropertyPreview() {
   var rows = state.pbRows || [];
   var html = [];
@@ -941,25 +946,26 @@ function renderPropertyPreview() {
     var note = r.reason || '';
     html.push('<tr class="' + cls + '" id="pbulk_row_' + i + '">'
       + '<td style="text-align:center;"><input type="checkbox" ' + (r.selected ? 'checked' : '') + ' onchange="pbulkToggle(' + i + ', this.checked)"></td>'
-      + '<td><div class="pbulk-name-line">' + pbulkStatusLabel(r)
-      + '<input class="pbulk-cell" value="' + esc(r.name) + '" maxlength="100" oninput="pbulkSet(' + i + ',\'name\',this.value)"></div>'
-      + '<div class="pbulk-reason' + reasonCls + '">' + esc(note) + '</div></td>'
+      + '<td><select class="pbulk-select" title="상태" onchange="pbulkSet(' + i + ',\'prop_status\',this.value)">' + pbulkPropStatusOptions(r.prop_status) + '</select></td>'
       + '<td><select class="pbulk-select" onchange="pbulkSet(' + i + ',\'property_type\',this.value)">' + pbulkTypeOptions(r.property_type) + '</select></td>'
-      + '<td><input class="pbulk-cell" value="' + esc(r.address) + '" maxlength="200" oninput="pbulkSet(' + i + ',\'address\',this.value)">'
-      + cxBoxHtml(i, r) + '</td>'
-      + '<td><input class="pbulk-cell pbulk-short" value="' + esc(r.dong) + '" maxlength="10" oninput="pbulkSet(' + i + ',\'dong\',this.value)"></td>'
-      + '<td><input class="pbulk-cell pbulk-short" value="' + esc(r.ho) + '" maxlength="10" oninput="pbulkSet(' + i + ',\'ho\',this.value)"></td>'
+      + '<td>' + pbulkAddrCell(i, r) + '</td>'
+      + '<td><div class="pbulk-dha">'
+      + '<input class="pbulk-cell pbulk-short" placeholder="동" title="동" value="' + esc(r.dong) + '" maxlength="10" oninput="pbulkSet(' + i + ',\'dong\',this.value)">'
+      + '<input class="pbulk-cell pbulk-short" placeholder="호" title="호수" value="' + esc(r.ho) + '" maxlength="10" oninput="pbulkSet(' + i + ',\'ho\',this.value)">'
+      + '<input class="pbulk-cell pbulk-num" placeholder="㎡" title="면적(㎡)" inputmode="decimal" value="' + esc(pbulkNumVal(r.area_sqm)) + '" oninput="pbulkSet(' + i + ',\'area_sqm\',this.value)"></div></td>'
+      + '<td><input class="pbulk-cell" placeholder="특이사항" value="' + esc(r.memo) + '" maxlength="1000" oninput="pbulkSet(' + i + ',\'memo\',this.value)"></td>'
+      + '<td><input class="pbulk-cell" inputmode="tel" placeholder="010-0000-0000" value="' + esc(r.owner_phone) + '" maxlength="20" oninput="pbulkSet(' + i + ',\'owner_phone\',this.value)"></td>'
+      + '<td><input class="pbulk-cell" inputmode="tel" placeholder="010-0000-0000" value="' + esc(r.buyer_phone) + '" maxlength="20" oninput="pbulkSet(' + i + ',\'buyer_phone\',this.value)"></td>'
       + '<td><select class="pbulk-select" onchange="pbulkSet(' + i + ',\'trade_type\',this.value)">' + pbulkTradeOptions(r.trade_type) + '</select></td>'
       + '<td><input class="pbulk-cell pbulk-num" inputmode="numeric" value="' + esc(pbulkNumVal(r.sale_price)) + '" oninput="pbulkSet(' + i + ',\'sale_price\',this.value)"></td>'
-      + '<td><input class="pbulk-cell pbulk-num" inputmode="numeric" value="' + esc(pbulkNumVal(r.deposit)) + '" oninput="pbulkSet(' + i + ',\'deposit\',this.value)"></td>'
-      + '<td><input class="pbulk-cell pbulk-num" inputmode="numeric" value="' + esc(pbulkNumVal(r.rent_price)) + '" oninput="pbulkSet(' + i + ',\'rent_price\',this.value)"></td>'
-      + '<td><div class="pbulk-area"><input class="pbulk-cell pbulk-num" inputmode="decimal" placeholder="㎡" title="㎡" value="' + esc(pbulkNumVal(r.area_sqm)) + '" oninput="pbulkSet(' + i + ',\'area_sqm\',this.value)">'
-      + '<input class="pbulk-cell pbulk-num" inputmode="decimal" placeholder="평" title="평" value="' + esc(pbulkNumVal(r.area_pyeong)) + '" oninput="pbulkSet(' + i + ',\'area_pyeong\',this.value)"></div></td>'
-      + '<td><div class="pbulk-floor"><input class="pbulk-cell pbulk-short" placeholder="층" title="층" value="' + esc(pbulkNumVal(r.floor)) + '" oninput="pbulkSet(' + i + ',\'floor\',this.value)">'
-      + '<input class="pbulk-cell pbulk-short" placeholder="전체" title="전체층" value="' + esc(pbulkNumVal(r.total_floor)) + '" oninput="pbulkSet(' + i + ',\'total_floor\',this.value)"></div></td>'
-      + '<td><input class="pbulk-cell" inputmode="tel" placeholder="010-0000-0000" value="' + esc(r.owner_phone) + '" maxlength="20" oninput="pbulkSet(' + i + ',\'owner_phone\',this.value)"></td>'
-      + '<td><input class="pbulk-cell" value="' + esc(r.memo) + '" maxlength="1000" oninput="pbulkSet(' + i + ',\'memo\',this.value)"></td>'
+      + '<td><div class="pbulk-rent"><input class="pbulk-cell pbulk-num" inputmode="numeric" placeholder="보증금" title="보증금(만원)" value="' + esc(pbulkNumVal(r.deposit)) + '" oninput="pbulkSet(' + i + ',\'deposit\',this.value)">'
+      + '<span class="pbulk-rent-sep">/</span>'
+      + '<input class="pbulk-cell pbulk-num" inputmode="numeric" placeholder="월세" title="월세(만원)" value="' + esc(pbulkNumVal(r.rent_price)) + '" oninput="pbulkSet(' + i + ',\'rent_price\',this.value)"></div></td>'
       + '</tr>');
+    if (note) {
+      html.push('<tr class="pbulk-msg' + reasonCls + '" id="pbulk_msg_' + i + '"><td colspan="11">'
+        + pbulkStatusLabel(r) + '<span class="pbulk-reason' + reasonCls + '">' + esc(note) + '</span></td></tr>');
+    }
   });
   $('pbulk_preview_body').innerHTML = html.join('');
 
@@ -970,6 +976,7 @@ function renderPropertyPreview() {
   var warn = rows.filter(function (r) { return r.status === 'warning'; }).length;
   var matched = rows.filter(function (r) { return r.address_matched; }).length;
   var ownerPhone = rows.filter(function (r) { return r.owner_phone; }).length;
+  var buyerPhone = rows.filter(function (r) { return r.buyer_phone; }).length;
 
   var sum = '<b>총 ' + total + '건</b>'
     + '<span class="pbulk-chip pbulk-chip-ok">등록 가능 ' + ready + '건</span>'
@@ -977,6 +984,7 @@ function renderPropertyPreview() {
     + (bad ? '<span class="pbulk-chip pbulk-chip-bad">확인 필요 ' + bad + '건</span>' : '')
     + ' <span style="color:#6a7480;font-size:12.5px;">주소관리 연결 ' + matched + '건'
     + (ownerPhone ? ' · 매도/임대인 전화번호 ' + ownerPhone + '건(기존 고객 0건)' : '')
+    + (buyerPhone ? ' · 매수/임차인 전화번호 ' + buyerPhone + '건(기존 고객 0건)' : '')
     + (warn ? ' · 확인 ' + warn + '건' : '') + '</span>';
   $('pbulk_summary').innerHTML = sum;
   $('pbulk_warn').textContent = '';
@@ -992,6 +1000,8 @@ function pbulkToggle(i, on) {
   state.pbRows[i].selected = !!on;
   var tr = $('pbulk_row_' + i);
   if (tr) tr.classList.toggle('is-off', !on);
+  var msg = $('pbulk_msg_' + i);
+  if (msg) msg.classList.toggle('is-off', !on);
   pbulkUpdateCount();
 }
 function pbulkSelectAll(on) {
@@ -1001,6 +1011,8 @@ function pbulkSelectAll(on) {
     if (cb) cb.checked = !!on;
     var tr = $('pbulk_row_' + i);
     if (tr) tr.classList.toggle('is-off', !on);
+    var msg = $('pbulk_msg_' + i);
+    if (msg) msg.classList.toggle('is-off', !on);
   });
   var all = $('pbulk_check_all');
   if (all) all.checked = !!on;
@@ -1017,7 +1029,7 @@ function pbulkCommit() {
   bstNotice('테스트 링크입니다 — 실제 등록은 되지 않습니다.\n실제 중개톡에서는 [선택한 ' + n + '건 일괄 등록]을 누르면 표의 값 그대로 물건이 등록됩니다.\n(공동중개 게시판 자동 공개 없음 · 알림톡·자동발송 예약 0건)');
 }
 
-/* 단지 검색 (가상 단지 목록) */
+/* 주소·단지 검색 (가상 주소·단지 목록) — 주소 칸을 누르면 바로 열린다 */
 var _cxIndex = null;
 var _cxHits = [];
 function pbulkSearchComplex(i) {
@@ -1025,7 +1037,7 @@ function pbulkSearchComplex(i) {
   var r = state.pbRows[i];
   if (!r) return;
   var input = $('cx_search_input');
-  input.value = (r.complex && r.complex.keyword) || r.name || '';
+  input.value = r.address || (r.complex && r.complex.keyword) || r.name || '';
   $('cx_search_result').innerHTML = '';
   var m = $('cx_search_modal');
   m.style.display = 'flex';
@@ -1037,18 +1049,20 @@ function cxSearchRun() {
   var q = $('cx_search_input').value.trim();
   var box = $('cx_search_result');
   var nq = normKey(q);
-  if (nq.length < 2) { box.innerHTML = '<div style="color:#6a7480;">단지 이름을 두 글자 이상 넣어 주세요.</div>'; return; }
-  _cxHits = FAKE_COMPLEXES.filter(function (c) {
+  if (nq.length < 2) { box.innerHTML = '<div style="color:#6a7480;">주소나 단지 이름을 두 글자 이상 넣어 주세요.</div>'; return; }
+  _cxHits = FAKE_PLACES.filter(function (c) {
     return normKey(c.name).indexOf(nq) >= 0 || normKey(c.address).indexOf(nq) >= 0
       || c.keys.some(function (k) { return normKey(k).indexOf(nq) >= 0 || nq.indexOf(normKey(k)) >= 0; });
   });
   if (!_cxHits.length) {
-    box.innerHTML = '<div style="color:#b3382c; font-weight:600; word-break:keep-all;">"' + esc(q) + '" 로 단지를 찾지 못했습니다. 주소를 직접 넣어 주세요.</div>';
+    box.innerHTML = '<div style="color:#b3382c; font-weight:600; word-break:keep-all;">"' + esc(q) + '" 로 주소·단지를 찾지 못했습니다. 다른 주소나 단지 이름으로 찾아 보세요.</div>';
     return;
   }
   box.innerHTML = _cxHits.map(function (c, idx) {
     return '<button type="button" class="cx-result-item" onclick="cxPick(' + idx + ')">'
-      + '<span class="cx-result-name">🏢 ' + esc(c.name) + '</span>'
+      + '<span class="cx-result-name">'
+      + '<span class="cx-kind' + (c.kind === '단지' ? ' is-complex' : '') + '">' + (c.kind === '단지' ? '단지' : '주소') + '</span>'
+      + (c.kind === '단지' ? '🏢 ' : '📍 ') + esc(c.name) + '</span>'
       + '<span class="cx-result-addr">' + esc(c.address) + '</span></button>';
   }).join('');
 }
@@ -1066,7 +1080,7 @@ function cxPick(idx) {
   if (r.status === 'warning' && r._complexWarnOnly) { r.status = 'normal'; r.reason = ''; r._complexWarnOnly = false; }
   cxSearchClose();
   renderPropertyPreview();
-  toast('🏢 ' + c.name + ' 단지로 연결했습니다. (테스트 링크 · 화면에서만)');
+  toast((c.kind === '단지' ? '🏢 ' : '📍 ') + c.name + ' 주소로 연결했습니다. (테스트 링크 · 화면에서만)');
 }
 function cxSearchClose() {
   var m = $('cx_search_modal');
