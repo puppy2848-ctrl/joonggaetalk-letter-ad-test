@@ -1,0 +1,514 @@
+/* ══════════════════════════════════════════════════════════════════
+   중개톡 공통 화면 틀 — 딥네이비 사이드바 + Pretendard (2026-12-03)
+   ─ 대시보드(/dashboard)에서 쓰던 디자인을 모든 화면이 함께 쓴다.
+   ─ 이 파일은 style.css 뒤에 불러온다. 화면별 <style>은 그 뒤에 오므로
+     각 화면의 고유 규칙이 항상 이 파일보다 우선한다.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── 글꼴 — Pretendard (저장소에 함께 넣어 둔 woff2) ─────────────── */
+@font-face {
+    font-family: 'Pretendard';
+    src: url('fonts/Pretendard-Regular.woff2') format('woff2');
+    font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Pretendard';
+    src: url('fonts/Pretendard-Medium.woff2') format('woff2');
+    font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Pretendard';
+    src: url('fonts/Pretendard-SemiBold.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Pretendard';
+    src: url('fonts/Pretendard-Bold.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Pretendard';
+    src: url('fonts/Pretendard-ExtraBold.woff2') format('woff2');
+    font-weight: 800; font-style: normal; font-display: swap;
+}
+
+:root {
+    --jgt-side-w: 252px;
+    --jgt-navy-900: #0f2342;
+    --jgt-navy-800: #162f59;
+    --jgt-blue: #2563eb;
+    --jgt-blue-strong: #1d4ed8;
+    --jgt-bg: #f4f7fb;
+    --jgt-ink: #152238;
+    --jgt-ink-2: #3b4a60;
+    --jgt-muted: #6b7a90;
+    --jgt-line: #e2e8f2;
+}
+
+body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+                 'Malgun Gothic', '맑은 고딕', 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--jgt-bg);
+    color: var(--jgt-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.01em;
+}
+
+/* ── 왼쪽 고정 사이드바 ─────────────────────────────────────────── */
+.dside {
+    position: fixed; top: 0; left: 0; bottom: 0; width: var(--jgt-side-w); z-index: 1100;
+    display: flex; flex-direction: column;
+    background: linear-gradient(180deg, #0f2342 0%, #162f59 100%);
+    border-right: 1px solid rgba(255, 255, 255, .07);
+    padding: 16px 12px 12px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .18) transparent;
+}
+.dside::-webkit-scrollbar { width: 6px; }
+.dside::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .18); border-radius: 3px; }
+.dside::-webkit-scrollbar-track { background: transparent; }
+
+.dside-brand {
+    display: flex; align-items: center; gap: 12px;
+    padding: 2px 8px 16px; text-decoration: none;
+}
+.dside-logo {
+    width: 38px; height: 38px; flex: none; border-radius: 11px;
+    background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, .38);
+    display: flex; align-items: center; justify-content: center;
+}
+.dside-logo svg { width: 21px; height: 21px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linejoin: round; }
+.dside-brand b { display: block; font-size: 16.5px; font-weight: 700; letter-spacing: -0.02em; color: #fff; line-height: 1.25; }
+.dside-brand .dside-sub {
+    display: block; font-size: 11px; font-weight: 400; color: rgba(255, 255, 255, .55);
+    line-height: 1.35; margin-top: 2px;
+    max-width: 168px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.dside-group { margin-top: 2px; }
+.dside-group + .dside-group {
+    margin-top: 8px; padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, .10);
+}
+.dside-group > summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px;
+    padding: 8px 10px 6px; font-size: 11.5px; font-weight: 700; color: #93c5fd;
+    letter-spacing: .01em; user-select: none;
+}
+.dside-group > summary::-webkit-details-marker { display: none; }
+.dside-group > summary::after {
+    content: ''; margin-left: auto; width: 5px; height: 5px;
+    border-right: 1.4px solid rgba(255, 255, 255, .45); border-bottom: 1.4px solid rgba(255, 255, 255, .45);
+    transform: rotate(45deg) translateY(-1px); transition: transform .16s;
+}
+.dside-group[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
+.dside-group > summary:hover { color: #bfdbfe; }
+
+.dside-row {
+    display: flex; align-items: center; gap: 11px;
+    padding: 8px 12px; margin: 1px 0; border-radius: 10px;
+    color: rgba(255, 255, 255, .82); font-size: 14px; font-weight: 500; line-height: 1.35;
+    text-decoration: none; transition: background .12s, color .12s, box-shadow .12s;
+}
+.dside-row:hover { background: rgba(255, 255, 255, .10); color: #fff; }
+.dside-row.active {
+    background: var(--jgt-blue); color: #fff; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, .35);
+}
+.dside-i {
+    width: 17px; height: 17px; flex: none; color: rgba(255, 255, 255, .62);
+    fill: none; stroke: currentColor; stroke-width: 1.6;
+    stroke-linecap: round; stroke-linejoin: round;
+}
+.dside-row:hover .dside-i { color: #fff; }
+.dside-row.active .dside-i { color: #fff; stroke-width: 1.9; }
+.dside-tag {
+    margin-left: auto; flex: none; border-radius: 999px; padding: 1px 7px;
+    background: rgba(147, 197, 253, .18); color: #bfdbfe;
+    border: 1px solid rgba(147, 197, 253, .35);
+    font-size: 10px; font-weight: 700; letter-spacing: 0; line-height: 1.55;
+}
+.dside-sep { height: 1px; background: rgba(255, 255, 255, .10); margin: 8px 10px; }
+.dside-foot { margin-top: auto; padding: 6px 0 0; }
+.dside-foot .dside-row { color: rgba(255, 255, 255, .62); font-size: 13.5px; }
+.dside-foot .dside-row:hover { color: #fff; }
+
+.dside-scrim {
+    display: none; position: fixed; inset: 0; z-index: 1090;
+    background: rgba(8, 18, 34, .38);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+}
+
+/* ── 모바일 상단 바 ─────────────────────────────────────────────── */
+.dmobilebar {
+    display: none; align-items: center; gap: 10px;
+    position: sticky; top: 0; z-index: 1050;
+    padding: 9px 14px;
+    background: rgba(255, 255, 255, .90);
+    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--jgt-line);
+}
+.dmobilebar-btn {
+    width: 36px; height: 36px; flex: none; border-radius: 10px;
+    border: 0; background: #eef2f8; color: var(--jgt-ink);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.dmobilebar-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; }
+.dmobilebar-btn:focus { outline: none; }
+.dmobilebar-title { font-size: 15.5px; font-weight: 700; color: var(--jgt-ink); letter-spacing: -0.02em; }
+.dmobilebar-sub {
+    font-size: 12px; color: var(--jgt-muted); margin-left: auto;
+    max-width: 52%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+body.jgt-side-open { overflow: hidden; }
+
+/* ── 오른쪽 내용 영역 — 사이드바 폭만큼 비켜 준다 ──────────────── */
+@media (min-width: 1081px) {
+    body:not(.no-top-header) .content {
+        margin: 20px 26px 44px calc(var(--jgt-side-w) + 26px);
+    }
+    body:not(.no-top-header) .content.content-plain,
+    body:not(.no-top-header) .content.content-wide {
+        max-width: none;
+    }
+    body:not(.no-top-header) .content:not(.content-plain):not(.content-wide) {
+        max-width: 1320px;
+    }
+    /* 대시보드는 오른쪽 캘린더 열까지 있어 본 서버 구조대로 넓게 쓴다 */
+    body:not(.no-top-header) .content.content-dashboard { max-width: 1442px; }
+    /* 머리띠가 없어졌으니 만료 띠는 화면 맨 위에 붙인다 */
+    #expiry_banner { top: 0; }
+}
+
+@media (max-width: 1080px) {
+    .dside {
+        transform: translateX(-102%);
+        transition: transform .24s cubic-bezier(.32, .72, 0, 1);
+        box-shadow: none;
+    }
+    body.jgt-side-open .dside,
+    body.dash-side-open .dside { transform: none; box-shadow: 0 0 40px rgba(8, 18, 34, .18); }
+    body.jgt-side-open .dside-scrim,
+    body.dash-side-open .dside-scrim { display: block; }
+    body.jgt-side-open,
+    body.dash-side-open { overflow: hidden; }
+    .dmobilebar { display: flex; }
+
+    body:not(.no-top-header) .content { margin-left: 12px; margin-right: 12px; }
+    body:not(.no-top-header) .content.content-plain { padding: 0; }
+    #expiry_banner { top: 52px; }
+
+    /* 좁은 화면에서는 사이드바 메뉴가 화면 높이를 다 쓰도록 */
+    .dside { width: min(292px, 84vw); padding-bottom: 20px; }
+}
+
+/* 로그인·가입처럼 머리띠를 쓰지 않는 화면 */
+.no-top-header .dside,
+.no-top-header .dside-scrim,
+.no-top-header .dmobilebar { display: none !important; }
+.no-top-header .content { margin-left: auto; margin-right: auto; }
+
+/* ── 공통 카드·버튼·표 — 대시보드와 같은 결로 ───────────────────── */
+.content {
+    border-radius: 16px;
+    border: 1px solid var(--jgt-line);
+    box-shadow: 0 1px 2px rgba(15, 35, 66, .04);
+}
+.content.content-plain { border: 0; box-shadow: none; background: transparent; }
+
+h2 { color: var(--jgt-navy-900); letter-spacing: -0.02em; }
+.page-title, .alp-title { color: var(--jgt-navy-900) !important; }
+
+.btn { border-radius: 9px; font-weight: 600; letter-spacing: -0.01em; box-shadow: none; }
+.btn:hover { box-shadow: 0 4px 12px rgba(15, 35, 66, .12); }
+.btn-primary { background-color: var(--jgt-blue); }
+.btn-primary:hover { background-color: var(--jgt-blue-strong); }
+
+.grid thead th { background-color: var(--jgt-navy-900); font-weight: 600; letter-spacing: -0.01em; }
+.grid tbody td { border-bottom: 1px solid #edf1f7; }
+
+.modal-header { background-color: var(--jgt-navy-900); }
+.modal-box { border-radius: 14px; box-shadow: 0 18px 48px rgba(15, 35, 66, .22); }
+
+.form-group input,
+.form-group select,
+.form-group textarea { border-radius: 9px; }
+
+.section-title { color: var(--jgt-navy-900); }
+
+/* ── 모달이 휴대폰 화면 밖으로 넘치지 않게 (2026-12-03) ──────────
+   .modal-overlay는 flex라, 안쪽 표가 넓으면 상자(min-width:auto)가
+   표 너비만큼 커져 화면 좌우로 잘려 나갔다. 상자는 화면 폭 안에 가두고,
+   넓은 표는 상자 안에서 가로로 넘겨 본다. */
+.modal-overlay { padding: 12px; }
+.modal-overlay > .modal-box,
+.modal-overlay > .jgt-modal { min-width: 0; }
+.modal-box,
+.jgt-modal { box-sizing: border-box; }
+/* 제목(× 포함)과 아래 버튼은 붙박이, 가운데 본문만 상자 안에서 스크롤 */
+.modal-header,
+.modal-footer { flex: 0 0 auto; }
+.modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.modal-box { max-height: calc(100dvh - 32px); }
+
+.pt-modal-overlay { padding: 12px; }
+.pt-modal-overlay > * { min-width: 0; }
+
+@media (max-width: 640px) {
+    /* 모든 공통 모달 — 화면 폭에서 좌우 12px만 남기고 꼭 맞춘다 */
+    .modal-overlay { padding: 10px; align-items: center; }
+    .modal-box,
+    .modal-overlay > .jgt-modal,
+    .jgt-modal,
+    .pt-modal-overlay > * {
+        width: calc(100vw - 20px) !important;
+        max-width: calc(100vw - 20px) !important;
+        min-width: 0 !important;
+        max-height: calc(100dvh - 20px) !important;
+        border-radius: 14px;
+    }
+    .modal-body { padding: 14px; }
+    .modal-header { padding: 12px 14px; }
+    .modal-footer { padding: 10px 14px 14px !important; }
+
+    /* 고객 빠른 등록 — 한 줄에 밀어 넣지 말고 이름·통신사 / 휴대폰 / 저장으로 나눈다 */
+    .jgt-quick-row { flex-wrap: wrap !important; row-gap: 8px; }
+    .jgt-quick-row > .jgt-quick-name {
+        flex: 1 1 96px !important; width: auto !important; min-width: 0 !important; order: 1;
+        padding: 9px 10px !important; font-size: 14px !important;
+    }
+    .jgt-quick-row > .jgt-quick-carrier {
+        flex: 0 0 96px !important; min-width: 0 !important; order: 2;
+        padding: 9px 6px !important; font-size: 13.5px !important;
+    }
+    .jgt-quick-row > .jgt-quick-phone {
+        flex: 1 1 100% !important; width: 100% !important; order: 3;
+        padding: 10px 12px !important; font-size: 15px !important; letter-spacing: .01em;
+    }
+    .jgt-quick-row > .jgt-quick-save {
+        flex: 1 1 100% !important; width: 100% !important; order: 4;
+        padding: 11px 12px !important; font-size: 14px !important; border-radius: 9px !important;
+    }
+    .jgt-quick-box { padding: 11px 12px !important; }
+    .jgt-quick-box .jgt-quick-checks { display: flex; flex-direction: column; gap: 6px; }
+    .jgt-quick-box .jgt-quick-checks label { margin-right: 0 !important; }
+
+    /* 모달 안 검색 줄도 넘치지 않게 — 검색칸은 한 줄, 검색·전체 단추는 반씩 */
+    .modal-body input[type="text"],
+    .modal-body input[type="search"] { min-width: 0; }
+    .jgt-modal-search { flex-wrap: wrap !important; row-gap: 8px; }
+    .jgt-modal-search > input { flex: 1 1 100% !important; width: 100% !important; }
+    .jgt-modal-search > button { flex: 1 1 calc(50% - 4px) !important; margin: 0 !important; }
+}
+
+/* 아주 좁은 화면(360px 이하) — 통신사 칸까지 한 줄에 무리하지 않게 */
+@media (max-width: 380px) {
+    .jgt-quick-row > .jgt-quick-carrier { flex: 1 1 100% !important; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   맨 위 '중개톡' 이름 옆 [나의 정보] 바로가기 (2026-12-05)
+   ─ 대표님 요청: 대시보드 맨 첫 화면, '업무 관리' 위에 중개톡 이름 옆.
+   ─ 사이드바(PC)와 모바일 상단 막대 두 곳에 같은 모양으로 둔다.
+   ══════════════════════════════════════════════════════════════════ */
+.dside-brandrow { position: relative; }
+.dside-brandrow .dside-brand { padding-right: 0; }
+/* 사무소 이름 줄은 그대로 두고, '중개톡' 이름 줄 오른쪽 끝에 얹는다 (이름이 길어도 안 밀린다) */
+.dside-me-btn {
+    position: absolute; top: 3px; right: 6px;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px 3px 7px; height: 22px;
+    border-radius: 999px; background: #ffffff; color: #0f2342;
+    font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1;
+    text-decoration: none; white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(8, 20, 40, .30);
+    transition: background .12s, color .12s, box-shadow .12s;
+}
+.dside-me-btn .dside-me-i {
+    width: 13px; height: 13px; flex: none;
+    stroke: #2563eb; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+}
+.dside-me-btn:hover { background: #eef4ff; color: #0b1c36; box-shadow: 0 4px 14px rgba(8, 20, 40, .34); }
+.dside-me-btn:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+
+/* 모바일 상단 막대 — 해먹버거·'중개톡' 이름 오른쪽 끝 */
+.dmobilebar-me {
+    display: none; align-items: center; gap: 4px; margin-left: auto; flex: none;
+    padding: 5px 10px 5px 8px; border-radius: 999px;
+    background: var(--jgt-navy-900, #0f2342); color: #fff;
+    font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3;
+    text-decoration: none; white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(15, 35, 66, .22);
+}
+.dmobilebar-me svg {
+    width: 13px; height: 13px; flex: none;
+    stroke: #bfdbfe; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+}
+.dmobilebar-me:active { background: #1d4ed8; }
+@media (max-width: 1080px) { .dmobilebar-me { display: inline-flex; } }
+/* ══════════════════════════════════════════════════════════════════
+   사이드바 글씨 키우기 + [나의 정보] 버튼 크게 (2026-12-05)
+   ─ 대표님 요청(#51779·#51784): "나의정보가 텍스트 끄기가 너무 작아 버튼도",
+     "왼쪽바에 업무관리 알림톡등 글씨 키워줘".
+   ─ 위쪽 규칙은 한 줄도 고치지 않고, 이 블록에서 더 큰 값으로 덮어쓴다
+     (같은 선택자 · 이 파일이 마지막이라 항상 이긴다).
+   ─ 글씨를 키우면 세로가 길어지므로, 가운데 메뉴(.dside-nav)만 스크롤하고
+     맨 위 중개톡 이름과 맨 아래 나의 정보·도움말·로그아웃은 늘 보이게 고정한다.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* 사이드바 폭 — 글씨가 커져도 '실시간 서버 모니터링' 같은 긴 메뉴가 접히지 않게 */
+:root { --jgt-side-w: 288px; }
+
+/* ── 대시보드 본문이 사이드바에 가리지 않게 ────────────────────────
+   dashboard.html 은 화면 고유 <style> 에서 본문 왼쪽 여백을 252px 로 고정해 두었다.
+   사이드바가 288px 로 넓어졌으니 그만큼 비켜 주게 덮어쓴다.
+   (화면 고유 <style> 이 이 파일보다 뒤에 오므로, 선택자를 한 단계 더 구체적으로 썼다) */
+html body.dash-shell-body .content.content-dashboard { margin-left: var(--jgt-side-w); }
+@media (max-width: 1080px) {
+    html body.dash-shell-body .content.content-dashboard { margin-left: 0; }
+}
+
+/* ── 맨 위 중개톡 이름 + [나의 정보] 버튼을 한 줄에 나란히 ──────────
+   예전에는 버튼을 오른쪽 위에 겹쳐 얹어(absolute) 글씨를 키울 자리가 없었다.
+   이제 줄을 flex 로 두고, 이름이 남는 자리를 차지하고 버튼은 제 크기만큼 선다. */
+.dside-brandrow {
+    display: flex; align-items: center; gap: 8px;
+    padding: 2px 2px 10px 0;
+}
+.dside-brandrow .dside-brand {
+    flex: 1 1 auto; min-width: 0;
+    padding: 0 0 0 8px; gap: 11px;
+}
+.dside-brandrow .dside-brand > span:last-child { min-width: 0; }
+.dside-logo { width: 42px; height: 42px; border-radius: 12px; }
+.dside-logo svg { width: 23px; height: 23px; }
+.dside-brand b { font-size: 20px; line-height: 1.25; }
+.dside-brand .dside-sub {
+    font-size: 13px; margin-top: 3px; max-width: 100%;
+    color: rgba(255, 255, 255, .62);
+}
+
+/* [나의 정보] — 훨씬 큰 알약 버튼 (11.5px/22px → 15px/38px) */
+.dside-brandrow .dside-me-btn {
+    position: static; top: auto; right: auto;
+    flex: none; align-self: center;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 0 15px 0 12px; height: 38px; min-height: 38px;
+    border-radius: 999px; background: #ffffff; color: #0f2342;
+    font-size: 15px; font-weight: 700; letter-spacing: -0.02em; line-height: 1;
+    box-shadow: 0 3px 12px rgba(8, 20, 40, .34);
+}
+.dside-brandrow .dside-me-btn .dside-me-i { width: 18px; height: 18px; stroke-width: 2; }
+
+/* ── 모든 화면 공통 '뒤로 가기' — 이름 줄 바로 아래, 메뉴 위 ───────
+   대표님 요청(2026-12-05): 어느 화면에서든 한 번에 직전 화면으로.
+   메뉴 줄과 같은 15.5px 이지만 테두리 있는 보조 버튼으로 두어 메뉴와 구분한다. */
+.dside-back {
+    display: flex; align-items: center; gap: 9px; width: 100%;
+    margin: 0 0 6px; padding: 0 13px; height: 38px;
+    border-radius: 11px; border: 1px solid rgba(255, 255, 255, .18);
+    background: rgba(255, 255, 255, .07); color: #dbeafe;
+    font-family: inherit; font-size: 15.5px; font-weight: 600;
+    letter-spacing: -0.02em; line-height: 1; text-align: left; cursor: pointer;
+    transition: background .12s, color .12s, border-color .12s;
+}
+.dside-back:hover { background: rgba(255, 255, 255, .14); color: #fff; border-color: rgba(255, 255, 255, .3); }
+.dside-back:active { background: rgba(255, 255, 255, .2); }
+.dside-back:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.dside-back svg {
+    width: 19px; height: 19px; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ── 가운데 메뉴만 스크롤, 위·아래는 고정 ────────────────────────── */
+.dside { overflow: hidden; padding: 16px 14px 12px; }
+.dside-nav {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
+    margin: 0 -4px; padding: 0 4px 2px;
+    scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent;
+    overscroll-behavior: contain;
+}
+.dside-nav::-webkit-scrollbar { width: 6px; }
+.dside-nav::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .18); border-radius: 3px; }
+.dside-nav::-webkit-scrollbar-track { background: transparent; }
+.dside-foot { margin-top: 0; padding: 8px 0 0; flex: 0 0 auto; }
+
+/* ── 섹션 제목 — 11.5px → 15px ─────────────────────────────────── */
+.dside-group > summary {
+    padding: 12px 10px 8px; font-size: 15px; font-weight: 700;
+    color: #a9cdfb; letter-spacing: -0.01em;
+}
+.dside-group > summary::after {
+    width: 7px; height: 7px; border-right-width: 2px; border-bottom-width: 2px;
+    border-color: rgba(255, 255, 255, .55);
+}
+.dside-group + .dside-group { margin-top: 4px; padding-top: 4px; }
+.dside-group { margin-top: 0; }
+
+/* ── 메뉴 한 줄 — 14px → 17px, 줄 간격도 넉넉하게 ───────────────── */
+.dside-row {
+    gap: 13px; padding: 9px 12px; margin: 1px 0; border-radius: 11px;
+    font-size: 17px; font-weight: 500; line-height: 1.32; letter-spacing: -0.02em;
+    color: rgba(255, 255, 255, .86);
+}
+.dside-row.active { font-weight: 700; }
+.dside-i { width: 20px; height: 20px; stroke-width: 1.7; }
+.dside-tag {
+    padding: 2px 9px; font-size: 12px; font-weight: 700; line-height: 1.45;
+}
+
+/* ── 맨 아래 나의 정보·도움말·로그아웃 — 13.5px → 16px ──────────── */
+.dside-foot .dside-row { font-size: 16px; padding: 9px 12px; }
+.dside-sep { margin: 10px 8px 8px; }
+
+/* ── 모바일 상단 막대 — 글씨와 [나의 정보] 버튼도 같이 키운다 ────── */
+.dmobilebar { padding: 8px 12px; gap: 8px; }
+.dmobilebar-btn { width: 40px; height: 40px; border-radius: 11px; }
+.dmobilebar-btn svg { width: 22px; height: 22px; stroke-width: 1.9; }
+/* 뒤로 가기 — ☰ 왼쪽, 같은 크기의 아이콘 버튼 */
+.dmobilebar-back {
+    width: 40px; height: 40px; flex: none; border-radius: 11px;
+    border: 0; background: #eef2f8; color: var(--jgt-ink);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.dmobilebar-back svg {
+    width: 22px; height: 22px; fill: none; stroke: currentColor;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.dmobilebar-back:active { background: #e2e8f2; }
+.dmobilebar-back:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.dmobilebar-title { font-size: 18px; }
+.dmobilebar-sub { font-size: 13px; max-width: 40%; }
+.dmobilebar-me {
+    padding: 0 14px 0 11px; height: 38px; min-height: 38px;
+    gap: 6px; font-size: 15px; letter-spacing: -0.02em;
+    box-shadow: 0 3px 10px rgba(15, 35, 66, .26);
+}
+.dmobilebar-me svg { width: 17px; height: 17px; stroke-width: 2; }
+
+@media (max-width: 1080px) {
+    /* 서랍으로 열 때도 글씨가 커진 만큼 조금 넓게 — 화면 밖으로는 나가지 않는다 */
+    .dside { width: min(330px, 88vw); padding: 14px 13px 14px; }
+    .dside-row { font-size: 16.5px; padding: 10px 11px; margin: 1px 0; }
+    .dside-brandrow { padding-bottom: 12px; }
+    .dside-brand b { font-size: 19px; }
+    .dside-brand .dside-sub { font-size: 12.5px; }
+    .dside-brandrow .dside-me-btn { height: 36px; min-height: 36px; font-size: 14.5px; padding: 0 14px 0 11px; }
+    .dside-back { height: 42px; font-size: 16px; margin-bottom: 8px; }
+    /* 좁은 화면에서는 막대의 ☰ 버튼도 38px 로 조금 줄여 '뒤로·메뉴·이름·나의 정보'가 한 줄에 들어가게 */
+    .dmobilebar-btn, .dmobilebar-back { width: 38px; height: 38px; }
+}
+
+/* 아주 좁은 화면(360px 이하) — 상단 막대 [나의 정보] 가 줄어들지 않게 */
+@media (max-width: 380px) {
+    .dmobilebar-sub { display: none; }
+    .dmobilebar-me { font-size: 14px; padding: 0 12px 0 10px; }
+}
+
+/* 2026-12-21 사이드바 근본 수정 — 단지 상세에서만 메뉴명을 숨기던(아이콘만 남기던)
+   body.apt-detail-collapsed 접힘 블록을 통째로 걷어냈다.  JGT_SIDEBAR_ROOTFIX_20261221
+   그 접힘은 2026-12-18 전 화면 통일(252px 고정)과 어긋나 메뉴명만 사라진 깨진 모양을 만들었다.
+   이제 이 파일에는 메뉴명을 숨기는 규칙이 없다. */
