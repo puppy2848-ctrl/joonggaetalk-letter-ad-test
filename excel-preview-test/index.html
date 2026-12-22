@@ -40,20 +40,17 @@
             <button class="modal-close" onclick="cancelBulkPreview()" title="미리보기를 닫고 대량등록을 취소합니다.">&times;</button>
         </div>
         <div class="modal-body">
-            <div id="bulk_preview_summary"></div>
-            <div id="bulk_preview_alert">
-                ⚠ 대량등록 시 환영인사 알림톡은 발송되지 않습니다.
-            </div>
-            <div id="bulk_preview_legend">
-                <span style="color:#146c3c; font-weight:700;">■ 진녹색</span> — 자동으로 보정된 항목 &nbsp;
-                <span style="color:#b3382c; font-weight:700;">■ 진빨강</span> — 형식 오류·입력 불가값 (등록 시 제외될 수 있음) &nbsp;
-                표의 값은 직접 클릭해 수정할 수 있습니다.
-            </div>
-            <div id="bulk_preview_tools">
-                <button class="btn btn-lightred" onclick="clearInvalidBulkValues()"
-                        title="진빨강으로 표시된(형식 오류·입력 불가값) 항목의 값을 모두 지웁니다. 삭제 전 한 번 더 확인합니다.">
-                    🗑 불량값 전체삭제
-                </button>
+            <div id="bulk_preview_bar">
+                <div id="bulk_preview_summary"></div>
+                <div class="bulk-preview-bar-right">
+                    <span id="bulk_preview_alert" title="대량등록 시 환영인사 알림톡은 발송되지 않습니다.">환영인사 미발송</span>
+                    <div id="bulk_preview_tools">
+                        <button class="btn btn-lightred" onclick="clearInvalidBulkValues()"
+                                title="빨간색으로 표시된(형식 오류·입력 불가값) 항목의 값을 모두 지웁니다. 삭제 전 한 번 더 확인합니다.">
+                            불량값 삭제
+                        </button>
+                    </div>
+                </div>
             </div>
             <div id="bulk_preview_table_wrap" class="table-scroll-wrap">
                 <table class="grid" style="font-size:13px; white-space:nowrap;">

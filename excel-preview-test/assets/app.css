@@ -4631,75 +4631,70 @@ body.dq-lock { overflow: hidden; }
   }
 }
 
-/* ══ 엑셀 항목 확인 및 연결 (2026-12-22 UI 개편) ═══════════════════════════════
-   열마다  [A열 · 엑셀 원본 / 큰 예시값]  →  [중개톡 저장 항목 / 큰 드롭다운]  카드.
-   · 글씨는 크고 선명하게(과한 굵기·작은 회색 설명글 금지), 카드 간격은 촘촘하게.
-   · 상태색 — 정상 연결: 초록 체크 / 미연결(비고 합치기·사용 안 함): 주황 / 오류(중복 연결): 빨강 */
-#csx_panel { border:1.5px solid #cfd8e4; border-radius:12px; margin-bottom:7px; background:#f4f7fb; overflow:hidden; }
-#csx_panel .csx-head { display:flex; align-items:center; gap:6px 12px; flex-wrap:wrap; padding:8px 16px; background:#fff; border-bottom:1px solid #dde4ee; }
-#csx_panel .csx-head-main { display:flex; flex-direction:row; align-items:baseline; flex-wrap:wrap; gap:2px 12px; min-width:0; flex:1 1 auto; }
-#csx_panel .csx-title { font-size:18.5px; font-weight:700; color:#0f1e3d; letter-spacing:-.02em; line-height:1.25; }
-#csx_panel .csx-desc { font-size:14px; font-weight:500; color:#334155; line-height:1.35; }
-#csx_panel .csx-badge { display:inline-flex; align-items:center; gap:5px; margin-left:auto; padding:4px 11px; border-radius:999px;
-  background:#e7f4ec; color:#146c3c; font-size:14px; font-weight:700; white-space:nowrap; }
+/* ══ 엑셀 항목 확인 및 연결 (2026-12-22 초심플 2차) ═══════════════════════════════
+   흰 바탕 + 1px 연회색 구분선 위에  [B열] [김미리]  →  [고객명 ▾]  ✓  한 줄.
+   · 색 띠·라벨 칩·작은 회색 설명글 없이, 열 이름(작게) + 예시값(18.5px #111827) + 큰 드롭다운만 둔다.
+   · 상태색은 최소만: 정상 = 작은 초록 ✓ / 미연결(비고 합치기·사용 안 함) = 옅은 주황 / 오류(중복 연결) = 빨강 테두리 + 사유 한 줄 */
+#csx_panel { border:1px solid #dfe5ee; border-radius:12px; margin-bottom:10px; background:#fff; overflow:hidden; }
+#csx_panel .csx-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 18px 9px; }
+#csx_panel .csx-title { font-size:18.5px; font-weight:700; color:#111827; letter-spacing:-.02em; line-height:1.25; }
 #csx_panel .csx-auto { flex:0 0 auto; font-size:14.5px; font-weight:700; padding:8px 14px; border:1.5px solid #1e3a5f;
   background:#fff; color:#1e3a5f; border-radius:9px; cursor:pointer; white-space:nowrap; }
-#csx_panel .csx-auto:hover { background:#eaf1f9; }
+#csx_panel .csx-auto:hover { background:#f1f5fb; }
 #csx_panel .csx-auto:focus-visible { outline:none; box-shadow:0 0 0 3px rgba(30,58,95,.22); }
 
-#csx_panel .csx-cards { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; padding:10px 16px; }
-.csx-card { display:grid; grid-template-columns:minmax(0,1fr) 32px minmax(0,1.08fr); align-items:center; column-gap:4px;
-  background:#fff; border:1.5px solid #d3dce8; border-left:6px solid #1f8a4c; border-radius:10px; padding:5px 12px 5px 10px; }
-.csx-card.csx-st-ok { border-left-color:#1f8a4c; }
-.csx-card.csx-st-unclear { border-left-color:#d97706; }
-.csx-card.csx-st-error { border-left-color:#c62828; background:#fff7f6; border-color:#efc4c0; }
-
-.csx-card .csx-cap { font-size:13.5px; font-weight:600; color:#475569; line-height:1.3; margin-bottom:2px; display:flex; align-items:center; gap:6px; white-space:nowrap; overflow:hidden; }
-.csx-card .csx-col { color:#0f1e3d; font-weight:800; }
-.csx-card .csx-orig { display:inline-block; padding:1px 7px; border-radius:6px; background:#e9eff7; color:#1e3a5f; font-size:13px; font-weight:700;
-  overflow:hidden; text-overflow:ellipsis; max-width:130px; }
-.csx-card .csx-sample-row { display:flex; align-items:baseline; gap:7px; min-width:0; }
-.csx-card .csx-sample { font-size:19.5px; font-weight:600; color:#0b1630; line-height:1.3; letter-spacing:-.01em;
+#csx_panel .csx-cards { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); padding:0 18px 2px; }
+.csx-card { display:grid; grid-template-columns:auto minmax(0,1fr) 20px minmax(0,1fr) auto; align-items:center; column-gap:8px;
+  background:#fff; border:0; border-top:1px solid #e9edf3; padding:8px 0; min-height:60px; box-sizing:border-box; }
+.csx-card .csx-col { font-size:13px; font-weight:700; color:#6b7280; white-space:nowrap; }
+.csx-card .csx-sample { font-size:18.5px; font-weight:600; color:#111827; line-height:1.3; letter-spacing:-.01em;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
-.csx-card .csx-count { flex:0 0 auto; font-size:13px; font-weight:600; color:#475569; white-space:nowrap; }
-.csx-card .csx-empty { color:#64748b; font-weight:500; font-size:17px; }
-.csx-card .csx-arrow { font-size:24px; font-weight:700; color:#1e3a5f; text-align:center; line-height:1; }
+.csx-card .csx-empty { color:#9ca3af; font-weight:500; font-size:16px; }
+.csx-card .csx-arrow { font-size:18px; font-weight:600; color:#94a3b8; text-align:center; line-height:1; }
 .csx-card .csx-dst { min-width:0; }
-.csx-card .csx-stat { font-size:13px; font-weight:700; margin-left:auto; white-space:nowrap; }
-.csx-card.csx-st-ok .csx-stat { color:#146c3c; }
-.csx-card.csx-st-unclear .csx-stat { color:#b45309; }
+.csx-card .csx-stat { font-size:13.5px; font-weight:700; white-space:nowrap; text-align:right; line-height:1; min-width:14px; }
+.csx-card.csx-st-ok .csx-stat { color:#1f8a4c; }
+.csx-card.csx-st-unclear .csx-stat { color:#c2740c; }
 .csx-card.csx-st-error .csx-stat { color:#c62828; }
-.csx-card select.csx-sel { width:100%; height:44px; font-size:17px; font-weight:600; color:#0b1630; padding:0 30px 0 11px;
-  border:2px solid #1e3a5f; border-radius:9px; background:#fff; cursor:pointer; font-family:inherit; }
+.csx-card select.csx-sel { width:100%; height:44px; font-size:16.5px; font-weight:600; color:#111827; padding:0 30px 0 12px;
+  border:1.5px solid #1e3a5f; border-radius:9px; background:#fff; cursor:pointer; font-family:inherit; }
 .csx-card select.csx-sel:focus { outline:none; box-shadow:0 0 0 3px rgba(30,58,95,.22); }
-.csx-card.csx-st-unclear select.csx-sel { border-color:#d97706; }
+.csx-card.csx-st-unclear select.csx-sel { border-color:#e3a049; }
 .csx-card.csx-st-error select.csx-sel { border-color:#c62828; color:#8f1d1d; }
-.csx-card .csx-msg { grid-column:1 / -1; font-size:13.5px; font-weight:600; line-height:1.35; color:#b45309; margin-top:5px; }
-.csx-card.csx-st-error .csx-msg { color:#c62828; }
+.csx-card.csx-st-error { background:#fffafa; }
+.csx-card .csx-msg { grid-column:1 / -1; font-size:13.5px; font-weight:600; line-height:1.35; color:#c62828; margin-top:1px; }
 .csx-card .csx-msg:empty { display:none; }
+@media (min-width: 1081px) {
+  .csx-card:nth-child(odd) { padding-right:22px; }
+  .csx-card:nth-child(even) { padding-left:22px; border-left:1px solid #e9edf3; }
+}
 
-#csx_note { padding:5px 16px 6px; font-size:13.5px; font-weight:500; color:#334155; line-height:1.5; border-top:1px solid #dde4ee; background:#fff; }
-
-/* 미리보기 본문 나머지 줄 — 간격을 조여 한 화면에 들어오게 한다 */
-#bulk_preview_summary { margin-bottom:4px; font-size:14.5px; line-height:1.55; color:#0f1e3d; }
-#bulk_preview_alert { margin-bottom:6px; padding:6px 12px; background:#fff4e5; border:1px solid #f0c27a; border-radius:8px; font-size:13.5px; color:#8a4b00; font-weight:700; }
-#bulk_preview_legend { margin-bottom:4px; font-size:12.5px; color:#475569; line-height:1.45; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-#bulk_preview_tools { margin-bottom:5px; display:flex; gap:8px; flex-wrap:wrap; }
-#bulk_preview_tools .btn { padding:4px 10px; font-size:12.5px; }
-#bulk_preview_table_wrap { max-height:330px; overflow:auto; border:1px solid #d9e0ea; border-radius:8px; }
-#bulk_preview_table_wrap .grid thead th { padding:7px 6px; }
-#bulk_preview_table_wrap .grid tbody td { padding:3px 6px; }
-#bulk_preview_body .bulk-field-input { padding:2px 5px; }
+#csx_note { padding:6px 18px 8px; font-size:13.5px; font-weight:500; color:#334155; line-height:1.5; border-top:1px solid #e9edf3; }
 #csx_note:empty { display:none; }
 #csx_note .csx-warn { color:#b3382c; font-weight:700; }
 #csx_note .csx-newgroup { color:#1d4d80; font-weight:700; }
 #csx_note .csx-ok { color:#146c3c; font-weight:700; }
 
-/* 미리보기 표 — 중복·오류 행 표시 (흐리게 죽이지 않고 배경색으로만 구분) */
-#bulk_preview_body .bulk-tag { display:inline-block; margin-right:5px; padding:1px 7px; border-radius:6px; font-size:12.5px; font-weight:700; white-space:nowrap; }
-#bulk_preview_body .bulk-tag-dup { background:#fff1db; color:#9a5709; }
-#bulk_preview_body .bulk-tag-err { background:#fdecea; color:#b3382c; }
-#bulk_preview_body .bulk-tag-fix { background:#e7f4ec; color:#146c3c; }
+/* 미리보기 한 줄 요약줄 — [전체 8건 · 정상 6 · 자동보정 1 · 오류 1 · 중복 2]  …  [환영인사 미발송] [불량값 삭제] */
+#bulk_preview_bar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 2px 8px; min-height:28px; }
+#bulk_preview_summary { font-size:15.5px; line-height:1.45; color:#111827; font-weight:500; letter-spacing:-.01em; }
+#bulk_preview_summary b { font-weight:700; color:#111827; }
+#bulk_preview_summary b.csx-num-err { color:#b3382c; }
+#bulk_preview_summary b.csx-num-dup { color:#b45309; }
+#bulk_preview_bar .bulk-preview-bar-right { display:flex; align-items:center; gap:12px; flex:0 0 auto; }
+#bulk_preview_alert { font-size:14px; font-weight:600; color:#475569; white-space:nowrap; }
+#bulk_preview_tools { display:flex; gap:8px; flex-wrap:wrap; }
+#bulk_preview_tools .btn { padding:4px 11px; font-size:13px; }
+#bulk_preview_table_wrap { max-height:330px; overflow:auto; border:1px solid #d9e0ea; border-radius:8px; }
+#bulk_preview_table_wrap .grid thead th { padding:7px 6px; }
+#bulk_preview_table_wrap .grid tbody td { padding:3px 6px; }
+#bulk_preview_body .bulk-field-input { padding:2px 5px; }
+
+/* 미리보기 표 — 자동보정은 글자색만, 오류·중복 행만 배경·왼쪽 선·태그로 또렷이 구분 (알록달록한 배지 배경 제거) */
+#bulk_preview_body .bulk-tag { display:inline-block; margin-right:6px; font-size:12.5px; font-weight:700; white-space:nowrap; }
+#bulk_preview_body .bulk-tag-dup { color:#9a5709; }
+#bulk_preview_body .bulk-tag-err { color:#b3382c; }
+#bulk_preview_body .bulk-tag-fix { color:#146c3c; }
 #bulk_preview_body tr.bulk-row-dup td { background:#fffaf0; }
 #bulk_preview_body tr.bulk-row-invalid td { background:#fff6f5; }
 #bulk_preview_body tr.bulk-row-dup td:first-child { box-shadow: inset 3px 0 0 #d97706; }
@@ -4710,29 +4705,24 @@ body.dq-lock { overflow: hidden; }
 }
 @media (max-width: 720px) {
   #csx_panel { border-radius:10px; }
-  #csx_panel .csx-head { padding:10px 12px; gap:6px 8px; }
+  #csx_panel .csx-head { padding:10px 12px 8px; }
   #csx_panel .csx-title { font-size:18px; }
-  #csx_panel .csx-desc { font-size:14px; }
-  #csx_panel .csx-badge { margin-left:0; font-size:13.5px; padding:4px 10px; }
   #csx_panel .csx-auto { font-size:14px; padding:7px 11px; }
-  #csx_panel .csx-cards { padding:10px 12px; gap:8px; }
-  .csx-card { grid-template-columns:22px minmax(0,1fr); grid-template-areas:"src src" "arrow dst" "msg msg";
-    row-gap:4px; column-gap:2px; padding:8px 10px 8px 8px; border-left-width:5px; }
-  .csx-card .csx-src { grid-area:src; display:flex; align-items:baseline; gap:8px; min-width:0; white-space:nowrap; overflow:hidden; }
-  .csx-card .csx-src .csx-cap { margin-bottom:0; flex:0 0 auto; }
-  .csx-card .csx-sample-row { min-width:0; overflow:hidden; }
-  .csx-card .csx-arrow { grid-area:arrow; font-size:19px; transform:rotate(90deg); }
+  #csx_panel .csx-cards { padding:0 12px 2px; }
+  .csx-card { grid-template-columns:auto minmax(0,1fr) 18px auto; grid-template-areas:"col sample arrow stat" "dst dst dst dst" "msg msg msg msg";
+    row-gap:7px; column-gap:6px; padding:10px 0; min-height:0; }
+  .csx-card .csx-col { grid-area:col; }
+  .csx-card .csx-sample { grid-area:sample; font-size:17.5px; }
+  .csx-card .csx-arrow { grid-area:arrow; font-size:15px; }
   .csx-card .csx-dst { grid-area:dst; }
+  .csx-card .csx-stat { grid-area:stat; }
   .csx-card .csx-msg { grid-area:msg; margin-top:0; }
-  .csx-card .csx-sample { font-size:18px; }
-  .csx-card .csx-count { font-size:12.5px; }
-  .csx-card select.csx-sel { height:40px; }
   .csx-card select.csx-sel { height:43px; font-size:16px; }
-  .csx-card .csx-orig { max-width:110px; }
-  #csx_note { padding:8px 12px 9px; font-size:13px; }
-  #bulk_preview_legend { white-space:normal; overflow:visible; }
+  #csx_note { padding:7px 12px 8px; font-size:13px; }
+  #bulk_preview_bar { flex-wrap:wrap; gap:6px 10px; }
+  #bulk_preview_summary { font-size:15px; }
+  #bulk_preview_alert { font-size:13.5px; }
 }
-
 
 /* ══════ customers.html style block 13 ══════ */
 

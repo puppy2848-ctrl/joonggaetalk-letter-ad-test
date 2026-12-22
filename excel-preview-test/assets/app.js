@@ -45,11 +45,7 @@
     panel.id = 'csx_panel';
     panel.innerHTML =
       '<div class="csx-head">'
-      + '<div class="csx-head-main">'
       + '<b class="csx-title">엑셀 항목 확인 및 연결</b>'
-      + '<span class="csx-desc">자동으로 연결된 항목이 맞는지 확인해 주세요. 다른 항목으로 변경할 수 있습니다.</span>'
-      + '</div>'
-      + '<span class="csx-badge" id="csx_auto_badge"></span>'
       + '<button type="button" class="csx-auto" id="csx_auto">↻ 자동으로 다시 맞추기</button>'
       + '</div>'
       + '<div class="csx-cards" id="csx_cards"></div>'
@@ -87,21 +83,12 @@
       var rep = byIdx[String(c.index)] || {};
       var samples = c.samples || [];
       var first = samples.length ? samples[0] : '';
-      var cnt = (c.sample_count != null) ? c.sample_count : samples.length;
-      var head = c.header_raw ? '<span class="csx-orig" title="엑셀 원래 제목줄">' + esc(c.header_raw) + '</span>' : '';
       return '<div class="csx-card" data-idx="' + c.index + '">'
-        + '<div class="csx-src">'
-        +   '<div class="csx-cap"><span class="csx-col">' + esc(c.letter) + '열</span> · 엑셀 원본 ' + head + '</div>'
-        +   '<div class="csx-sample-row">'
-        +     '<div class="csx-sample">' + (first ? esc(first) : '<span class="csx-empty">(빈 열)</span>') + '</div>'
-        +     (cnt > 1 ? '<span class="csx-count">외 ' + (cnt - 1) + '건</span>' : '')
-        +   '</div>'
-        + '</div>'
-        + '<div class="csx-arrow" aria-hidden="true">→</div>'
-        + '<div class="csx-dst">'
-        +   '<div class="csx-cap">중개톡 저장 항목<span class="csx-stat"></span></div>'
-        +   selectHtml(c.index, rep.requested || rep.target || '')
-        + '</div>'
+        + '<span class="csx-col">' + esc(c.letter) + '열</span>'
+        + '<span class="csx-sample">' + (first ? esc(first) : '<span class="csx-empty">(빈 열)</span>') + '</span>'
+        + '<span class="csx-arrow" aria-hidden="true">→</span>'
+        + '<div class="csx-dst">' + selectHtml(c.index, rep.requested || rep.target || '') + '</div>'
+        + '<span class="csx-stat"></span>'
         + '<div class="csx-msg"></div>'
         + '</div>';
     }).join('');
@@ -124,13 +111,6 @@
     report.forEach(function (r) { byIdx[String(r.index)] = r; });
     buildCards(analysis, byIdx);
 
-    // 배지 — 자동으로 고객 항목에 연결된 열 수
-    var autoCnt = (preview && typeof preview.auto_recognized === 'number')
-      ? preview.auto_recognized
-      : cols.filter(function (c) { return c.guess && String(c.guess).indexOf('__') !== 0; }).length;
-    var badge = document.getElementById('csx_auto_badge');
-    if (badge) badge.textContent = '✓ ' + autoCnt + '개 항목 자동 인식 완료';
-
     cols.forEach(function (c) {
       var card = panel.querySelector('.csx-card[data-idx="' + c.index + '"]');
       if (!card) return;
@@ -140,16 +120,16 @@
       card.setAttribute('data-status', st);
       var stat = card.querySelector('.csx-stat');
       if (stat) {
-        if (st === 'ok') stat.textContent = '✓ 정상 연결';
-        else if (st === 'error') stat.textContent = '✕ 중복 연결';
-        else stat.textContent = (rep.target === SKIP) ? '! 사용 안 함' : '! 미연결';
+        if (st === 'ok') stat.textContent = '✓';
+        else if (st === 'error') stat.textContent = '✕';
+        else stat.textContent = (rep.target === SKIP) ? '사용 안 함' : '미연결';
       }
       var sel = card.querySelector('select.csx-sel');
       if (sel && document.activeElement !== sel) {
         sel.value = rep.requested || rep.target || '';
       }
       var msg = card.querySelector('.csx-msg');
-      // 카드 안 설명줄은 오류(중복 연결)일 때만 — 미연결 안내는 아래 안내줄에 모아 적는다
+      // 카드 안 사유줄은 오류(중복 연결)일 때만 — 미연결은 옅은 주황 '미연결' 표시만 둔다
       if (msg) msg.textContent = (st === 'error') ? (rep.message || '') : '';
     });
 
@@ -160,36 +140,23 @@
     var note = document.getElementById('csx_note');
     if (!note) return;
     var parts = [];
-    var cols = (analysis && analysis.columns) || [];
-    var eff = (preview && preview.mapping) || {};
-    var mergeCols = [], skipCols = [];
-    cols.forEach(function (c) {
-      var t = eff[String(c.index)];
-      if (t === MERGE) mergeCols.push(c.header_raw || (c.letter + '열'));
-      else if (t === SKIP) skipCols.push(c.header_raw || (c.letter + '열'));
-    });
     if (analysis && analysis.has_header === false) {
       parts.push('제목줄이 없는 엑셀이라 <b>' + (analysis.data_start_row || 1) + '행부터 고객 데이터로</b> 읽었습니다.');
-    }
-    if (preview && typeof preview.phone_rows_in_sheet === 'number' && !preview.dropped_phone_rows) {
-      parts.push('<span class="csx-ok">✓ 휴대전화번호가 있는 엑셀 행 ' + preview.phone_rows_in_sheet + '개를 모두 읽었습니다.</span>');
-    }
-    if (mergeCols.length) {
-      parts.push('연결하지 않은 열 ' + mergeCols.length + '개(' + esc(mergeCols.slice(0, 6).join(', '))
-        + (mergeCols.length > 6 ? ' 외' : '') + ')는 비고에 <b>[열이름: 값]</b>으로 합쳐 저장됩니다.');
-    }
-    if (skipCols.length) {
-      parts.push('저장하지 않는 열: ' + esc(skipCols.slice(0, 6).join(', ')) + (skipCols.length > 6 ? ' 외' : ''));
     }
     if (preview && preview.group_new && preview.group_new.length) {
       parts.push('<span class="csx-newgroup">새 그룹 ' + preview.group_new.length + '개가 만들어집니다: '
         + esc(preview.group_new.slice(0, 8).join(', ')) + (preview.group_new.length > 8 ? ' 외' : '') + '</span>');
     }
-    var warns = (preview && preview.warnings) || [];
+    var errMsgs = {};
+    ((preview && preview.mapping_report) || []).forEach(function (r) {
+      if (r.status === 'error' && r.message) errMsgs[r.message] = true;
+    });
+    var warns = ((preview && preview.warnings) || []).filter(function (w) { return !errMsgs[w]; });
     if (warns.length) {
       parts.push('<span class="csx-warn">⚠ ' + esc(warns.join(' ')) + '</span>');
     }
     note.innerHTML = parts.join('<br>');
+    note.style.display = parts.length ? '' : 'none';
   }
 
   /* ── 미리보기 표 — 자료가 있는 열만 보여 준다 (고객 유형·통신사·특이사항 포함) ── */
@@ -237,7 +204,7 @@
   function fieldInput(key, val, status, width) {
     var style = 'width:' + (width || 100) + 'px;';
     var cls = 'bulk-field-input';
-    if (status === 'corrected') { style += 'color:#146c3c; font-weight:700; background:#e7f4ec;'; }
+    if (status === 'corrected') { style += 'color:#146c3c;'; }
     else if (status === 'invalid') { style += 'color:#b3382c; font-weight:700; background:#fdecea;'; cls += ' bulk-invalid-field'; }
     return '<td><input type="text" class="' + cls + '" data-field="' + key + '" style="' + style
       + '" value="' + esc(val) + '"></td>';
@@ -274,19 +241,20 @@
       if (row.status === 'invalid') tags += '<span class="bulk-tag bulk-tag-err">오류</span>';
       else if (row.status === 'corrected') tags += '<span class="bulk-tag bulk-tag-fix">자동보정</span>';
       var rcls = (row.existing_name || row.duplicate_in_file) ? 'bulk-row-dup' : (row.status === 'invalid' ? 'bulk-row-invalid' : '');
+      var ncol = (row.status === 'invalid') ? '#b3382c' : ((row.existing_name || row.duplicate_in_file) ? '#9a5709' : '#b3382c');
       return '<tr data-row="' + esc(row.row) + '" data-agree="' + (row.agree_alimtalk ? '1' : '0') + '"' + (rcls ? ' class="' + rcls + '"' : '') + '>'
         + '<td>' + esc(row.row) + '</td>' + tds
-        + '<td style="white-space:normal;">' + tags + '<span style="color:#b3382c;">' + esc(note) + '</span></td></tr>';
+        + '<td style="white-space:normal;">' + tags + '<span style="color:' + ncol + ';">' + esc(note) + '</span></td></tr>';
     }).join('');
   }
 
   function summaryHtml(preview) {
+    var dup = (preview.duplicate || 0) + (preview.duplicate_in_file || 0);
     var out = '전체 <b>' + preview.total + '</b>건 · '
-      + '정상 <b style="color:#146c3c;">' + preview.normal + '</b>건 · '
-      + '자동보정 <b style="color:#146c3c;">' + preview.corrected + '</b>건 · '
-      + '오류 <b style="color:#b3382c;">' + preview.invalid + '</b>건';
-    if (preview.duplicate) out += ' · 이미 등록된 번호 <b style="color:#9a5709;">' + preview.duplicate + '</b>건';
-    if (preview.duplicate_in_file) out += ' · 파일 안 중복 <b style="color:#9a5709;">' + preview.duplicate_in_file + '</b>건';
+      + '정상 <b>' + preview.normal + '</b> · '
+      + '자동보정 <b>' + preview.corrected + '</b> · '
+      + '오류 <b' + (preview.invalid ? ' class="csx-num-err"' : '') + '>' + preview.invalid + '</b>';
+    if (dup) out += ' · 중복 <b class="csx-num-dup">' + dup + '</b>';
     return out;
   }
 
@@ -305,6 +273,8 @@
     _baseSummary = summaryHtml(preview);
     document.getElementById('bulk_preview_summary').innerHTML = _baseSummary;
     renderRows(preview);
+    var tools = document.getElementById('bulk_preview_tools');
+    if (tools) tools.style.display = document.querySelector('#bulk_preview_body .bulk-invalid-field') ? '' : 'none';
 
     // 그룹 열이 있으면 '엑셀 그룹 열이 우선'이라고 알려 준다
     var lab = document.querySelector('#bulk_preview_modal label[for="bulk_preview_group"]');
@@ -455,7 +425,7 @@
   window.clearInvalidBulkValues = function () {
     var targets = document.querySelectorAll('#bulk_preview_body .bulk-invalid-field');
     if (!targets.length) { toast('삭제할 불량값이 없습니다.'); return; }
-    if (!window.confirm('진빨강으로 표시된 불량값 ' + targets.length + '건을 전부 지웁니다.\n계속할까요?')) return;
+    if (!window.confirm('빨간색으로 표시된 불량값 ' + targets.length + '건을 전부 지웁니다.\n계속할까요?')) return;
     targets.forEach(function (el) {
       el.value = '';
       el.classList.remove('bulk-invalid-field');
