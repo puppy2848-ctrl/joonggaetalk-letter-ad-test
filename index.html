@@ -32,7 +32,7 @@
   --brand-soft: color-mix(in srgb, var(--brand) 10%, #fff);
   --brand-marker: color-mix(in srgb, var(--brand) 22%, #fff);
   --ink: #16233a; --ink-2: #3d4d64; --reed: #5f6e84; --fog: #bcc8d9;
-  --rule: #e3e9f2; --paper: #f4f6fa; --card: #fff; --danger: #e0352b;
+  --rule: #dde3ec; --paper: #f1f3f6; --card: #fff; --danger: #e0352b;
   --r: 16px; --lift: 0 8px 28px rgba(17, 34, 64, .06);
   --h-btn: 56px; --h-ctl: 48px; --h-pill: 32px;
   --sans: "Pretendard Variable", "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -52,18 +52,18 @@ a { color: inherit; }
 .top .wrap { height: 52px; }
 .top .logo { gap: 8px; min-width: 0; }
 .top .logo img.brand-logo { height: 20px; width: auto; border-radius: 0; object-fit: contain; }
-.top .logo-div { width: 1px; height: 14px; background: #d7e1ef; flex: none; }
-.top .logo-name { min-width: 0; font-size: 13.5px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: #1b365d;
+.top .logo-div { width: 1px; height: 14px; background: #dde3ec; flex: none; }
+.top .logo-name { min-width: 0; font-size: 13.5px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: #162d4c;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .top .btn-share { flex: none; height: 32px; padding: 0 13px; font-size: 13.5px; font-weight: 600; }
 /* 오프닝 도입부 — 웜아이보리 그라데이션 + 커스텀 편지 스탬프 + 2줄 타이틀·한 줄 소개 (대표님 12-22) */
-.letter-open { padding: 28px 20px 30px; background: linear-gradient(180deg, #f4f8ff 0%, #edf3fc 100%); border-bottom: 1px solid #dbe6f6; }
+.letter-open { padding: 28px 20px 30px; background: #ffffff; border-bottom: 1px solid #dde3ec; }
 .lo-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; }
 .lo-ill { flex: none; display: block; width: clamp(54px, 16.8vw, 66px); height: clamp(54px, 16.8vw, 66px); }
 .lo-ill svg { display: block; width: 100%; height: 100%; }
-.lo-title { margin: 0; flex: 1 1 auto; min-width: 0; font-size: clamp(21px, 6vw, 24.5px); font-weight: 800; line-height: 1.3; letter-spacing: -0.035em; color: #1b365d; word-break: keep-all; }
+.lo-title { margin: 0; flex: 1 1 auto; min-width: 0; font-size: clamp(21px, 6vw, 24.5px); font-weight: 800; line-height: 1.3; letter-spacing: -0.035em; color: #112240; word-break: keep-all; }
 .lo-point { color: var(--point); }
-.lo-sub { margin: 14px 0 0; font-size: clamp(12px, 3.5vw, 13.5px); font-weight: 600; line-height: 1.55; letter-spacing: -0.02em; color: #4b607f; word-break: keep-all; }
+.lo-sub { margin: 14px 0 0; font-size: clamp(12px, 3.5vw, 13.5px); font-weight: 600; line-height: 1.55; letter-spacing: -0.02em; color: #3d4d64; word-break: keep-all; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .logo img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; }
 .logo img.brand-logo { width: auto; height: 36px; border-radius: 0; object-fit: contain; }
@@ -85,7 +85,7 @@ em.hl { font-style: normal; color: var(--brand); }
 section { padding: 48px 0; }
 .sec-title { font-size: 26px; font-weight: 800; line-height: 1.35; text-align: center; margin: 0 0 24px; letter-spacing: -0.02em; }
 .muted { color: var(--reed); font-size: 14px; }
-.card { background: var(--card); border-radius: var(--r); box-shadow: var(--lift); }
+.card { background: var(--card); border: 1px solid #dde3ec; border-radius: var(--r); box-shadow: var(--lift); }
 
 /* 히어로 */
 /* 보내는 사람(중개사) */
@@ -213,7 +213,7 @@ body.no-request-sticky .foot { padding-bottom: 32px; }
 .pc-list li { padding: 14px 0; border-top: 1px solid var(--rule); }
 .pc-row { display: flex; gap: 10px; align-items: flex-start; }
 .pc-main { flex: 1; min-width: 0; }
-.pc-avatar { width: 32px; height: 32px; border-radius: 50%; background: #e8eff9; color: #7d8da5; display: grid; place-items: center; flex: none; }
+.pc-avatar { width: 32px; height: 32px; border-radius: 50%; background: #e9eef5; color: #64748b; display: grid; place-items: center; flex: none; }
 .pc-avatar svg { width: 18px; height: 18px; }
 .pc-row b { font-size: 15px; }
 .pc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 0; }
@@ -549,8 +549,8 @@ input[type=color] { width: 64px; height: 40px; padding: 2px; border: 1px solid v
 .kakao-review-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; }
 .kakao-review-title { display: inline-flex; align-items: center; gap: 8px; }
 .kakao-map-badge { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #FEE500; flex: none; }
-.kakao-map-badge svg { width: 19px; height: 19px; fill: none; stroke: #1b365d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.kakao-map-badge circle { fill: #1b365d; stroke: none; }
+.kakao-map-badge svg { width: 19px; height: 19px; fill: none; stroke: #162d4c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kakao-map-badge circle { fill: #162d4c; stroke: none; }
 .kakao-review-score { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--reed); line-height: 1.2; }
 .kakao-review-score strong { font-size: 16px; font-weight: 800; color: var(--ink); }
 .kakao-review-stars { color: var(--brand); font-size: 12px; letter-spacing: -0.05em; }
@@ -676,9 +676,9 @@ input[type=color] { width: 64px; height: 40px; padding: 2px; border: 1px solid v
   border: 1px solid var(--rule); border-radius: var(--r); background: #fff; color: var(--ink); }
 #open-letter-body[aria-busy="true"] { opacity: .5; transition: opacity .2s; }
 /* 바로 열리는 레터 — 칸마다 아이콘 제목·큰 글씨 카드 (#224, 동네레터처럼). 데이터·순서는 그대로 */
-#open-letter .card.letter { background: none; box-shadow: none; }
+#open-letter .card.letter { background: none; box-shadow: none; border: 0; }
 .letter-flow { padding: 0; }
-.letter-flow .block { background: var(--card); border-radius: var(--r); box-shadow: var(--lift); padding: 22px 20px 18px; margin: 0 0 18px; }
+.letter-flow .block { background: var(--card); border: 1px solid #dde3ec; border-radius: var(--r); box-shadow: var(--lift); padding: 22px 20px 18px; margin: 0 0 18px; }
 .letter-flow .block > h3 { display: flex; align-items: center; gap: 8px; font-size: 19px; margin: 0 0 10px; padding: 0; border: 0; }
 .letter-flow .block > h3::before { content: none; }
 .letter-flow .vcard { margin: 14px 0 18px; }  /* 명함은 게시판 카드 아래·비공개 댓글 위 (#132716) — 섹션 사이 간격에 맞춤 */
@@ -687,7 +687,7 @@ input[type=color] { width: 64px; height: 40px; padding: 2px; border: 1px solid v
 #weekly-news .letter-flow { padding-top: 14px; }
 #after-letter { padding: 0 !important; }
 #after-letter + section .board-latest { margin-top: 0; }
-.ol-icon { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: #e8f2fe; border: 1px solid #cfe2fb; flex: none; }
+.ol-icon { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: #eef4ff; border: 1px solid #d6e2f2; flex: none; }
 .ol-icon svg { display: block; width: 21px; height: 21px; }
 #open-letter .trades { font-size: 15px; }
 #open-letter .trades .t-apt { font-size: 16px; }
@@ -696,19 +696,19 @@ input[type=color] { width: 64px; height: 40px; padding: 2px; border: 1px solid v
 /* ── 첫 화면: 부평구 이번 주 소식 — 섹션 제목은 카드 밖, 기사는 흰 카드 1개씩 + 2줄 요약 (대표님 12-22, 동네레터 형식) ── */
 .news-head { display: flex; align-items: center; gap: 10px; margin: 2px 2px 12px; font-size: 23px; font-weight: 800;
   letter-spacing: -0.03em; line-height: 1.3; color: var(--ink); }
-.news-head .ol-icon { width: 40px; height: 40px; border-radius: 13px; background: #e4f0fe;
-  border: 1px solid #c8dffb; box-shadow: 0 2px 8px rgba(17,34,64,.06); }
+.news-head .ol-icon { width: 40px; height: 40px; border-radius: 13px; background: #eef4ff;
+  border: 1px solid #d6e2f2; box-shadow: 0 2px 8px rgba(17,34,64,.06); }
 .news-head .ol-icon svg { width: 23px; height: 23px; }
 #weekly-news .news { display: flex; flex-direction: column; gap: 10px; }
 #weekly-news .news li { display: block; padding: 0; border: 0; counter-increment: none; }
 #weekly-news .news li::before { content: none; }
 #weekly-news .news li a.ncard { display: block; padding: 15px 16px; border-radius: 18px; background: #fff;
-  border: 1px solid #e3e9f2; box-shadow: 0 2px 10px rgba(17,34,64,.06); text-decoration: none; color: inherit;
+  border: 1px solid #dde3ec; box-shadow: 0 2px 10px rgba(17,34,64,.06); text-decoration: none; color: inherit;
   -webkit-tap-highlight-color: transparent; }
 #weekly-news .news li a.ncard:active { background: #fafbfc; }
 #weekly-news .nbadge { display: table; margin: 0 0 8px; padding: 3px 10px; border-radius: 999px;
   font-size: 12px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; }
-#weekly-news .nbadge-area { background: #e8f2fe; color: #1b365d; }
+#weekly-news .nbadge-area { background: #eef4ff; color: #162d4c; border: 1px solid #d6e2f2; }
 #weekly-news .nbadge-pick { background: var(--brand); color: #fff; }
 #weekly-news .ntitle { font-size: 18px; font-weight: 800; line-height: 1.42; letter-spacing: -0.025em; color: var(--ink); }
 #weekly-news .nmeta { margin-left: 3px; font-size: 13.5px; font-weight: 500; letter-spacing: -0.01em; color: #6b7a90; white-space: nowrap; }
@@ -727,7 +727,7 @@ input[type=color] { width: 64px; height: 40px; padding: 2px; border: 1px solid v
 #region-trade-map { width: 100%; height: 280px; margin: 0 0 10px; border-radius: 12px; overflow: hidden; background: #e9eef6; touch-action: pan-y pinch-zoom; }
 #region-trade-map[hidden] { display: none; }
 .trade-pin { border: 0; border-radius: 999px; padding: 5px 9px; background: var(--brand); color: #fff; font: 700 13px var(--sans); box-shadow: 0 1px 4px #0004; cursor: pointer; white-space: nowrap; }
-.trade-pin.count { background: #fff; color: #1b365d; border: 1.5px solid #1b365d; box-shadow: none; }
+.trade-pin.count { background: #fff; color: #162d4c; border: 1.5px solid #162d4c; box-shadow: none; }
 #region-map-note:empty { display: none; margin: 0; }
 .trade-dong-filter { margin: 8px 0 0; color: var(--reed); font-size: 13px; line-height: 1.45; }
 .trade-dong-filter { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
@@ -769,16 +769,16 @@ input[type=color] { width: 64px; height: 40px; padding: 2px; border: 1px solid v
 .update-pages { display: flex; justify-content: center; gap: 14px; margin: 18px 0 4px; }
 .update-pages a, .update-pages b { padding: 8px 4px; }
 
-/* 이번 주 우수 중개사무소 (#140) — 대표님 시안 */
+/* 전국 중개톡 우수중개사무소 (#140) — 대표님 시안 */
 .weekly-picks { padding: 20px; margin-bottom: 16px; }
 .wp-eyebrow { margin: 0; font-size: 12px; letter-spacing: .06em; color: var(--fog); font-weight: 700; }
 .wp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .wp-title { margin: 6px 0 4px; font-size: 21px; }
-.wp-chip { flex: none; padding: 4px 10px; border-radius: 999px; background: var(--rule); font-size: 12px; font-weight: 700; }
+.wp-chip { flex: none; padding: 4px 10px; border-radius: 999px; background: #eef4ff; border: 1px solid #d6e2f2; color: #162d4c; font-size: 12px; font-weight: 700; }
 .wp-intro { margin: 4px 0 12px; }
 .wp-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 0; }
 .wp-track::-webkit-scrollbar { display: none; }
-.wp-card { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; box-sizing: border-box; padding: 16px; border-radius: var(--r); background: #f2f7fd; }  /* 내용 때문에 카드가 넓어지지 않게 (#162) */
+.wp-card { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; box-sizing: border-box; padding: 16px; border-radius: var(--r); background: #f7f9fc; border: 1px solid #dde3ec; }  /* 내용 때문에 카드가 넓어지지 않게 (#162) */
 .wp-card h3 { margin: 4px 0; font-size: 20px; }
 .wp-card p { margin: 4px 0; }
 .wp-region { font-size: 13px; }
@@ -1094,7 +1094,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
             padding: 2px 8px; border-radius: 999px; line-height: 1.35; }
 .chm-title { margin: 0; font-size: 22px; line-height: 1.35; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); overflow-wrap: anywhere; }
 .chm-sub { margin: 4px 0 0; font-size: 13px; color: var(--reed); line-height: 1.45; }
-.chm-h { margin: 15px 0 0; font-size: 14px; font-weight: 800; color: #1b365d; line-height: 1.4; }
+.chm-h { margin: 15px 0 0; font-size: 14px; font-weight: 800; color: #162d4c; line-height: 1.4; }
 .chm-rows { margin: 10px 0 0; display: grid; border-top: 1px solid var(--rule); }
 .chm-rows > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); column-gap: 10px; align-items: start;
                   padding: 8px 0; border-bottom: 1px solid var(--rule); }
@@ -1103,10 +1103,10 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 .chm-tel { color: var(--brand); font-weight: 700; text-decoration: none; }
 .chm-home { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--paper); display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: baseline; font-size: 13px; }
 .chm-home span { color: var(--reed); }
-.chm-home a { color: #1b365d; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.chm-home a { color: #162d4c; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 .chm-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 14px; }
 .chm-original { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border-radius: 12px;
-                background: #1b365d; color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; }
+                background: #162d4c; color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; }
 .chm-close { min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--rule); background: #fff;
              color: var(--ink-2); font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; }
 /* 부평구 이번 주 소식 1~4: 썸네일 없이 번호·배지·제목·언론사/날짜만 카드 전체 너비로 (#레터 테스트) */
@@ -1123,23 +1123,23 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 }
 
 /* 상단 프로필 카드 — 화이트 바탕 + 얇은 딥네이비 테두리 명함 (고대비·초심플) */
-.sender-card.vcard { background: #fff; color: #1b365d; padding: 20px 18px 18px; overflow: hidden;
-  border: 1.5px solid #1b365d; box-shadow: 0 6px 18px rgba(17, 34, 64, .06); }
+.sender-card.vcard { background: #fff; color: #162d4c; padding: 20px 18px 18px; overflow: hidden;
+  border: 1.5px solid #162d4c; box-shadow: 0 6px 18px rgba(17, 34, 64, .06); }
 .vcard-role { display: inline-block; margin: 0 0 12px; padding: 4px 11px; border-radius: 999px; background: var(--brand); color: #fff;
   font-size: 12px; font-weight: 700; letter-spacing: 0.01em; line-height: 1.4; }
 .vcard-top { display: flex; align-items: center; gap: 12px; }
-.vcard-top img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid #d8e2ef; }
+.vcard-top img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid #dde3ec; }
 .vcard-id { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.vcard-id b { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: #1b365d; line-height: 1.3; }
+.vcard-id b { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: #162d4c; line-height: 1.3; }
 .vcard-id span { font-size: 13px; color: #475569; line-height: 1.4; overflow-wrap: anywhere; }
 .vcard-intro { margin: 14px 0 0; font-size: 14.5px; line-height: 1.55; color: #1e293b; font-weight: 500; }
-.vcard-tags { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 9px; font-size: 13px; font-weight: 600; color: #1b365d; }
+.vcard-tags { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 9px; font-size: 13px; font-weight: 600; color: #162d4c; }
 /* 명함 연락처 4개 — 한 박스 안에 컬러 아이콘 + 작은 딥네이비 라벨, 사이는 은은한 세로 구분선 (대표님 12-22) */
 .vcard-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 16px;
-  border: 1px solid #dbe5f2; border-radius: 14px; padding: 10px 8px; background: #f4f8fd; }
-.vcard-links a + a { border-left: 1px solid #dbe5f2; }
+  border: 1px solid #dde3ec; border-radius: 14px; padding: 10px 8px; background: #f7f9fc; }
+.vcard-links a + a { border-left: 1px solid #dde3ec; }
 .vcard-links a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 54px; padding: 4px 2px;
-  border: 0; border-radius: 10px; background: none; color: #1b365d;
+  border: 0; border-radius: 10px; background: none; color: #162d4c;
   font-size: 12.5px; font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap;
   -webkit-tap-highlight-color: transparent; }
 .vcard-links a:active { opacity: .65; }
@@ -1147,7 +1147,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 .vcard-links .vc-ico svg { display: block; width: 27px; height: 27px; }
 .vcard-links .vc-emoji { font-size: 24px; line-height: 30px; }
 .vcard-sub { margin: 10px 0 0; display: flex; gap: 8px; font-size: 12.5px; color: #64748b; }
-.vcard-sub a { color: #1b365d; text-decoration: none; font-weight: 600; }
+.vcard-sub a { color: #162d4c; text-decoration: none; font-weight: 600; }
 .vcard-sub a:hover { text-decoration: underline; }
 /* 명함 하단 버튼 (대표님 12-22 1번): 전화 상담 · 카카오톡 문의 2개 크게 + 아래 글씨 링크 4개 */
 .vcard-cta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
@@ -1174,7 +1174,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 .board-latest:not(.local-latest) .board-latest-thumb { grid-column: 2; grid-row: 1 / span 2; width: 96px; height: 68px; align-self: start; border-radius: 9px; }
 </style>
 <link rel="icon" href="data:image/webp;base64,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">
-<style>:root { --brand: #1b365d; --point: #2b6cb0; --brand-soft: #eaf2fc; --brand-marker: #cfe0f6; }</style>
+<style>:root { --brand: #162d4c; --point: #2563eb; --brand-soft: #eef4ff; --brand-marker: #d6e4ff; }</style>
 <style id="wide-style">
 /* ═══════════════════════════════════════════════════════════════
    레터 테스트 링크 — 실사 썸네일 · 단순 실거래/평당가 · 분양 유튜브형 · 1초 예산 계산기 · 모바일 풀폭 밴드
@@ -1236,23 +1236,23 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 .rk-src { margin: 10px 0 0; font-size: 12.5px; color: var(--reed); line-height: 1.45; }
 
 /* ── 이번 주 설문 — 독립 파스텔 밴드 + 흰 투표 박스 (대표님 12-22, 동네레터 '이번주 배틀' 형식) ── */
-.letter-flow .block#quick-poll { background: #e9f2fe; border: 0; border-radius: 18px; box-shadow: none;
+.letter-flow .block#quick-poll { background: #f5f8fd; border: 1px solid #dde3ec; border-radius: 18px; box-shadow: none;
   padding: 22px 18px 18px; margin: 0 0 14px; }
 #quick-poll > h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 22px; font-weight: 800;
-  letter-spacing: -0.03em; line-height: 1.3; color: #1b365d; }
-#quick-poll .ol-icon { width: 40px; height: 40px; border-radius: 12px; background: #fff; border: 1px solid #c9dffb;
+  letter-spacing: -0.03em; line-height: 1.3; color: #162d4c; }
+#quick-poll .ol-icon { width: 40px; height: 40px; border-radius: 12px; background: #fff; border: 1px solid #d6e2f2;
   box-shadow: 0 1px 4px rgba(17,34,64,.08); }
 #quick-poll .ol-icon svg { width: 23px; height: 23px; }
 .qp-badge { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 10px; padding: 6px 12px; border-radius: 999px;
-  background: #1b365d; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+  background: #162d4c; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
 .qp-badge i { width: 7px; height: 7px; border-radius: 50%; background: #fb7185; flex: none; animation: qp-dot 1.8s ease-out infinite; }
 @keyframes qp-dot { 0% { box-shadow: 0 0 0 0 rgba(251,113,133,.45); } 70%, 100% { box-shadow: 0 0 0 6px transparent; } }
 .qp-q { margin: 0 0 14px; font-size: clamp(21px, 6.1vw, 25px); font-weight: 800; line-height: 1.36; letter-spacing: -0.035em;
   color: #16233a; word-break: keep-all; }
-.qp-opt-buy { color: #1b365d; }
-.qp-opt-wait { color: #2b6cb0; }
+.qp-opt-buy { color: #162d4c; }
+.qp-opt-wait { color: #2563eb; }
 .qp-vs { color: #16233a; font-weight: 700; margin: 0 2px; }
-.qp-box { background: #fff; border-radius: 16px; padding: 16px 16px 15px; box-shadow: 0 6px 18px rgba(17,34,64,.06); }
+.qp-box { background: #fff; border: 1px solid #dde3ec; border-radius: 16px; padding: 16px 16px 15px; box-shadow: 0 6px 18px rgba(17,34,64,.06); }
 .qp-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .qp-btns[hidden] { display: none; }
 .qp-btn { display: flex; align-items: center; justify-content: center; height: 46px; padding: 0 6px; border: 0; border-radius: 12px;
@@ -1260,32 +1260,32 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   -webkit-tap-highlight-color: transparent; transition: transform .08s ease, opacity .15s ease, box-shadow .15s ease; }
 .qp-btn:active { transform: scale(.97); }
 .qp-btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
-.qp-btn.qp-buy { background: #1b365d; }
-.qp-btn.qp-wait { background: #3b82f6; }
+.qp-btn.qp-buy { background: #162d4c; }
+.qp-btn.qp-wait { background: #2563eb; }
 .qp-btns.is-voted .qp-btn { opacity: .42; }
 .qp-btns.is-voted .qp-btn[aria-pressed="true"] { opacity: 1; }
-.qp-btns.is-voted .qp-btn.qp-buy[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1b365d; }
-.qp-btns.is-voted .qp-btn.qp-wait[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #3b82f6; }
+.qp-btns.is-voted .qp-btn.qp-buy[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #162d4c; }
+.qp-btns.is-voted .qp-btn.qp-wait[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2563eb; }
 .qp-preview { margin-top: 16px; }
 .qp-preview[hidden], .qp-result[hidden] { display: none; }
-.qp-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #dbe6f4; }
+.qp-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #e2e8f0; }
 .qp-bar span { display: block; height: 100%; transition: width .55s cubic-bezier(.22,.61,.36,1); }
-.qp-preview .qp-bar .qp-bar-buy { width: 50%; background: #b6c6da; }
-.qp-preview .qp-bar .qp-bar-wait { width: 50%; background: #cfe2fb; }
+.qp-preview .qp-bar .qp-bar-buy { width: 50%; background: #94a3b8; }
+.qp-preview .qp-bar .qp-bar-wait { width: 50%; background: #60a5fa; }
 .qp-result { margin-top: 0; }
-.qp-bar .qp-bar-buy { background: #1b365d; }
-.qp-bar .qp-bar-wait { background: #5b8fd9; }
+.qp-bar .qp-bar-buy { background: #162d4c; }
+.qp-bar .qp-bar-wait { background: #2563eb; }
 .qp-nums { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin: 10px 0 0;
   font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink-2); white-space: nowrap; }
 .qp-nums b { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.qp-nums .qp-n-buy b { color: #1b365d; }
-.qp-nums .qp-n-wait b { color: #2b6cb0; }
+.qp-nums .qp-n-buy b { color: #162d4c; }
+.qp-nums .qp-n-wait b { color: #2563eb; }
 .qp-count { margin: 10px 0 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: #5b6a80; line-height: 1.4; white-space: nowrap; }
 .qp-count b { font-size: 16px; font-weight: 800; color: #16233a; font-variant-numeric: tabular-nums; }
 .qp-plus { display: inline-block; margin-left: 5px; padding: 1px 7px; border-radius: 999px; font-size: 12px; font-weight: 800; line-height: 1.5; vertical-align: 1px; }
 .qp-plus[hidden] { display: none; }
-.qp-plus[data-v="buy"] { background: #e3edfb; color: #1b365d; }
-.qp-plus[data-v="wait"] { background: #e7f1fe; color: #2b6cb0; }
+.qp-plus[data-v="buy"] { background: #e8eef7; color: #162d4c; }
+.qp-plus[data-v="wait"] { background: #e8f0ff; color: #2563eb; }
 .qp-plus.qp-pop { animation: qp-pop .45s cubic-bezier(.22,.61,.36,1) both; }
 @keyframes qp-pop { 0% { opacity: 0; transform: translateY(5px) scale(.85); } 100% { opacity: 1; transform: none; } }
 /* ── 투표 후 결과 — 큰 버튼 대신 2줄 결과 리스트(각 줄을 누르면 표 바꾸기) + 굵은 막대 (대표님 12-22, 동네레터 '이번주 배틀' 형식) ── */
@@ -1295,9 +1295,9 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 .qp-row:active { opacity: .65; }
 .qp-row:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; border-radius: 6px; }
 .qp-row-name { font-size: 19px; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; }
-.qp-row-buy .qp-row-name, .qp-row-buy .qp-row-pct { color: #1b365d; }
-.qp-row-wait .qp-row-name, .qp-row-wait .qp-row-pct { color: #2b6cb0; }
-.qp-mine { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #e3edfb; color: #2b6cb0;
+.qp-row-buy .qp-row-name, .qp-row-buy .qp-row-pct { color: #162d4c; }
+.qp-row-wait .qp-row-name, .qp-row-wait .qp-row-pct { color: #2563eb; }
+.qp-mine { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #e8eef7; color: #2563eb;
   font-size: 12px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; white-space: nowrap; }
 .qp-mine[hidden] { display: none; }
 .qp-row-pct { margin-left: auto; font-size: 24px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -1318,7 +1318,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 
 /* ── 모바일(≤640px): 연한 회색 바탕(#f3f5f7) 위에 좌우 12px 여백의 흰 둥근 카드(얇은 테두리 + 미세한 그림자) ── */
 @media (max-width: 640px) {
-  html, body { background: #f4f6fa; }
+  html, body { background: #f1f3f6; }
   body > .wrap { padding: 0; max-width: none; }
   body > .wrap > section { padding: 0 !important; background: transparent; }
   body > .wrap > section > .wrap { padding: 0 12px; max-width: none; }
@@ -1329,11 +1329,11 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   .card.board-latest, .card.members-latest, .card.weekly-picks, .card.form,
   .letter-flow .block {
     background: #fff;
-    border: 1px solid #e3e9f2;
+    border: 1px solid #dde3ec;
     border-radius: 16px;
     box-shadow: 0 2px 8px rgba(17, 34, 64, .06);
   }
-  .sender-card.vcard { border: 1.5px solid #1b365d; margin: 12px 12px 0; padding: 20px 16px 18px; }
+  .sender-card.vcard { border: 1.5px solid #162d4c; margin: 12px 12px 0; padding: 20px 16px 18px; }
   .letter-flow .vcard { margin: 0 0 16px; }
   #weekly-news .letter-flow { padding-top: 12px; }
   .card.board-latest, .card.members-latest, .card.weekly-picks, .card.form {
@@ -1345,7 +1345,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   .letter-flow .block { padding: 20px 18px 16px; margin: 0 0 16px !important; }
   #open-letter .type-bar { margin: 0 0 12px; }
 
-  .wp-card { background: #f2f7fd; border-radius: 14px; padding: 16px; border: 1px solid #dbe5f2; }
+  .wp-card { background: #f7f9fc; border-radius: 14px; padding: 16px; border: 1px solid #dde3ec; }
   .kakao-review-list { margin-top: 10px; }
 }
 
@@ -1355,18 +1355,18 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 .card.members-latest .board-head {
   padding-bottom: 10px;
   margin-bottom: 14px;
-  border-bottom: 1px solid #e5ecf5;
+  border-bottom: 1px solid #e2e7ef;
 }
-.letter-flow .block:not(#quick-poll) > h3 { color: #1b365d; }
+.letter-flow .block:not(#quick-poll) > h3 { color: #162d4c; }
 .letter-flow .block:not(#quick-poll) > h3 .hl-key,
 .card.board-latest .board-head > b .bh-point,
 .card.members-latest .board-head > b .bh-point,
 .news-head .hl-key { color: var(--point); }
 .letter-flow .block:not(#quick-poll) > h3 .new-badge { color: #fff; }
-.news-head { color: #1b365d; }
+.news-head { color: #162d4c; }
 /* 하단 게시판 카드 제목 — 같은 규칙의 크기 */
 .card.board-latest .board-head > b,
-.card.members-latest .board-head > b { font-size: 19.5px; font-weight: 800; line-height: 1.36; letter-spacing: -0.03em; color: #1b365d; }
+.card.members-latest .board-head > b { font-size: 19.5px; font-weight: 800; line-height: 1.36; letter-spacing: -0.03em; color: #162d4c; }
 .card.board-latest .board-head > a,
 .card.members-latest .board-head > a { padding: 4px 0; }
 @media (max-width: 340px) {
@@ -1375,8 +1375,8 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 }
 
 /* ── 레터 맨 아래 상담·매물 의뢰 CTA (대표님 12-22, 동네레터 하단 CTA 형식) — 명함 바로 아래 마무리 블록 ── */
-#broker-cta { padding: 22px 20px 20px; border: 1px solid #e3e9f2; border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(17, 34, 64, .06); margin: 0; }
-#broker-cta .bc-title { display: flex; align-items: flex-start; gap: 6px; margin: 0 0 10px; font-size: 19px; font-weight: 800; line-height: 1.4; letter-spacing: -0.03em; color: #1b365d; word-break: keep-all; }
+#broker-cta { padding: 22px 20px 20px; border: 1px solid #dde3ec; border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(17, 34, 64, .06); margin: 0; }
+#broker-cta .bc-title { display: flex; align-items: flex-start; gap: 6px; margin: 0 0 10px; font-size: 19px; font-weight: 800; line-height: 1.4; letter-spacing: -0.03em; color: #162d4c; word-break: keep-all; }
 #broker-cta .bc-desc { margin: 0 0 16px; font-size: 14.5px; line-height: 1.6; letter-spacing: -0.015em; color: #475569; word-break: keep-all; }
 #broker-cta .bc-btn { display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 12px; background: var(--brand); color: #fff;
   font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; -webkit-tap-highlight-color: transparent; }
@@ -1390,7 +1390,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 640px) { #broker-cta { margin: 0 0 12px; } }  /* 명함·CTA 아래 → 비공개 댓글 카드 사이를 다른 카드와 같은 60px로 */
 #sale-board[hidden] { display: none !important; }
 /* ── 커스텀 미니 SVG 아이콘 — 시스템 이모지 대신 레터 톤(딥네이비 라인 + 웜 포인트) ── */
-.bh-ico { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 6px; border-radius: 9px; background: #e5f1fe; border: 1px solid #c7defb; vertical-align: -5px; }
+.bh-ico { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 6px; border-radius: 9px; background: #eef4ff; border: 1px solid #d6e2f2; vertical-align: -5px; }
 .bh-ico svg { display: block; width: 17px; height: 17px; }
 .bc-ico { flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; margin-top: -2px; border-radius: 10px; background: #ffeef2; border: 1px solid #ffd0da; }
 .bc-ico svg { display: block; width: 20px; height: 20px; }
@@ -1400,14 +1400,14 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 .wp-check-ico { width: 16px; height: 16px; vertical-align: -2px; margin-right: 4px; }
 .wp-home { gap: 6px; }
 .wp-home-ico { width: 18px; height: 18px; flex: none; }
-.wp-eyebrow { color: #8494aa; }
+.wp-eyebrow { color: #5b6b82; }
 
 /* ── 섹션별 아이콘 배지 색 (대표님 12-22 맑은 남색 개편: 파스텔 블루·인디고·코랄) ── */
 .letter-flow .block.picks > h3 .ol-icon { background: #ebeeff; border-color: #d3d9fd; }
-#open-letter .block.weekly > h3 .ol-icon { background: #e5f1fe; border-color: #c7defb; }
+#open-letter .block.weekly > h3 .ol-icon { background: #eef4ff; border-color: #d6e2f2; }
 #region-trades > h3 .ol-icon { background: #ffeef2; border-color: #ffd0da; }
 #pp-rank > h3 .ol-icon { background: #ebeeff; border-color: #d3d9fd; }
-#sale-board > h3 .ol-icon { background: #e5f1fe; border-color: #c7defb; }
+#sale-board > h3 .ol-icon { background: #eef4ff; border-color: #d6e2f2; }
 #cheongyak-board > h3 .ol-icon { background: #ffeef2; border-color: #ffd0da; }
 </style>
 </head>
@@ -1427,7 +1427,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   <div class="letter-open">
     <div class="lo-head">
       <h1 class="lo-title">우리 동네 소식을 알려주는<br><span class="lo-point">반가운 지역 레터</span></h1>
-      <span class="lo-ill" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="59" height="59" rx="18" fill="#e9f2fe"/><rect x="2.5" y="2.5" width="59" height="59" rx="18" fill="none" stroke="#b9d5f7" stroke-width="1.5" stroke-dasharray="2.6 3.4" stroke-linecap="round"/><rect x="11" y="20" width="42" height="29" rx="7" fill="#ffffff" stroke="#1b365d" stroke-width="1.8"/><path d="M12.5 23.5 32 37.4l19.5-13.9" fill="none" stroke="#1b365d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 44.2c-3.5-3.8-8-6.2-8-10.2a4.4 4.4 0 0 1 8-2.1 4.4 4.4 0 0 1 8 2.1c0 4-4.5 6.4-8 10.2Z" fill="#fb7185"/><circle cx="47.2" cy="12.6" r="2.1" fill="#60a5fa"/><circle cx="52.4" cy="17.6" r="1.2" fill="#60a5fa"/></svg></span>
+      <span class="lo-ill" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="2.5" y="2.5" width="59" height="59" rx="18" fill="#f4f8ff"/><rect x="2.5" y="2.5" width="59" height="59" rx="18" fill="none" stroke="#9db9e6" stroke-width="1.5" stroke-dasharray="2.6 3.4" stroke-linecap="round"/><rect x="11" y="20" width="42" height="29" rx="7" fill="#ffffff" stroke="#162d4c" stroke-width="1.8"/><path d="M12.5 23.5 32 37.4l19.5-13.9" fill="none" stroke="#162d4c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 44.2c-3.5-3.8-8-6.2-8-10.2a4.4 4.4 0 0 1 8-2.1 4.4 4.4 0 0 1 8 2.1c0 4-4.5 6.4-8 10.2Z" fill="#fb7185"/><circle cx="47.2" cy="12.6" r="2.1" fill="#60a5fa"/><circle cx="52.4" cy="17.6" r="1.2" fill="#60a5fa"/></svg></span>
     </div>
     <p class="lo-sub">우리 동네 이야기부터 실거래가까지, 따뜻하게 챙겨 왔어요</p>
   </div>
@@ -1435,7 +1435,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   <section id="weekly-news" style="padding-top:0">
     <div class="wrap">
       <div class="letter-flow">
-        <h2 class="news-head"><span class="ol-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1b365d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5h12a1.5 1.5 0 0 1 1.5 1.5v10.5H6a1.5 1.5 0 0 1-1.5-1.5V5.5Z" fill="#ffffff"/><path d="M18 8.5h1.5v7.5a1.5 1.5 0 0 1-1.5 1.5"/><rect x="7" y="8.5" width="4.5" height="4" rx="1" fill="#60a5fa" stroke="none"/><path d="M13.5 9h2.5M13.5 11.5h2.5M7.5 15.3h8.5"/></svg></span>우리 동네 <span class="hl-key">소식</span></h2>
+        <h2 class="news-head"><span class="ol-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#162d4c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5h12a1.5 1.5 0 0 1 1.5 1.5v10.5H6a1.5 1.5 0 0 1-1.5-1.5V5.5Z" fill="#ffffff"/><path d="M18 8.5h1.5v7.5a1.5 1.5 0 0 1-1.5 1.5"/><rect x="7" y="8.5" width="4.5" height="4" rx="1" fill="#60a5fa" stroke="none"/><path d="M13.5 9h2.5M13.5 11.5h2.5M7.5 15.3h8.5"/></svg></span>우리 동네 <span class="hl-key">소식</span></h2>
         <ol class="news">
           <li><a class="ncard" href="https://www.vegannews.co.kr/news/article.html?no=386356" target="_blank" rel="noopener"><span class="nbadge nbadge-pick">중개사 추천</span><span class="ntitle">고객과 중개사를 잇다, 중개톡</span> <span class="nmeta">(비건뉴스 11.12)</span></a></li>
           <li><a class="ncard" href="https://www.incheontoday.com/news/articleView.html?idxno=327916" target="_blank" rel="noopener"><span class="nbadge nbadge-area">부평</span><span class="ntitle">캠프마켓 품은 인천 부평구, 근현대문화유산지구 지원 대상 선정</span> <span class="nmeta">(인천투데이 12.16)</span></a></li>
@@ -1462,7 +1462,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
         <div class="letter-body letter-flow" data-gu="부평구">
   
   <div class="block picks">
-    <h3><span class="ol-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.8l2.55 5.17 5.7.83-4.13 4.02.98 5.68L12 16.82 6.9 19.5l.98-5.68L3.75 9.8l5.7-.83L12 3.8Z" fill="#a5b4fc" stroke="#1b365d" stroke-width="1.7" stroke-linejoin="round"/></svg></span>추천 부동산 <span class="hl-key">실거래</span></h3>
+    <h3><span class="ol-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.8l2.55 5.17 5.7.83-4.13 4.02.98 5.68L12 16.82 6.9 19.5l.98-5.68L3.75 9.8l5.7-.83L12 3.8Z" fill="#a5b4fc" stroke="#162d4c" stroke-width="1.7" stroke-linejoin="round"/></svg></span>추천 부동산 <span class="hl-key">실거래</span></h3>
     
     <div class="cx-card tabs">
       <div class="pick-head"><button type="button" class="pick-name" data-pick='{"apt": {"name": "\ub354\uc0f5\ubd80\ud3c9\uc13c\ud2b8\ub7f4\uc2dc\ud2f0", "umd": "\uc2ed\uc815\ub3d9"}, "gu": "28237", "sido": "28"}'>더샵부평센트럴시티 ›</button><small class="muted">부평구 십정동 · 아파트</small></div>
@@ -1578,7 +1578,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   
   
 <div class="block weekly">
-  <h3><span class="ol-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1b365d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V6.3A1.3 1.3 0 0 1 6.3 5h7.4A1.3 1.3 0 0 1 15 6.3V20"/><path d="M15 10h3.2a1.3 1.3 0 0 1 1.3 1.3V20"/><path d="M3.2 20h17.6"/><path d="M8 8.8h4M8 12.2h4M8 15.6h4"/></svg></span>이번 주 부평구 <span class="hl-key">아파트값</span></h3>
+  <h3><span class="ol-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#162d4c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V6.3A1.3 1.3 0 0 1 6.3 5h7.4A1.3 1.3 0 0 1 15 6.3V20"/><path d="M15 10h3.2a1.3 1.3 0 0 1 1.3 1.3V20"/><path d="M3.2 20h17.6"/><path d="M8 8.8h4M8 12.2h4M8 15.6h4"/></svg></span>이번 주 부평구 <span class="hl-key">아파트값</span></h3>
   <div class="wp-grid">
     
     <div class="wp-cell"><span class="muted">매매</span><b><span class="wp-mark up">▲</span> 0.01%</b></div>
@@ -1601,7 +1601,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   
 
   <div class="block tabs" id="region-trades" data-map-key="ww595apm5w">
-    <h3><span class="ol-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1b365d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 19.5h16.4"/><path d="M4.5 15.5l4.2-4.4 3.4 2.7 4-5.4 3.4 3.3"/><circle cx="8.7" cy="11.1" r="1.5" fill="#fb7185"/><circle cx="16.1" cy="8.4" r="1.5" fill="#fb7185"/></svg></span>부평구 최근 <span class="hl-key">실거래</span></h3>
+    <h3><span class="ol-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#162d4c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 19.5h16.4"/><path d="M4.5 15.5l4.2-4.4 3.4 2.7 4-5.4 3.4 3.3"/><circle cx="8.7" cy="11.1" r="1.5" fill="#fb7185"/><circle cx="16.1" cy="8.4" r="1.5" fill="#fb7185"/></svg></span>부평구 최근 <span class="hl-key">실거래</span></h3>
     <div class="type-bar" role="tablist" aria-label="부동산 유형">
       <button type="button" data-kind="apt" aria-selected="true">아파트</button><button type="button" data-kind="rh" aria-selected="false">연립·다세대</button><button type="button" data-kind="sh" aria-selected="false">단독·다가구</button><button type="button" data-kind="offi" aria-selected="false">오피스텔</button><button type="button" data-kind="land" aria-selected="false">토지</button><button type="button" data-kind="presale" aria-selected="false">분양·입주권</button><button type="button" data-kind="shop" aria-selected="false">상가·업무용</button><button type="button" data-kind="factory" aria-selected="false">공장·창고</button>
     </div>
@@ -1689,7 +1689,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 
   
   <div class="block" id="pp-rank">
-    <h3><span class="ol-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1b365d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 4.2h8.8v5.2a4.4 4.4 0 0 1-8.8 0V4.2Z" fill="#a5b4fc"/><path d="M7.6 5.6H5.4A1.4 1.4 0 0 0 4 7c0 1.9 1.4 3.1 3.8 3.3"/><path d="M16.4 5.6h2.2A1.4 1.4 0 0 1 20 7c0 1.9-1.4 3.1-3.8 3.3"/><path d="M12 13.8v3.4"/><path d="M8.2 20.2h7.6"/><path d="M9.7 17.2h4.6v3H9.7z" fill="#a5b4fc"/></svg></span>부평구 아파트 <span class="hl-key">평당가 순위</span> <span class="new-badge">NEW</span></h3>
+    <h3><span class="ol-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#162d4c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 4.2h8.8v5.2a4.4 4.4 0 0 1-8.8 0V4.2Z" fill="#a5b4fc"/><path d="M7.6 5.6H5.4A1.4 1.4 0 0 0 4 7c0 1.9 1.4 3.1 3.8 3.3"/><path d="M16.4 5.6h2.2A1.4 1.4 0 0 1 20 7c0 1.9-1.4 3.1-3.8 3.3"/><path d="M12 13.8v3.4"/><path d="M8.2 20.2h7.6"/><path d="M9.7 17.2h4.6v3H9.7z" fill="#a5b4fc"/></svg></span>부평구 아파트 <span class="hl-key">평당가 순위</span> <span class="new-badge">NEW</span></h3>
     <ol class="rank-list">
       <li class="rk-row">
         <div class="rk-head"><span class="rk-no">1</span><b class="rk-apt">부평SKVIEW해모로 21층</b></div>
@@ -1733,7 +1733,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
       <div class="letter-flow">
 <!-- 분양 정보 — 대표님 지시([#132749])로 일시 숨김. 다시 보이게 하려면 아래 hidden 속성만 지우면 됩니다. -->
 <div class="block" id="sale-board" hidden>
-    <h3><span class="ol-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1b365d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M5.8 20V10.6L12 6l6.2 4.6V20"/><path d="M9.8 20v-4.8h4.4V20" fill="#7db6f7"/></svg></span><span class="hl-key">분양</span> 정보</h3>
+    <h3><span class="ol-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#162d4c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M5.8 20V10.6L12 6l6.2 4.6V20"/><path d="M9.8 20v-4.8h4.4V20" fill="#7db6f7"/></svg></span><span class="hl-key">분양</span> 정보</h3>
     <ol class="sale-list">
       <li class="sv">
         <div class="sv-main">
@@ -1759,7 +1759,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   </div>
 
   <div class="block" id="cheongyak-board">
-    <h3><span class="ch-ht"><span class="ol-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1b365d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="15.5" rx="2.4"/><path d="M9 5V4.2A1.2 1.2 0 0 1 10.2 3h3.6A1.2 1.2 0 0 1 15 4.2V5"/><path d="M8.7 10h6.6M8.7 13.4h6.6M8.7 16.8h4"/></svg></span><span class="hl-key">청약</span> 공고</span><a class="ch-all" href="cheongyak.html">전체 보기 →</a></h3>
+    <h3><span class="ch-ht"><span class="ol-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#162d4c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="15.5" rx="2.4"/><path d="M9 5V4.2A1.2 1.2 0 0 1 10.2 3h3.6A1.2 1.2 0 0 1 15 4.2V5"/><path d="M8.7 10h6.6M8.7 13.4h6.6M8.7 16.8h4"/></svg></span><span class="hl-key">청약</span> 공고</span><a class="ch-all" href="cheongyak.html">전체 보기 →</a></h3>
     <ol class="dual-list ch-list">
       <li><div class="ch-card" data-ch-open="0" role="group" aria-label="영종에테르자이르네 청약 공고">
         <div class="ch-top-row">
@@ -1798,7 +1798,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   </div>
 
   <div class="block" id="quick-poll">
-    <h3><span class="ol-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1b365d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13.5h14v5.4a1.1 1.1 0 0 1-1.1 1.1H6.1A1.1 1.1 0 0 1 5 18.9v-5.4Z" fill="#fb7185"/><path d="M8.2 13.5V5.4A1.2 1.2 0 0 1 9.4 4.2h5.2a1.2 1.2 0 0 1 1.2 1.2v8.1"/><path d="M10 9l1.5 1.5 2.6-2.9"/></svg></span>이번 주 설문</h3>
+    <h3><span class="ol-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#162d4c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13.5h14v5.4a1.1 1.1 0 0 1-1.1 1.1H6.1A1.1 1.1 0 0 1 5 18.9v-5.4Z" fill="#fb7185"/><path d="M8.2 13.5V5.4A1.2 1.2 0 0 1 9.4 4.2h5.2a1.2 1.2 0 0 1 1.2 1.2v8.1"/><path d="M10 9l1.5 1.5 2.6-2.9"/></svg></span>이번 주 설문</h3>
     <div class="qp-badge"><i aria-hidden="true"></i>실시간 마감 임박</div>
     <p class="qp-q">내 집 마련, 지금 어떤 선택을?<br><span class="qp-opt-buy">지금 매수</span> <span class="qp-vs">vs</span> <span class="qp-opt-wait">조금 더 관망</span></p>
     <div class="qp-box">
@@ -1826,7 +1826,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 
 <section style="padding-top:0"><div class="wrap">
 <div class="card board-latest local-latest">
-  <div class="board-head"><b><span class="bh-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1b365d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4-4.2 6.2-7.4 6.2-10.4A6.2 6.2 0 0 0 5.8 10.6C5.8 13.6 8 16.8 12 21Z" fill="#ffffff"/><circle cx="12" cy="10.4" r="2.2" fill="#60a5fa" stroke="#1b365d" stroke-width="1.6"/></svg></span>전국 중개사가 전해주는 <span class="keep bh-point">생생 지역정보</span></b><a href="https://joonggaetalk.co.kr/local">전체 보기 →</a></div>
+  <div class="board-head"><b><span class="bh-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#162d4c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4-4.2 6.2-7.4 6.2-10.4A6.2 6.2 0 0 0 5.8 10.6C5.8 13.6 8 16.8 12 21Z" fill="#ffffff"/><circle cx="12" cy="10.4" r="2.2" fill="#60a5fa" stroke="#162d4c" stroke-width="1.6"/></svg></span>전국 중개사가 전해주는 <span class="keep bh-point">생생 지역정보</span></b><a href="https://joonggaetalk.co.kr/local">전체 보기 →</a></div>
   <ul class="board-list">
     
     <li><a href="https://joonggaetalk.co.kr/local/46"><span class="badge local-area">인천 연수구</span> <span class="board-title">내년 1월부터 1주택자 전세대출 기준이 달라집니다</span>
@@ -1883,7 +1883,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   </div>
 
       <div class="card broker-cta" id="broker-cta">
-        <h3 class="bc-title"><span class="bc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1b365d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.8v4.4h3l7.5 3.6V6.2L7.5 9.8h-3Z" fill="#fb7185"/><path d="M7.5 14.2v3.4a1.4 1.4 0 0 0 2.8.2v-2.7"/><path d="M18.2 9.5a3.4 3.4 0 0 1 0 5"/></svg></span><span>우리 동네 대표 중개사에게 상담·매물 의뢰하기</span></h3>
+        <h3 class="bc-title"><span class="bc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#162d4c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.8v4.4h3l7.5 3.6V6.2L7.5 9.8h-3Z" fill="#fb7185"/><path d="M7.5 14.2v3.4a1.4 1.4 0 0 0 2.8.2v-2.7"/><path d="M18.2 9.5a3.4 3.4 0 0 1 0 5"/></svg></span><span>우리 동네 대표 중개사에게 상담·매물 의뢰하기</span></h3>
         <p class="bc-desc">내놓을 매물 등록부터 조건 맞는 집 찾기까지, 부동산 판 공인중개사 최명자 대표에게 바로 상담해 보세요.</p>
         <a class="bc-btn" href="https://pf.kakao.com/_xdxdNnxb/chat" target="_blank" rel="noopener">상담 · 매물 의뢰하기</a>
       </div>
@@ -2027,8 +2027,8 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 <section style="padding-top:0"><div class="wrap">
 <div class="card weekly-picks" id="weekly-picks">
   <div class="wp-top"><p class="wp-eyebrow">JOONGGAETALK WEEKLY PICK</p><span class="wp-chip">매주 선정</span></div>
-  <h2 class="wp-title"><span class="wp-title-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1b365d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 4.2h8.8v5.2a4.4 4.4 0 0 1-8.8 0V4.2Z" fill="#a5b4fc"/><path d="M7.6 5.6H5.4A1.4 1.4 0 0 0 4 7c0 1.9 1.4 3.1 3.8 3.3"/><path d="M16.4 5.6h2.2A1.4 1.4 0 0 1 20 7c0 1.9-1.4 3.1-3.8 3.3"/><path d="M12 13.8v3.4"/><path d="M8.2 20.2h7.6"/><path d="M9.7 17.2h4.6v3H9.7z" fill="#a5b4fc"/></svg></span>이번 주 우수 중개사무소</h2>
-  <p class="muted wp-intro">고객관리 활동이 우수한 중개사무소를 지역별로 소개합니다.</p>
+  <h2 class="wp-title"><span class="wp-title-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#162d4c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 4.2h8.8v5.2a4.4 4.4 0 0 1-8.8 0V4.2Z" fill="#a5b4fc"/><path d="M7.6 5.6H5.4A1.4 1.4 0 0 0 4 7c0 1.9 1.4 3.1 3.8 3.3"/><path d="M16.4 5.6h2.2A1.4 1.4 0 0 1 20 7c0 1.9-1.4 3.1-3.8 3.3"/><path d="M12 13.8v3.4"/><path d="M8.2 20.2h7.6"/><path d="M9.7 17.2h4.6v3H9.7z" fill="#a5b4fc"/></svg></span>전국 중개톡 우수중개사무소</h2>
+  <p class="muted wp-intro">전국 중개톡 회원 중 고객관리 활동이 우수한 사무소가 매주 선정됩니다.</p>
   <div class="wp-track" data-autoplay="4000">
     
     <article class="wp-card">
@@ -2036,7 +2036,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
       <h3>승리공인중개사사무소</h3>
       <p class="muted">전남광주통합특별시 광산구 무진대로 278-11 108-111</p>
       <p class="wp-note">“고객관리 우수”</p>
-      <p class="wp-check"><svg class="wp-check-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2b6cb0"/><path d="M7.8 12.3l2.7 2.7 5.6-5.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 중개톡 고객관리 우수 활동 사무소</p>
+      <p class="wp-check"><svg class="wp-check-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2563eb"/><path d="M7.8 12.3l2.7 2.7 5.6-5.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 중개톡 고객관리 우수 활동 사무소</p>
       <a class="btn-add wp-home" href="https://joonggaetalk.co.kr/r/confite"><svg class="wp-home-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.2 10v9h11.6v-9"/><path d="M10 19v-4.6h4V19"/></svg> 홈페이지 보기</a>
     </article>
     
@@ -2045,7 +2045,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
       <h3>영통제일공인중개사사무소</h3>
       <p class="muted">경기 수원시 영통구 봉영로1482번길 17-1</p>
       <p class="wp-note">“친절 상담베스트”</p>
-      <p class="wp-check"><svg class="wp-check-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2b6cb0"/><path d="M7.8 12.3l2.7 2.7 5.6-5.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 중개톡 고객관리 우수 활동 사무소</p>
+      <p class="wp-check"><svg class="wp-check-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2563eb"/><path d="M7.8 12.3l2.7 2.7 5.6-5.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 중개톡 고객관리 우수 활동 사무소</p>
       <a class="btn-add wp-home" href="https://joonggaetalk.co.kr/r/ssog9393"><svg class="wp-home-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.2 10v9h11.6v-9"/><path d="M10 19v-4.6h4V19"/></svg> 홈페이지 보기</a>
     </article>
     
@@ -2054,7 +2054,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
       <h3>예스공인중개사사무소</h3>
       <p class="muted">서울 영등포구 양평로 116</p>
       <p class="wp-note">“고객리뷰 우수”</p>
-      <p class="wp-check"><svg class="wp-check-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2b6cb0"/><path d="M7.8 12.3l2.7 2.7 5.6-5.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 중개톡 고객관리 우수 활동 사무소</p>
+      <p class="wp-check"><svg class="wp-check-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2563eb"/><path d="M7.8 12.3l2.7 2.7 5.6-5.9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 중개톡 고객관리 우수 활동 사무소</p>
       <a class="btn-add wp-home" href="https://joonggaetalk.co.kr/r/yesyes"><svg class="wp-home-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.2 10v9h11.6v-9"/><path d="M10 19v-4.6h4V19"/></svg> 홈페이지 보기</a>
     </article>
     
@@ -2080,7 +2080,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 </div></div></section>
 <section style="padding-top:0"><div class="wrap">
 <div class="card members-latest">
-  <div class="board-head"><b>함께하는 <span class="bh-point">회원 중개사</span></b><a href="https://joonggaetalk.co.kr/members">전체 지도 →</a></div>
+  <div class="board-head"><b>전국 중개톡 <span class="bh-point">공인중개사 현황</span></b><a href="https://joonggaetalk.co.kr/members">전체 지도 →</a></div>
   
   <form class="member-search mini" action="https://joonggaetalk.co.kr/members" method="get" role="search">
     <div class="row">
