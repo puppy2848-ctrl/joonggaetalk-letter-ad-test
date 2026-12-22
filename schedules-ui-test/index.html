@@ -47,14 +47,18 @@
 .sch-banner { display:none; margin:0 0 8px; padding:7px 12px; border-radius:6px; background:#eaf2fa; color:#2f6fb5; font-size:13px; }
 .sch-banner.show { display:block; }
 
-.table-scroll-wrap.schedule-table-wrap { overflow-x:auto; }
-.schedule-table { table-layout:fixed; width:100%; }
-.schedule-table td, .schedule-table th { white-space:nowrap; }
-.schedule-table thead th { height:42px; box-sizing:border-box; padding:0 10px; vertical-align:middle; font-size:14px; }
+/* 표 — 전역 .grid(남색 제목줄)와 같은 색·값을 이 화면 안에서 직접 정의한다.
+   전역 CSS 의 `@media(max-width:900px) .table-scroll-wrap > table.grid { min-width:1040px !important }`
+   규칙에 걸려 좁은 화면 카드형이 깨지지 않도록 .grid·.table-scroll-wrap 클래스를 쓰지 않는다(원인 제거, !important 없음). */
+.schedule-table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; width:100%; }
+.schedule-table { width:100%; border-collapse:collapse; border-spacing:0; table-layout:fixed; font-size:14px; background:#fff; }
+.schedule-table tbody tr:hover { background:#f5f7fa; }
+.schedule-table td, .schedule-table th { white-space:nowrap; text-align:left; }
+.schedule-table thead th { background:#1f3a5f; color:#fff; font-weight:bold; height:42px; box-sizing:border-box; padding:0 10px; vertical-align:middle; font-size:14px; }
 .schedule-table thead th[data-sort-field] { cursor:pointer; user-select:none; }
 .schedule-table thead th .sort-ind { display:inline-block; margin-left:4px; font-size:12px; opacity:.85; }
 .schedule-table thead th .sort-ind.is-asc, .schedule-table thead th .sort-ind.is-desc { opacity:1; color:#ffe27a; }
-.schedule-table tbody td { padding:10px 10px; vertical-align:middle; font-size:14px; }
+.schedule-table tbody td { padding:10px 10px; vertical-align:middle; font-size:14px; border-bottom:1px solid #e1e5ea; }
 .schedule-table tbody td.when-cell { line-height:1.25; }
 .sch-sub { display:block; font-size:11.5px; font-weight:400; color:#8390a0; margin-top:2px; }
 .sch-when-sub { display:block; font-size:11.5px; font-weight:400; color:#8390a0; margin-top:2px; white-space:normal; }
@@ -182,8 +186,8 @@ html,body{margin:0;padding:0;background:#f4f6f9;color:#1a2a3d;font-family:Preten
 </div>
 <div class="sch-banner" id="sch_banner"></div>
 
-<div class="table-scroll-wrap schedule-table-wrap">
-<table id="schedule_table" class="grid schedule-table">
+<div class="schedule-table-wrap">
+<table id="schedule_table" class="schedule-table">
     <colgroup>
         <col style="width:19%;">
         <col style="width:24%;">
