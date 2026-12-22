@@ -725,7 +725,7 @@ section:has(.kakao-review) .kakao-review { margin-top: 14px; }
 #weekly-news .ntitle { font-size: 18px; font-weight: 800; line-height: 1.42; letter-spacing: -0.025em; color: var(--ink); }
 #weekly-news .nmeta { margin-left: 3px; font-size: 13.5px; font-weight: 500; letter-spacing: -0.01em; color: #7b8794; white-space: nowrap; }
 /* 매매·전월세 탭 (#218) */
-#open-letter #region-trades > h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 19px; border: 0; padding: 0; }
+#open-letter #region-trades > h3 { display: flex; align-items: center; gap: 8px; font-size: 19px; }
 #open-letter #region-trades > h3::before { content: none; }
 .type-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 -8px 12px; }
 .type-bar button { display: flex; align-items: center; justify-content: center; height: 40px; min-width: 0; padding: 0 2px; border: 0; border-radius: 999px; background: #eef1f4; color: var(--reed); font: 600 12px/1.2 var(--sans); cursor: pointer; white-space: nowrap; }
@@ -1361,11 +1361,29 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   .kakao-review-list { margin-top: 10px; }
 }
 
-/* ── 하단 게시판 카드 2개 제목 — 크기·색 (대표님 12-22: '생생 지역정보' · '고객과 중개사를 잇다, 중개톡') ── */
-.card.board-latest .board-head > b { font-size: 19.5px; font-weight: 800; line-height: 1.36; letter-spacing: -0.03em; color: #112240; }
-.card.board-latest .board-head > b .bh-point { color: var(--brand); }
+/* ── 카드·섹션 제목 통일 규칙 (대표님 12-22): 딥네이비 #1e3a5f + 핵심 키워드 버건디 #7b0a0a + 제목 아래 얇은 구분선·여백 ── */
+.letter-flow .block:not(#quick-poll) > h3,
+.card.board-latest .board-head,
+.card.members-latest .board-head {
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #eef1f5;
+}
+.letter-flow .block:not(#quick-poll) > h3 { color: #1e3a5f; }
+.letter-flow .block:not(#quick-poll) > h3 .hl-key,
+.card.board-latest .board-head > b .bh-point,
+.card.members-latest .board-head > b .bh-point,
+.news-head .hl-key { color: var(--brand); }
+.letter-flow .block:not(#quick-poll) > h3 .new-badge { color: #fff; }
+.news-head { color: #1e3a5f; }
+/* 하단 게시판 카드 제목 — 같은 규칙의 크기 */
+.card.board-latest .board-head > b,
+.card.members-latest .board-head > b { font-size: 19.5px; font-weight: 800; line-height: 1.36; letter-spacing: -0.03em; color: #1e3a5f; }
+.card.board-latest .board-head > a,
+.card.members-latest .board-head > a { padding: 4px 0; }
 @media (max-width: 340px) {
-  .card.board-latest .board-head > b { font-size: 18.5px; }
+  .card.board-latest .board-head > b,
+  .card.members-latest .board-head > b { font-size: 18.5px; }
 }
 
 /* ── 레터 맨 아래 상담·매물 의뢰 CTA (대표님 12-22, 동네레터 하단 CTA 형식) — 명함 바로 아래 마무리 블록 ── */
@@ -1401,7 +1419,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   <section id="weekly-news" style="padding-top:0">
     <div class="wrap">
       <div class="letter-flow">
-        <h2 class="news-head"><span class="ol-icon" aria-hidden="true">📰</span>부평구 이번 주 소식</h2>
+        <h2 class="news-head"><span class="ol-icon" aria-hidden="true">📰</span>부평구 <span class="hl-key">이번 주 소식</span></h2>
         <ol class="news">
           <li><a class="ncard" href="https://www.vegannews.co.kr/news/article.html?no=386356" target="_blank" rel="noopener"><span class="nbadge nbadge-pick">중개사 추천</span><span class="ntitle">고객과 중개사를 잇다, 중개톡</span> <span class="nmeta">(비건뉴스 11.12)</span></a></li>
           <li><a class="ncard" href="https://www.incheontoday.com/news/articleView.html?idxno=327916" target="_blank" rel="noopener"><span class="nbadge nbadge-area">부평</span><span class="ntitle">캠프마켓 품은 인천 부평구, 근현대문화유산지구 지원 대상 선정</span> <span class="nmeta">(인천투데이 12.16)</span></a></li>
@@ -1428,7 +1446,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
         <div class="letter-body letter-flow" data-gu="부평구">
   
   <div class="block picks">
-    <h3><span class="ol-icon" aria-hidden="true">⭐</span>추천 부동산 실거래</h3>
+    <h3><span class="ol-icon" aria-hidden="true">⭐</span>추천 부동산 <span class="hl-key">실거래</span></h3>
     
     <div class="cx-card tabs">
       <div class="pick-head"><button type="button" class="pick-name" data-pick='{"apt": {"name": "\ub354\uc0f5\ubd80\ud3c9\uc13c\ud2b8\ub7f4\uc2dc\ud2f0", "umd": "\uc2ed\uc815\ub3d9"}, "gu": "28237", "sido": "28"}'>더샵부평센트럴시티 ›</button><small class="muted">부평구 십정동 · 아파트</small></div>
@@ -1544,7 +1562,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   
   
 <div class="block weekly">
-  <h3><span class="ol-icon" aria-hidden="true">🏢</span>이번 주 부평구 아파트값</h3>
+  <h3><span class="ol-icon" aria-hidden="true">🏢</span>이번 주 부평구 <span class="hl-key">아파트값</span></h3>
   <div class="wp-grid">
     
     <div class="wp-cell"><span class="muted">매매</span><b><span class="wp-mark up">▲</span> 0.01%</b></div>
@@ -1567,7 +1585,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   
 
   <div class="block tabs" id="region-trades" data-map-key="ww595apm5w">
-    <h3><span class="ol-icon" aria-hidden="true">📈</span>부평구 최근 실거래</h3>
+    <h3><span class="ol-icon" aria-hidden="true">📈</span>부평구 최근 <span class="hl-key">실거래</span></h3>
     <div class="type-bar" role="tablist" aria-label="부동산 유형">
       <button type="button" data-kind="apt" aria-selected="true">아파트</button><button type="button" data-kind="rh" aria-selected="false">연립·다세대</button><button type="button" data-kind="sh" aria-selected="false">단독·다가구</button><button type="button" data-kind="offi" aria-selected="false">오피스텔</button><button type="button" data-kind="land" aria-selected="false">토지</button><button type="button" data-kind="presale" aria-selected="false">분양·입주권</button><button type="button" data-kind="shop" aria-selected="false">상가·업무용</button><button type="button" data-kind="factory" aria-selected="false">공장·창고</button>
     </div>
@@ -1655,7 +1673,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 
   
   <div class="block" id="pp-rank">
-    <h3><span class="ol-icon" aria-hidden="true">🏆</span>부평구 아파트 평당가 순위 <span class="new-badge">NEW</span></h3>
+    <h3><span class="ol-icon" aria-hidden="true">🏆</span>부평구 아파트 <span class="hl-key">평당가 순위</span> <span class="new-badge">NEW</span></h3>
     <ol class="rank-list">
       <li class="rk-row">
         <div class="rk-head"><span class="rk-no">1</span><b class="rk-apt">부평SKVIEW해모로 21층</b></div>
@@ -1698,7 +1716,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
     <div class="wrap">
       <div class="letter-flow">
 <div class="block" id="sale-board">
-    <h3><span class="ol-icon" aria-hidden="true">🏗️</span>분양 정보</h3>
+    <h3><span class="ol-icon" aria-hidden="true">🏗️</span><span class="hl-key">분양</span> 정보</h3>
     <ol class="sale-list">
       <li class="sv">
         <div class="sv-main">
@@ -1724,7 +1742,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
   </div>
 
   <div class="block" id="cheongyak-board">
-    <h3><span class="ol-icon" aria-hidden="true">📋</span>청약 공고</h3>
+    <h3><span class="ol-icon" aria-hidden="true">📋</span><span class="hl-key">청약</span> 공고</h3>
     <ol class="dual-list ch-list">
       <li><div class="ch-card" data-ch-open="0" role="group" aria-label="영종에테르자이르네 청약 공고">
         <div class="ch-top-row">
@@ -1993,7 +2011,7 @@ a.ch-name:hover { text-decoration: underline; text-underline-offset: 2px; }
 </div></div></section>
 <section style="padding-top:0"><div class="wrap">
 <div class="card members-latest">
-  <div class="board-head"><b>함께하는 회원 중개사</b><a href="https://joonggaetalk.co.kr/members">전체 지도 →</a></div>
+  <div class="board-head"><b>함께하는 <span class="bh-point">회원 중개사</span></b><a href="https://joonggaetalk.co.kr/members">전체 지도 →</a></div>
   
   <form class="member-search mini" action="https://joonggaetalk.co.kr/members" method="get" role="search">
     <div class="row">
