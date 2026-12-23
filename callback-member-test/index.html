@@ -684,10 +684,14 @@ main.cb-main { padding: 24px 26px 36px; background-color: #F2F5FA !important; bo
 /* ══ ↓↓↓ 본 서버 templates/callback.html (JGT_CALLBACK_REDESIGN_V1) 의 CSS 그대로 ↓↓↓ ══ */
 /* ══════════════════════════════════════════════════════════════════════════
    회원용 「콜백 관리」 — 산뜻·세련 디자인 개선 (2026-12-23 · JGT_CALLBACK_REDESIGN_V1)
+                                 5건씩 페이지 넘김 (2026-12-23 · JGT_CALLBACK_PAGER_V1)
+                                 ON/OFF 카드 제거 · 항상 켜짐 (2026-12-23 · JGT_CALLBACK_ALWAYS_ON_V1)
 
    · 바탕은 밝은 블루그레이, 카드(섹션)는 화이트 · 둥근 모서리 16px · 아주 은은한 보더/섀도우
-   · 콜백 사용 중 = 민트그린 / 사용 중지 = 그레이
+   · 콜백 자동 발송 ON/OFF 카드는 2026-12-23 대표님 결정으로 화면에서 뺐다 — 항상 켜짐(기본 ON)
+   · 상단 우측 상태 알약은 늘 「서비스 이용 중」 민트그린
    · 오늘 발송(파스텔 블루) · 제외 번호(파스텔 피치) · 발송 시간(파스텔 민트) — 심플 라인 아이콘
+   · 제외 번호 · 최근 내역은 5줄씩 페이지 넘김(‹ 1 2 3 4 ›)
    · 기능·ID·API 호출·관리자 템플릿 선택·일반 회원 템플릿 숨김(JGT_CALLBACK_HIDE_TPL_V1)은 그대로
    · 강제 우선순위 규칙 없음 · DB/서버 코드 변경 없음 (이 템플릿 파일 안에서만)
    ══════════════════════════════════════════════════════════════════════════ */
@@ -748,26 +752,7 @@ body:not(.no-top-header) .content.content-plain {
 .cb-btn-link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; padding: 0 18px; }
 .cb-loading { margin: 6px 2px; font-size: 14px; font-weight: 400; color: var(--cb-muted); }
 
-/* ── ① 콜백 자동 발송 (켜기/끄기) ──────────────────────────────────────── */
-.cb-auto-row { display: flex; align-items: center; gap: 13px; }
-.cb-auto-ico { flex: none; width: 44px; height: 44px; border-radius: 13px; background: var(--cb-mint-soft); color: var(--cb-mint-ink); display: inline-flex; align-items: center; justify-content: center; }
-.cb-auto-ico svg { width: 22px; height: 22px; }
-.cb-auto-txt { flex: 1 1 auto; min-width: 0; }
-.cb-auto-title { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.02em; color: var(--cb-ink); line-height: 1.3; }
-.cb-auto-desc { margin: 2px 0 0; font-size: 14px; font-weight: 400; color: var(--cb-muted); line-height: 1.45; word-break: keep-all; }
-.cb-auto-desc b { color: var(--cb-mint-ink); font-weight: 600; }
-.cb-auto-desc.is-off b { color: var(--cb-gray-ink); }
-
-.cb-switch { position: relative; flex: none; width: 78px; height: 40px; padding: 0; border: 0; border-radius: 999px; background: #9AA8BA; cursor: pointer; transition: background .16s ease; -webkit-tap-highlight-color: transparent; }
-.cb-switch.is-on { background: var(--cb-mint); }
-.cb-switch:focus-visible { outline: 3px solid #8FDCC0; outline-offset: 2px; }
-.cb-switch-knob { position: absolute; top: 4px; left: 4px; width: 32px; height: 32px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(15, 30, 60, .25); transition: transform .18s cubic-bezier(.3, .9, .3, 1); }
-.cb-switch.is-on .cb-switch-knob { transform: translateX(38px); }
-.cb-switch-state { position: absolute; top: 50%; transform: translateY(-50%); font-size: 12.5px; font-weight: 600; color: #FFFFFF; letter-spacing: .02em; line-height: 1; }
-.cb-switch.is-on .cb-switch-state { left: 13px; }
-.cb-switch:not(.is-on) .cb-switch-state { right: 11px; }
-
-/* ── 요약 3종 — 오늘 발송(블루) · 제외 번호(피치) · 발송 시간(민트) ──────── */
+/* ── ① 현황 요약 — 오늘 발송(블루) · 제외 번호(피치) · 발송 시간(민트) ──────── */
 .cb-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
 .cb-stat { border-radius: 16px; padding: 14px 16px; min-width: 0; }
 .cb-stat-blue { background: var(--cb-blue-soft); color: var(--cb-blue-ink); }
@@ -860,6 +845,18 @@ a.cb-tel:hover { text-decoration: underline; color: var(--cb-blue-ink); }
 .cb-btn-exclude.is-unexclude { color: var(--cb-gray-ink); }
 .cb-btn-exclude.is-unexclude:hover { background: var(--cb-gray-soft); color: var(--cb-ink); }
 
+/* ── 페이지 넘김 — 제외 번호 · 최근 내역 5건씩 (JGT_CALLBACK_PAGER_V1) ─────── */
+.cb-pager { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; padding-top: 12px; border-top: 1px solid #EEF2F7; flex-wrap: wrap; }
+.cb-pager:empty { display: none; }
+.cb-pager-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 34px; padding: 0 9px; border: 1px solid #DCE4EF; border-radius: 9px; background: #FFFFFF; color: var(--cb-text); font-family: inherit; font-size: 13.5px; font-weight: 500; line-height: 1; letter-spacing: -.01em; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .12s ease, border-color .12s ease, color .12s ease; }
+.cb-pager-btn:hover { background: #F2F5FA; border-color: #C8D4E4; }
+.cb-pager-btn:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+.cb-pager-btn.is-current { background: var(--cb-blue); border-color: var(--cb-blue); color: #FFFFFF; font-weight: 600; cursor: default; }
+.cb-pager-btn.cb-pager-arrow { padding: 0; font-size: 17px; font-weight: 500; }
+.cb-pager-btn[disabled] { opacity: .38; cursor: default; }
+.cb-pager-btn[disabled]:hover { background: #FFFFFF; border-color: #DCE4EF; }
+.cb-pager-dots { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 34px; color: var(--cb-muted); font-size: 13.5px; }
+
 /* ── 아래 안내 · 토스트 ────────────────────────────────────────────────── */
 .cb-foot-note { margin: 2px 2px 0; font-size: 13px; font-weight: 400; line-height: 1.55; color: var(--cb-muted); }
 .cb-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px); z-index: 12000; max-width: calc(100vw - 28px); padding: 12px 18px; border-radius: 12px; background: #112240; color: #FFFFFF; font-size: 14px; font-weight: 500; line-height: 1.4; box-shadow: 0 12px 30px rgba(8, 18, 34, .30); opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; text-align: center; word-break: keep-all; }
@@ -879,7 +876,7 @@ a.cb-tel:hover { text-decoration: underline; color: var(--cb-blue-ink); }
     .cb-lead { font-size: 14px; }
     .cb-head-r { padding-top: 0; }
     .cb-card { padding: 15px 15px; border-radius: 14px; }
-    .cb-card-title, .cb-auto-title { font-size: 16px; }
+    .cb-card-title { font-size: 16px; }
     .cb-tpl-wrap { padding: 2px 15px 4px; }
     .cb-stats { grid-template-columns: 1fr 1fr; gap: 8px; }
     .cb-stat { padding: 13px 14px; border-radius: 14px; }
@@ -891,20 +888,12 @@ a.cb-tel:hover { text-decoration: underline; color: var(--cb-blue-ink); }
     .cb-excl-item { padding: 9px 2px; }
 }
 @media (max-width: 380px) {
-    .cb-auto-row { gap: 10px; }
-    .cb-auto-ico { width: 38px; height: 38px; border-radius: 11px; }
-    .cb-auto-ico svg { width: 19px; height: 19px; }
-    .cb-auto-title { font-size: 15.5px; white-space: nowrap; }
-    .cb-auto-desc { font-size: 13px; }
-    .cb-switch { width: 70px; height: 36px; }
-    .cb-switch-knob { top: 4px; left: 4px; width: 28px; height: 28px; }
-    .cb-switch.is-on .cb-switch-knob { transform: translateX(34px); }
-    .cb-switch-state { font-size: 12px; }
-    .cb-switch.is-on .cb-switch-state { left: 11px; }
-    .cb-switch:not(.is-on) .cb-switch-state { right: 9px; }
     .cb-card { padding: 14px 13px; }
     .cb-tpl-wrap { padding: 2px 13px 4px; }
     .cb-btn { padding: 0 11px; }
+    .cb-pager { gap: 4px; }
+    .cb-pager-btn { min-width: 32px; height: 32px; }
+    .cb-pager-dots { min-width: 14px; height: 32px; }
 }
 #cb_page [hidden] { display: none; }
 /* ══ ↑↑↑ 본 서버 CSS 끝 ═══════════════════════════════════════════════════════════════════ */
@@ -1174,23 +1163,6 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
     </section>
 
     <div id="cb_body" hidden>
-        <!-- ① 콜백 자동 발송 -->
-        <section class="cb-card cb-auto" id="cb_settings" aria-labelledby="cb_settings_title">
-            <div class="cb-auto-row">
-                <span class="cb-auto-ico" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                </span>
-                <div class="cb-auto-txt">
-                    <h2 class="cb-auto-title" id="cb_settings_title"><span id="cb_switch_label">콜백 자동 발송</span></h2>
-                    <p class="cb-auto-desc" id="cb_switch_desc"><b>켜짐</b> · 통화가 끝나면 알림톡을 자동으로 보냅니다.</p>
-                </div>
-                <button type="button" role="switch" aria-checked="true" aria-labelledby="cb_switch_label" class="cb-switch is-on" id="cb_switch">
-                    <span class="cb-switch-state" id="cb_switch_state" aria-hidden="true">ON</span>
-                    <span class="cb-switch-knob" aria-hidden="true"></span>
-                </button>
-            </div>
-        </section>
-
         <!-- 요약 3종: 오늘 발송 · 제외 번호 · 발송 시간 -->
         <div class="cb-stats" aria-label="오늘 현황">
             <div class="cb-stat cb-stat-blue">
@@ -1256,6 +1228,7 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
             </div>
             <div class="cb-msg" id="cb_msg" role="status" aria-live="polite"></div>
             <ul class="cb-excl-list" id="cb_excl_list"></ul>
+            <nav class="cb-pager" id="cb_excl_pager" aria-label="발송 제외 전화번호 페이지"></nav>
         </section>
 
         <!-- ③ 최근 콜백 발송 내역 -->
@@ -1265,6 +1238,7 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
                 <span class="cb-count-chip" id="cb_recent_count">0건</span>
             </div>
             <div class="cb-hist-list" id="cb_hist_list"></div>
+            <nav class="cb-pager" id="cb_hist_pager" aria-label="최근 콜백 발송 내역 페이지"></nav>
         </section>
     </div>
 
@@ -1280,12 +1254,14 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
 /* ══════════════════════════════════════════════════════════════════════════
    회원용 콜백 관리 — 디자인 개선 시안 · 일반 회원 화면 미리보기 (테스트 링크 · 2026-12-23)
 
-   본 서버 templates/callback.html (JGT_CALLBACK_REDESIGN_V1 · hide-tpl 포함) 의
-   일반 회원(is_admin=False) 화면을 그대로 옮긴 정적 미리보기다.
+   본 서버 templates/callback.html (JGT_CALLBACK_REDESIGN_V1 · JGT_CALLBACK_PAGER_V1 ·
+   JGT_CALLBACK_ALWAYS_ON_V1 · hide-tpl 포함) 의 일반 회원(is_admin=False) 화면을
+   그대로 옮긴 정적 미리보기다.
 
      · 서버 대신 아래 가상 데이터 S · EXCLUDED · RECENT 를 쓴다.
      · renderTemplateOptions() 는 본 서버와 같은 코드다 — 일반 회원이면
        「발송 알림톡 템플릿」 영역(#cb_tpl_wrap)을 DOM 에서 지운다.
+     · 제외 번호 · 최근 내역은 5건씩 페이지를 넘긴다 (‹ 1 2 3 4 ›).
    ══════════════════════════════════════════════════════════════════════════ */
 (function () {
     'use strict';
@@ -1298,26 +1274,52 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
         can_send: true,
         send_window: { start: '09:00', end: '21:00' },
         today: { date: '2026-12-23', sent_count: 4 },
-        excluded_count: 3,
+        excluded_count: 8,
         template_seq: '8020',
         template_default_seq: '8020',
         template_options: []
     };
+    /* 제외 번호 8개 → 5개씩 2페이지 (‹ 1 2 ›) */
     var EXCLUDED = [
         { phone: '01086302214', phone_text: '010-8630-2214', created_at: '2026-12-21T11:20:00+09:00' },
         { phone: '01022517740', phone_text: '010-2251-7740', created_at: '2026-12-20T16:05:00+09:00' },
-        { phone: '01090734186', phone_text: '010-9073-4186', created_at: '2026-12-19T09:42:00+09:00' }
+        { phone: '01090734186', phone_text: '010-9073-4186', created_at: '2026-12-19T09:42:00+09:00' },
+        { phone: '01027458813', phone_text: '010-2745-8813', created_at: '2026-12-18T15:10:00+09:00' },
+        { phone: '01051473620', phone_text: '010-5147-3620', created_at: '2026-12-17T10:26:00+09:00' },
+        { phone: '01066201947', phone_text: '010-6620-1947', created_at: '2026-12-16T17:48:00+09:00' },
+        { phone: '01037552804', phone_text: '010-3755-2804', created_at: '2026-12-15T13:02:00+09:00' },
+        { phone: '01093847152', phone_text: '010-9384-7152', created_at: '2026-12-14T09:55:00+09:00' }
     ];
+    /* 최근 내역 20건 → 5개씩 4페이지 (‹ 1 2 3 4 ›) */
     var RECENT = [
         { phone: '01044821175', customer_name: '오세훈', memo: '매수 문의', sent_at: '2026-12-23T14:32:00+09:00', status: 'sent', kind: 'thanks', kind_label: '상담 확인 알리미' },
         { phone: '01051934471', customer_name: '박영희', memo: '전세 문의', sent_at: '2026-12-23T13:05:00+09:00', status: 'sent', kind: 'thanks', kind_label: '상담 확인 알리미' },
         { phone: '01086302214', customer_name: '이준호', memo: '매수 상담', sent_at: '2026-12-23T11:48:00+09:00', status: 'sent', kind: 'thanks', kind_label: '상담 확인 알리미' },
         { phone: '01034279056', customer_name: '최수진', memo: '임대인', sent_at: '2026-12-23T10:20:00+09:00', status: 'sent', kind: 'thanks', kind_label: '상담 확인 알리미' },
         { phone: '01077526103', customer_name: '정민수', memo: '부재중 전화', sent_at: '2026-12-23T09:41:00+09:00', status: 'sent', kind: 'missed', kind_label: '부재중 안내' },
+
         { phone: '01060183390', customer_name: '한지영', memo: '부재중 전화', sent_at: '2026-12-22T21:18:00+09:00', status: 'night', kind: 'missed', kind_label: '부재중 안내' },
-        { phone: '01022517740', customer_name: '김미숙', memo: '매도 문의', sent_at: '2026-12-22T15:10:00+09:00', status: 'sent', kind: 'thanks', kind_label: '상담 확인 알리미' }
+        { phone: '01022517740', customer_name: '김미숙', memo: '매도 문의', sent_at: '2026-12-22T15:10:00+09:00', status: 'sent', kind: 'thanks', kind_label: '상담 확인 알리미' },
+        { phone: '01027458813', customer_name: '유정훈', memo: '매수 상담', sent_at: '2026-12-22T13:42:00+09:00', status: 'sent', kind: 'thanks', kind_label: '상담 확인 알리미' },
+        { phone: '01051473620', customer_name: '배수현', memo: '전세 문의', sent_at: '2026-12-22T11:26:00+09:00', status: 'sent', kind: 'thanks', kind_label: '상담 확인 알리미' },
+        { phone: '01093847152', customer_name: '송민재', memo: '부재중 전화', sent_at: '2026-12-22T09:58:00+09:00', status: 'failed', kind: 'missed', kind_label: '부재중 안내' },
+
+        { phone: '01066201947', customer_name: '윤하늘', memo: '매수 문의', sent_at: '2026-12-21T18:05:00+09:00', status: 'sent', kind: 'thanks', kind_label: '상담 확인 알리미' },
+        { phone: '01037552804', customer_name: '조은비', memo: '상가 임대', sent_at: '2026-12-21T16:20:00+09:00', status: 'sent', kind: 'thanks', kind_label: '상담 확인 알리미' },
+        { phone: '01048219903', customer_name: '김태우', memo: '재개발 문의', sent_at: '2026-12-21T11:12:00+09:00', status: 'sent', kind: 'thanks', kind_label: '상담 확인 알리미' },
+        { phone: '01074201658', customer_name: '신유진', memo: '매도 문의', sent_at: '2026-12-20T20:44:00+09:00', status: 'night', kind: 'thanks', kind_label: '상담 확인 알리미' },
+        { phone: '01059183027', customer_name: '임서준', memo: '부재중 전화', sent_at: '2026-12-20T15:31:00+09:00', status: 'failed', kind: 'missed', kind_label: '부재중 안내' },
+
+        { phone: '01082037461', customer_name: '권나라', memo: '매수 상담', sent_at: '2026-12-20T10:09:00+09:00', status: 'sent', kind: 'thanks', kind_label: '상담 확인 알리미' },
+        { phone: '01066017284', customer_name: '노은지', memo: '전세 문의', sent_at: '2026-12-19T17:55:00+09:00', status: 'sent', kind: 'thanks', kind_label: '상담 확인 알리미' },
+        { phone: '01091723408', customer_name: '서지훈', memo: '매수 문의', sent_at: '2026-12-19T14:16:00+09:00', status: 'sent', kind: 'thanks', kind_label: '상담 확인 알리미' },
+        { phone: '01037086215', customer_name: '황정민', memo: '상가 문의', sent_at: '2026-12-19T11:03:00+09:00', status: 'sent', kind: 'thanks', kind_label: '상담 확인 알리미' },
+        { phone: '01056392814', customer_name: '문소리', memo: '부재중 전화', sent_at: '2026-12-18T21:02:00+09:00', status: 'night', kind: 'missed', kind_label: '부재중 안내' }
     ];
     var SELECTED = '';     /* 지금 고른 발송 알림톡 템플릿 번호 — 일반 회원은 쓰지 않는다 */
+    var PAGE_SIZE = 5;     /* 한 페이지에 보여 주는 줄 수 (제외 번호 · 최근 내역) */
+    var EXCL_PAGE = 1;     /* 발송 제외 전화번호 현재 페이지 */
+    var HIST_PAGE = 1;     /* 최근 콜백 발송 내역 현재 페이지 */
 
     function $(id) { return document.getElementById(id); }
     function esc(s) {
@@ -1347,6 +1349,42 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
         return '';
     }
 
+    /* ── 페이지 넘김 (5건씩 · JGT_CALLBACK_PAGER_V1) ───────────────────── */
+    function pageCount(total) { return Math.max(1, Math.ceil(total / PAGE_SIZE)); }
+    function clampPage(p, totalItems) { return Math.min(Math.max(1, p), pageCount(totalItems)); }
+    function pageNumbers(cur, total) {
+        var out = [];
+        if (total <= 7) {
+            for (var i = 1; i <= total; i++) { out.push(i); }
+            return out;
+        }
+        out.push(1);
+        var from = Math.max(2, cur - 1), to = Math.min(total - 1, cur + 1);
+        if (from > 2) { out.push('…'); }
+        for (var j = from; j <= to; j++) { out.push(j); }
+        if (to < total - 1) { out.push('…'); }
+        out.push(total);
+        return out;
+    }
+    function renderPager(el, totalItems, curPage, which) {
+        if (!el) { return; }
+        var total = pageCount(totalItems);
+        if (total <= 1) { el.innerHTML = ''; return; }
+        var html = '<button type="button" class="cb-pager-btn cb-pager-arrow" data-pager="' + which + '" data-page="' + (curPage - 1) +
+            '" aria-label="이전 페이지"' + (curPage <= 1 ? ' disabled' : '') + '>‹</button>';
+        var nums = pageNumbers(curPage, total);
+        for (var i = 0; i < nums.length; i++) {
+            if (nums[i] === '…') { html += '<span class="cb-pager-dots" aria-hidden="true">…</span>'; continue; }
+            var n = nums[i];
+            var on = n === curPage;
+            html += '<button type="button" class="cb-pager-btn' + (on ? ' is-current' : '') + '" data-pager="' + which + '" data-page="' + n + '"' +
+                (on ? ' aria-current="page"' : '') + '>' + n + '</button>';
+        }
+        html += '<button type="button" class="cb-pager-btn cb-pager-arrow" data-pager="' + which + '" data-page="' + (curPage + 1) +
+            '" aria-label="다음 페이지"' + (curPage >= total ? ' disabled' : '') + '>›</button>';
+        el.innerHTML = html;
+    }
+
     var toastTimer = null;
     function toast(msg) {
         var el = $('cb_toast');
@@ -1364,30 +1402,26 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
         el.classList.toggle('is-err', !!isErr);
     }
 
-    /* ── ① 콜백 사용 설정 ─────────────────────────────────────────────── */
+    /* ── ① 현황 요약 (ON/OFF 카드는 2026-12-23 대표님 결정으로 빼고 — 항상 켜짐) ── */
     function renderSettings() {
-        var on = !!S.auto_send;
-        var sw = $('cb_switch');
-        sw.classList.toggle('is-on', on);
-        sw.setAttribute('aria-checked', on ? 'true' : 'false');
-        $('cb_switch_state').textContent = on ? 'ON' : 'OFF';
+        /* 상단 우측 상태 알약 — 늘 「서비스 이용 중」 민트그린 */
         var pill = $('cb_state_pill');
-        pill.textContent = on ? '서비스 이용 중' : '서비스 이용 중지';
-        pill.classList.toggle('is-off', !on);
-        pill.hidden = false;
-        var desc = $('cb_switch_desc');
-        if (on) {
-            desc.innerHTML = '<b>켜짐</b> · 통화가 끝나면 알림톡을 자동으로 보냅니다.';
-            desc.classList.remove('is-off');
-        } else {
-            desc.innerHTML = '<b>꺼짐</b> · 통화가 끝나도 알림톡을 보내지 않습니다.';
-            desc.classList.add('is-off');
+        if (pill) {
+            pill.textContent = '서비스 이용 중';
+            pill.classList.remove('is-off');
+            pill.hidden = false;
         }
         $('cb_today_sent').textContent = ((S.today && S.today.sent_count) || 0) + '건';
         $('cb_stat_excl').textContent = EXCLUDED.length + '개';
         var win = S.send_window || {};
         if (win.start && win.end) { $('cb_stat_time').textContent = win.start + '~' + win.end; }
         renderTemplateOptions();
+    }
+
+    /* 항상 켜짐(기본 ON) — 본 서버에서는 auto_send=false 인 회원이 들어오면 자동으로 켠다.
+       이 미리보기는 처음부터 auto_send=true 인 회원 기준이다. */
+    function ensureAlwaysOn() {
+        if (S && S.auto_send !== true) { S.auto_send = true; }
     }
 
     function tplLabel(seq) {
@@ -1473,11 +1507,15 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
             list.innerHTML = '<li class="cb-empty">' +
                 (EXCLUDED.length ? '검색 결과가 없습니다.' : '제외한 번호가 없습니다. 통화 내역에서 [이 번호 제외하기]를 눌러도 바로 뺄 수 있습니다.') +
                 '</li>';
+            renderPager($('cb_excl_pager'), 0, 1, 'excl');
             return;
         }
+        EXCL_PAGE = clampPage(EXCL_PAGE, shown.length);
+        var start = (EXCL_PAGE - 1) * PAGE_SIZE;
+        var pageItems = shown.slice(start, start + PAGE_SIZE);
         var html = '';
-        for (var i = 0; i < shown.length; i++) {
-            var it = shown[i];
+        for (var i = 0; i < pageItems.length; i++) {
+            var it = pageItems[i];
             var p = digits(it.phone);
             var nm2 = nameOf(p);
             var sub = (nm2 ? nm2 + ' · ' : '') + whenDay(it.created_at);
@@ -1491,6 +1529,7 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
             '</li>';
         }
         list.innerHTML = html;
+        renderPager($('cb_excl_pager'), shown.length, EXCL_PAGE, 'excl');
     }
 
     /* ── ③ 최근 콜백 발송 내역 ────────────────────────────────────────── */
@@ -1501,11 +1540,15 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
         $('cb_recent_count').textContent = RECENT.length + '건';
         if (!RECENT.length) {
             box.innerHTML = '<div class="cb-empty">아직 콜백 발송 내역이 없습니다.</div>';
+            renderPager($('cb_hist_pager'), 0, 1, 'hist');
             return;
         }
+        HIST_PAGE = clampPage(HIST_PAGE, RECENT.length);
+        var start = (HIST_PAGE - 1) * PAGE_SIZE;
+        var pageItems = RECENT.slice(start, start + PAGE_SIZE);
         var html = '';
-        for (var i = 0; i < RECENT.length; i++) {
-            var r = RECENT[i];
+        for (var i = 0; i < pageItems.length; i++) {
+            var r = pageItems[i];
             var phone = digits(r.phone || r.phone_text);
             var ex = isExcluded(phone);
             var st = ex ? 'excluded' : (r.status === 'sent' ? 'sent' : (r.status === 'failed' ? 'failed' : 'night'));
@@ -1524,6 +1567,7 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
             '</div>';
         }
         box.innerHTML = html;
+        renderPager($('cb_hist_pager'), RECENT.length, HIST_PAGE, 'hist');
     }
 
     function renderAll() {
@@ -1546,6 +1590,7 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
         EXCLUDED.unshift({ phone: d, phone_text: fmt(d), created_at: new Date().toISOString() });
         $('cb_search').value = '';
         setMsg('');
+        EXCL_PAGE = 1;
         renderAll();
         toast(fmt(d) + ' 를 제외했습니다. 이 번호로는 보내지 않습니다.');
     }
@@ -1565,25 +1610,27 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
         toast(fmt(p) + ' 를 제외했습니다. 이 번호로는 보내지 않습니다.');
     }
 
-    $('cb_switch').addEventListener('click', function () {
-        S.auto_send = !S.auto_send;
-        renderSettings();
-        toast(S.auto_send ? '콜백 사용을 켰습니다. 통화가 끝나면 알림톡을 보냅니다.'
-                          : '콜백 사용을 껐습니다. 통화가 끝나도 보내지 않습니다.');
-    });
-
     $('cb_add_btn').addEventListener('click', addExcludedFromInput);
     $('cb_search').addEventListener('keydown', function (e) {
         if (e.key === 'Enter') { e.preventDefault(); addExcludedFromInput(); }
     });
     $('cb_search').addEventListener('input', function () {
         setMsg('');
+        EXCL_PAGE = 1;
         renderExcluded();
     });
 
     document.addEventListener('click', function (ev) {
         var t = ev.target;
         if (!t || !t.closest) { return; }
+        var pg = t.closest('[data-pager]');
+        if (pg) {
+            if (pg.disabled) { return; }
+            var pno = parseInt(pg.getAttribute('data-page'), 10) || 1;
+            if (pg.getAttribute('data-pager') === 'hist') { HIST_PAGE = pno; renderHistory(); }
+            else { EXCL_PAGE = pno; renderExcluded(); }
+            return;
+        }
         var ub = t.closest('[data-unexclude]');
         if (ub) {
             doRemoveExcluded(ub.getAttribute('data-unexclude'));
@@ -1636,6 +1683,7 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
         if (!S.can_send) { showPaywall(); return; }
         $('cb_paywall').hidden = true;
         $('cb_body').hidden = false;
+        ensureAlwaysOn();
         renderAll();
     }
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); }
