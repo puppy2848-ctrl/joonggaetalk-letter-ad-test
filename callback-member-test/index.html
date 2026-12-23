@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex, nofollow">
-<title>콜백 관리 — 일반 회원 화면 미리보기 (관리자 전용 템플릿 선택 숨김) · 중개톡</title>
+<title>콜백 관리 — 디자인 개선 시안 · 일반 회원 화면 미리보기 · 중개톡</title>
 <link rel="icon" href="data:,">
 <style id="pv-reset">
 /* style.css 의 기본값만 옮겨 왔다 — 이 테스트 페이지는 style.css 를 싣지 않는다 */
@@ -645,25 +645,23 @@ html, body { background-color: #F5F7FA; }
 </style>
 <style id="cb-page">
 /* ══════════════════════════════════════════════════════════════════════════
-   회원용 「콜백 관리」 — 일반 회원 화면 미리보기 (2026-12-23)
+   회원용 「콜백 관리」 — 산뜻·세련 디자인 개선 시안 미리보기 (2026-12-23)
 
-   본 서버 templates/callback.html (JGT_CALLBACK_HIDE_TPL_V1 · 2026-12-22) 의
+   본 서버 templates/callback.html (JGT_CALLBACK_REDESIGN_V1 · hide-tpl 포함) 의
    일반 회원(is_admin=False) 화면을 그대로 옮겼다.
      · 「발송 알림톡 템플릿」 영역은 이 화면에서 DOM 에서 지워진다(미렌더링).
-     · 나머지 — 콜백 사용 ON/OFF · 오늘 발송/제외 번호/발송 시간 · 발송 조건 ·
-       발송 제외 전화번호 · 최근 콜백 발송 내역 — 은 본 서버와 같다.
-   테스트 링크라 서버 대신 가상 데이터만 쓴다.
+     · 테스트 링크라 서버 대신 가상 데이터만 쓴다.
    ══════════════════════════════════════════════════════════════════════════ */
 
-/* ── 바탕 — 본 서버 base.html 의 본문 패널과 같게 ──────────────────────────── */
+/* ── 바탕 — 본 서버 base.html 의 content-plain 패널과 같게 ─────────────────── */
 html, body { margin: 0; padding: 0; }
-body.cb-body { background-color: #F5F7FA; color: #152238; }
-main.cb-main { padding: 22px 26px 30px; background-color: #FFFFFF; min-height: 400px; }
+body.cb-body { background-color: #eef1f5; color: #334155; }
+main.cb-main { padding: 24px 26px 36px; background-color: #F2F5FA !important; border: 0 !important; border-radius: 18px !important; min-height: 400px; }
 
 @media (max-width: 760px) {
     body.cb-body:not(.no-top-header) .content.cb-main {
         margin-left: 10px; margin-right: 10px; margin-top: 12px;
-        padding: 16px 13px 24px; border-radius: 14px;
+        padding: 16px 14px 26px; border-radius: 16px;
     }
 }
 
@@ -683,173 +681,240 @@ main.cb-main { padding: 22px 26px 30px; background-color: #FFFFFF; min-height: 4
     }
 }
 
-/* ══ ↓↓↓ 본 서버 templates/callback.html (JGT_CALLBACK_HIDE_TPL_V1 적용본) 의 CSS 그대로 ↓↓↓ ══ */
-/* ── 머리글 ─────────────────────────────────────────────────────────────── */
-.cb-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
-.cb-head-l { flex: 1 1 420px; min-width: 0; }
-.cb-kicker { font-size: 13px; font-weight: 800; color: #2563EB; letter-spacing: .01em; }
-.cb-title { margin: 2px 0 6px; font-size: 28px; font-weight: 800; letter-spacing: -.03em; color: #112240; line-height: 1.15; }
-.cb-lead { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.5; color: #1F2D40; word-break: keep-all; }
-.cb-lead b { color: #112240; font-weight: 800; }
-.cb-head-r { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
-.cb-badge-test { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #112240; color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; }
-.cb-badge-mock { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #EAF1FB; border: 1px solid #B9CDE7; color: #1D3F73; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+/* ══ ↓↓↓ 본 서버 templates/callback.html (JGT_CALLBACK_REDESIGN_V1) 의 CSS 그대로 ↓↓↓ ══ */
+/* ══════════════════════════════════════════════════════════════════════════
+   회원용 「콜백 관리」 — 산뜻·세련 디자인 개선 (2026-12-23 · JGT_CALLBACK_REDESIGN_V1)
 
-@media (max-width: 760px) {
-    .cb-title { font-size: 24px; }
-    .cb-lead { font-size: 14px; }
-    .cb-head-r { flex-direction: row; align-items: center; flex-wrap: wrap; }
+   · 바탕은 밝은 블루그레이, 카드(섹션)는 화이트 · 둥근 모서리 16px · 아주 은은한 보더/섀도우
+   · 콜백 사용 중 = 민트그린 / 사용 중지 = 그레이
+   · 오늘 발송(파스텔 블루) · 제외 번호(파스텔 피치) · 발송 시간(파스텔 민트) — 심플 라인 아이콘
+   · 기능·ID·API 호출·관리자 템플릿 선택·일반 회원 템플릿 숨김(JGT_CALLBACK_HIDE_TPL_V1)은 그대로
+   · !important 없음 · DB/서버 코드 변경 없음 (이 템플릿 파일 안에서만)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 화면 바탕 (이 style 은 「콜백 관리」 화면에서만 렌더된다) ───────────── */
+body:not(.no-top-header) .content.content-plain {
+    background: #F2F5FA;
+    border: 0;
+    border-radius: 18px;
+    box-shadow: none;
+    padding: 24px 26px 36px;
 }
+@media (max-width: 1080px) {
+    body:not(.no-top-header) .content.content-plain { padding: 16px 14px 26px; border-radius: 16px; }
+}
+
+.cb-page {
+    --cb-ink: #1B2740;
+    --cb-text: #334155;
+    --cb-muted: #5F6F85;
+    --cb-line: #E6ECF4;
+    --cb-blue: #2563EB;
+    --cb-blue-ink: #2B5FD9;
+    --cb-blue-soft: #E6EFFF;
+    --cb-peach-ink: #B4601D;
+    --cb-peach-soft: #FEF0E3;
+    --cb-mint: #22B585;
+    --cb-mint-ink: #1B8A63;
+    --cb-mint-soft: #E3F4EC;
+    --cb-mint-pill: #D7F2E5;
+    --cb-gray-soft: #EEF2F7;
+    --cb-gray-ink: #64748B;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 2px 30px;
+    color: var(--cb-text);
+}
+
+/* ── 머리글 ─────────────────────────────────────────────────────────────── */
+.cb-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px 14px; flex-wrap: wrap; margin: 2px 2px 16px; }
+.cb-head-l { flex: 1 1 320px; min-width: 0; }
+.cb-title { margin: 0 0 4px; font-size: 26px; font-weight: 600; letter-spacing: -.03em; color: var(--cb-ink); line-height: 1.2; }
+.cb-lead { margin: 0; font-size: 15px; font-weight: 400; line-height: 1.5; color: var(--cb-muted); word-break: keep-all; }
+.cb-head-r { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; padding-top: 3px; }
+.cb-state-pill { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; background: var(--cb-mint-pill); color: var(--cb-mint-ink); font-size: 13px; font-weight: 600; writing-mode: horizontal-tb; white-space: nowrap; line-height: 1.4; }
+.cb-state-pill.is-off { background: #E8EDF3; color: #64748B; }
+.cb-head-link { display: inline-block; padding: 5px 10px; border-radius: 8px; color: var(--cb-blue-ink); font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.cb-head-link:hover { background: #E6EFFF; }
 
 /* ── 카드 ──────────────────────────────────────────────────────────────── */
-.cb-card { background: #FFFFFF; border: 1.5px solid #CFDBEA; border-radius: 16px; padding: 18px 20px 20px; margin-bottom: 14px; }
+.cb-card { background: #FFFFFF; border: 1px solid var(--cb-line); border-radius: 16px; padding: 18px 20px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(15, 30, 60, .03); }
 .cb-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.cb-card-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: #112240; line-height: 1.3; }
-.cb-card-sub { margin: 0 0 10px; font-size: 14.5px; font-weight: 500; line-height: 1.5; color: #1F2D40; word-break: keep-all; }
-.cb-card-sub b { color: #112240; font-weight: 800; }
+.cb-card-title { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.02em; color: var(--cb-ink); line-height: 1.3; }
+.cb-card-sub { margin: 0 0 12px; font-size: 14.5px; font-weight: 400; line-height: 1.55; color: var(--cb-text); word-break: keep-all; }
+.cb-card-sub b { color: var(--cb-ink); font-weight: 600; }
+.cb-count-chip { margin-left: auto; flex: none; padding: 3px 10px; border-radius: 999px; background: var(--cb-gray-soft); color: var(--cb-gray-ink); font-size: 13px; font-weight: 600; white-space: nowrap; line-height: 1.4; }
 
-.cb-count-badge { margin-left: auto; flex: none; padding: 3px 12px; border-radius: 999px; background: #112240; color: #fff; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
-.cb-state-pill { margin-left: auto; flex: none; padding: 4px 13px; border-radius: 999px; font-size: 13.5px; font-weight: 800; color: #fff; background: #2563EB; white-space: nowrap; }
-.cb-state-pill.is-off { background: #64748B; }
+.cb-btn-link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; padding: 0 18px; }
+.cb-loading { margin: 6px 2px; font-size: 14px; font-weight: 400; color: var(--cb-muted); }
 
-@media (max-width: 760px) {
-    .cb-card { padding: 15px 14px 16px; border-radius: 14px; }
-    .cb-card-title { font-size: 17.5px; }
-    .cb-card-sub { font-size: 14px; }
-}
+/* ── ① 콜백 자동 발송 (켜기/끄기) ──────────────────────────────────────── */
+.cb-auto-row { display: flex; align-items: center; gap: 13px; }
+.cb-auto-ico { flex: none; width: 44px; height: 44px; border-radius: 13px; background: var(--cb-mint-soft); color: var(--cb-mint-ink); display: inline-flex; align-items: center; justify-content: center; }
+.cb-auto-ico svg { width: 22px; height: 22px; }
+.cb-auto-txt { flex: 1 1 auto; min-width: 0; }
+.cb-auto-title { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.02em; color: var(--cb-ink); line-height: 1.3; }
+.cb-auto-desc { margin: 2px 0 0; font-size: 14px; font-weight: 400; color: var(--cb-muted); line-height: 1.45; word-break: keep-all; }
+.cb-auto-desc b { color: var(--cb-mint-ink); font-weight: 600; }
+.cb-auto-desc.is-off b { color: var(--cb-gray-ink); }
 
-/* ── 1) 콜백 사용 설정 ─────────────────────────────────────────────────── */
-.cb-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #F3F7FD; border: 1.5px solid #CFDBEA; border-radius: 14px; padding: 13px 14px 13px 16px; }
-.cb-switch-txt { min-width: 0; flex: 1 1 auto; }
-.cb-switch-label { font-size: 19px; font-weight: 800; color: #112240; letter-spacing: -.02em; line-height: 1.3; }
-.cb-switch-desc { margin-top: 3px; font-size: 14px; font-weight: 600; color: #33465E; line-height: 1.45; word-break: keep-all; }
-.cb-switch-desc b { color: #1D4ED8; font-weight: 800; }
-.cb-switch-desc.is-off b { color: #475569; }
+.cb-switch { position: relative; flex: none; width: 78px; height: 40px; padding: 0; border: 0; border-radius: 999px; background: #9AA8BA; cursor: pointer; transition: background .16s ease; -webkit-tap-highlight-color: transparent; }
+.cb-switch.is-on { background: var(--cb-mint); }
+.cb-switch:focus-visible { outline: 3px solid #8FDCC0; outline-offset: 2px; }
+.cb-switch-knob { position: absolute; top: 4px; left: 4px; width: 32px; height: 32px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(15, 30, 60, .25); transition: transform .18s cubic-bezier(.3, .9, .3, 1); }
+.cb-switch.is-on .cb-switch-knob { transform: translateX(38px); }
+.cb-switch-state { position: absolute; top: 50%; transform: translateY(-50%); font-size: 12.5px; font-weight: 600; color: #FFFFFF; letter-spacing: .02em; line-height: 1; }
+.cb-switch.is-on .cb-switch-state { left: 13px; }
+.cb-switch:not(.is-on) .cb-switch-state { right: 11px; }
 
-.cb-switch { position: relative; flex: none; width: 94px; height: 50px; padding: 0; border: 0; border-radius: 999px; background: #64748B; cursor: pointer; transition: background .16s ease; -webkit-tap-highlight-color: transparent; }
-.cb-switch.is-on { background: #2563EB; }
-.cb-switch:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
-.cb-switch-knob { position: absolute; top: 5px; left: 5px; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 6px rgba(8, 18, 34, .30); transition: transform .18s cubic-bezier(.3, .9, .3, 1); }
-.cb-switch.is-on .cb-switch-knob { transform: translateX(44px); }
-.cb-switch-state { position: absolute; top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: 800; color: #FFFFFF; letter-spacing: .02em; line-height: 1; }
-.cb-switch.is-on .cb-switch-state { left: 16px; }
-.cb-switch:not(.is-on) .cb-switch-state { right: 15px; }
+/* ── 요약 3종 — 오늘 발송(블루) · 제외 번호(피치) · 발송 시간(민트) ──────── */
+.cb-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.cb-stat { border-radius: 16px; padding: 14px 16px; min-width: 0; }
+.cb-stat-blue { background: var(--cb-blue-soft); color: var(--cb-blue-ink); }
+.cb-stat-peach { background: var(--cb-peach-soft); color: var(--cb-peach-ink); }
+.cb-stat-mint { background: var(--cb-mint-soft); color: var(--cb-mint-ink); }
+.cb-stat-ico { display: inline-flex; width: 22px; height: 22px; margin-bottom: 8px; }
+.cb-stat-ico svg { width: 22px; height: 22px; }
+.cb-stat-k { font-size: 13.5px; font-weight: 500; color: #5B6B80; line-height: 1.4; }
+.cb-stat-v { margin-top: 2px; font-size: 24px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; white-space: nowrap; color: inherit; }
+.cb-stat-time .cb-stat-v { font-size: 22px; }
 
-.cb-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
-.cb-stat { border: 1.5px solid #D5E0EF; border-radius: 12px; padding: 9px 12px 10px; background: #FFFFFF; min-width: 0; }
-.cb-stat-k { font-size: 13px; font-weight: 700; color: #33465E; line-height: 1.4; }
-.cb-stat-v { font-size: 22px; font-weight: 800; color: #112240; letter-spacing: -.02em; line-height: 1.25; white-space: nowrap; }
+/* 선 아이콘 공통 */
+.cb-page svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
-.cb-rules-wrap { margin-top: 14px; }
-.cb-rules-title { font-size: 14px; font-weight: 800; color: #112240; margin-bottom: 6px; }
-.cb-rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 6px; }
-.cb-rules li { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; font-weight: 500; line-height: 1.5; color: #1F2D40; word-break: keep-all; }
-.cb-rules li b { color: #112240; font-weight: 800; }
-.cb-rule-tag { flex: none; display: inline-block; min-width: 62px; text-align: center; padding: 1px 8px; border-radius: 8px; background: #112240; color: #FFFFFF; font-size: 12.5px; font-weight: 700; line-height: 1.6; margin-top: 1px; }
+/* ── 발송 기준 ─────────────────────────────────────────────────────────── */
+.cb-rules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.cb-rules li { display: flex; align-items: flex-start; gap: 9px; font-size: 15px; font-weight: 400; line-height: 1.5; color: var(--cb-text); word-break: keep-all; }
+.cb-rule-ico { flex: none; width: 19px; height: 19px; margin-top: 2px; color: #7C8DA6; }
+.cb-rule-ico svg { width: 19px; height: 19px; }
+.cb-rules li b { color: var(--cb-ink); font-weight: 600; }
 
-/* ── 발송 알림톡 템플릿 — 운영자(is_admin)에게만 보이는 1줄 접힘 드롭다운 (JGT_CALLBACK_HIDE_TPL_V1) ── */
-.cb-tpl-wrap { margin-top: 14px; padding-top: 13px; border-top: 1.5px solid #E1E8F2; }
-.cb-tpl-sum { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 8px 12px; border: 1.5px solid #C5D5EA; border-radius: 12px; background: #FFFFFF; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* ── 운영자 전용 템플릿 선택 (일반 회원은 JS 가 통째로 지운다) ──────────── */
+.cb-tpl-wrap { padding: 2px 20px 4px; }
+.cb-tpl-sum { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 50px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .cb-tpl-sum::-webkit-details-marker { display: none; }
-.cb-tpl-sum:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
-.cb-tpl-sum-label { flex: none; font-size: 14px; font-weight: 800; color: #112240; letter-spacing: -.01em; white-space: nowrap; }
-.cb-tpl-sum-now { min-width: 0; font-size: 13.5px; font-weight: 600; color: #33465E; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cb-tpl-caret { margin-left: auto; flex: none; font-size: 13px; color: #112240; line-height: 1; transition: transform .15s ease; }
+.cb-tpl-sum:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; border-radius: 8px; }
+.cb-tpl-sum-label { flex: none; font-size: 15px; font-weight: 600; color: var(--cb-ink); letter-spacing: -.01em; white-space: nowrap; }
+.cb-tpl-sum-now { min-width: 0; font-size: 13.5px; font-weight: 400; color: var(--cb-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-tpl-caret { margin-left: auto; flex: none; font-size: 13px; color: var(--cb-muted); line-height: 1; transition: transform .15s ease; }
 .cb-tpl-wrap[open] .cb-tpl-caret { transform: rotate(180deg); }
-.cb-tpl-list { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
-.cb-tpl-opt { position: relative; display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 7px 12px; border: 1.5px solid #C5D5EA; border-radius: 12px; background: #FFFFFF; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cb-tpl-list { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 2px 0 6px; }
+.cb-tpl-opt { position: relative; display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 7px 12px; border: 1px solid var(--cb-line); border-radius: 12px; background: #FFFFFF; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .cb-tpl-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 .cb-tpl-opt:focus-within { outline: 3px solid #93C5FD; outline-offset: 2px; }
-.cb-tpl-radio { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #8FA9C9; background: #FFFFFF; }
-.cb-tpl-opt.is-on { border-color: #2563EB; background: #EEF4FF; box-shadow: inset 0 0 0 1.5px #2563EB; }
-.cb-tpl-opt.is-on .cb-tpl-radio { border-color: #2563EB; box-shadow: inset 0 0 0 4px #2563EB; }
-.cb-tpl-seq { flex: none; padding: 2px 9px; border-radius: 8px; background: #112240; color: #FFFFFF; font-size: 13px; font-weight: 800; white-space: nowrap; }
-.cb-tpl-name { min-width: 0; font-size: 15px; font-weight: 700; color: #112240; letter-spacing: -.01em; line-height: 1.35; }
-.cb-tpl-cur { margin-left: auto; flex: none; padding: 2px 8px; border-radius: 999px; background: #2563EB; color: #FFFFFF; font-size: 12px; font-weight: 800; white-space: nowrap; }
-.cb-tpl-note { margin: 8px 0 0; font-size: 13px; font-weight: 500; line-height: 1.5; color: #33465E; }
+.cb-tpl-radio { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #A9BCD5; background: #FFFFFF; }
+.cb-tpl-opt.is-on { border-color: var(--cb-blue); background: #F1F6FF; box-shadow: inset 0 0 0 1px var(--cb-blue); }
+.cb-tpl-opt.is-on .cb-tpl-radio { border-color: var(--cb-blue); box-shadow: inset 0 0 0 4px var(--cb-blue); }
+.cb-tpl-seq { flex: none; padding: 2px 8px; border-radius: 7px; background: var(--cb-gray-soft); color: var(--cb-text); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.cb-tpl-name { min-width: 0; font-size: 15px; font-weight: 500; color: var(--cb-ink); letter-spacing: -.01em; line-height: 1.35; }
+.cb-tpl-cur { margin-left: auto; flex: none; padding: 2px 8px; border-radius: 999px; background: var(--cb-blue-soft); color: var(--cb-blue-ink); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.cb-tpl-note { margin: 4px 0 10px; font-size: 13px; font-weight: 400; line-height: 1.5; color: var(--cb-muted); }
 
-@media (min-width: 960px) {
-    .cb-rules { grid-template-columns: 1fr 1fr; gap: 7px 18px; }
-}
-@media (max-width: 560px) {
-    .cb-stats { grid-template-columns: 1fr 1fr; }
-    .cb-stat-time { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; }
-    .cb-stat-time .cb-stat-v { font-size: 20px; }
-    .cb-switch-label { font-size: 18px; }
-    .cb-tpl-opt { flex-wrap: wrap; row-gap: 4px; }
-    .cb-tpl-cur { margin-left: 0; }
-}
-
-/* ── 2) 발송 제외 전화번호 ─────────────────────────────────────────────── */
-.cb-add-row { display: flex; gap: 8px; }
-.cb-input { flex: 1 1 auto; min-width: 0; height: 50px; padding: 0 13px; border: 1.5px solid #9DB4D3; border-radius: 12px; font-family: inherit; font-size: 16px; font-weight: 700; color: #112240; background: #FFFFFF; letter-spacing: -.01em; }
-.cb-input::placeholder { color: #64748B; font-weight: 500; font-size: 14.5px; letter-spacing: -.02em; }
-.cb-input:focus { outline: none; border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, .18); }
-.cb-btn { flex: none; height: 50px; padding: 0 15px; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 800; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
-.cb-btn-add { background: #112240; color: #FFFFFF; border: 0; }
-.cb-btn-add:hover { background: #1B3A66; }
+/* ── ② 발송 제외 전화번호 ─────────────────────────────────────────────── */
+.cb-add-row { display: flex; gap: 8px; align-items: center; }
+.cb-search-box { position: relative; flex: 1 1 auto; min-width: 0; }
+.cb-search-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: #8494AB; pointer-events: none; }
+.cb-search-ico svg { width: 18px; height: 18px; }
+.cb-input { width: 100%; box-sizing: border-box; height: 44px; padding: 0 12px 0 38px; border: 1px solid #D7E0EC; border-radius: 10px; font-family: inherit; font-size: 15px; color: var(--cb-ink); background: #FFFFFF; letter-spacing: -.01em; }
+.cb-input::placeholder { color: #8494AB; font-weight: 400; font-size: 14.5px; letter-spacing: -.02em; }
+.cb-input:focus { outline: none; border-color: var(--cb-blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, .14); }
+.cb-btn { flex: none; height: 44px; padding: 0 16px; border-radius: 10px; font-family: inherit; font-size: 14.5px; font-weight: 600; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.cb-btn-add { background: var(--cb-blue); color: #FFFFFF; border: 0; }
+.cb-btn-add:hover { background: #1D4ED8; }
 .cb-btn-add:active { transform: translateY(1px); }
 .cb-btn:focus-visible, .cb-btn-out:focus-visible, .cb-btn-exclude:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
 
-.cb-msg { min-height: 20px; margin: 5px 2px 0; font-size: 13.5px; font-weight: 700; line-height: 1.45; color: #33465E; }
-.cb-msg.is-err { color: #B91C1C; }
+.cb-msg { margin: 6px 2px 0; font-size: 13px; font-weight: 500; line-height: 1.45; color: var(--cb-muted); }
+.cb-msg:empty { display: none; }
+.cb-msg.is-err { color: #B42318; }
 
-.cb-excl-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.cb-excl-item { display: flex; align-items: center; gap: 10px; padding: 9px 10px 9px 14px; border: 1.5px solid #D5E0EF; border-radius: 12px; background: #F8FBFF; }
-.cb-excl-info { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; }
-.cb-tel { font-size: 19px; font-weight: 800; color: #112240; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
-a.cb-tel:hover { text-decoration: underline; color: #1D4ED8; }
-.cb-excl-name { font-size: 13.5px; font-weight: 600; color: #33465E; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cb-btn-out { flex: none; height: 44px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #112240; background: #FFFFFF; color: #112240; font-family: inherit; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
-.cb-btn-out:hover { background: #112240; color: #FFFFFF; }
-.cb-empty { padding: 16px 12px; border: 1.5px dashed #C5D5EA; border-radius: 12px; text-align: center; font-size: 14px; font-weight: 600; color: #33465E; }
+.cb-excl-list { list-style: none; margin: 6px 0 0; padding: 0; }
+.cb-excl-item { display: flex; align-items: center; gap: 11px; padding: 10px 2px; border-bottom: 1px solid #EEF2F7; }
+.cb-excl-item:last-child { border-bottom: 0; padding-bottom: 4px; }
+.cb-excl-ava { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--cb-gray-soft); color: #8494AB; display: inline-flex; align-items: center; justify-content: center; }
+.cb-excl-ava svg { width: 20px; height: 20px; }
+.cb-excl-info { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 0; }
+.cb-tel { font-size: 16px; font-weight: 500; color: var(--cb-ink); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; line-height: 1.35; }
+a.cb-tel:hover { text-decoration: underline; color: var(--cb-blue-ink); }
+.cb-excl-name { font-size: 13px; font-weight: 400; color: var(--cb-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-btn-out { flex: none; height: 34px; padding: 0 8px; border-radius: 8px; border: 0; background: transparent; color: var(--cb-gray-ink); font-family: inherit; font-size: 13.5px; font-weight: 500; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.cb-btn-out:hover { background: var(--cb-gray-soft); color: var(--cb-ink); }
+.cb-empty { padding: 18px 12px; border: 1px dashed #D7E0EC; border-radius: 12px; text-align: center; font-size: 14px; font-weight: 400; color: var(--cb-muted); list-style: none; }
 
-/* ── 3) 최근 콜백 발송 내역 ────────────────────────────────────────────── */
-.cb-hist-list { display: flex; flex-direction: column; gap: 8px; }
-.cb-hist { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto auto; grid-template-areas: "when who status btn"; align-items: center; gap: 10px; padding: 11px 12px 11px 14px; border: 1.5px solid #D5E0EF; border-radius: 12px; background: #FFFFFF; }
-.cb-hist-when { grid-area: when; font-size: 13.5px; font-weight: 700; color: #33465E; white-space: nowrap; }
+/* ── ③ 최근 콜백 발송 내역 ────────────────────────────────────────────── */
+.cb-hist-list { display: flex; flex-direction: column; }
+.cb-hist { display: grid; grid-template-columns: 86px minmax(0, 1fr) auto auto; grid-template-areas: "when who status btn"; align-items: center; gap: 10px; padding: 11px 2px; border-bottom: 1px solid #EEF2F7; }
+.cb-hist:last-child { border-bottom: 0; padding-bottom: 2px; }
+.cb-hist-when { grid-area: when; font-size: 13px; font-weight: 500; color: var(--cb-muted); white-space: nowrap; }
 .cb-hist-who { grid-area: who; min-width: 0; display: flex; flex-direction: column; gap: 0; }
-.cb-hist-who .cb-tel { font-size: 18px; line-height: 1.3; }
-.cb-hist-memo { font-size: 13.5px; font-weight: 600; color: #33465E; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cb-status { grid-area: status; flex: none; padding: 4px 11px; border-radius: 999px; font-size: 13px; font-weight: 800; white-space: nowrap; line-height: 1.5; justify-self: end; }
-.cb-status.is-sent { background: #112240; color: #FFFFFF; }
-.cb-status.is-excluded { background: #B91C1C; color: #FFFFFF; }
-.cb-status.is-night { background: #F59E0B; color: #112240; }
-.cb-btn-exclude { grid-area: btn; flex: none; height: 42px; padding: 0 13px; border-radius: 10px; border: 1.5px solid #B91C1C; background: #FFFFFF; color: #B91C1C; font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
-.cb-btn-exclude:hover { background: #B91C1C; color: #FFFFFF; }
-.cb-btn-exclude.is-unexclude { border-color: #112240; color: #112240; }
-.cb-btn-exclude.is-unexclude:hover { background: #112240; color: #FFFFFF; }
-
-@media (max-width: 680px) {
-    .cb-hist { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "when status" "who who" "btn btn"; row-gap: 7px; column-gap: 8px; padding: 12px; }
-    .cb-hist-who .cb-tel { font-size: 20px; }
-    .cb-btn-exclude { width: 100%; height: 46px; font-size: 15px; }
-    .cb-add-row { flex-wrap: nowrap; }
-    .cb-btn-add { font-size: 14.5px; padding: 0 12px; }
-    .cb-excl-item { padding: 9px 9px 9px 12px; }
-    .cb-tel { font-size: 18px; }
-    .cb-btn-out { height: 46px; }
-}
+.cb-hist-who .cb-tel { font-size: 16px; line-height: 1.3; }
+.cb-hist-memo { font-size: 13px; font-weight: 400; color: var(--cb-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-status { grid-area: status; flex: none; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; line-height: 1.5; justify-self: end; }
+.cb-status.is-sent { background: var(--cb-mint-soft); color: var(--cb-mint-ink); }
+.cb-status.is-excluded { background: #FDEBEC; color: #BE123C; }
+.cb-status.is-night { background: #FEF6DE; color: #8A5A00; }
+.cb-status.is-failed { background: #FDEBEC; color: #B42318; }
+.cb-btn-exclude { grid-area: btn; flex: none; height: 32px; padding: 0 10px; border-radius: 8px; border: 0; background: transparent; color: var(--cb-blue-ink); font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.cb-btn-exclude:hover { background: var(--cb-blue-soft); }
+.cb-btn-exclude.is-unexclude { color: var(--cb-gray-ink); }
+.cb-btn-exclude.is-unexclude:hover { background: var(--cb-gray-soft); color: var(--cb-ink); }
 
 /* ── 아래 안내 · 토스트 ────────────────────────────────────────────────── */
-.cb-foot-note { margin: 2px 2px 0; font-size: 13px; font-weight: 500; line-height: 1.55; color: #33465E; }
-.cb-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px); z-index: 12000; max-width: calc(100vw - 28px); padding: 12px 18px; border-radius: 12px; background: #112240; color: #FFFFFF; font-size: 14.5px; font-weight: 700; line-height: 1.4; box-shadow: 0 12px 30px rgba(8, 18, 34, .35); opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; text-align: center; word-break: keep-all; }
+.cb-foot-note { margin: 2px 2px 0; font-size: 13px; font-weight: 400; line-height: 1.55; color: var(--cb-muted); }
+.cb-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px); z-index: 12000; max-width: calc(100vw - 28px); padding: 12px 18px; border-radius: 12px; background: #112240; color: #FFFFFF; font-size: 14px; font-weight: 500; line-height: 1.4; box-shadow: 0 12px 30px rgba(8, 18, 34, .30); opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; text-align: center; word-break: keep-all; }
 .cb-toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); }
-/* ── 본 서버 화면 추가분 (2026-12-22 · JGT_CALLBACK_TEMPLATE_V1 · JGT_CALLBACK_HIDE_TPL_V1) ── */
-.cb-page { max-width: 980px; margin: 0 auto; padding: 4px 2px 44px; }
-.cb-head-link { display: inline-block; padding: 8px 14px; border-radius: 10px; border: 1.5px solid #2563EB; background: #EEF4FF; color: #1D4ED8; font-size: 13.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
-.cb-head-link:hover { background: #DCE9FF; }
-.cb-btn-link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; padding: 0 18px; }
-.cb-status.is-failed { background: #B45309; color: #FFFFFF; }
-.cb-loading { margin: 10px 2px; font-size: 14px; font-weight: 700; color: #33465E; }
+
+/* ── 반응형 ────────────────────────────────────────────────────────────── */
+@media (max-width: 680px) {
+    .cb-hist { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "when status" "who who" "btn btn"; row-gap: 6px; column-gap: 8px; padding: 12px 2px; }
+    .cb-hist-who .cb-tel { font-size: 17px; }
+    .cb-btn-exclude { justify-self: start; height: 34px; margin-left: -10px; }
+    .cb-add-row { flex-wrap: nowrap; }
+    .cb-btn-add { padding: 0 13px; font-size: 14px; }
+    .cb-btn-out { height: 36px; }
+}
+@media (max-width: 560px) {
+    .cb-title { font-size: 22px; }
+    .cb-lead { font-size: 14px; }
+    .cb-head-r { padding-top: 0; }
+    .cb-card { padding: 15px 15px; border-radius: 14px; }
+    .cb-card-title, .cb-auto-title { font-size: 16px; }
+    .cb-tpl-wrap { padding: 2px 15px 4px; }
+    .cb-stats { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .cb-stat { padding: 13px 14px; border-radius: 14px; }
+    .cb-stat-time { grid-column: 1 / -1; }
+    .cb-stat-time .cb-stat-v { font-size: 21px; }
+    .cb-stat-v { font-size: 22px; }
+    .cb-tpl-opt { flex-wrap: wrap; row-gap: 4px; }
+    .cb-tpl-cur { margin-left: 0; }
+    .cb-excl-item { padding: 9px 2px; }
+}
+@media (max-width: 380px) {
+    .cb-auto-row { gap: 10px; }
+    .cb-auto-ico { width: 38px; height: 38px; border-radius: 11px; }
+    .cb-auto-ico svg { width: 19px; height: 19px; }
+    .cb-auto-title { font-size: 15.5px; white-space: nowrap; }
+    .cb-auto-desc { font-size: 13px; }
+    .cb-switch { width: 70px; height: 36px; }
+    .cb-switch-knob { top: 4px; left: 4px; width: 28px; height: 28px; }
+    .cb-switch.is-on .cb-switch-knob { transform: translateX(34px); }
+    .cb-switch-state { font-size: 12px; }
+    .cb-switch.is-on .cb-switch-state { left: 11px; }
+    .cb-switch:not(.is-on) .cb-switch-state { right: 9px; }
+    .cb-card { padding: 14px 13px; }
+    .cb-tpl-wrap { padding: 2px 13px 4px; }
+    .cb-btn { padding: 0 11px; }
+}
 #cb_page [hidden] { display: none; }
 /* ══ ↑↑↑ 본 서버 CSS 끝 ═══════════════════════════════════════════════════════════════════ */
 
 /* ── 테스트 링크 표시 (본 서버 화면에는 없는 미리보기 표시) ─────────────── */
-.cb-head-badges { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; max-width: 100%; min-width: 0; }
-.cb-test-note { max-width: 980px; margin: 10px auto 0; padding: 0 2px; color: #475569; }
+.cb-head-badges { flex: 1 1 100%; display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; max-width: 100%; min-width: 0; }
+.cb-badge-test { display: inline-block; padding: 4px 11px; border-radius: 999px; background: #1B2740; color: #fff; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.cb-badge-mock { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #E6EFFF; color: #2B5FD9; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.cb-test-note { max-width: 980px; margin: 10px auto 0; padding: 0 2px; }
 @media (max-width: 760px) {
-    .cb-head-r { flex: 1 1 100%; max-width: 100%; align-items: flex-start; }
+    .cb-head-r { flex: 1 1 100%; max-width: 100%; align-items: flex-start; justify-content: flex-start; }
     .cb-head-badges { justify-content: flex-start; }
     .cb-badge-test, .cb-badge-mock { white-space: normal; }
     .cb-test-note { margin-top: 8px; }
@@ -1082,23 +1147,23 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
 <div class="cb-page" id="cb_page">
     <header class="cb-head">
         <div class="cb-head-l">
-            <div class="cb-kicker">부동산 업무지원 · 콜백 관리</div>
             <h1 class="cb-title">콜백 관리</h1>
-            <p class="cb-lead">전화가 끝나면 고객에게 <b>감사·부재중 알림톡</b>을 자동으로 보냅니다. 필요 없는 번호는 여기서 빼면 다시 보내지 않습니다.</p>
+            <p class="cb-lead">통화가 끝나도 고객과의 인연은 계속됩니다.</p>
         </div>
         <div class="cb-head-r">
-            <div class="cb-head-badges">
-                <span class="cb-badge-test">일반 회원 화면 미리보기</span>
-                <span class="cb-badge-mock">관리자 전용 템플릿 선택 숨김</span>
-            </div>
+            <span class="cb-state-pill" id="cb_state_pill" hidden>서비스 이용 중</span>
             <a class="cb-head-link" id="cb_head_pay_link" href="/callback-pay-page" title="콜백 신청·결제·앱 받기 — 테스트 링크에서는 이동하지 않습니다">콜백 신청·결제·앱 받기 →</a>
+            <div class="cb-head-badges">
+                <span class="cb-badge-test">디자인 개선 시안 · 일반 회원 화면</span>
+                <span class="cb-badge-mock">운영자 전용 템플릿 선택 숨김</span>
+            </div>
         </div>
     </header>
 
     <p class="cb-loading" id="cb_loading">불러오는 중…</p>
 
     <!-- 유료 이용 기간이 없는 회원에게 보여 주는 안내 (권한 없음) -->
-    <section class="cb-card" id="cb_paywall" hidden>
+    <section class="cb-card" id="cb_paywall" hidden aria-labelledby="cb_paywall_title">
         <div class="cb-card-head">
             <h2 class="cb-card-title" id="cb_paywall_title">콜백 서비스 이용 안내</h2>
             <span class="cb-state-pill is-off" id="cb_paywall_pill">이용권 없음</span>
@@ -1108,63 +1173,85 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
     </section>
 
     <div id="cb_body" hidden>
-        <!-- ① 콜백 사용 설정 -->
-        <section class="cb-card" id="cb_settings" aria-labelledby="cb_settings_title">
-            <div class="cb-card-head">
-                <h2 class="cb-card-title" id="cb_settings_title">콜백 사용 설정</h2>
-                <span class="cb-state-pill" id="cb_state_pill">사용 중</span>
-            </div>
-
-            <div class="cb-switch-row">
-                <div class="cb-switch-txt">
-                    <div class="cb-switch-label" id="cb_switch_label">콜백 사용</div>
-                    <div class="cb-switch-desc" id="cb_switch_desc"><b>켜짐</b> · 통화가 끝나면 알림톡을 자동으로 보냅니다.</div>
+        <!-- ① 콜백 자동 발송 -->
+        <section class="cb-card cb-auto" id="cb_settings" aria-labelledby="cb_settings_title">
+            <div class="cb-auto-row">
+                <span class="cb-auto-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <div class="cb-auto-txt">
+                    <h2 class="cb-auto-title" id="cb_settings_title"><span id="cb_switch_label">콜백 자동 발송</span></h2>
+                    <p class="cb-auto-desc" id="cb_switch_desc"><b>켜짐</b> · 통화가 끝나면 알림톡을 자동으로 보냅니다.</p>
                 </div>
                 <button type="button" role="switch" aria-checked="true" aria-labelledby="cb_switch_label" class="cb-switch is-on" id="cb_switch">
                     <span class="cb-switch-state" id="cb_switch_state" aria-hidden="true">ON</span>
                     <span class="cb-switch-knob" aria-hidden="true"></span>
                 </button>
             </div>
-
-            <div class="cb-stats" aria-label="오늘 현황">
-                <div class="cb-stat"><div class="cb-stat-k">오늘 발송</div><div class="cb-stat-v" id="cb_today_sent">0건</div></div>
-                <div class="cb-stat"><div class="cb-stat-k">제외 번호</div><div class="cb-stat-v" id="cb_stat_excl">0개</div></div>
-                <div class="cb-stat cb-stat-time"><div class="cb-stat-k">발송 시간</div><div class="cb-stat-v" id="cb_stat_time">09:00~21:00</div></div>
-            </div>
-
-            <div class="cb-rules-wrap">
-                <div class="cb-rules-title">이런 통화에 보냅니다</div>
-                <ul class="cb-rules">
-                    <li><span class="cb-rule-tag">부재중</span><span>못 받은 전화 → <b>부재중 전화 안내</b> 알림톡</span></li>
-                    <li><span class="cb-rule-tag">수신·발신</span><span>통화가 연결되면 → <b>상담 확인 알리미</b> 알림톡</span></li>
-                    <li><span class="cb-rule-tag">24시간</span><span>같은 번호에는 <b>하루 1번만</b></span></li>
-                    <li><span class="cb-rule-tag">야간</span><span>밤 9시~아침 9시 통화는 보내지 않고 <b>야간 대기</b></span></li>
-                    <li><span class="cb-rule-tag">제외 번호</span><span>제외한 번호로는 <b>보내지 않음</b></span></li>
-                </ul>
-            </div>
-
-            <!-- 발송 알림톡 템플릿 — 운영자(is_admin)에게만 보이는 1줄 접힘 드롭다운 (JGT_CALLBACK_HIDE_TPL_V1) -->
-            <details class="cb-tpl-wrap" id="cb_tpl_wrap" data-settings-endpoint="/api/callback/settings" data-settings-field="template_seq" hidden>
-                <summary class="cb-tpl-sum" id="cb_tpl_sum">
-                    <span class="cb-tpl-sum-label">발송 알림톡 템플릿</span>
-                    <span class="cb-tpl-sum-now" id="cb_tpl_now">기본 템플릿</span>
-                    <span class="cb-tpl-caret" aria-hidden="true">▾</span>
-                </summary>
-                <div class="cb-tpl-list" role="radiogroup" aria-label="발송 알림톡 템플릿" id="cb_tpl_list"></div>
-                <p class="cb-tpl-note" id="cb_tpl_note">운영자만 바꿀 수 있습니다. 고른 템플릿은 상담 확인 알림톡에 바로 쓰입니다.</p>
-            </details>
         </section>
+
+        <!-- 요약 3종: 오늘 발송 · 제외 번호 · 발송 시간 -->
+        <div class="cb-stats" aria-label="오늘 현황">
+            <div class="cb-stat cb-stat-blue">
+                <span class="cb-stat-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </span>
+                <div class="cb-stat-k">오늘 발송</div>
+                <div class="cb-stat-v" id="cb_today_sent">0건</div>
+            </div>
+            <div class="cb-stat cb-stat-peach">
+                <span class="cb-stat-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.8" y1="14.8" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                </span>
+                <div class="cb-stat-k">제외 번호</div>
+                <div class="cb-stat-v" id="cb_stat_excl">0개</div>
+            </div>
+            <div class="cb-stat cb-stat-mint cb-stat-time">
+                <span class="cb-stat-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+                <div class="cb-stat-k">발송 시간</div>
+                <div class="cb-stat-v" id="cb_stat_time">09:00~21:00</div>
+            </div>
+        </div>
+
+        <!-- 발송 기준 -->
+        <section class="cb-card cb-rules-card" aria-labelledby="cb_rules_title">
+            <div class="cb-card-head">
+                <h2 class="cb-card-title" id="cb_rules_title">발송 기준</h2>
+            </div>
+            <ul class="cb-rules">
+                <li><span class="cb-rule-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="16 2 16 8 22 8"/><line x1="23" y1="1" x2="16" y2="8"/><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span>부재중 전화 안내</span></li>
+                <li><span class="cb-rule-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>수신·발신 상담 확인 알림</span></li>
+                <li><span class="cb-rule-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><span>같은 번호는 <b>자정(00:00) 기준 하루 1회</b>만 발송</span></li>
+                <li><span class="cb-rule-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span>밤 9시~아침 9시 통화는 보내지 않고 <b>야간 대기</b></span></li>
+                <li><span class="cb-rule-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></span><span>제외한 번호로는 <b>발송하지 않음</b></span></li>
+            </ul>
+        </section>
+
+        <!-- 발송 알림톡 템플릿 — 운영자(is_admin)에게만 보이는 1줄 접힘 드롭다운 (JGT_CALLBACK_HIDE_TPL_V1) -->
+        <details class="cb-card cb-tpl-wrap" id="cb_tpl_wrap" data-settings-endpoint="/api/callback/settings" data-settings-field="template_seq" hidden>
+            <summary class="cb-tpl-sum" id="cb_tpl_sum">
+                <span class="cb-tpl-sum-label">발송 알림톡 템플릿</span>
+                <span class="cb-tpl-sum-now" id="cb_tpl_now">기본 템플릿</span>
+                <span class="cb-tpl-caret" aria-hidden="true">▾</span>
+            </summary>
+            <div class="cb-tpl-list" role="radiogroup" aria-label="발송 알림톡 템플릿" id="cb_tpl_list"></div>
+            <p class="cb-tpl-note" id="cb_tpl_note">운영자만 바꿀 수 있습니다. 고른 템플릿은 상담 확인 알림톡에 바로 쓰입니다.</p>
+        </details>
 
         <!-- ② 발송 제외 전화번호 -->
         <section class="cb-card" id="cb_excluded" aria-labelledby="cb_excluded_title">
             <div class="cb-card-head">
                 <h2 class="cb-card-title" id="cb_excluded_title">발송 제외 전화번호</h2>
-                <span class="cb-count-badge" id="cb_excl_badge">0개</span>
+                <span class="cb-count-chip" id="cb_excl_badge">0개</span>
             </div>
-            <p class="cb-card-sub">여기 올린 번호로는 콜백 알림톡을 <b>보내지 않습니다.</b> 새 번호는 전화번호를 넣고 <b>[+ 제외 추가]</b>를 누르세요.</p>
             <div class="cb-add-row">
-                <input type="text" autocomplete="off" id="cb_search" class="cb-input" placeholder="전화번호 입력 · 이름 검색" aria-label="전화번호 또는 이름 검색">
-                <button type="button" class="cb-btn cb-btn-add" id="cb_add_btn">+ 제외 추가</button>
+                <div class="cb-search-box">
+                    <span class="cb-search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+                    <input type="text" autocomplete="off" id="cb_search" class="cb-input" placeholder="전화번호 또는 이름 검색" aria-label="전화번호 또는 이름 검색">
+                </div>
+                <button type="button" class="cb-btn cb-btn-add" id="cb_add_btn">+ 추가</button>
             </div>
             <div class="cb-msg" id="cb_msg" role="status" aria-live="polite"></div>
             <ul class="cb-excl-list" id="cb_excl_list"></ul>
@@ -1174,7 +1261,7 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
         <section class="cb-card" id="cb_recent" aria-labelledby="cb_recent_title">
             <div class="cb-card-head">
                 <h2 class="cb-card-title" id="cb_recent_title">최근 콜백 발송 내역</h2>
-                <span class="cb-count-badge" id="cb_recent_count">0건</span>
+                <span class="cb-count-chip" id="cb_recent_count">0건</span>
             </div>
             <div class="cb-hist-list" id="cb_hist_list"></div>
         </section>
@@ -1190,17 +1277,14 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
 
 <script>
 /* ══════════════════════════════════════════════════════════════════════════
-   회원용 콜백 관리 — 일반 회원 화면 미리보기 (테스트 링크 · 2026-12-23)
+   회원용 콜백 관리 — 디자인 개선 시안 · 일반 회원 화면 미리보기 (테스트 링크 · 2026-12-23)
 
-   본 서버 templates/callback.html (JGT_CALLBACK_HIDE_TPL_V1 적용본 ·
-   sha256 bb47533b773c23be947c4062546ef8e0aa0c6e6e78d4e46b689ce8b263ca674a) 의
+   본 서버 templates/callback.html (JGT_CALLBACK_REDESIGN_V1 · hide-tpl 포함) 의
    일반 회원(is_admin=False) 화면을 그대로 옮긴 정적 미리보기다.
 
      · 서버 대신 아래 가상 데이터 S · EXCLUDED · RECENT 를 쓴다.
      · renderTemplateOptions() 는 본 서버와 같은 코드다 — 일반 회원이면
        「발송 알림톡 템플릿」 영역(#cb_tpl_wrap)을 DOM 에서 지운다.
-     · 운영자 전용 템플릿 지정 · 계정별 승인 템플릿 자동 매칭은 서버
-       (app/callback.py)에서 그대로 동작하고, 이 화면에는 보이지 않는다.
    ══════════════════════════════════════════════════════════════════════════ */
 (function () {
     'use strict';
@@ -1286,8 +1370,10 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
         sw.classList.toggle('is-on', on);
         sw.setAttribute('aria-checked', on ? 'true' : 'false');
         $('cb_switch_state').textContent = on ? 'ON' : 'OFF';
-        $('cb_state_pill').textContent = on ? '사용 중' : '꺼짐';
-        $('cb_state_pill').classList.toggle('is-off', !on);
+        var pill = $('cb_state_pill');
+        pill.textContent = on ? '서비스 이용 중' : '서비스 이용 중지';
+        pill.classList.toggle('is-off', !on);
+        pill.hidden = false;
         var desc = $('cb_switch_desc');
         if (on) {
             desc.innerHTML = '<b>켜짐</b> · 통화가 끝나면 알림톡을 자동으로 보냅니다.';
@@ -1363,6 +1449,8 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
         return (day === today ? '오늘 ' : (Number(m[2]) + '-' + Number(m[3]) + ' ')) + ('0' + m[4]).slice(-2) + ':' + m[5];
     }
 
+    var AVA_SVG = '<span class="cb-excl-ava" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>';
+
     function renderExcluded() {
         var list = $('cb_excl_list');
         if (!list) { return; }
@@ -1393,6 +1481,7 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
             var nm2 = nameOf(p);
             var sub = (nm2 ? nm2 + ' · ' : '') + whenDay(it.created_at);
             html += '<li class="cb-excl-item">' +
+                AVA_SVG +
                 '<div class="cb-excl-info">' +
                     '<a class="cb-tel" href="tel:' + esc(p) + '">' + esc(fmt(p)) + '</a>' +
                     '<span class="cb-excl-name">' + esc(sub) + '</span>' +
@@ -1518,6 +1607,8 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
     /* ── 권한 분기 (본 서버 코드와 같은 모양 — 이 미리보기는 이용 중 회원 기준) ── */
     function showPaywall() {
         $('cb_body').hidden = true;
+        var statePill = $('cb_state_pill');
+        if (statePill) { statePill.hidden = true; }
         var box = $('cb_paywall');
         box.hidden = false;
         var st = (S && S.status) || 'inactive';
