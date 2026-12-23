@@ -448,6 +448,161 @@ h1 {
     color: #1B3A63;
 }
 
+/* 2단계 안내 영상 (평소에도 바로 재생) */
+.vguide {
+    margin-top: 12px;
+    padding: 12px 12px 10px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: var(--tint);
+}
+.vguide-h {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    color: var(--navy);
+}
+.vguide-h .play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--blue);
+    flex: none;
+}
+.vguide-h .play svg { display: block; width: 10px; height: 10px; }
+.vguide-video {
+    display: block;
+    width: 100%;
+    max-width: 232px;
+    margin: 9px auto 0;
+    aspect-ratio: 9 / 16;
+    border-radius: 12px;
+    background: #0F2342;
+}
+.vguide-note {
+    margin-top: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -.01em;
+    text-align: center;
+    color: #1B3A63;
+}
+
+/* ── 다운로드 버튼 클릭 시 뜨는 15초 영상 안내 모달 ───────── */
+.vmodal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    overflow-y: auto;
+}
+.vmodal.open { display: flex; }
+.vmodal-back {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 20, 38, .78);
+}
+.vmodal-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 430px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    margin: auto;
+    padding: 16px 14px 12px;
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+    text-align: center;
+}
+.vmodal-x {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: #EDF2F9;
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.vmodal-x svg { display: block; width: 16px; height: 16px; }
+.vmodal-kicker {
+    padding: 0 40px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: var(--blue);
+}
+.vmodal-title {
+    margin-top: 4px;
+    padding: 0 6px;
+    font-size: 18.5px;
+    font-weight: 700;
+    line-height: 1.38;
+    letter-spacing: -.03em;
+    color: var(--navy);
+}
+.vmodal-title .em { color: #0B57D0; }
+.vmodal-video {
+    margin-top: 10px;
+    border-radius: 14px;
+    background: #0F2342;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+}
+.vmodal-video video {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: min(63vh, 560px);
+    aspect-ratio: 9 / 16;
+    background: #0F2342;
+}
+.vmodal-close2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 46px;
+    margin-top: 10px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    cursor: pointer;
+}
+body.modal-open { overflow: hidden; }
+
+@media (max-width: 360px) {
+    .vmodal-title { font-size: 17px; }
+    .vmodal-video video { height: min(58vh, 500px); }
+}
+
 /* ── 안내 줄 ────────────────────────────────────────────── */
 .note {
     margin-top: 18px;
@@ -593,6 +748,17 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
                         </div>
                     </div>
                     <p class="gnote">기존 폰에서 [설정] 창이 뜨면 ‘이 출처 허용’ 켜기</p>
+                    <div class="vguide" id="vguide-step2">
+                        <p class="vguide-h">
+                            <span class="play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="#FFFFFF"/></svg></span>
+                            15초 영상으로 따라 하기
+                        </p>
+                        <video class="vguide-video" id="video-step2" controls playsinline muted preload="metadata" poster="guide-samsung-poster.jpg" aria-label="삼성 보안 위험 자동 차단 해제 15초 안내 영상">
+                            <source src="guide-samsung.mp4" type="video/mp4">
+                            이 브라우저에서는 영상을 재생할 수 없습니다.
+                        </video>
+                        <p class="vguide-note">소리 없이 화면 위 자막만 따라 하시면 됩니다.</p>
+                    </div>
                 </li>
                 <li class="gitem">
                     <div class="ghead">
@@ -648,6 +814,25 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
     <p class="foot">중개톡 · app.joonggaetalk.com</p>
 </main>
 
+<!-- 다운로드 버튼을 누르면 바로 크게 뜨는 15초 영상 안내 모달 -->
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vmodal-title" aria-hidden="true">
+    <div class="vmodal-back" id="vmodal-back"></div>
+    <div class="vmodal-card">
+        <button class="vmodal-x" id="vmodal-x" type="button" aria-label="닫기">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5l11 11M13.5 2.5l-11 11" fill="none" stroke="#0F2342" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+        <p class="vmodal-kicker">콜백 앱 다운로드가 시작되었습니다</p>
+        <h2 class="vmodal-title" id="vmodal-title">보안 차단 창이 뜨면 <span class="em">[확인]</span>을 누르고<br>아래 영상대로 <span class="em">10초만</span> 설정을 꺼 주세요</h2>
+        <div class="vmodal-video">
+            <video id="video-modal" autoplay muted playsinline loop controls preload="auto" poster="guide-samsung-poster.jpg" aria-label="삼성 보안 위험 자동 차단 해제 15초 안내 영상">
+                <source src="guide-samsung.mp4" type="video/mp4">
+                이 브라우저에서는 영상을 재생할 수 없습니다.
+            </video>
+        </div>
+        <button class="vmodal-close2" id="vmodal-close2" type="button">닫기</button>
+    </div>
+</div>
+
 <script id="jgt-cb-install-fill">
 (function () {
     var state = window.__JGT_CB_INSTALL || {};
@@ -659,6 +844,45 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
     if (state.autoRedirect && state.intentUrl) {
         try { location.href = state.intentUrl; } catch (e) { }
     }
+})();
+</script>
+
+<script id="jgt-cb-install-video">
+(function () {
+    var modal = document.getElementById('vmodal');
+    var btn = document.getElementById('btn-download');
+    var vModal = document.getElementById('video-modal');
+    var vStep2 = document.getElementById('video-step2');
+    var back = document.getElementById('vmodal-back');
+    var x = document.getElementById('vmodal-x');
+    var close2 = document.getElementById('vmodal-close2');
+    if (!modal || !btn || !vModal) return;
+
+    function openModal() {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        try { vModal.currentTime = 0; } catch (e) { }
+        var p = vModal.play();
+        if (p && p.catch) p.catch(function () { });
+    }
+    function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        try { vModal.pause(); } catch (e) { }
+        if (vStep2) { try { vStep2.pause(); } catch (e) { } }
+    }
+
+    /* 다운로드(기본 동작)는 그대로 시작하고, 동시에 영상 안내를 크게 띄운다. */
+    btn.addEventListener('click', function () { openModal(); });
+    back.addEventListener('click', closeModal);
+    x.addEventListener('click', closeModal);
+    close2.addEventListener('click', closeModal);
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+    window.__JGT_CB_VIDEO = { open: openModal, close: closeModal };
 })();
 </script>
 </body>
