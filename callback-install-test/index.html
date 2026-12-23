@@ -173,38 +173,38 @@ h1 {
     color: var(--body);
 }
 
-/* ── 설치 순서 ──────────────────────────────────────────── */
-.steps {
+/* ── 설치 순서 (그림 안내) ──────────────────────────────── */
+.guide {
     margin-top: 24px;
-    padding: 16px 16px 4px;
+    padding: 16px 14px 16px;
     border: 1.5px solid var(--line);
     border-radius: 16px;
     background: #FFFFFF;
 }
-.steps-h {
+.guide-h {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 11px;
+    margin-bottom: 14px;
     font-size: 15px;
     font-weight: 600;
     letter-spacing: -.01em;
     color: var(--navy);
 }
-.steps-h::before {
+.guide-h::before {
     content: "";
     width: 5px;
     height: 15px;
     border-radius: 3px;
     background: var(--blue);
 }
-.step-list { list-style: none; }
-.step-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-    padding-bottom: 13px;
+.glist { list-style: none; }
+.gitem + .gitem {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
 }
+.ghead { display: flex; align-items: flex-start; gap: 10px; }
 .num {
     flex: none;
     width: 26px;
@@ -214,31 +214,186 @@ h1 {
     background: var(--navy);
     color: #FFFFFF;
     font-size: 14.5px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1;
     display: flex;
     align-items: center;
     justify-content: center;
 }
-.step-text {
+.gtext {
     flex: 1 1 auto;
     font-size: 16.5px;
-    line-height: 1.5;
+    line-height: 1.45;
     letter-spacing: -.02em;
     color: var(--navy);
 }
-.key {
+.em { font-weight: 700; }
+.nw { white-space: nowrap; }
+.done-chip {
     display: inline-block;
-    padding: 0 7px 1px;
-    border: 1.5px solid var(--navy);
-    border-radius: 6px;
+    margin-left: 3px;
+    padding: 1px 8px 2px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.35;
+    white-space: nowrap;
+    vertical-align: 2px;
+}
+
+/* 미니 화면 모형 */
+.mock {
+    width: 100%;
+    max-width: 300px;
+    margin: 10px auto 0;
+    border: 2px solid var(--navy);
+    border-radius: 14px;
+    background: #FFFFFF;
+    overflow: hidden;
+}
+.mock p { text-align: left; }
+
+/* 1단계: 내려받은 파일 · 열기 */
+.mk-file {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 12px 11px;
+    background: #EAF2FF;
+}
+.mk-ico { flex: none; width: 28px; height: 28px; }
+.mk-ico svg { display: block; width: 28px; height: 28px; }
+.mk-finfo { flex: 1 1 auto; min-width: 0; }
+.mk-fname {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+    color: var(--navy);
+}
+.mk-fsub {
+    margin-top: 2px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #1B3A63;
+}
+.mk-or {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #1B3A63;
+}
+.mk-or::before,
+.mk-or::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--line);
+}
+.mk-open,
+.mk-install {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 12px 12px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--blue);
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1;
+}
+
+/* 2단계: 보안상 허용되지 않음 → 설정 */
+.mk-dialog { padding: 15px 14px 12px; }
+.mk-dtitle {
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.35;
+    color: var(--navy);
+}
+.mk-dbody {
+    margin-top: 6px;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: -.01em;
+    color: #1B3A63;
+}
+.mk-dbtns {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+}
+.mk-cancel {
+    padding: 8px 12px;
     font-size: 15px;
     font-weight: 600;
-    line-height: 1.45;
-    white-space: nowrap;
+    color: var(--navy);
 }
-.em { font-weight: 600; }
-.nw { white-space: nowrap; }
+.mk-set {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 76px;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 9px;
+    background: var(--blue);
+    box-shadow: 0 0 0 3px #C7D9FD;
+    color: #FFFFFF;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* 3단계: 이 출처 허용 스위치 → 설치 */
+.mk-swrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 14px 12px;
+}
+.mk-swlabel {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.3;
+    color: var(--navy);
+}
+.mk-toggle {
+    position: relative;
+    flex: none;
+    width: 48px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--blue);
+    box-shadow: 0 0 0 3px #C7D9FD;
+}
+.mk-knob {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #FFFFFF;
+}
+.mk-split { height: 1px; margin: 0 12px; background: var(--line); }
 
 /* ── 안내 줄 ────────────────────────────────────────────── */
 .note {
@@ -303,7 +458,10 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
     .card { padding: 24px 16px 22px; }
     h1 { font-size: 24px; }
     .btn { font-size: 17.5px; min-height: 58px; }
-    .step-text { font-size: 15.5px; }
+    .guide { padding: 14px 10px 14px; }
+    .gtext { font-size: 15.5px; }
+    .mk-dtitle { font-size: 15.5px; }
+    .mk-fname { font-size: 14px; }
 }
 </style>
 </head>
@@ -323,20 +481,57 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
         </a>
         <p class="under-btn">버튼을 누르면 설치 파일이 바로 내려받아집니다.</p>
 
-        <div class="steps">
-            <p class="steps-h">설치 순서</p>
-            <ol class="step-list">
-                <li>
-                    <span class="num">1</span>
-                    <p class="step-text">위 버튼을 눌러 파일 받기</p>
+        <div class="guide">
+            <p class="guide-h">설치 순서</p>
+            <ol class="glist">
+                <li class="gitem">
+                    <div class="ghead">
+                        <span class="num">1</span>
+                        <p class="gtext">내려받은 파일 <strong class="em">중개톡-콜백.apk</strong> 또는 화면 아래 <strong class="em">열기</strong> 누르기</p>
+                    </div>
+                    <div class="mock" role="img" aria-label="다운로드 완료된 중개톡-콜백.apk 파일과 열기 버튼">
+                        <div class="mk-file">
+                            <span class="mk-ico" aria-hidden="true">
+                                <svg viewBox="0 0 28 28"><path d="M6 2h10l6 6v18H6z" fill="#0F2342"/><path d="M16 2v6h6z" fill="#5C7CA8"/><rect x="10" y="15" width="8" height="2" rx="1" fill="#FFFFFF"/><rect x="10" y="19" width="8" height="2" rx="1" fill="#FFFFFF"/></svg>
+                            </span>
+                            <div class="mk-finfo">
+                                <p class="mk-fname">중개톡-콜백.apk</p>
+                                <p class="mk-fsub">다운로드 완료</p>
+                            </div>
+                        </div>
+                        <p class="mk-or">또는</p>
+                        <div class="mk-open">열기</div>
+                    </div>
                 </li>
-                <li>
-                    <span class="num">2</span>
-                    <p class="step-text">화면 아래 <span class="key">열기</span> 누르기 (설치 완료)</p>
+                <li class="gitem">
+                    <div class="ghead">
+                        <span class="num">2</span>
+                        <p class="gtext"><strong class="em">보안상 허용되지 않음</strong> 창이 뜨면 오른쪽 아래 <strong class="em">설정</strong> 누르기</p>
+                    </div>
+                    <div class="mock" role="img" aria-label="보안상 허용되지 않음 창에서 설정 버튼 누르기">
+                        <div class="mk-dialog">
+                            <p class="mk-dtitle">보안상 허용되지 않음</p>
+                            <p class="mk-dbody">이 출처의 앱을 설치할 수 없습니다.</p>
+                            <div class="mk-dbtns">
+                                <span class="mk-cancel">취소</span>
+                                <span class="mk-set">설정</span>
+                            </div>
+                        </div>
+                    </div>
                 </li>
-                <li>
-                    <span class="num">3</span>
-                    <p class="step-text">"보안상 허용" 창이 뜨면 <span class="em nw">설정 → 이 출처 허용</span> <span class="nw">한 번만</span> 켜기</p>
+                <li class="gitem">
+                    <div class="ghead">
+                        <span class="num">3</span>
+                        <p class="gtext"><strong class="em">이 출처 허용</strong> 스위치를 한 번만 켜고 <strong class="em">설치</strong> 누르기 <span class="done-chip">완료!</span></p>
+                    </div>
+                    <div class="mock" role="img" aria-label="이 출처 허용 스위치를 켜고 설치 버튼 누르기">
+                        <div class="mk-swrow">
+                            <span class="mk-swlabel">이 출처 허용</span>
+                            <span class="mk-toggle" aria-hidden="true"><span class="mk-knob"></span></span>
+                        </div>
+                        <div class="mk-split"></div>
+                        <div class="mk-install">설치</div>
+                    </div>
                 </li>
             </ol>
         </div>
