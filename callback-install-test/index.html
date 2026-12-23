@@ -103,7 +103,7 @@ body {
     min-height: 100dvh;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: center;
 }
 a { color: inherit; }
 img { display: block; }
@@ -138,20 +138,20 @@ h1 {
     color: var(--body);
 }
 
-/* ── 큰 버튼 ────────────────────────────────────────────── */
+/* ── 큰 다운로드 버튼 ───────────────────────────────────── */
 .btn {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     width: 100%;
-    min-height: 62px;
-    margin-top: 26px;
+    min-height: 64px;
+    margin-top: 28px;
     padding: 12px 16px;
     border-radius: 14px;
     background: var(--navy);
     color: #FFFFFF;
-    font-size: 19px;
+    font-size: 19.5px;
     font-weight: 600;
     letter-spacing: -.025em;
     line-height: 1.3;
@@ -164,334 +164,35 @@ h1 {
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible { outline: 3px solid rgba(37, 99, 235, .55); outline-offset: 2px; }
 .btn .ico { font-size: 20px; line-height: 1; }
-.under-btn {
-    margin-top: 10px;
-    font-size: 14.5px;
-    line-height: 1.45;
-    letter-spacing: -.01em;
-    text-align: center;
-    color: var(--body);
-}
 
-/* ── 설치 순서 (그림 안내) ──────────────────────────────── */
-.guide {
-    margin-top: 24px;
-    padding: 16px 14px 16px;
-    border: 1.5px solid var(--line);
-    border-radius: 16px;
-    background: #FFFFFF;
-}
-.guide-h {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 14px;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: -.01em;
-    color: var(--navy);
-}
-.guide-h::before {
-    content: "";
-    width: 5px;
-    height: 15px;
-    border-radius: 3px;
-    background: var(--blue);
-}
-.glist { list-style: none; }
-.gitem + .gitem {
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-}
-.ghead { display: flex; align-items: flex-start; gap: 10px; }
-.num {
-    flex: none;
-    width: 26px;
-    height: 26px;
-    margin-top: 1px;
-    border-radius: 50%;
-    background: var(--navy);
-    color: #FFFFFF;
-    font-size: 14.5px;
-    font-weight: 700;
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.gtext {
-    flex: 1 1 auto;
-    font-size: 16.5px;
-    line-height: 1.45;
-    letter-spacing: -.02em;
-    color: var(--navy);
-}
-.em { font-weight: 700; }
-.nw { white-space: nowrap; }
-.done-chip {
-    display: inline-block;
-    margin-left: 3px;
-    padding: 1px 8px 2px;
-    border-radius: 999px;
-    background: var(--blue);
-    color: #FFFFFF;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: -.01em;
-    line-height: 1.35;
-    white-space: nowrap;
-    vertical-align: 2px;
-}
-
-/* 미니 화면 모형 */
-.mock {
-    width: 100%;
-    max-width: 300px;
-    margin: 10px auto 0;
-    border: 2px solid var(--navy);
-    border-radius: 14px;
-    background: #FFFFFF;
-    overflow: hidden;
-}
-.mock p { text-align: left; }
-
-/* 1·3단계: 다운로드 완료 알림 · 다운로드 목록 · 열기 */
-.mk-noti {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 10px 12px;
-    background: #EAF2FF;
-}
-.mk-check { flex: none; width: 24px; height: 24px; }
-.mk-check svg { display: block; width: 24px; height: 24px; }
-.mk-ninfo { flex: 1 1 auto; min-width: 0; }
-.mk-ntitle {
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.3;
-    letter-spacing: -.01em;
-    color: var(--navy);
-}
-.mk-nsub {
-    margin-top: 1px;
-    font-size: 11.5px;
-    font-weight: 600;
-    line-height: 1.3;
-    color: #1B3A63;
-}
-.mk-nopen {
-    flex: none;
-    padding: 4px 2px;
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--blue);
-}
-.mk-dlrow {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px;
-}
-.mk-ico { flex: none; width: 28px; height: 28px; }
-.mk-ico svg { display: block; width: 28px; height: 28px; }
-.mk-finfo { flex: 1 1 auto; min-width: 0; }
-.mk-fname {
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.3;
-    letter-spacing: -.01em;
-    color: var(--navy);
-}
-.mk-fsub {
-    margin-top: 2px;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.3;
-    color: #1B3A63;
-}
-.mk-dlbar {
-    display: flex;
-    justify-content: flex-end;
-    padding: 0 12px 12px;
-}
-.mk-openpill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    min-width: 62px;
-    height: 34px;
-    padding: 0 18px;
-    border-radius: 999px;
-    background: var(--blue);
-    color: #FFFFFF;
-    font-size: 14.5px;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -.01em;
-}
-.mk-install {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 4px 12px 12px;
-    height: 44px;
-    border-radius: 10px;
-    background: var(--blue);
-    color: #FFFFFF;
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: -.01em;
-    line-height: 1;
-}
-.mk-arrow { display: flex; justify-content: center; padding: 4px 0 2px; }
-.mk-arrow svg { display: block; width: 22px; height: 22px; }
-
-/* 2단계: 출처를 알 수 없는 앱 차단됨 → 보안 위험 자동 차단 끄기(OFF) */
-.mk-dialog { padding: 14px 14px 12px; }
-.mk-shield {
+/* ── 보조 영상 링크 ─────────────────────────────────────── */
+.vlink {
     display: block;
-    width: 42px;
-    height: 42px;
-    margin: 0 auto 8px;
-}
-.mk-shield svg { display: block; width: 42px; height: 42px; }
-.mock .mk-dtitle {
-    font-size: 16.5px;
-    font-weight: 700;
-    letter-spacing: -.02em;
-    line-height: 1.35;
-    text-align: center;
-    color: var(--navy);
-}
-.mock .mk-dbody {
-    margin-top: 6px;
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.45;
-    letter-spacing: -.01em;
-    text-align: center;
-    color: #1B3A63;
-}
-.mock .mk-ok {
-    margin-top: 10px;
-    padding-top: 9px;
-    border-top: 1px solid var(--line);
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.3;
-    text-align: center;
-    color: var(--blue);
-}
-.mk-offbox { padding: 11px 12px 12px; }
-.mk-path {
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.45;
-    letter-spacing: -.01em;
-    color: #1B3A63;
-}
-.mk-path strong { color: var(--navy); }
-.mk-offrow {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 8px;
-}
-.mk-offlabel {
-    flex: 1 1 auto;
-    font-size: 14.5px;
-    font-weight: 700;
-    letter-spacing: -.01em;
-    line-height: 1.3;
-    color: var(--navy);
-}
-.mk-offstate {
-    flex: none;
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: .02em;
-    line-height: 1;
-    color: #1B3A63;
-}
-.mk-toggle {
-    position: relative;
-    flex: none;
-    width: 46px;
-    height: 26px;
-    border-radius: 999px;
-    background: #9AA8BC;
-}
-.mk-knob {
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #FFFFFF;
-}
-.mk-split { height: 1px; margin: 0 12px; background: var(--line); }
-
-/* 보조 안내 1줄 */
-.gnote {
-    max-width: 300px;
-    margin: 8px auto 0;
-    font-size: 13.5px;
-    font-weight: 500;
-    line-height: 1.45;
-    letter-spacing: -.01em;
-    text-align: center;
-    color: #1B3A63;
-}
-
-/* 2단계 안내 영상 버튼 (누르면 모달에서 소리 켜진 채 재생) */
-.vguide-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    width: 100%;
-    max-width: 300px;
-    min-height: 54px;
-    margin: 14px auto 0;
-    padding: 12px 14px;
+    width: -moz-fit-content;
+    width: fit-content;
+    min-height: 44px;
+    margin: 16px auto 0;
+    padding: 11px 12px;
     border: 0;
-    border-radius: 12px;
-    background: var(--blue);
-    color: #FFFFFF;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--blue);
     font-family: inherit;
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: -.025em;
-    line-height: 1.25;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -.015em;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 3px;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: background .15s ease, transform .05s ease;
 }
-.vguide-btn:hover { background: #1D4FD8; }
-.vguide-btn:active { transform: translateY(1px); }
-.vguide-btn:focus-visible { outline: 3px solid rgba(37, 99, 235, .55); outline-offset: 2px; }
-.vguide-btn .play-ico,
-.vmodal-play .play-ico {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: #FFFFFF;
-}
-.vguide-btn .play-ico svg,
-.vmodal-play .play-ico svg { display: block; width: 11px; height: 11px; }
-.vguide-btn .play-ico svg path,
-.vmodal-play .play-ico svg path { fill: var(--blue); }
+.vlink:hover { color: #1D4FD8; }
+.vlink:active { transform: translateY(1px); }
+.vlink:focus-visible { outline: 3px solid rgba(37, 99, 235, .55); outline-offset: 2px; }
 
-/* ── 다운로드 버튼 클릭 시 뜨는 15초 영상 안내 모달 ───────── */
+/* ── 영상 안내 모달 (다운로드 클릭 · 영상 보기 링크로 열림) ── */
 .vmodal {
     position: fixed;
     inset: 0;
@@ -516,7 +217,7 @@ h1 {
     max-height: calc(100dvh - 24px);
     overflow-y: auto;
     margin: auto;
-    padding: 16px 14px 12px;
+    padding: 18px 14px 12px;
     border-radius: 18px;
     background: #FFFFFF;
     box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
@@ -541,41 +242,26 @@ h1 {
     justify-content: center;
 }
 .vmodal-x svg { display: block; width: 16px; height: 16px; }
-.vmodal-kicker {
-    padding: 0 40px;
-    font-size: 13px;
+
+.vmodal-guide {
+    padding: 0 36px;
+    font-size: 18px;
     font-weight: 700;
-    letter-spacing: -.01em;
-    color: var(--blue);
-}
-.vmodal-title {
-    margin-top: 4px;
-    padding: 0 6px;
-    font-size: 18.5px;
-    font-weight: 700;
-    line-height: 1.38;
+    line-height: 1.42;
     letter-spacing: -.03em;
+    text-align: center;
     color: var(--navy);
 }
-.vmodal-title .em { color: #0B57D0; }
-/* 모달 안내 화면 — 영상 전에 먼저 [확인] → [영상 보기] 순서를 보여 준다 */
-.vmodal-desc {
-    margin-top: 10px;
-    padding: 0 4px;
-    font-size: 15.5px;
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: -.02em;
-    color: var(--body);
-}
-.vmodal-desc .em { color: var(--navy); }
-.vmodal-play {
+.vmodal-guide .vline { display: inline-block; }
+.vmodal-guide .em { color: #0B57D0; }
+
+.vmodal-sound {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     width: 100%;
-    min-height: 60px;
+    min-height: 58px;
     margin-top: 14px;
     padding: 11px 12px;
     border: 0;
@@ -583,7 +269,7 @@ h1 {
     background: var(--blue);
     color: #FFFFFF;
     font-family: inherit;
-    font-size: 18px;
+    font-size: 18.5px;
     font-weight: 700;
     letter-spacing: -.025em;
     line-height: 1.25;
@@ -591,23 +277,14 @@ h1 {
     -webkit-tap-highlight-color: transparent;
     transition: background .15s ease, transform .05s ease;
 }
-.vmodal-play:hover { background: #1D4FD8; }
-.vmodal-play:active { transform: translateY(1px); }
-.vmodal-play:focus-visible { outline: 3px solid rgba(37, 99, 235, .55); outline-offset: 2px; }
-.vmodal-play-txt { display: block; text-align: center; }
-.vmodal-play-sub {
-    display: block;
-    margin-top: 2px;
-    font-size: 13.5px;
-    font-weight: 600;
-    letter-spacing: -.01em;
-    line-height: 1.25;
-}
-.vmodal-stage { display: none; }
-.vmodal-card.video-on .vmodal-intro { display: none; }
-.vmodal-card.video-on .vmodal-stage { display: block; }
+.vmodal-sound:hover { background: #1D4FD8; }
+.vmodal-sound:active { transform: translateY(1px); }
+.vmodal-sound:focus-visible { outline: 3px solid rgba(37, 99, 235, .55); outline-offset: 2px; }
+.vmodal-sound.is-on { background: var(--navy); cursor: default; }
+.vmodal-sound.is-on:hover { background: var(--navy); }
+
 .vmodal-video {
-    margin-top: 10px;
+    margin-top: 12px;
     border-radius: 14px;
     background: #0F2342;
     overflow: hidden;
@@ -639,16 +316,10 @@ h1 {
     letter-spacing: -.02em;
     cursor: pointer;
 }
+.vmodal-close2:focus-visible { outline: 3px solid rgba(37, 99, 235, .55); outline-offset: 2px; }
 body.modal-open { overflow: hidden; }
 
-@media (max-width: 360px) {
-    .vmodal-title { font-size: 17px; }
-    .vmodal-play { font-size: 16.5px; }
-    .vguide-btn { font-size: 15.5px; }
-    .vmodal-video video { height: min(54vh, 480px); }
-}
-
-/* ── 안내 줄 ────────────────────────────────────────────── */
+/* ── 안내 줄 (인앱·iOS 화면용) ──────────────────────────── */
 .note {
     margin-top: 18px;
     padding: 13px 14px;
@@ -674,9 +345,11 @@ body.modal-open { overflow: hidden; }
     color: var(--navy);
 }
 .hint .em { font-weight: 600; }
+.em { font-weight: 700; }
+.nw { white-space: nowrap; }
 
 .foot {
-    margin-top: 20px;
+    margin-top: 22px;
     font-size: 13px;
     line-height: 1.4;
     text-align: center;
@@ -692,7 +365,6 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
 /* ── PC: 가운데 카드 ───────────────────────────────────── */
 @media (min-width: 720px) {
     body {
-        align-items: center;
         padding: 36px 20px;
         background: #F2F6FB;
     }
@@ -711,10 +383,10 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
     .card { padding: 24px 16px 22px; }
     h1 { font-size: 24px; }
     .btn { font-size: 17.5px; min-height: 58px; }
-    .guide { padding: 14px 10px 14px; }
-    .gtext { font-size: 15.5px; }
-    .mock .mk-dtitle { font-size: 15.5px; }
-    .mk-fname { font-size: 14px; }
+    .vlink { font-size: 14px; }
+    .vmodal-guide { font-size: 16.5px; padding: 0 28px; }
+    .vmodal-sound { font-size: 16.5px; min-height: 54px; }
+    .vmodal-video video { height: min(52vh, 460px); }
 }
 </style>
 </head>
@@ -730,102 +402,9 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
         <p class="lead">통화가 끝나면 고객에게 알림톡을 보내 주는 앱입니다.</p>
 
         <a class="btn" id="btn-download" href="https://app.joonggaetalk.com/callback-apk">
-            <span class="ico" aria-hidden="true">📲</span><span>중개톡 콜백 앱 내려받기</span>
+            <span class="ico" aria-hidden="true">📥</span><span>중개톡 콜백 앱 내려받기</span>
         </a>
-        <p class="under-btn">버튼을 누르면 설치 파일이 바로 내려받아집니다.</p>
-
-        <div class="guide">
-            <p class="guide-h">설치 순서</p>
-            <ol class="glist">
-                <li class="gitem">
-                    <div class="ghead">
-                        <span class="num">1</span>
-                        <p class="gtext">내려받은 파일 또는 화면 위/아래 <strong class="em">열기</strong> 누르기</p>
-                    </div>
-                    <div class="mock" role="img" aria-label="다운로드 1개 완료 알림과 다운로드 목록에서 열기 누르기">
-                        <div class="mk-noti">
-                            <span class="mk-check" aria-hidden="true">
-                                <svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 6.5" fill="none" stroke="#2563EB" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            </span>
-                            <div class="mk-ninfo">
-                                <p class="mk-ntitle">다운로드 1개 완료</p>
-                                <p class="mk-nsub">app.joonggaetalk.com</p>
-                            </div>
-                            <span class="mk-nopen">열기</span>
-                        </div>
-                        <div class="mk-split"></div>
-                        <div class="mk-dlrow">
-                            <span class="mk-ico" aria-hidden="true">
-                                <svg viewBox="0 0 28 28"><path d="M6 2h10l6 6v18H6z" fill="#0F2342"/><path d="M16 2v6h6z" fill="#5C7CA8"/><rect x="10" y="15" width="8" height="2" rx="1" fill="#FFFFFF"/><rect x="10" y="19" width="8" height="2" rx="1" fill="#FFFFFF"/></svg>
-                            </span>
-                            <div class="mk-finfo">
-                                <p class="mk-fname">중개톡-콜백.apk</p>
-                                <p class="mk-fsub">5.78MB · app.joonggaetalk.com</p>
-                            </div>
-                        </div>
-                        <div class="mk-dlbar">
-                            <span class="mk-openpill">열기</span>
-                        </div>
-                    </div>
-                </li>
-                <li class="gitem">
-                    <div class="ghead">
-                        <span class="num">2</span>
-                        <p class="gtext"><strong class="em">“출처를 알 수 없는 앱 차단됨”</strong> 창이 뜨면 폰 <strong class="em">설정</strong> → <strong class="em nw">보안 및 개인정보 보호</strong> → <strong class="em nw">보안 위험 자동 차단</strong> 잠깐 <strong class="em nw">끄기(OFF)</strong></p>
-                    </div>
-                    <div class="mock" role="img" aria-label="출처를 알 수 없는 앱 차단됨 창과 보안 위험 자동 차단 토글 끄기 설정 화면">
-                        <div class="mk-dialog">
-                            <span class="mk-shield" aria-hidden="true">
-                                <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#2563EB"/><path d="M24 8l11 4v9c0 7.7-4.6 13.5-11 16-6.4-2.5-11-8.3-11-16v-9l11-4z" fill="#FFFFFF"/><path d="M24 15l6.5 2.4v5c0 4.3-2.7 7.6-6.5 9.1-3.8-1.5-6.5-4.8-6.5-9.1v-5L24 15z" fill="#2563EB"/></svg>
-                            </span>
-                            <p class="mk-dtitle">출처를 알 수 없는 앱 차단됨</p>
-                            <p class="mk-dbody">보안 위험 자동 차단에서 출처를 알 수 없는 앱의 설치를 차단합니다.</p>
-                            <p class="mk-ok">확인</p>
-                        </div>
-                        <div class="mk-split"></div>
-                        <div class="mk-offbox">
-                            <p class="mk-path">설정 &gt; 보안 및 개인정보 보호 &gt; <strong>보안 위험 자동 차단</strong></p>
-                            <div class="mk-offrow">
-                                <span class="mk-offlabel">보안 위험 자동 차단</span>
-                                <span class="mk-offstate">OFF</span>
-                                <span class="mk-toggle" aria-hidden="true"><span class="mk-knob"></span></span>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="gnote">기존 폰에서 [설정] 창이 뜨면 ‘이 출처 허용’ 켜기</p>
-                    <button class="vguide-btn" id="btn-step2-video" type="button" aria-controls="vmodal">
-                        <span class="play-ico" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span>
-                        <span>15초 영상으로 따라 하기</span>
-                    </button>
-                </li>
-                <li class="gitem">
-                    <div class="ghead">
-                        <span class="num">3</span>
-                        <p class="gtext">다시 크롬 다운로드에서 <strong class="em">열기</strong> → <strong class="em">설치</strong> <span class="nw">누르기 <span class="done-chip">완료!</span></span></p>
-                    </div>
-                    <div class="mock" role="img" aria-label="다운로드 목록에서 열기를 누른 뒤 설치 버튼 누르기">
-                        <div class="mk-dlrow">
-                            <span class="mk-ico" aria-hidden="true">
-                                <svg viewBox="0 0 28 28"><path d="M6 2h10l6 6v18H6z" fill="#0F2342"/><path d="M16 2v6h6z" fill="#5C7CA8"/><rect x="10" y="15" width="8" height="2" rx="1" fill="#FFFFFF"/><rect x="10" y="19" width="8" height="2" rx="1" fill="#FFFFFF"/></svg>
-                            </span>
-                            <div class="mk-finfo">
-                                <p class="mk-fname">중개톡-콜백.apk</p>
-                                <p class="mk-fsub">다운로드 완료</p>
-                            </div>
-                            <span class="mk-openpill">열기</span>
-                        </div>
-                        <div class="mk-split"></div>
-                        <div class="mk-arrow" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </div>
-                        <div class="mk-install">설치</div>
-                    </div>
-                    <p class="gnote">설치 끝난 뒤 보안 위험 자동 차단은 다시 켜셔도 됩니다</p>
-                </li>
-            </ol>
-        </div>
-
-        <p class="note">설치한 앱에서 중개톡 회원 번호로 로그인하세요.</p>
+        <button class="vlink" id="btn-guide-video" type="button" aria-controls="vmodal">▶ 보안 차단 해제 15초 영상 보기</button>
     </section>
 
     <!-- 카톡 · 네이버 · 인스타 등 인앱 브라우저(안드로이드) -->
@@ -852,29 +431,20 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
     <p class="foot">중개톡 · app.joonggaetalk.com</p>
 </main>
 
-<!-- 다운로드 버튼을 누르면 바로 크게 뜨는 15초 영상 안내 모달 -->
+<!-- 다운로드 버튼을 누르면 바로 열리는 15초 영상 안내 모달 -->
 <div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vmodal-title" aria-hidden="true">
     <div class="vmodal-back" id="vmodal-back"></div>
     <div class="vmodal-card">
         <button class="vmodal-x" id="vmodal-x" type="button" aria-label="닫기">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5l11 11M13.5 2.5l-11 11" fill="none" stroke="#0F2342" stroke-width="2.4" stroke-linecap="round"/></svg>
         </button>
-        <p class="vmodal-kicker">콜백 앱 다운로드가 시작되었습니다</p>
-        <h2 class="vmodal-title" id="vmodal-title">설정을 끄는 방법을<br><span class="em">15초 영상</span>으로 알려 드립니다</h2>
-        <div class="vmodal-intro" id="vmodal-intro">
-            <p class="vmodal-desc">보안 차단 창이 뜨면 <span class="em">[확인]</span>을 누르신 뒤,<br>아래 <span class="em">영상 보기</span>를 눌러 따라 하세요.</p>
-            <button class="vmodal-play" id="vmodal-play" type="button">
-                <span class="play-ico" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span>
-                <span class="vmodal-play-txt">15초 영상으로 따라 하기<span class="vmodal-play-sub"> (음성 안내)</span></span>
-            </button>
-        </div>
-        <div class="vmodal-stage" id="vmodal-stage">
-            <div class="vmodal-video">
-                <video id="video-modal" controls playsinline preload="none" poster="guide-samsung-poster.jpg" aria-label="삼성 보안 위험 자동 차단 해제 15초 안내 영상">
-                    <source src="guide-samsung.mp4" type="video/mp4">
-                    이 브라우저에서는 영상을 재생할 수 없습니다.
-                </video>
-            </div>
+        <h2 class="vmodal-guide" id="vmodal-title"><span class="vline">보안 차단 창이 뜨면</span> <span class="vline"><span class="em">[확인]</span>을 누르신 뒤</span> <span class="vline">아래 영상대로 설정을 꺼 주세요</span></h2>
+        <button class="vmodal-sound" id="vmodal-sound" type="button" aria-pressed="false">🔊 안내 음성 켜기</button>
+        <div class="vmodal-video">
+            <video id="video-modal" muted autoplay playsinline controls preload="auto" poster="guide-samsung-poster.jpg" aria-label="삼성 보안 위험 자동 차단 해제 15초 안내 영상">
+                <source src="guide-samsung.mp4" type="video/mp4">
+                이 브라우저에서는 영상을 재생할 수 없습니다.
+            </video>
         </div>
         <button class="vmodal-close2" id="vmodal-close2" type="button">닫기</button>
     </div>
@@ -898,47 +468,59 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
 (function () {
     var modal = document.getElementById('vmodal');
     var btn = document.getElementById('btn-download');
+    var guideBtn = document.getElementById('btn-guide-video');
     var vModal = document.getElementById('video-modal');
     var back = document.getElementById('vmodal-back');
     var x = document.getElementById('vmodal-x');
     var close2 = document.getElementById('vmodal-close2');
-    var cardEl = modal ? modal.querySelector('.vmodal-card') : null;
-    var playBtn = document.getElementById('vmodal-play');
-    var step2Btn = document.getElementById('btn-step2-video');
-    if (!modal || !btn || !vModal || !cardEl) return;
+    var soundBtn = document.getElementById('vmodal-sound');
+    if (!modal || !btn || !vModal) return;
 
     var DOWNLOAD_URL = 'https://app.joonggaetalk.com/callback-apk';
     var downloadPending = false;
-    var api = { open: null, close: null, play: null, downloadAt: 0 };
+    var api = { open: null, close: null, soundOn: null, downloadAt: 0 };
     window.__JGT_CB_VIDEO = api;
 
-    /* 모달을 열면 언제나 안내 화면(영상 숨김)부터. 영상은 버튼을 누를 때만 소리 켜진 채 재생한다. */
-    function resetToIntro() {
-        cardEl.classList.remove('video-on');
-        try { vModal.pause(); } catch (e) { }
-        try { vModal.currentTime = 0; } catch (e) { }
+    /* 안내 음성 버튼 표시: 소리 꺼짐 = [🔊 안내 음성 켜기], 소리 켜짐 = [🔊 안내 음성 켜짐] */
+    function paintSoundBtn(on) {
+        if (!soundBtn) return;
+        soundBtn.classList.toggle('is-on', !!on);
+        soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        soundBtn.textContent = on ? '🔊 안내 음성 켜짐' : '🔊 안내 음성 켜기';
     }
-    function startVideo() {
-        cardEl.classList.add('video-on');
-        try { vModal.currentTime = 0; } catch (e) { }
-        /* 사용자가 직접 버튼을 눌렀을 때만 호출 → 브라우저 정책상 소리 켜진 재생이 허용된다. */
-        vModal.muted = false;
-        var p = vModal.play();
-        if (p && p.catch) p.catch(function () { });
-    }
-    function openModal(playNow) {
+
+    /* 모달을 열면 곧바로 영상을 재생한다.
+       · withSound=false (내려받기 클릭): muted 자동 재생 — [안내 음성 켜기]를 누르면 소리가 켜진다.
+       · withSound=true  (영상 보기 링크 클릭): 사용자가 직접 누른 것이므로 소리 켜진 채 바로 재생. */
+    function openModal(withSound) {
+        var sound = !!withSound;
         modal.classList.add('open');
         modal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
-        if (playNow) startVideo();
-        else resetToIntro();
+        paintSoundBtn(sound);
+        try { vModal.pause(); } catch (e) { }
+        try { vModal.currentTime = 0; } catch (e) { }
+        vModal.muted = !sound;
+        var p = vModal.play();
+        if (p && p.catch) p.catch(function () { });
     }
     function closeModal() {
         modal.classList.remove('open');
         modal.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('modal-open');
-        cardEl.classList.remove('video-on');
         try { vModal.pause(); } catch (e) { }
+        try { vModal.currentTime = 0; } catch (e) { }
+        vModal.muted = true;
+        paintSoundBtn(false);
+    }
+    /* [🔊 안내 음성 켜기] 클릭: 처음부터 소리 켜진 채 재생한다. */
+    function soundOn() {
+        vModal.muted = false;
+        vModal.defaultMuted = false;
+        try { vModal.currentTime = 0; } catch (e) { }
+        paintSoundBtn(true);
+        var p = vModal.play();
+        if (p && p.catch) p.catch(function () { });
     }
 
     /* APK 다운로드는 페이지를 이동시키지 않는 숨은 iframe 으로 요청한다. */
@@ -981,32 +563,25 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
         setTimeout(function () { if (downloadPending) { downloadPending = false; triggerDownload(); } }, 700);
     }
 
-    /* 다운로드 버튼: 모달을 먼저 열어 안내 화면을 보여 주고 → 250ms 뒤 APK 다운로드. 영상은 아직 재생하지 않는다. */
+    /* 내려받기 버튼: 0ms 에 모달을 먼저 즉시 열고(영상 muted 자동 재생) → 250ms 뒤 숨은 iframe 으로 APK 다운로드. */
     btn.addEventListener('click', function (e) {
         e.preventDefault();
         openModal(false);
         scheduleDownload();
     });
 
-    /* 안내 화면의 큰 [15초 영상으로 따라 하기 (음성 안내)] 버튼 → 그 자리에서 영상이 펼쳐지며 소리 켜진 채 재생 */
-    if (playBtn) {
-        playBtn.addEventListener('click', function () {
-            startVideo();
-        });
-    }
-    /* 2단계 안내의 [15초 영상으로 따라 하기] 버튼 → 모달을 열자마자 소리 켜진 채 바로 재생 */
-    if (step2Btn) {
-        step2Btn.addEventListener('click', function () {
+    /* 보조 [▶ 보안 차단 해제 15초 영상 보기]: 다운로드 없이 모달을 열자마자 소리 켜진 채 재생. */
+    if (guideBtn) {
+        guideBtn.addEventListener('click', function () {
             openModal(true);
         });
     }
 
-    /* 안내 그림 속 파란 [열기]·[설치]·[확인] 모형을 눌러도 같은 안내 화면을 띄운다(다운로드는 시작하지 않음). */
-    document.addEventListener('click', function (e) {
-        var t = e.target;
-        var hit = (t && t.closest) ? t.closest('.mk-openpill, .mk-nopen, .mk-install, .mk-ok') : null;
-        if (hit) { e.preventDefault(); openModal(false); }
-    });
+    if (soundBtn) {
+        soundBtn.addEventListener('click', function () {
+            soundOn();
+        });
+    }
 
     back.addEventListener('click', closeModal);
     x.addEventListener('click', closeModal);
@@ -1016,7 +591,7 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
     });
     api.open = openModal;
     api.close = closeModal;
-    api.play = startVideo;
+    api.soundOn = soundOn;
 })();
 </script>
 </body>
