@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0F2342">
-<title>중개톡 콜백 앱 설치 안내</title>
+<title>중개톡 콜백 앱 설치</title>
 <link rel="icon" href="data:,">
 <script id="jgt-cb-install-guard">
 /* ──────────────────────────────────────────────────────────────────────
@@ -87,7 +87,6 @@
     --line: #CFDAE8;
     --tint: #F3F7FC;
     --sky: #EDF3FB;
-    --blue: #2563EB;
     --sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -165,160 +164,6 @@ h1 {
 .btn:focus-visible { outline: 3px solid rgba(37, 99, 235, .55); outline-offset: 2px; }
 .btn .ico { font-size: 20px; line-height: 1; }
 
-/* ── 보조 영상 링크 ─────────────────────────────────────── */
-.vlink {
-    display: block;
-    width: -moz-fit-content;
-    width: fit-content;
-    min-height: 44px;
-    margin: 16px auto 0;
-    padding: 11px 12px;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--blue);
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: -.015em;
-    line-height: 1.4;
-    text-align: center;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-}
-.vlink:hover { color: #1D4FD8; }
-.vlink:active { transform: translateY(1px); }
-.vlink:focus-visible { outline: 3px solid rgba(37, 99, 235, .55); outline-offset: 2px; }
-
-/* ── 영상 안내 모달 (다운로드 클릭 · 영상 보기 링크로 열림) ── */
-.vmodal {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 12px;
-    overflow-y: auto;
-}
-.vmodal.open { display: flex; }
-.vmodal-back {
-    position: fixed;
-    inset: 0;
-    background: rgba(9, 20, 38, .78);
-}
-.vmodal-card {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 430px;
-    max-height: calc(100dvh - 24px);
-    overflow-y: auto;
-    margin: auto;
-    padding: 18px 14px 12px;
-    border-radius: 18px;
-    background: #FFFFFF;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
-    text-align: center;
-}
-.vmodal-x {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 40px;
-    height: 40px;
-    border: 0;
-    border-radius: 50%;
-    background: #EDF2F9;
-    color: var(--navy);
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.vmodal-x svg { display: block; width: 16px; height: 16px; }
-
-.vmodal-guide {
-    padding: 0 36px;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.42;
-    letter-spacing: -.03em;
-    text-align: center;
-    color: var(--navy);
-}
-.vmodal-guide .vline { display: inline-block; }
-.vmodal-guide .em { color: #0B57D0; }
-
-.vmodal-sound {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    min-height: 58px;
-    margin-top: 14px;
-    padding: 11px 12px;
-    border: 0;
-    border-radius: 14px;
-    background: var(--blue);
-    color: #FFFFFF;
-    font-family: inherit;
-    font-size: 18.5px;
-    font-weight: 700;
-    letter-spacing: -.025em;
-    line-height: 1.25;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: background .15s ease, transform .05s ease;
-}
-.vmodal-sound:hover { background: #1D4FD8; }
-.vmodal-sound:active { transform: translateY(1px); }
-.vmodal-sound:focus-visible { outline: 3px solid rgba(37, 99, 235, .55); outline-offset: 2px; }
-.vmodal-sound.is-on { background: var(--navy); cursor: default; }
-.vmodal-sound.is-on:hover { background: var(--navy); }
-
-.vmodal-video {
-    margin-top: 12px;
-    border-radius: 14px;
-    background: #0F2342;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-}
-.vmodal-video video {
-    display: block;
-    width: auto;
-    max-width: 100%;
-    height: min(58vh, 540px);
-    aspect-ratio: 9 / 16;
-    background: #0F2342;
-}
-.vmodal-close2 {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: 46px;
-    margin-top: 10px;
-    border: 0;
-    border-radius: 12px;
-    background: var(--navy);
-    color: #FFFFFF;
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: -.02em;
-    cursor: pointer;
-}
-.vmodal-close2:focus-visible { outline: 3px solid rgba(37, 99, 235, .55); outline-offset: 2px; }
-body.modal-open { overflow: hidden; }
-
 /* ── 안내 줄 (인앱·iOS 화면용) ──────────────────────────── */
 .note {
     margin-top: 18px;
@@ -383,10 +228,6 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
     .card { padding: 24px 16px 22px; }
     h1 { font-size: 24px; }
     .btn { font-size: 17.5px; min-height: 58px; }
-    .vlink { font-size: 14px; }
-    .vmodal-guide { font-size: 16.5px; padding: 0 28px; }
-    .vmodal-sound { font-size: 16.5px; min-height: 54px; }
-    .vmodal-video video { height: min(52vh, 460px); }
 }
 </style>
 </head>
@@ -404,7 +245,6 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
         <a class="btn" id="btn-download" href="https://app.joonggaetalk.com/callback-apk">
             <span class="ico" aria-hidden="true">📥</span><span>중개톡 콜백 앱 내려받기</span>
         </a>
-        <button class="vlink" id="btn-guide-video" type="button" aria-controls="vmodal">▶ 보안 차단 해제 15초 영상 보기</button>
     </section>
 
     <!-- 카톡 · 네이버 · 인스타 등 인앱 브라우저(안드로이드) -->
@@ -431,25 +271,6 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
     <p class="foot">중개톡 · app.joonggaetalk.com</p>
 </main>
 
-<!-- 다운로드 버튼을 누르면 바로 열리는 15초 영상 안내 모달 -->
-<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vmodal-title" aria-hidden="true">
-    <div class="vmodal-back" id="vmodal-back"></div>
-    <div class="vmodal-card">
-        <button class="vmodal-x" id="vmodal-x" type="button" aria-label="닫기">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5l11 11M13.5 2.5l-11 11" fill="none" stroke="#0F2342" stroke-width="2.4" stroke-linecap="round"/></svg>
-        </button>
-        <h2 class="vmodal-guide" id="vmodal-title"><span class="vline">보안 차단 창이 뜨면</span> <span class="vline"><span class="em">[확인]</span>을 누르신 뒤</span> <span class="vline">아래 영상대로 설정을 꺼 주세요</span></h2>
-        <button class="vmodal-sound" id="vmodal-sound" type="button" aria-pressed="false">🔊 안내 음성 켜기</button>
-        <div class="vmodal-video">
-            <video id="video-modal" muted autoplay playsinline controls preload="auto" poster="guide-samsung-poster.jpg" aria-label="삼성 보안 위험 자동 차단 해제 15초 안내 영상">
-                <source src="guide-samsung.mp4" type="video/mp4">
-                이 브라우저에서는 영상을 재생할 수 없습니다.
-            </video>
-        </div>
-        <button class="vmodal-close2" id="vmodal-close2" type="button">닫기</button>
-    </div>
-</div>
-
 <script id="jgt-cb-install-fill">
 (function () {
     var state = window.__JGT_CB_INSTALL || {};
@@ -461,137 +282,6 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
     if (state.autoRedirect && state.intentUrl) {
         try { location.href = state.intentUrl; } catch (e) { }
     }
-})();
-</script>
-
-<script id="jgt-cb-install-video">
-(function () {
-    var modal = document.getElementById('vmodal');
-    var btn = document.getElementById('btn-download');
-    var guideBtn = document.getElementById('btn-guide-video');
-    var vModal = document.getElementById('video-modal');
-    var back = document.getElementById('vmodal-back');
-    var x = document.getElementById('vmodal-x');
-    var close2 = document.getElementById('vmodal-close2');
-    var soundBtn = document.getElementById('vmodal-sound');
-    if (!modal || !btn || !vModal) return;
-
-    var DOWNLOAD_URL = 'https://app.joonggaetalk.com/callback-apk';
-    var downloadPending = false;
-    var api = { open: null, close: null, soundOn: null, downloadAt: 0 };
-    window.__JGT_CB_VIDEO = api;
-
-    /* 안내 음성 버튼 표시: 소리 꺼짐 = [🔊 안내 음성 켜기], 소리 켜짐 = [🔊 안내 음성 켜짐] */
-    function paintSoundBtn(on) {
-        if (!soundBtn) return;
-        soundBtn.classList.toggle('is-on', !!on);
-        soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        soundBtn.textContent = on ? '🔊 안내 음성 켜짐' : '🔊 안내 음성 켜기';
-    }
-
-    /* 모달을 열면 곧바로 영상을 재생한다.
-       · withSound=false (내려받기 클릭): muted 자동 재생 — [안내 음성 켜기]를 누르면 소리가 켜진다.
-       · withSound=true  (영상 보기 링크 클릭): 사용자가 직접 누른 것이므로 소리 켜진 채 바로 재생. */
-    function openModal(withSound) {
-        var sound = !!withSound;
-        modal.classList.add('open');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('modal-open');
-        paintSoundBtn(sound);
-        try { vModal.pause(); } catch (e) { }
-        try { vModal.currentTime = 0; } catch (e) { }
-        vModal.muted = !sound;
-        var p = vModal.play();
-        if (p && p.catch) p.catch(function () { });
-    }
-    function closeModal() {
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('modal-open');
-        try { vModal.pause(); } catch (e) { }
-        try { vModal.currentTime = 0; } catch (e) { }
-        vModal.muted = true;
-        paintSoundBtn(false);
-    }
-    /* [🔊 안내 음성 켜기] 클릭: 처음부터 소리 켜진 채 재생한다. */
-    function soundOn() {
-        vModal.muted = false;
-        vModal.defaultMuted = false;
-        try { vModal.currentTime = 0; } catch (e) { }
-        paintSoundBtn(true);
-        var p = vModal.play();
-        if (p && p.catch) p.catch(function () { });
-    }
-
-    /* APK 다운로드는 페이지를 이동시키지 않는 숨은 iframe 으로 요청한다. */
-    function triggerDownload() {
-        api.downloadAt = Date.now();
-        try {
-            var f = document.createElement('iframe');
-            f.className = 'dl-frame';
-            f.setAttribute('aria-hidden', 'true');
-            f.setAttribute('tabindex', '-1');
-            f.setAttribute('allow', 'automatic-downloads');
-            f.style.cssText = 'position:absolute;left:-9999px;width:0;height:0;border:0;';
-            f.src = DOWNLOAD_URL;
-            document.body.appendChild(f);
-        } catch (err) {
-            try {
-                var a = document.createElement('a');
-                a.href = DOWNLOAD_URL;
-                a.setAttribute('download', '');
-                a.style.display = 'none';
-                document.body.appendChild(a);
-                a.click();
-            } catch (e2) { }
-        }
-    }
-
-    /* 모달이 화면에 그려진 다음(약 250ms 뒤)에 다운로드를 시작한다. */
-    function scheduleDownload() {
-        if (downloadPending) return;
-        downloadPending = true;
-        function fire() {
-            if (!downloadPending) return;
-            downloadPending = false;
-            triggerDownload();
-        }
-        function afterPaint() { setTimeout(fire, 250); }
-        if (window.requestAnimationFrame) requestAnimationFrame(afterPaint);
-        else afterPaint();
-        /* 백그라운드 탭 등으로 rAF 가 늦으면 700ms 뒤 확실히 요청한다. */
-        setTimeout(function () { if (downloadPending) { downloadPending = false; triggerDownload(); } }, 700);
-    }
-
-    /* 내려받기 버튼: 0ms 에 모달을 먼저 즉시 열고(영상 muted 자동 재생) → 250ms 뒤 숨은 iframe 으로 APK 다운로드. */
-    btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        openModal(false);
-        scheduleDownload();
-    });
-
-    /* 보조 [▶ 보안 차단 해제 15초 영상 보기]: 다운로드 없이 모달을 열자마자 소리 켜진 채 재생. */
-    if (guideBtn) {
-        guideBtn.addEventListener('click', function () {
-            openModal(true);
-        });
-    }
-
-    if (soundBtn) {
-        soundBtn.addEventListener('click', function () {
-            soundOn();
-        });
-    }
-
-    back.addEventListener('click', closeModal);
-    x.addEventListener('click', closeModal);
-    close2.addEventListener('click', closeModal);
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-    });
-    api.open = openModal;
-    api.close = closeModal;
-    api.soundOn = soundOn;
 })();
 </script>
 </body>
