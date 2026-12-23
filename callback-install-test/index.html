@@ -563,6 +563,32 @@ h1 {
     color: var(--navy);
 }
 .vmodal-title .em { color: #0B57D0; }
+/* 안내 음성 켜기 버튼 — 영상 바로 위, 크고 눈에 띄게 */
+.vmodal-sound {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 10px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--blue);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+    cursor: pointer;
+}
+.vmodal-sound .snd-ico { font-size: 20px; line-height: 1; }
+.vmodal-sound[aria-pressed="true"] {
+    background: #FFFFFF;
+    color: var(--navy);
+    box-shadow: inset 0 0 0 2px var(--navy);
+}
 .vmodal-video {
     margin-top: 10px;
     border-radius: 14px;
@@ -575,7 +601,7 @@ h1 {
     display: block;
     width: auto;
     max-width: 100%;
-    height: min(63vh, 560px);
+    height: min(58vh, 540px);
     aspect-ratio: 9 / 16;
     background: #0F2342;
 }
@@ -600,7 +626,8 @@ body.modal-open { overflow: hidden; }
 
 @media (max-width: 360px) {
     .vmodal-title { font-size: 17px; }
-    .vmodal-video video { height: min(58vh, 500px); }
+    .vmodal-sound { font-size: 16.5px; min-height: 48px; }
+    .vmodal-video video { height: min(54vh, 480px); }
 }
 
 /* ── 안내 줄 ────────────────────────────────────────────── */
@@ -753,11 +780,11 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
                             <span class="play" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" fill="#FFFFFF"/></svg></span>
                             15초 영상으로 따라 하기
                         </p>
-                        <video class="vguide-video" id="video-step2" controls playsinline muted preload="metadata" poster="guide-samsung-poster.jpg" aria-label="삼성 보안 위험 자동 차단 해제 15초 안내 영상">
+                        <video class="vguide-video" id="video-step2" controls playsinline preload="metadata" poster="guide-samsung-poster.jpg" aria-label="삼성 보안 위험 자동 차단 해제 15초 안내 영상">
                             <source src="guide-samsung.mp4" type="video/mp4">
                             이 브라우저에서는 영상을 재생할 수 없습니다.
                         </video>
-                        <p class="vguide-note">소리 없이 화면 위 자막만 따라 하시면 됩니다.</p>
+                        <p class="vguide-note">▶ 를 누르면 음성 안내와 함께 화면 위 자막을 따라 하실 수 있습니다.</p>
                     </div>
                 </li>
                 <li class="gitem">
@@ -823,6 +850,7 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
         </button>
         <p class="vmodal-kicker">콜백 앱 다운로드가 시작되었습니다</p>
         <h2 class="vmodal-title" id="vmodal-title">보안 차단 창이 뜨면 <span class="em">[확인]</span>을 누르고<br>아래 영상대로 <span class="em">10초만</span> 설정을 꺼 주세요</h2>
+        <button class="vmodal-sound" id="vmodal-sound" type="button" aria-pressed="false"><span class="snd-ico" aria-hidden="true">🔊</span><span id="vmodal-sound-label">안내 음성 켜기</span></button>
         <div class="vmodal-video">
             <video id="video-modal" autoplay muted playsinline loop controls preload="auto" poster="guide-samsung-poster.jpg" aria-label="삼성 보안 위험 자동 차단 해제 15초 안내 영상">
                 <source src="guide-samsung.mp4" type="video/mp4">
@@ -856,12 +884,31 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
     var back = document.getElementById('vmodal-back');
     var x = document.getElementById('vmodal-x');
     var close2 = document.getElementById('vmodal-close2');
+    var soundBtn = document.getElementById('vmodal-sound');
+    var soundLabel = document.getElementById('vmodal-sound-label');
     if (!modal || !btn || !vModal) return;
+
+    var DOWNLOAD_URL = 'https://app.joonggaetalk.com/callback-apk';
+    var downloadPending = false;
+    var api = { open: null, close: null, downloadAt: 0 };
+    window.__JGT_CB_VIDEO = api;
+
+    function setSoundUI() {
+        if (!soundBtn || !soundLabel) return;
+        var on = !vModal.muted;
+        soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        soundLabel.textContent = on ? '안내 음성 끄기' : '안내 음성 켜기';
+        var ico = soundBtn.querySelector('.snd-ico');
+        if (ico) ico.textContent = on ? '🔇' : '🔊';
+    }
 
     function openModal() {
         modal.classList.add('open');
         modal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
+        /* 모바일 자동 재생 정책: 일단 muted 로 즉시 재생을 시작하고, 큰 [안내 음성 켜기] 버튼으로 소리를 켠다. */
+        vModal.muted = true;
+        setSoundUI();
         try { vModal.currentTime = 0; } catch (e) { }
         var p = vModal.play();
         if (p && p.catch) p.catch(function () { });
@@ -874,15 +921,81 @@ html[data-cb-mode="ios"] #view-ios { display: block; }
         if (vStep2) { try { vStep2.pause(); } catch (e) { } }
     }
 
-    /* 다운로드(기본 동작)는 그대로 시작하고, 동시에 영상 안내를 크게 띄운다. */
-    btn.addEventListener('click', function () { openModal(); });
+    /* 안내 음성을 한 번에 켜고 끈다 (탭 한 번 → muted = false 로 소리가 바로 나옴). */
+    if (soundBtn) {
+        soundBtn.addEventListener('click', function () {
+            vModal.muted = !vModal.muted;
+            setSoundUI();
+            if (!vModal.muted) {
+                var p = vModal.play();
+                if (p && p.catch) p.catch(function () { });
+            }
+        });
+        vModal.addEventListener('volumechange', setSoundUI);
+    }
+
+    /* APK 다운로드는 페이지를 이동시키지 않는 숨은 iframe 으로 요청한다. */
+    function triggerDownload() {
+        api.downloadAt = Date.now();
+        try {
+            var f = document.createElement('iframe');
+            f.className = 'dl-frame';
+            f.setAttribute('aria-hidden', 'true');
+            f.setAttribute('tabindex', '-1');
+            f.setAttribute('allow', 'automatic-downloads');
+            f.style.cssText = 'position:absolute;left:-9999px;width:0;height:0;border:0;';
+            f.src = DOWNLOAD_URL;
+            document.body.appendChild(f);
+        } catch (err) {
+            try {
+                var a = document.createElement('a');
+                a.href = DOWNLOAD_URL;
+                a.setAttribute('download', '');
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+            } catch (e2) { }
+        }
+    }
+
+    /* 모달이 화면에 그려진 다음(약 250ms 뒤)에 다운로드를 시작한다. */
+    function scheduleDownload() {
+        if (downloadPending) return;
+        downloadPending = true;
+        function fire() {
+            if (!downloadPending) return;
+            downloadPending = false;
+            triggerDownload();
+        }
+        function afterPaint() { setTimeout(fire, 250); }
+        if (window.requestAnimationFrame) requestAnimationFrame(afterPaint);
+        else afterPaint();
+        /* 백그라운드 탭 등으로 rAF 가 늦으면 700ms 뒤 확실히 요청한다. */
+        setTimeout(function () { if (downloadPending) { downloadPending = false; triggerDownload(); } }, 700);
+    }
+
+    /* 다운로드 버튼: 기본 링크 이동을 막고 → 모달을 먼저 즉시 열어 재생 → 그려진 뒤 APK 다운로드. */
+    btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal();
+        scheduleDownload();
+    });
+
+    /* 안내 그림 속 파란 [열기]·[설치]·[확인] 모형을 눌러도 같은 영상 안내를 띄운다. */
+    document.addEventListener('click', function (e) {
+        var t = e.target;
+        var hit = (t && t.closest) ? t.closest('.mk-openpill, .mk-nopen, .mk-install, .mk-ok') : null;
+        if (hit) { e.preventDefault(); openModal(); }
+    });
+
     back.addEventListener('click', closeModal);
     x.addEventListener('click', closeModal);
     close2.addEventListener('click', closeModal);
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
     });
-    window.__JGT_CB_VIDEO = { open: openModal, close: closeModal };
+    api.open = openModal;
+    api.close = closeModal;
 })();
 </script>
 </body>
