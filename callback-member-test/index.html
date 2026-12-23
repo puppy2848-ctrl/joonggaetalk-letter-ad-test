@@ -820,6 +820,7 @@ body:not(.no-top-header) .content.content-plain {
 .cb-input:focus { outline: none; border-color: var(--cb-blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, .14); }
 .cb-btn { flex: none; height: 44px; padding: 0 16px; border-radius: 10px; font-family: inherit; font-size: 14.5px; font-weight: 600; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
 .cb-btn-add { background: var(--cb-blue); color: #FFFFFF; border: 0; }
+/* 「+ 추가」는 공통 버튼 색 규칙(jgt-buttons.js)에 잡히지 않게 data-jgt-tone="cb" 로 표시한다 → 브랜드 블루 그대로 */
 .cb-btn-add:hover { background: #1D4ED8; }
 .cb-btn-add:active { transform: translateY(1px); }
 .cb-btn:focus-visible, .cb-btn-out:focus-visible, .cb-btn-exclude:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
@@ -1251,7 +1252,7 @@ html.jgt-pwa-standalone aside#dash_side .dside-foot .jgt-pwa-install-side { disp
                     <span class="cb-search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
                     <input type="text" autocomplete="off" id="cb_search" class="cb-input" placeholder="전화번호 또는 이름 검색" aria-label="전화번호 또는 이름 검색">
                 </div>
-                <button type="button" class="cb-btn cb-btn-add" id="cb_add_btn">+ 추가</button>
+                <button type="button" class="cb-btn cb-btn-add" id="cb_add_btn" data-jgt-tone="cb">+ 추가</button>
             </div>
             <div class="cb-msg" id="cb_msg" role="status" aria-live="polite"></div>
             <ul class="cb-excl-list" id="cb_excl_list"></ul>
