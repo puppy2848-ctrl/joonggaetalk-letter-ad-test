@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5F7FA">
+<title>콜백 신청 페이지 — 최종 시안 (테스트 링크) · 중개톡</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 테스트 링크 바탕 — 본 서버 base.html 의 바깥 여백만 옮겨 온 것 (실제 서버 아님 · 가상 데이터) */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; line-height: 1.5; background: #F5F7FA; color: #111827; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+.content-plain { max-width: 920px; margin: 0 auto; padding: 18px 16px 40px; }
+@media (max-width: 760px) { .content-plain { padding: 12px 12px 32px; } }
+.test-note { max-width: 880px; margin: 0 auto 12px; padding: 9px 13px; border-radius: 10px; background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A; font-size: 12.5px; font-weight: 700; line-height: 1.5; }
+.cbp-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 9999; max-width: min(92vw, 520px); padding: 14px 18px; border-radius: 12px; background: #0F2444; color: #FFFFFF; font-size: 14.5px; font-weight: 700; line-height: 1.55; white-space: pre-line; box-shadow: 0 10px 30px rgba(15,36,68,.28); display: none; }
+.cbp-toast.on { display: block; }
+</style>
+<style id="cbp-template-style">
+/* 📞 중개톡 콜백 신청 페이지 — 최종 시안 (2026-12-24)
+   · JGT_CALLBACK_PAY_FINAL_V1
+   · 딥네이비(#0F2444) + 화이트 + 파랑(#2563EB) + 청록(#0d9488) 포인트
+   · 그라데이션 없음 · 흐린 회색 글씨 없음 · 큰 글씨 · 강제 스타일 새로 늘리지 않음(기존 .cbp-hide 1개 그대로)
+   · 신청과 결제에만 집중: 상단 헤더 카드 → 이용권 선택(2열) → 1년 선결제 입금 안내 → 콜백 앱 설치 방법 */
+.cbp-page { max-width: 880px; margin: 0 auto; padding: 4px 2px 40px; color: #111827; }
+
+/* ── 카드 공통 ──────────────────────────────────────────── */
+.cbp-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(15, 36, 68, .05); }
+
+/* ── 상단 헤더 카드 ─────────────────────────────────────── */
+.cbp-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.cbp-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.cbp-brand-ico { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 11px; background: #E11D48; display: flex; align-items: center; justify-content: center; }
+.cbp-brand-ico svg { width: 21px; height: 21px; }
+.cbp-brand-name { margin: 0; font-size: 19px; font-weight: 800; color: #0F2444; letter-spacing: -0.3px; white-space: nowrap; }
+.cbp-hero-title { margin: 0; font-size: 26px; font-weight: 800; color: #0F2444; letter-spacing: -0.6px; line-height: 1.3; }
+.cbp-hero-sub { margin: 8px 0 16px; font-size: 15px; font-weight: 500; color: #475569; line-height: 1.5; }
+.cbp-hero-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cbp-hstep { display: flex; flex-direction: column; align-items: center; gap: 7px; background: #ECF3FD; border-radius: 10px; padding: 14px 8px; font-size: 14px; font-weight: 700; color: #1F3B63; text-align: center; line-height: 1.3; }
+.cbp-hstep svg { width: 22px; height: 22px; color: #2563EB; }
+
+/* ── 상태 (입금 확인 중 · 이용 중 · 만료일 때만 보임) ─────── */
+.cbp-statepill { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 15px; background: #E8ECF2; color: #334155; font-size: 13px; font-weight: 800; white-space: nowrap; }
+.cbp-statepill.on { background: #E2F4E9; color: #0B5C43; }
+.cbp-statepill.wait { background: #FFF1D6; color: #7A5200; }
+.cbp-state { background: #F8FAFC; border: 1px solid #CBD5E1; }
+.cbp-state.on { background: #F0FAF4; border-color: #0B6B4F; }
+.cbp-state.wait { background: #FFF8EA; border-color: #B57B00; }
+.cbp-state-title { margin: 0 0 8px; font-size: 18px; font-weight: 800; color: #111827; }
+.cbp-state-desc { font-size: 14.5px; font-weight: 600; color: #1F2937; line-height: 1.65; }
+.cbp-state-desc b { color: #0F2444; }
+.cbp-state-link { display: inline-flex; align-items: center; justify-content: center; margin-top: 12px; padding: 11px 18px; border-radius: 9px; background: #0F2444; color: #FFFFFF; font-size: 15px; font-weight: 800; text-decoration: none; }
+.cbp-state-link:hover { background: #163B66; }
+
+/* ── 이용권 선택 2열 카드 ───────────────────────────────── */
+.cbp-plans-title { margin: 6px 2px 12px; font-size: 17px; font-weight: 800; color: #0F2444; letter-spacing: -0.3px; }
+.cbp-plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.cbp-plan { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; box-shadow: 0 1px 3px rgba(15, 36, 68, .05); display: flex; flex-direction: column; overflow: hidden; }
+.cbp-plan-body { display: flex; flex-direction: column; flex: 1; padding: 16px 16px 15px; }
+.cbp-plan.featured { border: 2px solid #2563EB; }
+.cbp-plan-banner { background: #2563EB; color: #FFFFFF; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: -0.1px; padding: 8px 6px; }
+.cbp-plan.featured .cbp-plan-body { padding: 13px 14px 14px; }
+.cbp-plan-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.cbp-plan-name { font-size: 15px; font-weight: 800; color: #0F2444; }
+.cbp-plan-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: #FDE8EE; color: #E12D5B; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.cbp-plan-price { margin-top: 6px; font-size: 26px; font-weight: 800; color: #0F2444; letter-spacing: -0.6px; line-height: 1.2; }
+.cbp-plan.featured .cbp-plan-price { margin-top: 2px; color: #2563EB; }
+.cbp-plan-was { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: #475569; line-height: 1.3; }
+.cbp-plan-was del { text-decoration: line-through; }
+.cbp-plan-sub { margin-top: 4px; font-size: 13px; font-weight: 600; color: #475569; }
+.cbp-plan-permo { margin-top: 2px; font-size: 13.5px; font-weight: 800; color: #0d9488; }
+.cbp-plan-save { margin-top: 8px; padding: 8px 8px; border-radius: 7px; background: #E5F5EB; color: #0B6B4F; text-align: center; font-size: 13.5px; font-weight: 800; }
+.cbp-plan-note { margin-top: 8px; font-size: 12.5px; font-weight: 600; color: #475569; }
+.cbp-plan-divider { border: 0; border-top: 1px solid #E2E8F0; margin: 14px 0 12px; }
+.cbp-plan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13.5px; font-weight: 700; color: #1F2937; }
+.cbp-plan-list li { display: flex; align-items: center; gap: 7px; }
+.cbp-plan-list .chk { color: #0d9488; font-weight: 800; }
+.cbp-plan-btn { display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; margin-top: 14px; padding: 13px 10px; border-radius: 9px; border: 0; font-size: 16px; font-weight: 800; line-height: 1.2; letter-spacing: -0.2px; text-align: center; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.cbp-plan-btn-teal { background: #0d9488; color: #FFFFFF; }
+.cbp-plan-btn-teal:hover { background: #0F766E; }
+.cbp-plan-btn-blue { background: #2563EB; color: #FFFFFF; }
+.cbp-plan-btn-blue:hover { background: #1D4ED8; }
+.cbp-plan-btn:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+
+/* ── 1년 선결제 입금 안내 ───────────────────────────────── */
+.cbp-sec-title { margin: 0 0 14px; font-size: 17px; font-weight: 800; color: #0F2444; letter-spacing: -0.3px; }
+.cbp-bank-section.is-focus { border-color: #2563EB; box-shadow: 0 0 0 3px #93C5FD; }
+.cbp-bankbox { background: #EDF3FF; border-radius: 12px; padding: 16px 18px 14px; }
+.cbp-bank-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cbp-bank-name { display: flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 800; color: #2563EB; letter-spacing: -0.2px; }
+.cbp-bank-name svg { width: 21px; height: 21px; }
+.cbp-bank-label { margin-top: 8px; font-size: 12px; font-weight: 600; color: #475569; }
+.cbp-bank-acct { display: inline-block; margin-top: 2px; padding-bottom: 2px; border-bottom: 2px solid #0F2444; font-size: 22px; font-weight: 800; color: #0F2444; letter-spacing: -0.2px; line-height: 1.3; }
+.cbp-bank-holder { margin-top: 8px; font-size: 14px; font-weight: 700; color: #1F2937; }
+.cbp-copy { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F2444; font-size: 13px; font-weight: 800; border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
+.cbp-copy:hover { background: #F1F5F9; }
+.cbp-copy.done { border-color: #2563EB; color: #2563EB; background: #EFF6FF; }
+.cbp-copy svg { width: 14px; height: 14px; }
+.cbp-bank-divider { border: 0; border-top: 1px solid #CBD9EE; margin: 14px 0 12px; }
+.cbp-bank-amount-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cbp-bank-amount-row .lbl { font-size: 14px; font-weight: 800; color: #1F2937; }
+.cbp-bank-amount-row .amt { font-size: 24px; font-weight: 800; color: #2563EB; letter-spacing: -0.6px; }
+.cbp-sms { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; box-sizing: border-box; margin-top: 14px; padding: 16px 16px; border-radius: 10px; border: 0; background: #2563EB; color: #FFFFFF; font-size: 17px; font-weight: 800; line-height: 1.25; letter-spacing: -0.2px; cursor: pointer; text-align: center; }
+.cbp-sms:hover { background: #1D4ED8; }
+.cbp-sms:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+.cbp-sms:disabled { background: #94A3B8; cursor: default; }
+.cbp-sms svg { width: 19px; height: 19px; }
+.cbp-sms-note { margin-top: 10px; text-align: center; font-size: 13px; font-weight: 600; color: #475569; line-height: 1.5; }
+
+/* ── 콜백 앱 설치 방법 (짙은 남색 영상 카드) ─────────────── */
+.cbp-video { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 300px; border-radius: 12px; background: #193753; color: #FFFFFF; text-decoration: none; padding: 24px 16px; text-align: center; }
+.cbp-video:hover { background: #1E4267; }
+.cbp-video:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+.cbp-video-icons { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.cbp-video-icons .ph { width: 30px; height: 30px; color: #B6C6DA; }
+.cbp-video-play { width: 44px; height: 44px; border-radius: 14px; background: #E11D48; display: flex; align-items: center; justify-content: center; }
+.cbp-video-play svg { width: 20px; height: 20px; color: #FFFFFF; }
+.cbp-video-title { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+.cbp-video-sub { font-size: 14px; font-weight: 600; color: #B6C6DA; }
+.cbp-install-foot { margin-top: 12px; font-size: 13px; font-weight: 600; color: #475569; }
+
+.cbp-hide { display: none !important; }
+
+@media (max-width: 760px) {
+  .cbp-page { padding-bottom: 32px; }
+  .cbp-card { padding: 16px 16px; }
+  .cbp-hero-title { font-size: 22px; }
+  .cbp-hero-steps { gap: 7px; }
+  .cbp-hstep { padding: 12px 4px; font-size: 12.5px; }
+  .cbp-plan-body { padding: 14px 13px 13px; }
+  .cbp-plan.featured .cbp-plan-body { padding: 12px 12px 12px; }
+  .cbp-plan-name { font-size: 13.5px; }
+  .cbp-plan-price { font-size: 21px; }
+  .cbp-plan-sub, .cbp-plan-note { font-size: 12px; }
+  .cbp-plan-save { font-size: 12.5px; }
+  .cbp-plan-btn { font-size: 13.5px; padding: 12px 6px; }
+  .cbp-bankbox { padding: 14px 14px 12px; }
+  .cbp-bank-name { font-size: 18px; }
+  .cbp-bank-acct { font-size: 20px; }
+  .cbp-bank-amount-row .amt { font-size: 21px; }
+  .cbp-sms { font-size: 16px; padding: 15px 12px; }
+  .cbp-video { min-height: 240px; }
+  .cbp-video-title { font-size: 18px; }
+}
+@media (max-width: 340px) {
+  .cbp-plan-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="content content-plain">
+  <div class="test-note">테스트 시안 — 실제 결제·입금·문자 발송 없이 화면만 보여 주는 가상 페이지입니다. [입금 확인 문자 보내기]를 누르면 입금 확인 중 화면으로 넘어가고, 새로고침하면 처음 화면으로 돌아갑니다.</div>
+<div class="cbp-page">
+  <!-- 상단 헤더 카드 -->
+  <section class="cbp-card cbp-hero" id="cbp_hero">
+    <div class="cbp-hero-top">
+      <div class="cbp-brand">
+        <span class="cbp-brand-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
+        <span class="cbp-brand-name">중개톡 콜백</span>
+      </div>
+      <span class="cbp-statepill cbp-hide" id="cbp_state_badge">확인 중</span>
+    </div>
+    <h1 class="cbp-hero-title">전화 한 통이 고객관리로 이어집니다.</h1>
+    <p class="cbp-hero-sub">통화가 끝나면 고객에게 사무소 명함과 오시는 길을 자동으로 보내드립니다.</p>
+    <div class="cbp-hero-steps">
+      <div class="cbp-hstep">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>통화 종료</span>
+      </div>
+      <div class="cbp-hstep">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>알림톡 자동발송</span>
+      </div>
+      <div class="cbp-hstep">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>고객관리 연동</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 상태 상세 — 입금 확인 중 · 이용 중 · 만료일 때만 보임 -->
+  <section class="cbp-card cbp-state cbp-hide" id="cbp_state">
+    <h2 class="cbp-state-title" id="cbp_state_title">불러오는 중…</h2>
+    <div class="cbp-state-desc" id="cbp_state_desc"></div>
+    <a class="cbp-state-link cbp-hide" id="cbp_state_manage" href="/callback-page">콜백 관리로 가기 →</a>
+  </section>
+
+  <!-- 이용권 선택 (신청 전 · 만료일 때) -->
+  <div id="cbp_plans">
+    <h2 class="cbp-plans-title">이용권 선택</h2>
+    <div class="cbp-plan-grid">
+      <!-- 월 정기결제 -->
+      <div class="cbp-plan" id="cbp_plan_monthly">
+        <div class="cbp-plan-body">
+          <div class="cbp-plan-head"><span class="cbp-plan-name">월 정기결제</span></div>
+          <div class="cbp-plan-price">5,900원</div>
+          <div class="cbp-plan-sub">매월 카드 자동결제</div>
+          <hr class="cbp-plan-divider">
+          <ul class="cbp-plan-list">
+            <li><span class="chk">✓</span> 매월 간편하게 결제</li>
+            <li><span class="chk">✓</span> 언제든 해지 가능</li>
+          </ul>
+          <!-- 카드 결제 링크 — app/callback_pay.py 의 CARD_PAY_URL 상수(또는 서버가 준 card_payment_url)로 바뀐다 -->
+          <a class="cbp-plan-btn cbp-plan-btn-teal" id="cbp_card_pay_btn" href="https://fly-budongsan.liveklass.com/classes/329063" target="_blank" rel="noopener noreferrer" data-jgt-tone="cb">💳 카드 결제하기 →</a>
+        </div>
+      </div>
+
+      <!-- 1년 선결제 (파란 테두리 + 추천 배너) -->
+      <div class="cbp-plan featured" id="cbp_plan_yearly">
+        <div class="cbp-plan-banner">★ 가장 실속 있는 선택</div>
+        <div class="cbp-plan-body">
+          <div class="cbp-plan-head">
+            <span class="cbp-plan-name">1년 선결제</span>
+            <span class="cbp-plan-badge">10% 할인</span>
+          </div>
+          <div class="cbp-plan-was"><del>70,800원</del></div>
+          <div class="cbp-plan-price">63,720원</div>
+          <div class="cbp-plan-permo">월 5,310원꼴</div>
+          <div class="cbp-plan-save">연간 7,080원 절약</div>
+          <div class="cbp-plan-note">한 번 결제로 12개월 이용</div>
+          <button type="button" class="cbp-plan-btn cbp-plan-btn-blue" id="cbp_annual_go">1년 할인 신청하기 ↓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1년 선결제 입금 안내 -->
+  <section class="cbp-card cbp-bank-section" id="cbp_bank_section">
+    <h2 class="cbp-sec-title" id="cbp_bank_title">1년 선결제 입금 안내</h2>
+    <div class="cbp-bankbox">
+      <div class="cbp-bank-top">
+        <div>
+          <div class="cbp-bank-name" id="cbp_bank_name">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 10v9"/><path d="M20 10v9"/><path d="M8 10v9"/><path d="M12 10v9"/><path d="M16 10v9"/><path d="M2 10l10-6 10 6z"/></svg>
+            <span>신한은행</span>
+          </div>
+          <div class="cbp-bank-label">계좌번호</div>
+          <div class="cbp-bank-acct" id="cbp_bank_acct">010 8028 1848</div>
+          <div class="cbp-bank-holder">예금주 최명자</div>
+        </div>
+        <button type="button" class="cbp-copy" id="cbp_copy_acct">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>복사하기</span>
+        </button>
+      </div>
+      <hr class="cbp-bank-divider">
+      <div class="cbp-bank-amount-row">
+        <span class="lbl">입금하실 금액</span>
+        <span class="amt" id="cbp_bank_amount">63,720원</span>
+      </div>
+    </div>
+    <button type="button" class="cbp-sms" id="cbp_sms_btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span id="cbp_sms_btn_label">입금 확인 문자 보내기</span>
+    </button>
+    <div class="cbp-sms-note" id="cbp_sms_note">입금 후 버튼을 누르면 중개톡 대표에게 입금 확인 요청 문자가 전달됩니다.</div>
+  </section>
+
+  <!-- 콜백 앱 설치 방법 -->
+  <section class="cbp-card" id="cbp_install_card">
+    <h2 class="cbp-sec-title">콜백 앱 설치 방법</h2>
+    <a class="cbp-video" id="cbp_install_video" href="https://youtu.be/SjkQoCcPlKY" target="_blank" rel="noopener noreferrer" data-jgt-tone="cb">
+      <span class="cbp-video-icons" aria-hidden="true">
+        <svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+        <span class="cbp-video-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
+      </span>
+      <span class="cbp-video-title">콜백 설치 영상 따라하기</span>
+      <span class="cbp-video-sub">앱 설치부터 권한 설정까지</span>
+    </a>
+    <div class="cbp-install-foot">안드로이드 전용 · 알림톡 발송 비용 별도</div>
+  </section>
+</div>
+</div>
+<div class="cbp-toast" id="cbp_mock_toast" role="status"></div>
+<script>
+/* ── 테스트 링크용 가상 서버 (실제 API·DB·문자 없음) ───────────── */
+(function () {
+    var ME = { id: 1, company: '부동산판공인중개사사무소', rep_name: '최명자', phone_text: '010-8028-1848' };
+    var NOTIFY = { admin_phone_text: '010-8028-1848', night_rule: '21:00~09:00 에는 문자가 가지 않고 09:00 에 보냅니다.', is_night: false };
+    var SERVICE = {
+        name: '콜백 알림톡', plan_code: 'callback_monthly', monthly_price: 5900, price_text: '매월 5,900원',
+        billing_cycle: 'monthly',
+        annual: { months: 12, amount: 63720, amount_text: '63,720원', per_month_text: '월 5,310원꼴',
+                  saving_text: '연간 7,080원 절약', list_amount: 70800, list_amount_text: '70,800원',
+                  discount_percent: 10, badge: '10% 할인' },
+        card_payment_url: 'https://fly-budongsan.liveklass.com/classes/329063',
+        plans: [], features: [], send_window: { start: '09:00', end: '21:00', timezone: 'Asia/Seoul', is_open: true },
+        bank: { account: '', holder: '' },
+        billing: { provider: '토스페이먼츠', enabled: false, test_mode: false, mode: 'none', price: 5900, price_text: '매월 5,900원', notice: '' },
+        apk: null, permissions: [], templates: [], template_howto: [], template_vars: []
+    };
+    var ACCESS_OFF = { state: 'inactive', active: false, expires_at: null, days_left: null, auto_send: false };
+    var state = { service: SERVICE, access: ACCESS_OFF, application: null, pending: null, billing: null, history: [], notify: NOTIFY, me: ME };
+
+    window.apiFetch = async function (url, opts) {
+        var body = {};
+        try { body = JSON.parse((opts && opts.body) || '{}'); } catch (e) { body = {}; }
+        var payload = null;
+        if (url.indexOf('/api/callback/pay/status') >= 0) {
+            payload = Object.assign({ ok: true }, JSON.parse(JSON.stringify(state)));
+        } else if (url.indexOf('/api/callback/pay/apply') >= 0) {
+            if (state.pending) {
+                payload = { ok: true, application: state.pending, duplicate: true,
+                            message: '이미 입금 확인을 기다리는 신청이 있습니다.', status: Object.assign({ ok: true }, JSON.parse(JSON.stringify(state))) };
+            } else {
+                var app = {
+                    id: 99, months: 12, amount: 63720, amount_text: '63,720원', monthly_price: 5900,
+                    plan_name: '콜백 알림톡 1년 선결제', depositor: ME.rep_name, memo: '', status: 'pending',
+                    status_label: '입금 확인 중', created_at: '2026-12-24T17:30:00+09:00', created_text: '2026.12.24 17:30',
+                    pay_method: 'bank', pay_method_label: '계좌이체', is_pending: true,
+                    notify_status: 'sent', notify_label: '발송 완료'
+                };
+                state.pending = app; state.application = app; state.history = [app];
+                payload = { ok: true, application: app, duplicate: false,
+                            message: '입금 확인 요청을 보냈습니다.', status: Object.assign({ ok: true }, JSON.parse(JSON.stringify(state))) };
+            }
+        } else {
+            payload = { ok: true };
+        }
+        return { ok: true, status: 200, async json() { return payload; } };
+    };
+
+    var toastTimer = null;
+    window.showNotice = function (msg) {
+        var t = document.getElementById('cbp_mock_toast');
+        if (!t) { alert(msg); return; }
+        t.textContent = msg;
+        t.classList.add('on');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove('on'); }, 4200);
+    };
+    window.showConfirm = function (msg) { return Promise.resolve(window.confirm(msg)); };
+    try { localStorage.setItem('token', 'test-link-mock'); } catch (e) {}
+})();
+(function () {
+    var S = null;                 // /api/callback/pay/status 결과
+    var CARD_PAY_URL = 'https://fly-budongsan.liveklass.com/classes/329063';
+    var BANK_ACCT_COPY = '01080281848';   // 복사하기는 공백 없는 숫자만 복사한다
+    var sending = false;
+    var copyTimer = null;
+
+    function el(id) { return document.getElementById(id); }
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+    function show(id, on) { var n = el(id); if (n) n.classList[on ? 'remove' : 'add']('cbp-hide'); }
+    function won(n) { return Number(n || 0).toLocaleString('ko-KR') + '원'; }
+    function monthsLabel(m) { return Number(m) === 12 ? '1년 선결제' : '1개월 이용'; }
+
+    async function api(url, opts) {
+        var res = await apiFetch(url, opts);
+        var data = null;
+        try { data = await res.json(); } catch (e) { data = null; }
+        if (res.status === 401) { location.href = '/login?expired=1'; throw new Error('로그인이 필요합니다.'); }
+        if (!res.ok) {
+            var msg = (data && (data.detail || data.message)) || ('요청 실패 (' + res.status + ')');
+            throw new Error(msg);
+        }
+        return data;
+    }
+
+    // ── 화면 그리기 ─────────────────────────────────────
+    function renderAll() {
+        var acc = (S && S.access) || {};
+        var pending = S && S.pending;
+        var active = !!acc.active;
+        var service = (S && S.service) || {};
+        var annual = service.annual || {};
+        var pill = el('cbp_state_badge');
+        var stateBox = el('cbp_state');
+
+        // 카드 결제 링크 — 서버가 준 주소(상수 CARD_PAY_URL)를 쓴다
+        var payUrl = service.card_payment_url || CARD_PAY_URL;
+        var payBtn = el('cbp_card_pay_btn');
+        if (payBtn && payUrl) payBtn.setAttribute('href', payUrl);
+
+        // 상태 배지 (신청 전에는 숨김 — 최종 시안 그대로)
+        if (active) {
+            pill.className = 'cbp-statepill on';
+            pill.textContent = '이용 중';
+            show('cbp_state_badge', true);
+            stateBox.className = 'cbp-card cbp-state on';
+            el('cbp_state_title').textContent = '콜백 알림톡을 이용 중입니다';
+            var exp = acc.expires_at ? String(acc.expires_at).slice(0, 10) : '';
+            var d = (acc.days_left === null || acc.days_left === undefined) ? '' : ' (D-' + acc.days_left + ')';
+            el('cbp_state_desc').innerHTML = '이용 기간은 <b>' + esc(exp) + esc(d) + '</b> 까지입니다. '
+                + '이용 설정은 <b>콜백 관리</b>에서 바꾸실 수 있습니다.';
+            show('cbp_state', true);
+            show('cbp_state_manage', true);
+        } else if (pending) {
+            pill.className = 'cbp-statepill wait';
+            pill.textContent = '입금 확인 중';
+            show('cbp_state_badge', true);
+            stateBox.className = 'cbp-card cbp-state wait';
+            el('cbp_state_title').textContent = '입금 확인을 기다리고 있습니다';
+            var pAmt = pending.amount_text || won(Number(pending.months) === 12 ? 63720 : 5900);
+            el('cbp_state_desc').innerHTML = '<b>' + esc(pAmt) + ' · ' + esc(monthsLabel(pending.months)) + '</b> 신청이 접수되었습니다. '
+                + '대표님이 입금을 확인하면 바로 승인해 드립니다.';
+            show('cbp_state', true);
+            show('cbp_state_manage', false);
+        } else if (acc.state === 'expired') {
+            pill.className = 'cbp-statepill';
+            pill.textContent = '기간 만료';
+            show('cbp_state_badge', true);
+            stateBox.className = 'cbp-card cbp-state';
+            el('cbp_state_title').textContent = '이용 기간이 끝났습니다';
+            el('cbp_state_desc').innerHTML = '지난 기간은 <b>' + esc(String(acc.expires_at || '').slice(0, 10)) + '</b> 까지였습니다. '
+                + '아래에서 다시 신청하시면 이어서 쓰실 수 있습니다.';
+            show('cbp_state', true);
+            show('cbp_state_manage', false);
+        } else {
+            show('cbp_state_badge', false);
+            show('cbp_state', false);
+            show('cbp_state_manage', false);
+        }
+
+        // 이용권 선택 — 신청 전·만료 때만 (입금 확인 중 / 이용 중에는 숨김)
+        show('cbp_plans', !active && !pending);
+        // 입금 안내 — 이용 중에는 숨김 (입금 확인 중에는 금액만 그 신청에 맞춘다)
+        show('cbp_bank_section', !active);
+
+        if (pending) {
+            el('cbp_bank_title').textContent = Number(pending.months) === 12 ? '1년 선결제 입금 안내' : '1개월 이용 입금 안내';
+            el('cbp_bank_amount').textContent = pending.amount_text || won(Number(pending.months) === 12 ? 63720 : 5900);
+        } else {
+            el('cbp_bank_title').textContent = '1년 선결제 입금 안내';
+            el('cbp_bank_amount').textContent = annual.amount_text || '63,720원';
+        }
+
+        // 입금 확인 문자 보내기 버튼 — 이미 대기 중이면 중복 발송을 막는다
+        var smsBtn = el('cbp_sms_btn');
+        if (pending) {
+            smsBtn.disabled = true;
+            el('cbp_sms_btn_label').textContent = '입금 확인 요청 접수됨';
+            el('cbp_sms_note').textContent = '이미 입금 확인 요청을 보냈습니다. 대표님이 입금을 확인하면 바로 승인해 드립니다.';
+        } else {
+            smsBtn.disabled = false;
+            el('cbp_sms_btn_label').textContent = '입금 확인 문자 보내기';
+            el('cbp_sms_note').textContent = '입금 후 버튼을 누르면 중개톡 대표에게 입금 확인 요청 문자가 전달됩니다.';
+        }
+    }
+
+    async function load(quiet) {
+        if (!localStorage.getItem('token')) { location.href = '/login'; return; }
+        try {
+            var d = await api('/api/callback/pay/status');
+            S = d;
+            renderAll();
+        } catch (e) {
+            if (!quiet) showNotice('불러오지 못했습니다: ' + e.message);
+        }
+    }
+
+    // ── 클립보드 복사 ─────────────────────────────────────
+    async function copyText(text) {
+        var ok = false;
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                ok = true;
+            }
+        } catch (e) { ok = false; }
+        if (!ok) {
+            try {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', 'readonly');
+                ta.style.position = 'fixed';
+                ta.style.left = '-1000px';
+                ta.style.top = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                ta.setSelectionRange(0, ta.value.length);
+                ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (e) { ok = false; }
+        }
+        return ok;
+    }
+
+    // ── 계좌번호 복사하기 (공백 없는 01080281848) ───────────
+    el('cbp_copy_acct').addEventListener('click', async function () {
+        var btn = this;
+        var ok = await copyText(BANK_ACCT_COPY);
+        if (ok) {
+            btn.classList.add('done');
+            btn.querySelector('span').textContent = '복사됨';
+            if (copyTimer) clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () {
+                btn.classList.remove('done');
+                btn.querySelector('span').textContent = '복사하기';
+            }, 1600);
+        } else {
+            await showNotice('복사하지 못했습니다.\n계좌번호 010 8028 1848 을 길게 눌러 직접 복사해 주세요.');
+        }
+    });
+
+    // ── 1년 할인 신청하기 ↓ — 아래 입금 안내로 스크롤 + 강조 ──
+    el('cbp_annual_go').addEventListener('click', function () {
+        var target = el('cbp_bank_section');
+        if (!target) return;
+        if (target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('is-focus');
+        setTimeout(function () { target.classList.remove('is-focus'); }, 1600);
+    });
+
+    // ── 입금 확인 문자 보내기 → 대표님께 회원정보 · 신청 금액 문자 ──
+    el('cbp_sms_btn').addEventListener('click', async function () {
+        var btn = this;
+        if (sending) return;                       // 연타 방지
+        if (S && S.pending) {                      // 이미 대기 중 — 중복 발송 안 함
+            await showNotice('이미 입금 확인 요청을 보냈습니다.\n대표님이 입금을 확인하면 바로 승인해 드립니다.');
+            return;
+        }
+        sending = true;
+        btn.disabled = true;
+        el('cbp_sms_btn_label').textContent = '입금 확인 요청 보내는 중…';
+        try {
+            var d = await api('/api/callback/pay/apply', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ months: 12 })
+            });
+            S = d.status;
+            renderAll();
+            var np = (d.status && d.status.notify) || {};
+            var ap = d.application || {};
+            var amtText = ap.amount_text || won(Number(ap.months) === 12 ? 63720 : 5900);
+            await showNotice((d.duplicate ? '이미 입금 확인 요청이 접수되어 있습니다.\n' : '입금 확인 요청을 보냈습니다.\n')
+                + '\n신청 금액: ' + amtText + ' (' + monthsLabel(Number(ap.months) || 12) + ')'
+                + (np.is_night ? '\n\n지금은 밤이라 대표님께 가는 문자는 아침 9시에 갑니다.'
+                               : '\n\n중개톡 대표에게 입금 확인 요청 문자가 전달되었습니다.')
+                + '\n입금이 확인되면 바로 승인해 드립니다.');
+        } catch (e) {
+            await showNotice('입금 확인 요청을 보내지 못했습니다.\n' + e.message);
+            btn.disabled = false;
+            el('cbp_sms_btn_label').textContent = '입금 확인 문자 보내기';
+        } finally {
+            sending = false;
+        }
+    });
+
+    // ── 카드 등록창에서 돌아왔을 때 (?billing=success&authKey=… / ?billing=fail) ──
+    async function handleBillingRedirect() {
+        var qs = new URLSearchParams(location.search);
+        var b = qs.get('billing');
+        if (!b) return;
+        var authKey = qs.get('authKey') || qs.get('auth_key') || '';
+        var customerKey = qs.get('customerKey') || qs.get('customer_key') || '';
+        var code = qs.get('code') || '';
+        var msg = qs.get('message') || '';
+        try { history.replaceState(null, '', location.pathname); } catch (e) {}
+        if (b === 'success' && authKey) {
+            try {
+                await api('/api/callback/pay/billing/issue', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ auth_key: authKey, customer_key: customerKey })
+                });
+                await showNotice('카드 등록과 첫 결제가 끝났습니다.\n매월 5,900원이 같은 날 자동으로 결제됩니다.');
+                await load(true);
+            } catch (e) {
+                await showNotice('카드 등록을 마치지 못했습니다.\n' + e.message);
+                await load(true);
+            }
+        } else {
+            await showNotice('카드 등록을 취소했습니다.' + (msg ? '\n' + msg : (code ? '\n' + code : '')));
+        }
+    }
+
+    async function boot() {
+        await load();
+        await handleBillingRedirect();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+})();
+</script>
+</body>
+</html>
