@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>동호수 배치도 시안 — 2분할 목록 · 일반건축물 · 대장 없음 안내 (중개톡 테스트 링크)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Pretendard Variable',Pretendard,'Malgun Gothic','맑은 고딕',sans-serif;background:#eef1f5;color:#0f172a;line-height:1.5;-webkit-font-smoothing:antialiased}
+.tst-bar{background:#0f2342;color:#fff;padding:10px 18px;font-size:13px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tst-bar b{font-size:13.5px}
+.tst-bar span{color:#b9c9e0;font-weight:600}
+.tst-tabs{display:flex;gap:8px;padding:12px 18px 0;flex-wrap:wrap}
+.tst-tab{border:1px solid #cfd8e3;background:#fff;color:#334155;height:38px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:800;font-family:inherit;cursor:pointer}
+.tst-tab.on{background:#1e3a8a;border-color:#1e3a8a;color:#fff}
+.tst-wrap{display:flex;min-height:calc(100vh - 100px);align-items:flex-start}
+.tst-side{width:218px;flex:0 0 218px;background:#0f2342;color:#fff;align-self:stretch;padding:16px 12px;min-height:calc(100vh - 90px)}
+.tst-logo{display:flex;align-items:center;gap:8px;padding:4px 8px 14px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.tst-logo i{display:inline-flex;width:34px;height:34px;border-radius:9px;background:#1d4ed8;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:16px}
+.tst-logo b{font-size:19px;font-weight:800;line-height:1.1}
+.tst-logo small{display:block;font-size:10.5px;color:#9fb2cc;font-weight:500}
+.tst-side a{display:flex;align-items:center;height:38px;padding:0 10px;border-radius:8px;color:#c7d5e8;font-size:13.5px;font-weight:600;text-decoration:none;margin-bottom:2px}
+.tst-side a.on{background:#1d4ed8;color:#fff;font-weight:800}
+.tst-main{flex:1 1 auto;min-width:0;padding:22px 26px 40px}
+.tst-note{font-size:12.5px;color:#64748b;margin:0 0 12px;line-height:1.6}
+.tst-view{display:none}
+.tst-view.on{display:block}
+.tst-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px 20px;max-width:880px}
+.tst-title{font-size:20px;font-weight:800;color:#0f172a;margin:0}
+.tst-bhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tst-bhead .addr{font-size:13px;color:#64748b}
+.tst-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px 10px;margin:0 0 14px}
+.tst-kv div{background:#f8fafc;border:1px solid #e6ebf1;border-radius:9px;padding:8px 10px}
+.tst-kv dt{font-size:12px;color:#64748b}
+.tst-kv dd{margin:2px 0 0;font-size:14px;font-weight:800;color:#0f172a}
+.tst-btn{height:44px;padding:0 18px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.tst-btn.primary{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.tst-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#0f2342;color:#fff;padding:11px 18px;border-radius:10px;font-size:13.5px;font-weight:700;box-shadow:0 10px 26px rgba(15,23,42,.28);opacity:0;pointer-events:none;transition:opacity .15s;z-index:3000;max-width:90vw}
+.tst-toast.show{opacity:1}
+@media (max-width:760px){
+  .tst-side{display:none}
+  .tst-main{padding:14px 12px 30px}
+  .tst-tabs{padding:10px 12px 0}
+  .tst-tab{height:34px;font-size:12.5px;padding:0 12px}
+}
+</style>
+<style>
+/* ══ 2026-12-24 — 동호수 배치도: 일반건축물대장 표시 · 안내 영역 잘림 근본 수정 · 첫 화면 2분할 목록형 ══ */
+
+/* ① 대장 없음/조회 오류 안내가 매매·전세·월세 목록 카드(.alp-tradecard) 안에 들어가 있어
+      고정 높이(height)·overflow:hidden 에 [배치도 사진 올리기] 버튼과 인접 지번 목록이 잘렸다.
+      안내를 보여 주는 동안만 카드 높이를 내용만큼 늘리고(alp-tradecard-natural) 빈 탭·목록 줄을 감춘다. */
+.alp-tradecard.alp-tradecard-natural { height: auto; min-height: 0; overflow: visible; }
+.alp-tradecard.alp-tradecard-static > .alp-ttabs,
+.alp-tradecard.alp-tradecard-static > .alp-trows { display: none; }
+@media (max-width: 1180px) {
+    .alp-top > .alp-tradecard.alp-tradecard-natural { height: auto; }
+    #alp_building_view.alp-empty-state #alp_trade_card { display: none; }
+}
+@media (max-width: 768px) {
+    .alp-top > .alp-tradecard.alp-tradecard-natural { height: auto; }
+    #alp_building_view.alp-empty-state #alp_trade_card { display: none; }
+}
+
+/* ② 일반건축물대장 건물(동·호 없음) — 건축물대장 요약·층별 정보·사진 올리기 */
+.alp-general-box { background: #fff; border: 1px solid #dfe5ec; border-radius: 12px; padding: 16px 18px; }
+.alp-gen-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.alp-gen-title { font-size: 17px; font-weight: 800; color: #0f2342; letter-spacing: -.2px; }
+.alp-gen-desc { margin-top: 5px; font-size: 13.5px; line-height: 1.6; color: #475569; }
+.alp-gen-tag { flex: 0 0 auto; display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 7px;
+    background: #eef4fb; border: 1px solid #c7d6e6; color: #1e3a5f; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.alp-gen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(94px, 1fr)); gap: 8px 10px; margin: 0 0 14px; }
+.alp-gen-item { background: #f8fafc; border: 1px solid #e6ebf1; border-radius: 9px; padding: 8px 10px; min-width: 0; }
+.alp-gen-item dt { font-size: 12px; color: #64748b; line-height: 1.4; margin: 0; }
+.alp-gen-item dd { margin: 2px 0 0; font-size: 14.5px; font-weight: 700; color: #0f172a; line-height: 1.45; word-break: break-all; }
+.alp-gen-sec-title { font-size: 14px; font-weight: 800; color: #0f2342; margin: 4px 0 6px; }
+.alp-gen-floor-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 10px; }
+.alp-gen-floor { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.alp-gen-floor th, .alp-gen-floor td { padding: 7px 6px; border-bottom: 1px solid #eef1f5; text-align: left; white-space: nowrap; font-size: 12.5px; }
+.alp-gen-floor th { background: #f8fafc; color: #475569; font-size: 12px; font-weight: 800; }
+.alp-gen-floor tr:last-child td { border-bottom: 0; }
+.alp-gen-floor td.alp-gen-num { text-align: right; }
+.alp-gen-note { font-size: 12.5px; color: #64748b; line-height: 1.55; margin-top: 8px; }
+.alp-gen-empty { font-size: 13.5px; color: #64748b; padding: 12px; }
+.alp-gen-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.alp-gen-acts .btn { min-height: 42px; padding: 0 18px; font-size: 14.5px; font-weight: 800; }
+@media (max-width: 640px) {
+    .alp-general-box { padding: 14px; }
+    .alp-gen-acts .btn { width: 100%; }
+    .alp-gen-acts .btn-small { width: auto; }
+}
+
+/* ③ 첫 진입 화면 — 2분할 목록형 (알파 레퍼런스: 연회색 바탕 위 흰 카드 · 남색 글씨 · 연한 파랑 선택) */
+.alp-fl-pagehead { align-items: center; margin-bottom: 12px; }
+.alp-fl-headleft { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; flex: 1; min-width: 200px; }
+.alp-fl-headleft .alp-title { margin: 0; }
+.alp-fl-badge { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px;
+    background: #e8f1fd; color: #1d4ed8; font-size: 12.5px; font-weight: 800; white-space: nowrap; letter-spacing: -.2px; }
+.alp-fl { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 20px 20px; margin-top: 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .03); }
+.alp-fl-searchrow { display: flex; }
+.alp-fl-searchrow input { width: 100%; height: 46px; padding: 0 18px; border: 1px solid #cfd8e3; border-radius: 12px;
+    background: #fff; color: #0f172a; font-size: 15px; font-family: inherit; outline: none; }
+.alp-fl-searchrow input::placeholder { color: #9aa6b5; }
+.alp-fl-searchrow input:focus { border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29, 78, 216, .10); }
+.alp-fl-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.alp-fl-pill { display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid #d7dee8; background: #fff; color: #1e3a5f; font-size: 13.5px; font-weight: 800; font-family: inherit; cursor: pointer; }
+.alp-fl-pill:hover { border-color: #9db3cd; background: #f8fafc; }
+.alp-fl-pill.on { background: #1e3a8a; border-color: #1e3a8a; color: #fff; }
+.alp-fl-pill span { font-weight: 700; }
+.alp-fl-sort { border: 0; background: transparent; color: #64748b; font-size: 13px; font-weight: 700; font-family: inherit;
+    padding: 4px 2px; cursor: pointer; }
+.alp-fl-sort:hover { color: #1d4ed8; }
+.alp-fl-main { display: flex; align-items: flex-start; gap: 0; border-top: 1px solid #e8edf4; margin-top: 12px; padding-top: 14px; }
+.alp-fl-groups { flex: 0 0 152px; display: flex; flex-direction: column; gap: 3px; padding-right: 12px;
+    border-right: 1px solid #e8edf4; min-width: 0; }
+.alp-fl-g { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 42px;
+    padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: #334155;
+    font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; text-align: left; white-space: nowrap; }
+.alp-fl-g:hover { background: #f4f7fb; }
+.alp-fl-g.on { background: #e8f0fe; color: #1d4ed8; font-weight: 800; }
+.alp-fl-g .n { font-size: 13px; font-weight: 700; color: #8290a3; }
+.alp-fl-g.on .n { color: #1d4ed8; }
+.alp-fl-gadd { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; height: 34px; padding: 0 10px;
+    border: 1px dashed #cbd5e1; border-radius: 9px; background: #fff; color: #64748b; font-size: 12.5px;
+    font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap; }
+.alp-fl-gadd:hover { border-color: #1d4ed8; color: #1d4ed8; }
+.alp-fl-pane { flex: 1 1 auto; min-width: 0; padding-left: 18px; }
+.alp-fl-pane-head { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; margin-bottom: 10px; min-height: 30px; }
+.alp-fl-gname { font-size: 18px; font-weight: 800; color: #0f2342; letter-spacing: -.3px; }
+.alp-fl-gchips { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.alp-fl-chip { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 800; white-space: nowrap; letter-spacing: -.2px; }
+.alp-fl-chip.sale { background: #fde8e6; color: #b42318; }
+.alp-fl-chip.jeonse { background: #e5effd; color: #1d4ed8; }
+.alp-fl-chip.wolse { background: #ddf3e6; color: #157347; }
+.alp-fl-gacts { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+.alp-fl-gacts button { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; color: #64748b; cursor: pointer; }
+.alp-fl-gacts button:hover { border-color: #9db3cd; color: #1d4ed8; background: #f8fafc; }
+.alp-fl-gacts button.danger:hover { border-color: #f0b4ac; color: #b3382c; background: #fdf5f4; }
+.alp-fl-rows { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.alp-fl-row { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #dfe5ec;
+    border-radius: 12px; padding: 12px 12px 12px 10px; cursor: pointer; transition: border-color .12s, background-color .12s; }
+.alp-fl-row:hover { border-color: #b9cde6; background: #fbfdff; }
+.alp-fl-row:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 1px; }
+.alp-fl-star { flex: 0 0 auto; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 8px; background: transparent; color: #cbd5e1; cursor: pointer; }
+.alp-fl-star:hover { background: #f1f5f9; }
+.alp-fl-star.on { color: #f5b301; }
+.alp-fl-rowmain { flex: 1 1 auto; min-width: 0; }
+.alp-fl-name { font-size: 15.5px; font-weight: 800; color: #0f2342; line-height: 1.35; letter-spacing: -.2px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alp-fl-sub { margin-top: 2px; font-size: 12.5px; color: #64748b; line-height: 1.45;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alp-fl-arrow { flex: 0 0 auto; color: #94a3b8; font-size: 20px; line-height: 1; padding: 0 2px; }
+.alp-fl-more { flex: 0 0 auto; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 8px; background: transparent; color: #64748b; font-size: 19px; font-weight: 800;
+    line-height: 1; font-family: inherit; cursor: pointer; letter-spacing: 0; }
+.alp-fl-more:hover { background: #eef2f7; color: #0f2342; }
+.alp-fl-empty { padding: 26px 10px; text-align: center; color: #64748b; font-size: 14px; line-height: 1.7;
+    border: 1px dashed #d7dee8; border-radius: 12px; background: #fbfcfe; }
+.alp-fl-empty .btn-small { margin-top: 8px; }
+.alp-fl-menu { position: fixed; z-index: 2000; min-width: 176px; padding: 6px; display: flex; flex-direction: column;
+    background: #fff; border: 1px solid #dbe3ee; border-radius: 10px; box-shadow: 0 14px 34px rgba(15, 23, 42, .16); }
+.alp-fl-menu[hidden] { display: none; }
+.alp-fl-menu button { height: 38px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: #1f2933;
+    font-size: 13.5px; font-weight: 700; font-family: inherit; text-align: left; white-space: nowrap; cursor: pointer; }
+.alp-fl-menu button:hover { background: #f3f6fb; }
+.alp-fl-menu button.danger { color: #b3382c; }
+@media (max-width: 760px) {
+    .alp-fl-pagehead .alp-page-actions { width: 100%; }
+    .alp-fl { padding: 14px; border-radius: 14px; }
+    .alp-fl-main { flex-direction: column; }
+    .alp-fl-groups { flex: 0 0 auto; width: 100%; flex-direction: row; gap: 6px; padding: 0 0 10px;
+        border-right: 0; border-bottom: 1px solid #e8edf4; overflow-x: auto; scrollbar-width: none; }
+    .alp-fl-groups::-webkit-scrollbar { display: none; }
+    .alp-fl-g { flex: 0 0 auto; width: auto; height: 36px; padding: 0 12px; font-size: 14px; }
+    .alp-fl-gadd { flex: 0 0 auto; margin-top: 0; height: 36px; }
+    .alp-fl-pane { width: 100%; padding: 12px 0 0; }
+    .alp-fl-gname { font-size: 16.5px; }
+    .alp-fl-gacts { margin-left: 0; }
+    .alp-fl-name { font-size: 14.5px; }
+}
+</style>
+<style>
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.btn-primary{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.btn-small{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 12px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.alp-nearby-item{cursor:pointer}
+.alp-nearby-item:hover{border-color:#b9cde6;background:#fbfdff}
+@media (max-width:640px){ .alp-noledger .alp-nl-acts .btn-primary{width:100%} }
+</style>
+</head>
+<body>
+<div class="tst-bar"><b>테스트 시안</b><span>동호수 배치도 — 첫 진입 2분할 목록 · 일반건축물대장(십정동 399-10) · 대장 없음 안내 잘림 수정 · 2026-12-24</span></div>
+<div class="tst-tabs">
+  <button class="tst-tab on" data-v="viewList" onclick="showView('viewList')">① 첫 진입 2분할 목록</button>
+  <button class="tst-tab" data-v="viewGeneral" onclick="showView('viewGeneral')">② 일반건축물 (십정동 399-10)</button>
+  <button class="tst-tab" data-v="viewNoledger" onclick="showView('viewNoledger')">③ 대장 없음 안내 (잘림 수정)</button>
+</div>
+<div class="tst-wrap">
+  <aside class="tst-side">
+    <div class="tst-logo"><i>중</i><div><b>중개톡</b><small>부동산판공인중개사사무소</small></div></div>
+    <a href="javascript:void(0)">물건 관리</a><a href="javascript:void(0)">고객 관리</a><a href="javascript:void(0)">계약 관리</a><a href="javascript:void(0)">약속 관리</a>
+    <a class="on" href="javascript:void(0)">동호수 배치도</a><a href="javascript:void(0)">나의 정보</a>
+  </aside>
+  <main class="tst-main">
+    <section class="tst-view on" id="viewList">
+      <p class="tst-note">레퍼런스 시안 — 왼쪽 그룹 목록 · 오른쪽 선택 그룹 단지 목록(단지명 · 주소 · 동 개수 · ★ · ⋯). 검색·★필터·정렬·그룹 전환·⋯ 메뉴를 눌러 볼 수 있습니다. (예시 자료)</p>
+      <div class="alp-page-head alp-fl-pagehead">
+        <div class="alp-fl-headleft"><div class="alp-title">동호수 배치도</div><span class="alp-fl-badge" id="flTotal">관심 건물 20곳</span></div>
+      </div>
+      <div class="alp-fl" id="alp_fav_list">
+        <div class="alp-fl-searchrow"><input id="flQ" type="text" placeholder="단지명 또는 주소 검색" autocomplete="off"></div>
+        <div class="alp-fl-tools">
+          <button type="button" class="alp-fl-pill" id="flFavOnly">★ 즐겨찾기 <span id="flFavN">3</span></button>
+          <button type="button" class="alp-fl-sort" id="flSort">단지명순 목록</button>
+        </div>
+        <div class="alp-fl-main">
+          <aside class="alp-fl-groups" id="flGroups"></aside>
+          <section class="alp-fl-pane">
+            <div class="alp-fl-pane-head" id="flHead"></div>
+            <div class="alp-fl-rows" id="flRows"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="tst-view" id="viewGeneral">
+      <p class="tst-note">인천 부평구 십정동 399-10 — 예전에는 일반건축물(단독주택, 동·호 없음)이라 동 목록에서 빠져 '건축물대장이 아직 없는 건물'로 잘못 안내되던 주소입니다. 이제 건축물대장 정보·층별 정보·배치도 사진 올리기를 보여 줍니다. (아래 값은 시안용 예시)</p>
+      <div class="tst-card">
+        <div class="tst-bhead"><h2 class="tst-title">(건물명 없음)</h2><span class="addr">인천광역시 부평구 십정동 399-10</span></div>
+        <div class="alp-general-box" id="genBox">
+          <div class="alp-gen-head"><div>
+            <div class="alp-gen-title">건축물대장 정보</div>
+            <div class="alp-gen-desc">동·호수 배치도가 없는 일반건축물입니다. 건축물대장과 층별 정보를 보여드립니다.</div>
+          </div><span class="alp-gen-tag">일반건축물</span></div>
+          <dl class="alp-gen-grid">
+            <div class="alp-gen-item"><dt>대장구분</dt><dd>일반</dd></div>
+            <div class="alp-gen-item"><dt>대장종류</dt><dd>일반건축물</dd></div>
+            <div class="alp-gen-item"><dt>주용도</dt><dd>단독주택</dd></div>
+            <div class="alp-gen-item"><dt>구조</dt><dd>벽돌구조</dd></div>
+            <div class="alp-gen-item"><dt>지상층수</dt><dd>3</dd></div>
+            <div class="alp-gen-item"><dt>지하층수</dt><dd>0</dd></div>
+            <div class="alp-gen-item"><dt>대지면적(㎡)</dt><dd>200</dd></div>
+            <div class="alp-gen-item"><dt>건축면적(㎡)</dt><dd>80</dd></div>
+            <div class="alp-gen-item"><dt>연면적(㎡)</dt><dd>190</dd></div>
+            <div class="alp-gen-item"><dt>사용승인일</dt><dd>19980520</dd></div>
+            <div class="alp-gen-item"><dt>주차대수</dt><dd>2대</dd></div>
+            <div class="alp-gen-item"><dt>도로명주소</dt><dd>인천광역시 부평구 열우물로 12</dd></div>
+            <div class="alp-gen-item"><dt>지번주소</dt><dd>인천광역시 부평구 십정동 399-10</dd></div>
+          </dl>
+          <div class="alp-gen-sec-title">층별 정보</div>
+          <div class="alp-gen-floor-wrap"><table class="alp-gen-floor"><thead><tr><th>층</th><th>용도</th><th>구조</th><th style="text-align:right">면적(㎡)</th></tr></thead><tbody>
+            <tr><td>지상 3층</td><td>주택</td><td>벽돌구조</td><td class="alp-gen-num">60</td></tr>
+            <tr><td>지상 2층</td><td>주택</td><td>벽돌구조</td><td class="alp-gen-num">60</td></tr>
+            <tr><td>지상 1층</td><td>주택</td><td>벽돌구조</td><td class="alp-gen-num">70</td></tr>
+            <tr><td>지하 1층</td><td>창고</td><td>벽돌구조</td><td class="alp-gen-num">20</td></tr>
+          </tbody></table></div>
+          <div class="alp-gen-acts">
+            <button type="button" class="btn btn-primary" onclick="toast('실제 중개톡에서는 배치도 사진 올리기 창이 열립니다.')">📷 배치도 사진(이미지) 올리기</button>
+            <button type="button" class="btn-small" onclick="toast('실제 중개톡에서는 국토부 건축물대장을 다시 조회합니다.')">↻ 다시 조회</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tst-view" id="viewNoledger">
+      <p class="tst-note">건축물대장이 실제로 없는 건물의 안내입니다. 예전에는 이 안내가 고정 높이 카드(overflow:hidden) 안에 들어가 아래 [배치도 사진(이미지) 올리기] 버튼과 인접 지번 목록이 잘렸습니다. 이제 내용만큼 카드가 늘어나 끝까지 보입니다.</p>
+      <div class="tst-card">
+        <div class="tst-bhead"><h2 class="tst-title">(건물명 없음)</h2><span class="addr">인천광역시 부평구 십정동 399-2</span></div>
+        <div class="alp-noledger">
+          <div class="alp-nl-ico">🏗️</div>
+          <div class="alp-nl-main">
+            <div class="alp-nl-title">건축물대장이 아직 없는 건물입니다</div>
+            <div class="alp-nl-body">신축·분양(입주 전) 건물은 국토부 건축물대장이 만들어진 뒤에야 <span style="white-space:nowrap">동·호수</span>를 불러올 수 있습니다.<br><b>분양 안내문이나 동호수 배치도 사진</b>을 올려 주시면 AI가 읽어 배치도를 만들어 드립니다.</div>
+            <div class="alp-nl-note">부지번(399-2)과 대표 지번 후보(399) 모두 건축물대장이 없습니다.</div>
+            <div class="alp-nl-sub">사진이 없으면 아래 <b>인접 지번</b>에서 이 건물이 등록된 지번을 골라 보세요.</div>
+          </div>
+          <div class="alp-nl-acts">
+            <button type="button" class="btn btn-primary alp-nl-photo" onclick="toast('실제 중개톡에서는 배치도 사진 올리기 창이 열립니다.')">📷 배치도 사진(이미지) 올리기</button>
+            <button type="button" class="btn-small" onclick="toast('실제 중개톡에서는 국토부 건축물대장을 다시 조회합니다.')">↻ 다시 조회</button>
+          </div>
+          <div class="alp-nl-near">
+            <div style="background:#fff4d6; border:2px solid #f0b429; border-radius:8px; padding:12px 14px; margin-bottom:10px; font-size:15px; font-weight:800; color:#7a4b00; line-height:1.5;">📍 399-2 지번에는 건축물대장이 없습니다. 같은 건물이 이웃 지번에 등록돼 있을 수 있으니 아래에서 찾아 선택해 주세요.</div>
+            <div class="alp-nearby-item" style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:6px;background:#fff;"><div style="font-size:14px;"><b>399-1</b> · 인천빌라 <span style="font-size:11px;color:#2c8843;font-weight:700;">대장 확인</span></div><div style="font-size:12px;color:#6a7480;">인천광역시 부평구 열우물로 8</div><div style="font-size:12px;color:#3a4350;">공동주택 · 지상4층 · 8호(세대)</div></div>
+            <div class="alp-nearby-item" style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:6px;background:#fff;"><div style="font-size:14px;"><b>399-11</b> · 새집주택 <span style="font-size:11px;color:#2c8843;font-weight:700;">대장 확인</span></div><div style="font-size:12px;color:#6a7480;">인천광역시 부평구 열우물로 14</div><div style="font-size:12px;color:#3a4350;">단독주택 · 지상3층</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="alp-fl-menu" id="menu" hidden>
+  <button type="button" onclick="toast('실제 중개톡에서는 다른 그룹으로 이동·복사 창이 열립니다.')">다른 그룹으로 이동·복사</button>
+  <button type="button" onclick="toast('실제 중개톡에서는 별칭을 바꾸는 창이 열립니다.')">별칭 수정</button>
+  <button type="button" class="danger" onclick="toast('실제 중개톡에서는 이 그룹에서 삭제할지 묻습니다.')">이 그룹에서 삭제</button>
+</div>
+<div class="tst-toast" id="tstToast"></div>
+<script>
+const GROUPS = [
+  {key:'g1', name:'아파트', places:[
+    {id:1, name:'서희스타힐스 부평센트럴', addr:'십정동 629', dong:6, prio:true, sale:1, jeonse:0, wolse:0},
+    {id:2, name:'평촌트리지아아파트 3단지', addr:'호계동 1338', dong:25, prio:true, sale:0, jeonse:0, wolse:0},
+    {id:3, name:'힐스테이트 부평', addr:'십정동 642', dong:10, prio:true, sale:1, jeonse:0, wolse:0},
+    {id:4, name:'더샵부평센트럴시티', addr:'십정동 630', dong:38, prio:false, sale:1, jeonse:0, wolse:0},
+    {id:5, name:'부평금호어울림아파트', addr:'십정동 609', dong:7, prio:false, sale:0, jeonse:1, wolse:0},
+    {id:6, name:'e편한세상 부평그랑힐스', addr:'십정동 613', dong:12, prio:false, sale:0, jeonse:0, wolse:1},
+    {id:7, name:'두산위브더제니스', addr:'십정동 610', dong:8, prio:false},
+    {id:8, name:'아이즈빌아울렛', addr:'십정동 602', dong:9, prio:false},
+    {id:9, name:'동아아파트', addr:'십정동 615', dong:5, prio:false},
+    {id:10, name:'현대아파트', addr:'부평동 526', dong:4, prio:false},
+    {id:11, name:'한신휴플러스', addr:'부평동 525', dong:6, prio:false},
+    {id:12, name:'뉴서울아파트', addr:'산곡동 214', dong:12, prio:false},
+    {id:13, name:'금호타운', addr:'산곡동 215', dong:9, prio:false}
+  ]},
+  {key:'g2', name:'건물', places:[
+    {id:21, name:'인천광역시 부평구 십정동 399-10', addr:'십정동 399-10', dong:null, prio:false, general:true},
+    {id:22, name:'부평LH 1단지상가', addr:'십정동 371-5', dong:null, prio:false}
+  ]},
+  {key:'g3', name:'오피스텔', places:[
+    {id:31, name:'힐스테이트 부평 오피스텔', addr:'십정동 618', dong:null, prio:false}
+  ]},
+  {key:'g5', name:'빌라', places:[
+    {id:51, name:'연세빌라', addr:'십정동 342-8', dong:null, prio:false},
+    {id:52, name:'대성빌라', addr:'산곡동 301-2', dong:null, prio:false}
+  ]},
+  {key:'g4', name:'주상복합', places:[
+    {id:41, name:'부평 푸르지오 시티', addr:'부평동 222-1', dong:null, prio:false}
+  ]},
+  {key:'none', name:'그룹없음', places:[
+    {id:61, name:'그린빌라', addr:'십정동 520-3', dong:null, prio:false}
+  ]}
+];
+let st = {q:'', favOnly:false, sort:'name', sel:'g1'};
+function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];});}
+function toast(msg){const t=document.getElementById('tstToast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),2200);}
+function itemsFor(g){
+  let arr = g.places.slice();
+  if(st.favOnly) arr = arr.filter(p=>p.prio);
+  if(st.q) arr = arr.filter(p=>(p.name+' '+p.addr).toLowerCase().includes(st.q.toLowerCase()));
+  arr.sort((a,b)=>{const pa=a.prio?0:1,pb=b.prio?0:1; if(pa!==pb) return pa-pb; return st.sort==='addr'?a.addr.localeCompare(b.addr,'ko'):a.name.localeCompare(b.name,'ko');});
+  return arr;
+}
+function counts(items){
+  const o={sale:0,jeonse:0,wolse:0};
+  items.forEach(p=>{o.sale+=(p.sale||0); o.jeonse+=(p.jeonse||0); o.wolse+=(p.wolse||0);});
+  return o;
+}
+function render(){
+  const total=new Set(GROUPS.flatMap(g=>g.places.map(p=>p.id))).size;
+  const favN=new Set(GROUPS.flatMap(g=>g.places.filter(p=>p.prio).map(p=>p.id))).size;
+  document.getElementById('flTotal').textContent='관심 건물 '+total+'곳';
+  document.getElementById('flFavN').textContent=favN;
+  document.getElementById('flFavOnly').classList.toggle('on',st.favOnly);
+  document.getElementById('flSort').textContent=st.sort==='addr'?'주소순 목록':'단지명순 목록';
+  const rows=GROUPS.map(g=>({g, items:itemsFor(g)}));
+  let sel=rows.find(r=>r.g.key===st.sel);
+  if(!sel||((st.q||st.favOnly)&&!sel.items.length)){
+    const w=rows.find(r=>r.items.length); if(w) sel=w; else if(!sel) sel=rows[0];
+    if(sel) st.sel=sel.g.key;
+  }
+  document.getElementById('flGroups').innerHTML = rows.map(r=>{
+    const on=sel&&r.g.key===sel.g.key;
+    return '<button type="button" class="alp-fl-g'+(on?' on':'')+'" onclick="pickGroup(\''+r.g.key+'\')" aria-pressed="'+(on?'true':'false')+'"><span class="nm">'+esc(r.g.name)+'</span><span class="n">'+r.items.length+'</span></button>';
+  }).join('') + '<button type="button" class="alp-fl-gadd" onclick="toast(\'실제 중개톡에서는 새 그룹 이름을 묻는 창이 열립니다.\')">＋ 그룹 추가</button>';
+  if(!sel){document.getElementById('flHead').innerHTML='';document.getElementById('flRows').innerHTML='';return;}
+  const c=counts(sel.items);
+  let head='<span class="alp-fl-gname">'+esc(sel.g.name)+'</span><span class="alp-fl-gchips">'
+    +'<span class="alp-fl-chip sale">매매 <b>'+c.sale+'</b></span>'
+    +'<span class="alp-fl-chip jeonse">전세 <b>'+c.jeonse+'</b></span>'
+    +'<span class="alp-fl-chip wolse">월세 <b>'+c.wolse+'</b></span></span>';
+  if(sel.g.key!=='none'){
+    head+='<span class="alp-fl-gacts">'
+      +'<button type="button" title="이 그룹에 단지 추가" onclick="toast(\'실제 중개톡에서는 단지 추가(주소 검색) 창이 열립니다.\')">＋</button>'
+      +'<button type="button" title="그룹명 변경" onclick="toast(\'실제 중개톡에서는 그룹명을 바꾸는 창이 열립니다.\')">✎</button>'
+      +'<button type="button" class="danger" title="그룹 삭제" onclick="toast(\'실제 중개톡에서는 그룹 삭제 확인창이 열립니다.\')">🗑</button></span>';
+  }
+  document.getElementById('flHead').innerHTML=head;
+  if(!sel.items.length){
+    let msg = st.q ? '“'+esc(st.q)+'” 검색 결과가 없습니다.<br><button type="button" class="btn-small" onclick="clearQ()">검색 지우기</button>'
+      : st.favOnly ? '이 그룹에는 즐겨찾기(★)한 단지가 없습니다.<br><button type="button" class="btn-small" onclick="toggleFav()">전체 보기</button>'
+      : '아직 이 그룹에 단지가 없습니다.';
+    document.getElementById('flRows').innerHTML='<div class="alp-fl-empty">'+msg+'</div>';
+    return;
+  }
+  document.getElementById('flRows').innerHTML=sel.items.map(p=>{
+    const sub=(p.addr||'') + (p.dong? ' · '+(p.dong===1?'단일동':p.dong+'개 동'):'');
+    return '<div class="alp-fl-row" role="button" tabindex="0" onclick="openPlace('+p.id+')" onkeydown="if(event.key===\'Enter\'){openPlace('+p.id+')}">'
+      +'<button type="button" class="alp-fl-star'+(p.prio?' on':'')+'" title="즐겨찾기(★) — 우선 상단 표시" aria-pressed="'+(p.prio?'true':'false')+'" onclick="event.stopPropagation();toggleStar('+p.id+')">'
+      +(p.prio?'★':'☆')+'</button>'
+      +'<div class="alp-fl-rowmain"><div class="alp-fl-name">'+esc(p.name)+'</div><div class="alp-fl-sub">'+esc(sub||'주소 정보 없음')+'</div></div>'
+      +'<span class="alp-fl-arrow">›</span>'
+      +'<button type="button" class="alp-fl-more" title="이동 · 수정 · 삭제" onclick="event.stopPropagation();openMenu(event,'+p.id+')">⋯</button></div>';
+  }).join('');
+}
+function pickGroup(k){st.sel=k;render();}
+function toggleFav(){st.favOnly=!st.favOnly;render();}
+function toggleSort(){st.sort=st.sort==='addr'?'name':'addr';render();}
+function clearQ(){st.q='';document.getElementById('flQ').value='';render();}
+function openPlace(id){const p=GROUPS.flatMap(g=>g.places).find(x=>x.id===id); toast((p&&p.general?'일반건축물 안내 화면(② 탭)에서 보여 드립니다.':'실제 중개톡에서는 이 단지의 동호수 배치도로 이동합니다.'));}
+function toggleStar(id){GROUPS.forEach(g=>g.places.forEach(p=>{if(p.id===id)p.prio=!p.prio;}));render();}
+function openMenu(ev,id){ev.stopPropagation();const m=document.getElementById('menu');const r=ev.currentTarget.getBoundingClientRect();m.hidden=false;m.style.left=Math.round(Math.max(8,Math.min(window.innerWidth-m.offsetWidth-8,r.right-m.offsetWidth)))+'px';m.style.top=Math.round(r.bottom+6)+'px';}
+document.addEventListener('click',()=>{const m=document.getElementById('menu');if(m)m.hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.getElementById('menu');if(m)m.hidden=true;}});
+document.getElementById('flQ').addEventListener('input',e=>{st.q=e.target.value.trim();render();});
+document.getElementById('flFavOnly').addEventListener('click',toggleFav);
+document.getElementById('flSort').addEventListener('click',toggleSort);
+function showView(id){
+  document.querySelectorAll('.tst-view').forEach(v=>v.classList.toggle('on',v.id===id));
+  document.querySelectorAll('.tst-tab').forEach(b=>b.classList.toggle('on',b.dataset.v===id));
+}
+render();
+</script>
+</body>
+</html>
