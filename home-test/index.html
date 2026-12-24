@@ -171,6 +171,10 @@ p{margin:0}
 }
 .btn-install svg{flex:none}
 .btn-install:hover{border-color:var(--blue); background:#F5F9FF; color:var(--blue-deep)}
+/* 모바일(좁은 화면·터치 기기)에서는 앱 설치 버튼을 숨긴다 — 2026-12-24 대표님 지시 */
+@media (hover:none) and (pointer:coarse){
+  .hero .cta-install{display:none}
+}
 .hero-art{display:flex; justify-content:center}
 .hero-art svg{width:100%; max-width:492px; height:auto}
 
@@ -480,8 +484,7 @@ p{margin:0}
   .brand span{font-size:9.5px}
   .head-acts{margin-left:auto; gap:0}
   .head-acts .login{height:40px; padding:0 18px; font-size:15px}
-  .hero .cta-install{margin-top:10px}
-  .hero .cta-install .btn-install{width:100%; height:50px; font-size:16px}
+  .hero .cta-install{display:none}
   .notice .wrap{min-height:0; padding-top:12px; padding-bottom:12px; gap:6px 10px; font-size:14.5px; line-height:1.5}
   .notice .tail{display:none}
   .hero{padding-bottom:118px}
