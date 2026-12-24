@@ -3974,14 +3974,15 @@ a.dash-info-card.ic-remote { text-decoration: none; color: inherit; }
 .dash-info-card.ic-remote .dash-info-ico img { filter: hue-rotate(228deg) saturate(1.05) brightness(.98); }
 
 /* ── 현황판 제목 줄 [📞 콜백 신청·관리] 버튼 (JGT_DASH_CALLBACK_BTN_20261224, 2026-12-24 대표님 지시) ──
-   날짜 칩(26/12/24) 바로 왼쪽. 딥네이비 필 버튼 하나 — 누르면 /callback-page 로 바로 이동.
+   날짜 칩(26/12/24) 바로 왼쪽. 선명한 레드(#DC2626) 필 버튼 하나 — 누르면 /callback-page 로 바로 이동.
    대표님 지시("글씨가 너무 작아")로 크기를 키웠다 — 높이 38px · 좌우 여백 18px · 글씨 15px(휴대폰 14.5px) · 굵기 700.
+   대표님 지시로 색을 진한 남색(#0f2342)에서 잘 보이는 선명한 레드(#DC2626, hover #B91C1C)로 바꿨다 — 흰 글씨.
    날짜 칩(.db2-head-date)과 세로 가운데가 맞고, 390px 휴대폰에서도 잘리지 않는다.
    기존 날짜 칩(.db2-head-date)은 margin-left:auto 였으므로 그 자리를 버튼이 받고 날짜는 바로 옆에 붙인다. */
 #db2_board .db2-head-cb { margin-left:auto; display:inline-flex; align-items:center; height:38px; padding:0 18px;
-    border:1px solid #0f2342; border-radius:999px; background:#0f2342; color:#fff;
+    border:1px solid #DC2626; border-radius:999px; background:#DC2626; color:#fff;
     font-size:15px; font-weight:700; letter-spacing:-.2px; text-decoration:none; white-space:nowrap; line-height:1; }
-#db2_board .db2-head-cb:hover { background:#162f59; border-color:#162f59; color:#fff; }
+#db2_board .db2-head-cb:hover { background:#B91C1C; border-color:#B91C1C; color:#fff; }
 #db2_board .db2-head-cb:focus-visible { outline:2px solid #2563eb; outline-offset:2px; }
 #db2_board .db2-head-date { margin-left:0; }
 @media (max-width: 560px) {
