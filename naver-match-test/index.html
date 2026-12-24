@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f2444">
+<title>네이버 부동산 매칭 종합 개선 — 테스트 링크 (중개톡)</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face { font-family:'Pretendard'; font-weight:400; font-style:normal; font-display:swap; src:url('assets/fonts/Pretendard-Regular.woff2') format('woff2'); }
+@font-face { font-family:'Pretendard'; font-weight:500; font-style:normal; font-display:swap; src:url('assets/fonts/Pretendard-Medium.woff2') format('woff2'); }
+@font-face { font-family:'Pretendard'; font-weight:600; font-style:normal; font-display:swap; src:url('assets/fonts/Pretendard-SemiBold.woff2') format('woff2'); }
+@font-face { font-family:'Pretendard'; font-weight:700; font-style:normal; font-display:swap; src:url('assets/fonts/Pretendard-Bold.woff2') format('woff2'); }
+@font-face { font-family:'Pretendard'; font-weight:800; font-style:normal; font-display:swap; src:url('assets/fonts/Pretendard-ExtraBold.woff2') format('woff2'); }
+
+/* 네이버 부동산 매칭 종합 개선 — 테스트 링크 (2026-12-24)
+   가상 데이터만 사용 · 본 서버 미적용 · 딥네이비(#0f2444) + 화이트 + 블루(#2563eb) 포인트
+   그라데이션 없음 · 흐린 회색 글씨 없음 · 강제 우선순위 규칙 없음 */
+:root{
+  --navy:#0f2444; --navy2:#1b3a66; --navy-soft:#eef2f8;
+  --bg:#f1f4f9; --card:#ffffff; --line:#d8e0ec; --line2:#c3cedd; --line3:#e3e9f2;
+  --ink:#0f2444; --ink2:#22375a; --muted:#3f5270;
+  --blue:#2563eb; --blue-dark:#1d4ed8; --blue-soft:#e8f0fe; --blue-line:#b9cdf7;
+  --red:#d92d20; --red-soft:#fde8e6;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Pretendard','Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all}
+button,select,input{font-family:inherit;color:inherit}
+a{color:inherit}
+h2,h3,p{margin:0}
+
+/* ── 머리띠 ─────────────────────────────────────────────── */
+.topbar{background:var(--navy);color:#fff}
+.topbar .in{max-width:1180px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.mark{flex:none;width:36px;height:36px;border-radius:10px;background:var(--blue);display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff}
+.brand b{font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.brand .div{width:1px;height:16px;background:#5a7195}
+.brand .ttl{font-size:16px;font-weight:700;letter-spacing:-.02em;color:#fff}
+.badge-note{display:inline-flex;align-items:center;height:30px;padding:0 13px;border-radius:999px;background:#ffffff;color:var(--navy);font-size:12.5px;font-weight:800;white-space:nowrap}
+.anchors{background:#fff;border-bottom:1px solid var(--line)}
+.anchors .in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto}
+.anchors a{flex:none;padding:12px 11px;font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.anchors a:hover{border-bottom-color:var(--blue);color:var(--blue-dark)}
+
+/* ── 본문 ───────────────────────────────────────────────── */
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 56px;display:flex;flex-direction:column;gap:18px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px}
+.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.num{flex:none;width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
+.sec-h h2{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.sec-sub{font-size:13.5px;font-weight:600;color:var(--muted);margin:0 0 16px;padding-left:38px}
+
+/* 단지 머리 */
+.cx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.cx-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cx-title h3{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);background:var(--navy-soft);color:var(--ink);font-size:12.5px;font-weight:800;white-space:nowrap}
+.btn-check{height:38px;padding:0 16px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn-check:hover{background:var(--blue-dark)}
+.counts{font-size:15px;font-weight:700;color:var(--ink2);margin-bottom:12px}
+.counts b{font-weight:800;color:var(--ink)}
+
+/* 필터·정렬 */
+.ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.fpill{height:34px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line2);background:#fff;color:var(--ink);font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.fpill:hover{border-color:var(--navy)}
+.fpill.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
+.fpill b{font-weight:800;margin-left:2px}
+.grow{flex:1 1 auto;min-width:0}
+.sortsel{height:38px;border:1.5px solid var(--line2);border-radius:10px;background:#fff;padding:0 30px 0 12px;
+  font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%230f2444' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 11px center;background-size:10px 6px;-webkit-appearance:none;appearance:none}
+.sortsel:focus{outline:none;border-color:var(--blue)}
+.btn-excel{height:38px;padding:0 14px;border-radius:10px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn-excel:hover{background:var(--navy-soft)}
+
+/* 매물 표 */
+.tblwrap{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.nwt{width:100%;border-collapse:collapse;table-layout:fixed}
+.nwt thead th{background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:11px 8px;text-align:left;letter-spacing:-.01em}
+.nwt tbody td{padding:13px 8px;border-top:1px solid var(--line3);vertical-align:top;font-size:14px;font-weight:600;color:var(--ink)}
+.nwt tbody tr:first-child td{border-top:0}
+.nwt tbody tr:hover td{background:#f8fafd}
+.price{font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.bdgs{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.b{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;font-size:12px;font-weight:800;white-space:nowrap;border:1px solid transparent;line-height:1}
+.b.own{background:var(--navy);color:#fff}
+.b.new{background:var(--red);color:#fff}
+.b.chg{background:var(--blue-soft);color:var(--blue-dark);border-color:var(--blue-line)}
+.b.tag{background:var(--blue-soft);color:var(--blue-dark);border-color:var(--blue-line)}
+.b.dup{background:#fff;color:var(--navy);border:1.5px solid var(--navy);height:24px;cursor:pointer;padding:0 8px}
+.b.dup:hover{background:var(--navy);color:#fff}
+.prev{display:block;margin-top:5px;font-size:12.5px;font-weight:800;color:var(--blue-dark)}
+.sub{font-size:12.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.unknown{display:inline-block;padding:1px 5px;border:1.5px dashed #8fa0b8;border-radius:6px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.nofeat{color:var(--muted)}
+.cellv{min-width:0}
+.rt-name{font-size:13.5px;font-weight:700;line-height:1.35}
+.rt-tel{display:inline-block;margin-top:3px;font-size:13.5px;font-weight:800;color:var(--blue-dark);text-decoration:none}
+.rt-tel:hover{text-decoration:underline}
+.rt-note{display:inline-block;margin-top:5px;padding:1px 6px;border:1px solid var(--line2);border-radius:6px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.acts{display:flex;flex-direction:column;gap:6px}
+.ab{height:32px;padding:0 10px;border-radius:8px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.ab:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+.ab.alt{background:#fff;border-color:var(--navy);color:var(--navy)}
+.ab.alt:hover{background:var(--navy-soft)}
+.tfoot-note{margin-top:10px;font-size:13px;font-weight:600;color:var(--muted);line-height:1.55}
+.tfoot-note b{font-weight:800;color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{font-style:normal}
+
+/* 내 광고 기준 */
+.rule{background:#f4f7fc;border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:12px;padding:18px 20px}
+.rule h3{font-size:18px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.rule ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.rule li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:600;line-height:1.55}
+.rn{flex:none;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:800;margin-top:1px}
+.rule .strong{display:block;margin-top:12px;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.55}
+.rule .ex{display:block;margin-top:4px;font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.55}
+
+/* 대기 고객 */
+.wl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:12px;padding:18px 18px 20px;background:#fff}
+.panel.result{background:#f4f7fc}
+.fl{display:block;font-size:13.5px;font-weight:800;margin:16px 0 6px}
+.fl:first-child{margin-top:0}
+.fl small{font-size:12.5px;font-weight:600;color:var(--muted);margin-left:4px}
+.fi{width:100%;height:46px;border:1.5px solid var(--line2);border-radius:10px;padding:0 12px;font-size:15px;font-weight:600;background:#fff;color:var(--ink)}
+.fi::placeholder{color:#6b7c95;font-weight:500}
+.fi:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.fi.ro{display:flex;align-items:center;min-height:46px;height:auto;padding:10px 12px;line-height:1.45;background:var(--navy-soft);border-color:var(--line);font-weight:700;font-size:14.5px}
+.cres{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.citem{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border:1.5px solid var(--line2);border-radius:10px;background:#fff;cursor:pointer;text-align:left;font-size:14px;font-weight:700;color:var(--ink);flex-wrap:wrap}
+.citem:hover{border-color:var(--blue);background:#f4f8ff}
+.citem.is-sel{border-color:var(--navy);background:var(--navy-soft)}
+.cname{font-weight:800;font-size:14.5px}
+.ty{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;border:1px solid var(--line2);background:#fff;font-size:12px;font-weight:800;color:var(--ink)}
+.cphone{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink2)}
+.cwait{font-size:12px;font-weight:700;color:var(--muted)}
+.hint{margin-top:8px;font-size:13px;font-weight:600;color:var(--muted);line-height:1.55}
+.hint b{font-weight:800;color:var(--ink)}
+.linked{margin-top:10px;border:1.5px solid var(--navy);border-radius:12px;padding:13px 14px;background:var(--navy-soft)}
+.lk-t{font-size:14.5px;font-weight:800;color:var(--ink)}
+.lk-c{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px;font-size:15px;font-weight:800}
+.lk-id{font-size:12.5px;font-weight:800;color:#fff;background:var(--navy);padding:2px 8px;border-radius:6px}
+.lk-d{font-size:13px;font-weight:600;color:var(--ink2);margin-top:5px;line-height:1.5}
+.lk-x{margin-top:8px;height:30px;padding:0 10px;border-radius:8px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:12.5px;font-weight:800;cursor:pointer}
+.segs{display:flex;gap:6px}
+.seg{flex:1;height:44px;border-radius:10px;border:1.5px solid var(--line2);background:#fff;color:var(--ink);font-size:14px;font-weight:800;cursor:pointer}
+.seg:hover{border-color:var(--navy)}
+.seg.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
+.amt{display:flex;gap:8px;align-items:center}
+.amt .fi{flex:1;min-width:0;text-align:right;font-variant-numeric:tabular-nums}
+.amt span{flex:none;font-size:13.5px;font-weight:700;color:var(--muted)}
+.btn-main{width:100%;height:52px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:18px}
+.btn-main:hover{background:var(--blue-dark)}
+.btn-main:disabled{background:var(--line2);color:#3f5270;cursor:default}
+.res-h{font-size:16px;font-weight:800;margin-bottom:8px}
+.res-def{font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.6}
+.saved-badge{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:8px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:800;margin-bottom:8px}
+.krows{display:flex;flex-direction:column}
+.krow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;font-weight:600}
+.krow:first-child{border-top:0}
+.krow span{color:var(--muted);flex:none}
+.krow b{font-weight:800;color:var(--ink);text-align:right}
+
+/* 문자 미리보기 */
+.sms-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:16px;align-items:start}
+.sel-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sel-row label{font-size:13.5px;font-weight:800;flex:none}
+.sel-row select{flex:1;min-width:0;height:44px;border:1.5px solid var(--line2);border-radius:10px;background:#fff;padding:0 30px 0 12px;font-size:14px;font-weight:700;color:var(--ink);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%230f2444' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 11px center;background-size:10px 6px;-webkit-appearance:none;appearance:none}
+.rcpt{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:12px;padding:13px 16px;flex-wrap:wrap}
+.rcpt-l{font-size:12.5px;font-weight:700;color:#c9d6ea}
+.rcpt-v{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.rcpt-note{flex-basis:100%;font-size:12.5px;font-weight:600;color:#c9d6ea;line-height:1.45}
+.msg{margin:12px 0 0;white-space:pre-wrap;word-break:keep-all;background:#fff;border:1.5px solid var(--navy);border-radius:12px;padding:16px 16px;font-family:inherit;font-size:14.5px;font-weight:600;line-height:1.62;color:var(--ink)}
+.sms-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn-ghost{flex:1;min-width:110px;height:46px;border-radius:11px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:14.5px;font-weight:800;cursor:pointer}
+.btn-ghost:hover{background:var(--navy-soft)}
+.btn-send{flex:1.3;min-width:140px;height:46px;border-radius:11px;border:0;background:var(--blue);color:#fff;font-size:14.5px;font-weight:800;cursor:pointer}
+.btn-send:hover{background:var(--blue-dark)}
+.chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.chk li{position:relative;padding-left:26px;font-size:14px;font-weight:600;line-height:1.55;color:var(--ink)}
+.chk li::before{content:"✓";position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;background:var(--navy);color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.chk li b{font-weight:800}
+.chk code{font-family:inherit;font-weight:800;background:var(--navy-soft);border:1px solid var(--line2);border-radius:5px;padding:1px 5px;font-size:13px}
+.leakcheck{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:4px 9px;border-radius:8px;background:var(--navy-soft);border:1px solid var(--line2);font-size:12.5px;font-weight:800;color:var(--ink)}
+.leakcheck.is-bad{background:var(--red-soft);border-color:var(--red);color:#8a1f16}
+.sms-note{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#f4f7fc;font-size:13px;font-weight:600;color:var(--muted);line-height:1.55}
+.sms-note b{font-weight:800;color:var(--ink)}
+
+/* 하단 */
+.foot{text-align:center;font-size:13px;font-weight:600;color:var(--muted);line-height:1.6;padding:8px 4px 0}
+.foot b{font-weight:800;color:var(--ink)}
+
+/* 알림·모달 */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(12px);z-index:80;max-width:min(92vw,520px);padding:13px 18px;border-radius:12px;background:var(--navy);color:#fff;font-size:14px;font-weight:700;line-height:1.5;box-shadow:0 10px 30px rgba(15,36,68,.3);opacity:0;pointer-events:none;transition:opacity .18s, transform .18s;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(15,36,68,.58);display:none;align-items:flex-start;justify-content:center;padding:22px 14px;overflow-y:auto}
+.modal.on{display:flex}
+.modal-box{width:100%;max-width:600px;background:#fff;border-radius:16px;padding:22px 22px 18px;margin:5vh 0 24px}
+.m-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.m-title{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.m-sub{font-size:13.5px;font-weight:600;color:var(--muted);margin:6px 0 14px;line-height:1.55}
+.m-card{border:1.5px solid var(--line2);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:#fff}
+.m-card.is-rep{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.m-price{font-size:17px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;letter-spacing:-.02em}
+.m-rt{font-size:15px;font-weight:800;margin-top:7px}
+.m-meta{font-size:13.5px;font-weight:600;color:var(--muted);margin-top:4px}
+.m-meta.chg{font-weight:800;color:var(--blue-dark)}
+.m-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.mbt{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:40px;padding:0 14px;border-radius:9px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:13.5px;font-weight:800;text-decoration:none;cursor:pointer;white-space:nowrap}
+.mbt:hover{background:var(--navy-soft)}
+.mbt.solid{background:var(--navy);color:#fff}
+.mbt.solid:hover{background:var(--navy2)}
+.m-note{font-size:13px;font-weight:600;color:var(--muted);line-height:1.55;margin:4px 0 12px}
+.m-close{width:100%;height:52px;border-radius:12px;border:0;background:var(--navy);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+.m-x{flex:none;width:36px;height:36px;border-radius:9px;border:0;background:var(--navy-soft);color:var(--navy);font-size:18px;font-weight:800;cursor:pointer;line-height:1}
+
+/* ── 좁은 화면 ─────────────────────────────────────────── */
+@media (max-width:900px){
+  .wl-grid,.sms-grid{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  body{font-size:14.5px}
+  .topbar .in{padding:14px 14px;gap:10px}
+  .brand b{font-size:15px}
+  .brand .ttl{font-size:13.5px}
+  .badge-note{height:27px;font-size:11.5px;padding:0 10px}
+  .anchors .in{padding:0 8px}
+  .anchors a{padding:11px 8px;font-size:13px}
+  .wrap{padding:14px 12px 44px;gap:14px}
+  .sec{padding:18px 14px;border-radius:14px}
+  .sec-h h2{font-size:18px}
+  .sec-sub{padding-left:0;margin-bottom:12px}
+  .cx-title h3{font-size:20px}
+  .ctrl{gap:6px}
+  .fpill{height:32px;padding:0 11px;font-size:13px}
+  .sortsel{height:38px;font-size:13px;flex:1 1 130px;min-width:0}
+  .btn-excel{height:38px;padding:0 11px;font-size:13px}
+  .legend{gap:4px 10px}
+  .tblwrap{border:0;border-radius:0;overflow:visible}
+  .nwt{display:block}
+  .nwt thead{display:none}
+  .nwt tbody{display:block}
+  .nwt tbody tr{display:block;border:1.5px solid var(--line);border-radius:12px;padding:4px 12px 8px;margin-bottom:10px;background:#fff}
+  .nwt tbody tr:hover td{background:transparent}
+  .nwt tbody td{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:start;padding:8px 0;border-top:1px solid var(--line3);font-size:14px}
+  .nwt tbody tr td:first-child{border-top:0}
+  .nwt tbody td::before{content:attr(data-label);font-size:12.5px;font-weight:800;color:var(--muted);padding-top:2px}
+  .acts{flex-direction:row;flex-wrap:wrap}
+  .ab{flex:1 1 130px;height:38px;font-size:13px}
+  .modal-box{padding:18px 14px 14px;margin:2vh 0 20px}
+  .m-btns .mbt{flex:1 1 130px}
+  .rule{padding:15px 14px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="in">
+    <div class="brand">
+      <span class="mark">중</span>
+      <b>중개톡</b>
+      <span class="div"></span>
+      <span class="ttl">네이버 부동산 매칭 종합 개선</span>
+    </div>
+    <span class="badge-note">테스트 링크 · 가상 데이터 · 본 서버 미적용</span>
+  </div>
+</header>
+
+<nav class="anchors" aria-label="화면 바로가기">
+  <div class="in">
+    <a href="#sec-list">① 매물 목록·정렬</a>
+    <a href="#sec-own">② 내 광고 기준</a>
+    <a href="#sec-wait">③ 대기 고객 등록</a>
+    <a href="#sec-sms">④ 문자 미리보기</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ① 매물 목록 -->
+  <section class="sec" id="sec-list">
+    <div class="sec-h"><span class="num">1</span><h2>확인된 매물 — 동 번호·정렬·중복 표시</h2></div>
+    <p class="sec-sub">보증금(매매가) → 월세 → 면적 → 동 → 층 → 특징 한 줄 → 올린 부동산 → 동작 순서입니다. 배지를 눌러 보세요.</p>
+
+    <div class="cx-head">
+      <div class="cx-title">
+        <h3>더샵부평센트럴시티</h3>
+        <span class="chip">아파트</span>
+        <span class="chip">매매·전세·월세</span>
+      </div>
+      <button type="button" class="btn-check" data-toast="테스트 링크입니다 — 실제 서버의 [지금 확인]은 네이버 매물을 새로 확인합니다.">지금 확인 (모의)</button>
+    </div>
+
+    <div class="counts" id="cntLine">확인된 매물 <b>10</b>건 · 중복 묶음 뒤 <b>7</b>건 표시</div>
+
+    <div class="ctrl">
+      <button type="button" class="fpill is-on" data-filter="all">전체 <b>7</b></button>
+      <button type="button" class="fpill" data-filter="sale">매매 <b>5</b></button>
+      <button type="button" class="fpill" data-filter="jeonse">전세 <b>1</b></button>
+      <button type="button" class="fpill" data-filter="wolse">월세 <b>1</b></button>
+      <button type="button" class="fpill" data-filter="new">NEW <b>2</b></button>
+      <button type="button" class="fpill" data-filter="chg">가격변동 <b>1</b></button>
+      <span class="grow"></span>
+      <select class="sortsel" id="sortSel" aria-label="정렬">
+        <option value="dong-asc" selected>동 낮은 순</option>
+        <option value="dong-desc">동 높은 순</option>
+        <option value="floor-asc">층 낮은 순</option>
+        <option value="price-desc">보증금 높은 순</option>
+      </select>
+      <button type="button" class="btn-excel" id="excelBtn">엑셀 내려받기 (모의)</button>
+    </div>
+
+    <div class="legend">
+      <span><i class="b new">NEW</i> 새로 올라온 매물</span>
+      <span><i class="b own">내 광고</i> 내 사무소 광고 = 묶음 맨 위 대표</span>
+      <span><i class="b dup">중복 등록 2곳</i> 누르면 비교 창</span>
+      <span><i class="b chg">묶음 가격변동</i> 묶음 안에 가격이 바뀐 줄 있음</span>
+    </div>
+
+    <div class="tblwrap">
+      <table class="nwt" aria-label="확인된 매물">
+        <colgroup>
+          <col style="width:15%"><col style="width:7%"><col style="width:7%"><col style="width:9%">
+          <col style="width:8%"><col style="width:12%"><col style="width:20%"><col style="width:22%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>보증금(매매가)</th>
+            <th>월세</th>
+            <th>면적</th>
+            <th>동</th>
+            <th>층</th>
+            <th>특징 한 줄</th>
+            <th>올린 부동산</th>
+            <th>동작</th>
+          </tr>
+        </thead>
+        <tbody id="nwBody"></tbody>
+      </table>
+    </div>
+    <p class="tfoot-note"><b>원본 줄 10건은 지우지 않습니다.</b> 중복 묶음은 표시 단계에서만 해서 확인(NEW 해제)·가격변동 이력·매물번호가 그대로 남습니다. 동·층·면적 중 하나라도 다르면(예: 106㎡, 12/30층) 합치지 않고 따로 보여 줍니다.</p>
+  </section>
+
+  <!-- ② 내 광고 기준 -->
+  <section class="sec" id="sec-own">
+    <div class="sec-h"><span class="num">2</span><h2>내 광고 최우선 대표 — 판별 기준</h2></div>
+    <p class="sec-sub">내 광고가 있으면 그 줄이 묶음 맨 위 대표가 되고 <b>내 광고</b> 배지가 붙습니다.</p>
+    <div class="rule">
+      <h3>상호명은 보지 않습니다. 두 가지 중 하나만 맞으면 내 광고입니다.</h3>
+      <ol>
+        <li><span class="rn">1</span><span>내가 내 네이버 매물로 불러온 <b>매물번호</b>가 내 물건으로 등록된 경우</span></li>
+        <li><span class="rn">2</span><span>매물에 실린 <b>전화번호</b>가 이 계정의 휴대폰·사무실 전화와 정확히 같은 경우</span></li>
+      </ol>
+      <span class="strong">그래서 상호가 같아도 전화번호가 다르면 내 광고가 아닙니다.</span>
+      <span class="ex">위 목록의 「부동산판공인중개사사무소 · 010-7777-8888」(매매 2억 8,000 · 101동)은 상호만 같은 남의 광고라서 <b>내 광고</b> 표시가 없습니다. 내 광고는 「부동산판공인중개사사무소 · 032-123-4567」 두 줄입니다.</span>
+    </div>
+  </section>
+
+  <!-- ③ 대기 고객 등록 -->
+  <section class="sec" id="sec-wait">
+    <div class="sec-h"><span class="num">3</span><h2>대기 고객 조건 등록 — 기존 고객 그대로 연결</h2></div>
+    <p class="sec-sub">이름 일부·전화 끝 4자리·전체 번호로 내 고객 DB를 찾습니다. 고르면 새 고객을 만들지 않고 고유 ID에 조건만 추가합니다.</p>
+
+    <div class="wl-grid">
+      <div class="panel">
+        <label class="fl" for="wlSearch">고객 찾기 — 이름 · 전화 끝 4자리</label>
+        <input class="fi" id="wlSearch" type="search" autocomplete="off" placeholder="예: 하늘  또는  5678  또는  010-1234-5678">
+        <div class="cres" id="wlResults"></div>
+        <div id="wlLinked"></div>
+
+        <span class="fl">관심 단지</span>
+        <div class="fi ro" id="wlComplex">더샵부평센트럴시티 · 아파트 (인천 부평구 십정동 630)</div>
+
+        <span class="fl">거래유형</span>
+        <div class="segs" id="wlSegs" role="group" aria-label="거래유형">
+          <button type="button" class="seg is-on" data-trade="매매">매매</button>
+          <button type="button" class="seg" data-trade="전세">전세</button>
+          <button type="button" class="seg" data-trade="월세">월세</button>
+        </div>
+
+        <span class="fl">희망 금액 (만원)</span>
+        <div class="amt">
+          <input class="fi" id="wlMin" type="text" inputmode="numeric" value="30000" aria-label="최소 금액">
+          <span>~</span>
+          <input class="fi" id="wlMax" type="text" inputmode="numeric" value="35000" aria-label="최대 금액">
+          <span>만원</span>
+        </div>
+
+        <label class="fl" for="wlMemo">메모 <small>내부 메모 · 문자 본문에는 들어가지 않습니다</small></label>
+        <input class="fi" id="wlMemo" type="text" placeholder="예: 신혼 · 반려동물 있음 · 주차 1대">
+
+        <button type="button" class="btn-main" id="wlSave" disabled>조건 저장하고 바로 맞춰보기</button>
+        <p class="hint" id="wlSaveHint">고객을 먼저 찾아 연결해 주세요.</p>
+      </div>
+
+      <div class="panel result" id="wlResult">
+        <div class="res-h">저장 결과</div>
+        <div class="res-def">고객을 찾아 연결한 뒤 <b>[조건 저장하고 바로 맞춰보기]</b>를 누르면 여기에 결과가 표시됩니다.<br><br>기존 고객에 조건을 더해도 <b>환영인사(가입 환영 문자)는 다시 보내지 않고</b>, 고객 정보와 수신동의도 그대로 둡니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 문자 미리보기 -->
+  <section class="sec" id="sec-sms">
+    <div class="sec-h"><span class="num">4</span><h2>고객에게 보낼 문자 미리보기</h2></div>
+    <p class="sec-sub">자동 생성 본문에는 고객 이름·별명·메모·분류를 넣지 않고 첫 인사는 늘 「안녕하세요, 고객님.」입니다. 고객명·전화번호는 받는 사람 칸에만 보입니다.</p>
+
+    <div class="sms-grid">
+      <div>
+        <div class="sel-row">
+          <label for="smsProp">매물</label>
+          <select id="smsProp"></select>
+        </div>
+        <div class="rcpt">
+          <span class="rcpt-l">받는 사람</span>
+          <span class="rcpt-v" id="smsRcpt">김하늘 · 010-1234-5678</span>
+          <span class="rcpt-note">받는 사람 확인 영역에만 고객명·전화번호가 표시됩니다. 본문에는 들어가지 않습니다.</span>
+        </div>
+        <pre class="msg" id="smsBody"></pre>
+        <div class="sms-btns">
+          <button type="button" class="btn-ghost" id="smsCopy">문구 복사</button>
+          <button type="button" class="btn-send" id="smsSend">문자 보내기 (모의)</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <ul class="chk">
+          <li>첫 인사는 항상 <b>'안녕하세요, 고객님.'</b> — 이름을 넣지 않습니다.</li>
+          <li>본문에 <b>고객 이름·별명·메모·분류</b>가 없습니다.
+            <div class="leakcheck" id="leakCheck">본문 포함 검사: 0건</div>
+          </li>
+          <li>미리보기 본문과 실제 발송 본문이 <b>같은 규칙</b>으로 만들어집니다.</li>
+          <li>카카오 알림톡 템플릿은 <b>바꾸지 않았습니다</b> — <code>#{고객명}</code> 그대로.</li>
+        </ul>
+        <div class="sms-note"><b>확인해 보세요.</b> 위 3번에서 다른 고객을 고르면 받는 사람만 바뀌고, 본문에는 그 고객의 이름·별명·메모·분류가 하나도 들어가지 않습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot"><b>중개톡 · 네이버 부동산 매칭 종합 개선 테스트 링크</b><br>모든 이름·번호·매물은 가상 데이터입니다 · 실제 회원·고객·매물 정보 0건 · 본 서버 미적용 (2026-12-24)</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="dupModal" role="dialog" aria-modal="true" aria-labelledby="dupTitle">
+  <div class="modal-box">
+    <div class="m-head">
+      <div>
+        <div class="m-title" id="dupTitle">중복 등록 2곳</div>
+        <div class="m-sub" id="dupSub"></div>
+      </div>
+      <button type="button" class="m-x" id="dupX" aria-label="닫기">✕</button>
+    </div>
+    <div id="dupCards"></div>
+    <div class="m-note">원본 매물 줄은 지우지 않고 표에서만 묶어 보여 드립니다. 확인(NEW 해제)과 가격변동 이력도 그대로 남습니다.</div>
+    <button type="button" class="m-close" id="dupClose">닫기</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 가상 데이터 (실제 회원·고객·매물 정보 0건) ───────────────── */
+  var GROUPS = [
+    { key:'A', trade:'매매', kind:'sale', priceLabel:'매매 3억 2,000', amount:32000, monthly:'—',
+      area:'84㎡', pyeong:'25.7평', dong:'110동', dongNum:110, floor:'25/30', floorNum:25,
+      feature:'특징 없음', isNew:false, priceChange:null, dup:'exact',
+      rep:{ realtor:'부동산판공인중개사사무소', phone:'032-123-4567', mine:true, naverNo:'2512345001' },
+      others:[ { realtor:'행복공인중개사사무소', phone:'010-2222-3333', mine:false, naverNo:'2512345002' } ] },
+
+    { key:'B', trade:'전세', kind:'jeonse', priceLabel:'전세 2억 5,000', amount:25000, monthly:'—',
+      area:'84㎡', pyeong:'25.7평', dong:'110동', dongNum:110, floor:'25/30', floorNum:25,
+      feature:'특징 없음', isNew:false, priceChange:'2억 6,000', priceChangeBadge:'묶음 가격변동', dup:'exact',
+      rep:{ realtor:'부동산판공인중개사사무소', phone:'032-123-4567', mine:true, naverNo:'2512345003' },
+      others:[ { realtor:'우리공인중개사사무소', phone:'010-8888-9999', mine:false, naverNo:'2512345004' } ] },
+
+    { key:'C', trade:'매매', kind:'sale', priceLabel:'매매 3억 3,000', amount:33000, monthly:'—',
+      area:'84㎡', pyeong:'25.7평', dong:'동 미공개', dongNum:null, floor:'—', floorNum:null,
+      feature:'특징 없음', isNew:true, priceChange:null, dup:'suspect',
+      rep:{ realtor:'미궁개발상사', phone:'010-5555-6666', mine:false, naverNo:'2512345005' },
+      others:[ { realtor:'하나공인중개사무소', phone:'010-6666-7777', mine:false, isNew:true, naverNo:'2512345006' } ] },
+
+    { key:'D', trade:'매매', kind:'sale', priceLabel:'매매 3억 2,000', amount:32000, monthly:'—',
+      area:'106㎡', pyeong:'32.1평', dong:'110동', dongNum:110, floor:'25/30', floorNum:25,
+      feature:'특징 없음', isNew:false, priceChange:null, dup:null,
+      rep:{ realtor:'큰평수부동산', phone:'010-4444-5555', mine:false, naverNo:'2512345007' },
+      others:[] },
+
+    { key:'E', trade:'매매', kind:'sale', priceLabel:'매매 3억 2,000', amount:32000, monthly:'—',
+      area:'84㎡', pyeong:'25.7평', dong:'110동', dongNum:110, floor:'12/30', floorNum:12,
+      feature:'특징 없음', isNew:false, priceChange:null, dup:null,
+      rep:{ realtor:'다른층부동산', phone:'010-3333-4444', mine:false, naverNo:'2512345008' },
+      others:[] },
+
+    { key:'F', trade:'매매', kind:'sale', priceLabel:'매매 2억 8,000', amount:28000, monthly:'—',
+      area:'59㎡', pyeong:'17.9평', dong:'101동', dongNum:101, floor:'8/15', floorNum:8,
+      feature:'특징 없음', isNew:true, priceChange:null, dup:null,
+      rep:{ realtor:'부동산판공인중개사사무소', phone:'010-7777-8888', mine:false, sameNameOnly:true, naverNo:'2512345009' },
+      others:[] },
+
+    { key:'G', trade:'월세', kind:'wolse', priceLabel:'월세 1,000', amount:1000, monthly:'80만',
+      area:'84㎡', pyeong:'25.7평', dong:'110동', dongNum:110, floor:'18/30', floorNum:18,
+      feature:'풀옵션 · 즉시입주', isNew:false, priceChange:null, dup:null,
+      rep:{ realtor:'월세공인중개사사무소', phone:'010-1212-3434', mine:false, naverNo:'2512345010' },
+      others:[] }
+  ];
+
+  var CUSTOMERS = [
+    { id:'C-1042', name:'김하늘', phone:'010-1234-5678', type:'매수인', nick:'하늘', memo:'신혼 · 대출 3억', agree:'동의', waits:1 },
+    { id:'C-0871', name:'박서준', phone:'010-2345-6789', type:'임차인', nick:'서준', memo:'전세자금대출 가능', agree:'동의', waits:2 },
+    { id:'C-1120', name:'이지우', phone:'010-3456-7890', type:'매수인', nick:'지우', memo:'초등학교 근처', agree:'동의', waits:0 },
+    { id:'C-0955', name:'최도윤', phone:'010-4567-8901', type:'임대인', nick:'도윤', memo:'', agree:'동의', waits:1 },
+    { id:'C-1203', name:'정다은', phone:'010-5678-9012', type:'임차인', nick:'다은', memo:'반려묘 1', agree:'거부', waits:0 },
+    { id:'C-0760', name:'한지민', phone:'010-6789-0123', type:'매수인', nick:'지민', memo:'주차 1대', agree:'동의', waits:3 }
+  ];
+
+  var AGENT = { company:'부동산판공인중개사사무소', phone:'032-123-4567' };
+  var COMPLEX = '더샵부평센트럴시티';
+  var ADDRESS = '인천 부평구 십정동 630';
+
+  var state = { filter:'all', sort:'dong-asc', wlCustomer:null, wlTrade:'매매', wlSaved:false, smsGroup:'A' };
+
+  function $(s){ return document.querySelector(s); }
+  function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function digitsOf(p){ return String(p || '').replace(/[^0-9]/g,''); }
+  function fmtNum(v){ var n = String(v || '').replace(/[^0-9]/g,''); return n ? Number(n).toLocaleString('ko-KR') : String(v || ''); }
+  function findGroup(k){ for (var i=0;i<GROUPS.length;i++) if (GROUPS[i].key===k) return GROUPS[i]; return null; }
+  function findCustomer(id){ for (var i=0;i<CUSTOMERS.length;i++) if (CUSTOMERS[i].id===id) return CUSTOMERS[i]; return null; }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 2600);
+  }
+
+  /* ── ① 매물 목록 ─────────────────────────────────────────── */
+  function passesFilter(g){
+    if (state.filter === 'all') return true;
+    if (state.filter === 'sale') return g.kind === 'sale';
+    if (state.filter === 'jeonse') return g.kind === 'jeonse';
+    if (state.filter === 'wolse') return g.kind === 'wolse';
+    if (state.filter === 'new') return g.isNew || g.others.some(function(o){ return o.isNew; });
+    if (state.filter === 'chg') return !!g.priceChange;
+    return true;
+  }
+  function dongKey(g){ return g.dongNum == null ? 99999 : g.dongNum; }
+  function floorKey(g){ return g.floorNum == null ? 99999 : g.floorNum; }
+
+  function visibleGroups(){
+    var arr = [];
+    GROUPS.forEach(function(g, i){ if (passesFilter(g)) arr.push({ g:g, i:i }); });
+    arr.sort(function(a, b){
+      var ga = a.g, gb = b.g;
+      if (state.sort === 'dong-asc') return (dongKey(ga) - dongKey(gb)) || (a.i - b.i);
+      if (state.sort === 'dong-desc') {
+        var ka = dongKey(ga), kb = dongKey(gb);
+        if (ka === 99999 && kb === 99999) return a.i - b.i;
+        if (ka === 99999) return 1;
+        if (kb === 99999) return -1;
+        return (kb - ka) || (a.i - b.i);
+      }
+      if (state.sort === 'floor-asc') return (floorKey(ga) - floorKey(gb)) || (a.i - b.i);
+      if (state.sort === 'price-desc') return (gb.amount - ga.amount) || (a.i - b.i);
+      return a.i - b.i;
+    });
+    return arr.map(function(x){ return x.g; });
+  }
+
+  function badgeHtml(g){
+    var out = '';
+    var rep = g.rep;
+    if (g.isNew) out += '<span class="b new">NEW</span>';
+    if (rep.mine) out += '<span class="b own">내 광고</span>';
+    if (g.dup) {
+      var n = 1 + g.others.length;
+      out += '<button type="button" class="b dup" data-dup="' + g.key + '" title="눌러서 비교">' +
+             (g.dup === 'exact' ? '중복 등록 ' : '중복 의심 ') + n + '곳</button>';
+    }
+    if (g.priceChange) out += '<span class="b chg">' + esc(g.priceChangeBadge || '가격변동') + '</span>';
+    return out;
+  }
+
+  function buildRow(g){
+    var tr = document.createElement('tr');
+    tr.setAttribute('data-key', g.key);
+    var rep = g.rep;
+    var dongCell = g.dongNum == null
+      ? '<span class="unknown">동 미공개</span>'
+      : esc(g.dong);
+    var floorCell = g.floorNum == null
+      ? '<span class="unknown">층 미공개</span>'
+      : esc(g.floor);
+    var feat = g.feature === '특징 없음' ? '<span class="nofeat">특징 없음</span>' : esc(g.feature);
+
+    tr.innerHTML =
+      '<td data-label="보증금(매매가)"><div class="cellv">' +
+        '<div class="price">' + esc(g.priceLabel) + '</div>' +
+        '<div class="bdgs">' + badgeHtml(g) + '</div>' +
+        (g.priceChange ? '<span class="prev">전 ' + esc(g.priceChange) + '</span>' : '') +
+      '</div></td>' +
+      '<td data-label="월세"><div class="cellv">' + esc(g.monthly) + '</div></td>' +
+      '<td data-label="면적"><div class="cellv"><b>' + esc(g.area) + '</b><div class="sub">' + esc(g.pyeong) + '</div></div></td>' +
+      '<td data-label="동"><div class="cellv">' + dongCell + '</div></td>' +
+      '<td data-label="층"><div class="cellv">' + floorCell + '</div></td>' +
+      '<td data-label="특징 한 줄"><div class="cellv">' + feat + '</div></td>' +
+      '<td data-label="올린 부동산"><div class="cellv">' +
+        '<div class="rt-name">' + esc(rep.realtor) + '</div>' +
+        '<a class="rt-tel" href="tel:' + digitsOf(rep.phone) + '">' + esc(rep.phone) + '</a>' +
+        (rep.sameNameOnly ? '<div class="rt-note">상호만 같음 · 내 광고 아님</div>' : '') +
+      '</div></td>' +
+      '<td data-label="동작"><div class="cellv"><div class="acts">' +
+        '<button type="button" class="ab alt" data-naver="' + g.key + '">네이버 보기</button>' +
+        '<button type="button" class="ab" data-match="' + g.key + '">대기 고객 맞춰보기</button>' +
+      '</div></div></td>';
+    return tr;
+  }
+
+  function renderTable(){
+    var body = $('#nwBody');
+    var list = visibleGroups();
+    body.innerHTML = '';
+    list.forEach(function(g){ body.appendChild(buildRow(g)); });
+    if (!list.length) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td colspan="8" style="padding:26px 8px;text-align:center;color:#3f5270;font-weight:700">조건에 맞는 매물이 없습니다.</td>';
+      body.appendChild(tr);
+    }
+    $('#cntLine').innerHTML = '확인된 매물 <b>10</b>건 · 중복 묶음 뒤 <b>' + list.length + '</b>건 표시';
+  }
+
+  /* ── 중복 비교 모달 ─────────────────────────────────────── */
+  function mCard(m, g, isRep){
+    var tags = '';
+    if (isRep) tags += '<span class="b tag">대표</span>';
+    if (m.mine) tags += '<span class="b own">내 광고</span>';
+    if (m.isNew) tags += '<span class="b new">NEW</span>';
+    var meta = [
+      g.dongNum == null ? '동 미공개' : g.dong,
+      g.floorNum == null ? '층 미공개' : g.floor,
+      g.pyeong,
+      '남향'
+    ].join(' · ');
+    return '<div class="m-card' + (isRep ? ' is-rep' : '') + '">' +
+      '<div class="m-price">' + esc(g.priceLabel) + ' ' + tags + '</div>' +
+      '<div class="m-rt">' + esc(m.realtor) + '</div>' +
+      '<div class="m-meta">' + esc(meta) + '</div>' +
+      (isRep && g.priceChange ? '<div class="m-meta chg">가격변동: 전 ' + esc(g.priceChange) + ' → ' + esc(g.priceLabel) + '</div>' : '') +
+      '<div class="m-btns">' +
+        '<a class="mbt solid" href="tel:' + digitsOf(m.phone) + '">☎ ' + esc(m.phone) + '</a>' +
+        '<button type="button" class="mbt" data-naver-m="' + esc(m.naverNo) + '">네이버 매물 보기</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function openDup(key){
+    var g = findGroup(key);
+    if (!g || !g.dup) return;
+    var n = 1 + g.others.length;
+    $('#dupTitle').textContent = (g.dup === 'exact' ? '중복 등록 ' : '중복 의심 ') + n + '곳';
+    $('#dupSub').textContent = g.dup === 'exact'
+      ? '동·층·면적·거래유형·금액이 같아 같은 매물로 확인했습니다. 부동산별 가격과 연락처를 비교해 보세요.'
+      : '동·층이 공개되지 않아 확실하지 않지만 가격·면적이 같아 같이 보여 드립니다. 서로 다른 값이 확인되면 묶지 않습니다.';
+    var html = mCard(g.rep, g, true);
+    g.others.forEach(function(o){ html += mCard(o, g, false); });
+    $('#dupCards').innerHTML = html;
+    var modal = $('#dupModal');
+    modal.classList.add('on');
+    $('#dupClose').focus();
+  }
+  function closeDup(){
+    $('#dupModal').classList.remove('on');
+  }
+
+  /* ── ② 내 광고 기준 / ③ 대기 고객 ──────────────────────── */
+  function scoreCustomer(c, q, digits){
+    var s = 0;
+    if (digits.length >= 5) {
+      var p = digitsOf(c.phone);
+      if (p === digits) s += 100;
+      else if (p.indexOf(digits) === p.length - digits.length) s += 60;
+      else if (p.indexOf(digits) >= 0) s += 30;
+    }
+    if (q && c.name === q) s += 50;
+    else if (q && c.name.indexOf(q) === 0) s += 25;
+    else if (q && c.name.indexOf(q) >= 0) s += 15;
+    if (q && c.nick === q) s += 12;
+    else if (q && c.nick.indexOf(q) >= 0) s += 6;
+    if (q && c.type === q) s += 4;
+    return s;
+  }
+
+  function renderCustResults(){
+    var q = ($('#wlSearch').value || '').trim();
+    var box = $('#wlResults');
+    if (!q) {
+      box.innerHTML = '<div class="hint">이름 일부 · 전화 끝 4자리 · 전체 번호로 내 고객 DB에서 찾습니다.</div>';
+      return;
+    }
+    var digits = digitsOf(q);
+    var ql = q.toLowerCase();
+    var list = CUSTOMERS.filter(function(c){
+      if (c.name.indexOf(q) >= 0 || c.nick.indexOf(q) >= 0 || c.type.indexOf(q) >= 0) return true;
+      if (digits.length >= 2 && digitsOf(c.phone).indexOf(digits) >= 0) return true;
+      if (c.id.toLowerCase().indexOf(ql) >= 0) return true;
+      return false;
+    });
+    list.sort(function(a, b){ return scoreCustomer(b, q, digits) - scoreCustomer(a, q, digits); });
+
+    if (!list.length) {
+      box.innerHTML = '<div class="hint">검색 결과가 없습니다. <b>새 고객으로 입력</b>해 저장할 수 있습니다 — 이때도 환영인사는 자동으로 보내지 않습니다.</div>';
+      return;
+    }
+    box.innerHTML = list.map(function(c){
+      var on = state.wlCustomer && state.wlCustomer.id === c.id;
+      return '<button type="button" class="citem' + (on ? ' is-sel' : '') + '" data-cust="' + c.id + '">' +
+        '<span class="cname">' + esc(c.name) + '</span>' +
+        '<span class="ty">' + esc(c.type) + '</span>' +
+        '<span class="cwait">조건 ' + c.waits + '건</span>' +
+        '<span class="cphone">' + esc(c.phone) + '</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function renderLinked(){
+    var c = state.wlCustomer;
+    var box = $('#wlLinked');
+    if (!c) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="linked">' +
+      '<div class="lk-t">✓ 기존 고객으로 연결했습니다</div>' +
+      '<div class="lk-c">' + esc(c.name) + ' <span class="ty">' + esc(c.type) + '</span> <span class="lk-id">고유 ID ' + esc(c.id) + '</span></div>' +
+      '<div class="lk-d">' + esc(c.phone) + ' · 기존 조건 ' + c.waits + '건 · 수신동의 ' + esc(c.agree) + '</div>' +
+      '<div class="lk-d">새 고객으로 만들지 않고 이 고객에 조건만 추가합니다. 환영인사는 다시 보내지 않습니다.</div>' +
+      '<button type="button" class="lk-x" id="wlUnlink">연결 해제</button>' +
+    '</div>';
+    var un = $('#wlUnlink');
+    if (un) un.addEventListener('click', function(){
+      state.wlCustomer = null; state.wlSaved = false;
+      renderLinked(); renderCustResults(); renderSaved(); renderSmsRecipient(); renderSms();
+    });
+  }
+
+  function renderSaved(){
+    var panel = $('#wlResult');
+    var btn = $('#wlSave');
+    btn.disabled = !state.wlCustomer;
+    $('#wlSaveHint').style.display = state.wlCustomer ? 'none' : 'block';
+    if (!state.wlSaved || !state.wlCustomer) {
+      panel.innerHTML = '<div class="res-h">저장 결과</div>' +
+        '<div class="res-def">고객을 찾아 연결한 뒤 <b>[조건 저장하고 바로 맞춰보기]</b>를 누르면 여기에 결과가 표시됩니다.<br><br>기존 고객에 조건을 더해도 <b>환영인사(가입 환영 문자)는 다시 보내지 않고</b>, 고객 정보와 수신동의도 그대로 둡니다.</div>';
+      return;
+    }
+    var c = state.wlCustomer;
+    var minV = fmtNum(($('#wlMin').value || '').trim() || '30000');
+    var maxV = fmtNum(($('#wlMax').value || '').trim() || '35000');
+    panel.innerHTML = '<div class="saved-badge">저장 완료 (모의)</div>' +
+      '<div class="krows">' +
+        '<div class="krow"><span>연결 고객</span><b>' + esc(c.name) + ' · 고유 ID ' + esc(c.id) + '</b></div>' +
+        '<div class="krow"><span>새로 만든 고객</span><b>0명</b></div>' +
+        '<div class="krow"><span>추가한 대기 조건</span><b>' + esc(state.wlTrade) + ' · ' + esc(minV) + '~' + esc(maxV) + '만원 · 84㎡</b></div>' +
+        '<div class="krow"><span>환영인사 발송</span><b>0건</b></div>' +
+        '<div class="krow"><span>수신동의</span><b>변경 없음 (' + esc(c.agree) + ' 그대로)</b></div>' +
+      '</div>' +
+      '<div class="hint">기존 고객 정보는 그대로입니다. 같은 고객에게 다른 단지·조건을 더해도 고객이 중복 생성되지 않습니다.</div>';
+  }
+
+  /* ── ④ 문자 미리보기 ────────────────────────────────────── */
+  function selectedCustomer(){
+    return state.wlCustomer || CUSTOMERS[0];
+  }
+  function smsGroup(){
+    return findGroup(state.smsGroup) || GROUPS[0];
+  }
+  function priceForSms(g){
+    if (g.kind === 'wolse') return g.priceLabel + '만/' + g.monthly;
+    return g.priceLabel + '만';
+  }
+  function buildSms(g){
+    return [
+      '[' + AGENT.company + ']',
+      '안녕하세요, 고객님.',
+      '찾으시던 조건에 맞는 매물이 새로 확인되어 안내드립니다.',
+      '',
+      '■ 매물 정보',
+      '· 위치/단지: ' + COMPLEX + ' · ' + ADDRESS + ' (아파트)',
+      '· 거래/금액: ' + priceForSms(g),
+      '· 면적: ' + g.pyeong,
+      '',
+      '자세한 내용 확인이나 방문 상담이 필요하시면 편하게 연락 주세요.',
+      '',
+      '문의: ' + AGENT.company,
+      '전화: ' + AGENT.phone
+    ].join('\n');
+  }
+
+  function renderSmsRecipient(){
+    var c = selectedCustomer();
+    $('#smsRcpt').textContent = c.name + ' · ' + c.phone;
+  }
+
+  function renderSms(){
+    var g = smsGroup();
+    var c = selectedCustomer();
+    var body = buildSms(g);
+    $('#smsBody').textContent = body;
+
+    var memoParts = (c.memo || '').split('·').map(function(s){ return s.trim(); }).filter(function(s){ return s.length >= 2; });
+    var tokens = [];
+    if (c.name) tokens.push({ kind:'이름', v:c.name });
+    if (c.nick) tokens.push({ kind:'별명', v:c.nick });
+    memoParts.forEach(function(t){ tokens.push({ kind:'메모', v:t }); });
+    if (c.type) tokens.push({ kind:'분류', v:c.type });
+
+    var hit = tokens.filter(function(t){ return body.indexOf(t.v) >= 0; });
+    var el = $('#leakCheck');
+    if (!hit.length) {
+      el.className = 'leakcheck';
+      el.textContent = '본문 포함 검사: 0건 — 이름 · 별명 · 메모 · 분류 없음';
+    } else {
+      el.className = 'leakcheck is-bad';
+      el.textContent = '본문에 포함됨: ' + hit.map(function(h){ return h.kind + ' ' + h.v; }).join(', ');
+    }
+  }
+
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  /* ── 엑셀 내려받기 (모의 · CSV) ─────────────────────────── */
+  function csvCell(v){
+    var s = String(v == null ? '' : v);
+    if (/[",\n]/.test(s)) s = '"' + s.replace(/"/g,'""') + '"';
+    return s;
+  }
+  function downloadExcel(){
+    var head = ['보증금(매매가)','월세','면적','동','층','특징 한 줄','올린 부동산','전화','중복','내 광고','NEW','가격변동'];
+    var rows = [head];
+    GROUPS.forEach(function(g){
+      var dupLabel = g.dup ? ((g.dup === 'exact' ? '중복 등록 ' : '중복 의심 ') + (1 + g.others.length) + '곳') : '';
+      rows.push([g.priceLabel, g.monthly, g.area, g.dongNum == null ? '동 미공개' : g.dong,
+        g.floorNum == null ? '확인 불가' : g.floor, g.feature, g.rep.realtor, g.rep.phone,
+        dupLabel ? (dupLabel + ' (대표)') : '', g.rep.mine ? '내 광고' : '', g.isNew ? 'NEW' : '',
+        g.priceChange ? ('전 ' + g.priceChange) : '']);
+      g.others.forEach(function(o){
+        rows.push([g.priceLabel, g.monthly, g.area, g.dongNum == null ? '동 미공개' : g.dong,
+          g.floorNum == null ? '확인 불가' : g.floor, g.feature, o.realtor, o.phone,
+          dupLabel, o.mine ? '내 광고' : '', o.isNew ? 'NEW' : '', '']);
+      });
+    });
+    var csv = '\ufeff' + rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n');
+    try {
+      var blob = new Blob([csv], { type:'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '확인된매물_모의_더샵부평센트럴시티.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+      toast('엑셀 파일(모의)을 내려받았습니다 — 실제 서버에서는 .xlsx로 받습니다.');
+    } catch (e) {
+      toast('이 환경에서는 내려받기를 열 수 없습니다 (모의 버튼).');
+    }
+  }
+
+  /* ── 이벤트 연결 ────────────────────────────────────────── */
+  function init(){
+    renderTable();
+    renderCustResults();
+    renderSaved();
+    renderSmsRecipient();
+    renderSms();
+
+    // 필터
+    $$('.fpill').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        state.filter = btn.getAttribute('data-filter');
+        $$('.fpill').forEach(function(b){ b.classList.toggle('is-on', b === btn); });
+        renderTable();
+      });
+    });
+    // 정렬
+    $('#sortSel').addEventListener('change', function(e){
+      state.sort = e.target.value;
+      renderTable();
+    });
+    // 엑셀
+    $('#excelBtn').addEventListener('click', downloadExcel);
+
+    // 표 안 버튼 (위임)
+    $('#nwBody').addEventListener('click', function(e){
+      var dup = e.target.closest('[data-dup]');
+      if (dup) { openDup(dup.getAttribute('data-dup')); return; }
+      var nv = e.target.closest('[data-naver]');
+      if (nv) { toast('테스트 링크에서는 네이버로 연결되지 않습니다 — 실제 서버에서 네이버 매물 페이지가 열립니다.'); return; }
+      var mt = e.target.closest('[data-match]');
+      if (mt) {
+        var key = mt.getAttribute('data-match');
+        state.smsGroup = key;
+        $('#smsProp').value = key;
+        renderSms();
+        document.getElementById('sec-sms').scrollIntoView({ behavior:'smooth', block:'start' });
+        toast('이 매물로 문자 미리보기를 열었습니다.');
+      }
+    });
+
+    // 모달 닫기
+    $('#dupX').addEventListener('click', closeDup);
+    $('#dupClose').addEventListener('click', closeDup);
+    $('#dupModal').addEventListener('click', function(e){ if (e.target === $('#dupModal')) closeDup(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeDup(); });
+    $('#dupCards').addEventListener('click', function(e){
+      var b = e.target.closest('[data-naver-m]');
+      if (b) toast('테스트 링크에서는 네이버로 연결되지 않습니다 (모의 버튼).');
+    });
+
+    // 안내 버튼 (지금 확인)
+    $$('[data-toast]').forEach(function(b){
+      b.addEventListener('click', function(){ toast(b.getAttribute('data-toast')); });
+    });
+
+    // 대기 고객 검색
+    $('#wlSearch').addEventListener('input', renderCustResults);
+    $('#wlResults').addEventListener('click', function(e){
+      var b = e.target.closest('[data-cust]');
+      if (!b) return;
+      state.wlCustomer = findCustomer(b.getAttribute('data-cust'));
+      state.wlSaved = false;
+      renderLinked(); renderCustResults(); renderSaved(); renderSmsRecipient(); renderSms();
+    });
+    // 거래유형
+    $('#wlSegs').addEventListener('click', function(e){
+      var b = e.target.closest('[data-trade]');
+      if (!b) return;
+      state.wlTrade = b.getAttribute('data-trade');
+      $$('#wlSegs .seg').forEach(function(s){ s.classList.toggle('is-on', s === b); });
+      if (state.wlSaved) renderSaved();
+    });
+    // 저장
+    $('#wlSave').addEventListener('click', function(){
+      if (!state.wlCustomer) return;
+      state.wlSaved = true;
+      renderSaved();
+      toast('기존 고객 ' + state.wlCustomer.id + '에 조건 1건을 추가했습니다 (모의) · 환영인사 0건');
+    });
+
+    // 문자 미리보기
+    var propSel = $('#smsProp');
+    GROUPS.forEach(function(g){
+      var opt = document.createElement('option');
+      opt.value = g.key;
+      var place = g.dongNum == null ? '동 미공개' : g.dong;
+      var fl = g.floorNum == null ? '' : ' ' + g.floor;
+      opt.textContent = g.priceLabel + ' · ' + g.area + ' · ' + place + fl;
+      propSel.appendChild(opt);
+    });
+    propSel.value = state.smsGroup;
+    propSel.addEventListener('change', function(){
+      state.smsGroup = propSel.value;
+      renderSms();
+    });
+    $('#smsCopy').addEventListener('click', function(){
+      copyText($('#smsBody').textContent).then(function(ok){
+        toast(ok ? '문구를 복사했습니다.' : '복사하지 못했습니다. 문구를 길게 눌러 직접 복사해 주세요.');
+      });
+    });
+    $('#smsSend').addEventListener('click', function(){
+      toast('테스트 링크입니다 — 실제 문자는 보내지 않습니다.');
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
