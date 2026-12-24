@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>발송 일정 — 초심플 시안 v3 (중개톡)</title>
+<style>
+@font-face { font-family:'Pretendard'; font-weight:400; font-style:normal; font-display:swap; src:url('assets/fonts/Pretendard-Regular.woff2') format('woff2'); }
+@font-face { font-family:'Pretendard'; font-weight:500; font-style:normal; font-display:swap; src:url('assets/fonts/Pretendard-Medium.woff2') format('woff2'); }
+@font-face { font-family:'Pretendard'; font-weight:600; font-style:normal; font-display:swap; src:url('assets/fonts/Pretendard-SemiBold.woff2') format('woff2'); }
+@font-face { font-family:'Pretendard'; font-weight:700; font-style:normal; font-display:swap; src:url('assets/fonts/Pretendard-Bold.woff2') format('woff2'); }
+@font-face { font-family:'Pretendard'; font-weight:800; font-style:normal; font-display:swap; src:url('assets/fonts/Pretendard-ExtraBold.woff2') format('woff2'); }
+
+:root{
+  --navy:#1f3a5f; --navy-deep:#16283d;
+  --panel:#f2f5fa; --line:#e3e8ef; --line-soft:#edf0f4;
+  --ink:#16283d; --ink2:#35465a; --muted:#7b8797;
+  --blue:#2b5fc7; --blue-bg:#e7eefe; --blue-line:#3f6fd6;
+  --green:#1d8a4f; --green-bg:#dff3e4;
+  --red:#b8332f; --red-bg:#fbe1df;
+  --gray:#5d6b7c;
+  --orange:#b0571c; --orange-bg:#fbe3d1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#fbfcfe;color:var(--ink);
+  font-family:'Pretendard','Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,select,input{font-family:inherit}
+button{color:inherit}
+
+.wrap{max-width:1120px;margin:18px auto 28px;padding:0 16px}
+.panel{background:var(--panel);border-radius:16px;padding:18px 20px 20px}
+
+/* 상단 제목 + 예치금 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.title{margin:0;font-size:22px;font-weight:800;letter-spacing:-.4px;color:var(--ink)}
+.deposit{font-size:13.5px;color:var(--ink2);white-space:nowrap}
+.deposit b{font-size:15px;font-weight:800;color:var(--ink);margin-left:3px;letter-spacing:-.2px}
+
+/* 상태 카드 4개 */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{appearance:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;
+  min-height:84px;padding:13px 15px 12px;background:#fff;border:1.5px solid var(--line);border-radius:12px;
+  cursor:pointer;text-align:left;transition:border-color .12s, background-color .12s}
+.card:hover{border-color:#cfd8e4}
+.card:focus-visible{outline:3px solid rgba(63,111,214,.35);outline-offset:1px}
+.card-label{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;line-height:1.2}
+.card-label svg{flex:none}
+.card-num{font-size:26px;font-weight:800;line-height:1;letter-spacing:-.5px}
+.card-num small{font-size:13px;font-weight:600;margin-left:2px;letter-spacing:0}
+.card[data-bucket="upcoming"] .card-label,.card[data-bucket="upcoming"] .card-num{color:var(--blue)}
+.card[data-bucket="done"] .card-label,.card[data-bucket="done"] .card-num{color:var(--green)}
+.card[data-bucket="failed"] .card-label,.card[data-bucket="failed"] .card-num{color:var(--red)}
+.card[data-bucket="cancelled"] .card-label,.card[data-bucket="cancelled"] .card-num{color:var(--gray)}
+.card.is-active[data-bucket="upcoming"]{border-color:var(--blue-line);background:var(--blue-bg)}
+.card.is-active[data-bucket="done"]{border-color:#2a9d60;background:#eaf7ee}
+.card.is-active[data-bucket="failed"]{border-color:#c9524d;background:#fdeeed}
+.card.is-active[data-bucket="cancelled"]{border-color:#8794a5;background:#eef1f5}
+
+/* 접수확인중 배지 + 오늘 통계 */
+.subrow{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin:12px 0 10px}
+.accepted-badge{appearance:none;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 11px;border-radius:999px;
+  border:1px solid transparent;background:var(--orange-bg);color:var(--orange);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.accepted-badge:hover{background:#f8d6bd}
+.accepted-badge.is-active{border-color:#d98c4a;background:#f7d2b6;box-shadow:0 0 0 2px rgba(217,140,74,.18)}
+.accepted-badge b{font-weight:800}
+.today-stats{font-size:13px;color:#2b3b4e}
+.today-stats b{font-weight:800;color:var(--ink)}
+
+/* 필터 박스 */
+.filterbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;border-radius:999px;height:30px;padding:0 14px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink);background:#f4f7fb}
+.tab.is-active{background:#eef1f5;color:var(--ink);font-weight:700}
+.search{width:100%;height:42px;border:1px solid #dfe5ec;border-radius:999px;padding:0 18px;font-size:14px;color:var(--ink);background:#fff}
+.search::placeholder{color:#93a0af}
+.search:focus{outline:none;border-color:var(--blue-line);box-shadow:0 0 0 3px rgba(63,111,214,.12)}
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill-select{appearance:none;-webkit-appearance:none;height:30px;border:1px solid #d7dee7;border-radius:999px;background:#fff;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23566879' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 11px center;background-size:9px 6px;
+  padding:0 27px 0 12px;font-size:12.5px;font-weight:600;color:#2b3b4e;cursor:pointer;max-width:200px;text-overflow:ellipsis}
+.pill-select:hover{border-color:#b9c4d2}
+.pill-select:focus{outline:none;border-color:var(--blue-line);box-shadow:0 0 0 2px rgba(63,111,214,.14)}
+.pill-select.is-set{border-color:var(--blue-line);color:#1f4fae;background-color:#f2f7ff}
+.reset{appearance:none;margin-left:auto;border:0;background:none;height:30px;padding:0 6px;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.reset:hover{color:var(--ink);text-decoration:underline}
+
+/* 목록 제목 */
+.listhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 2px 8px}
+.listhead h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.3px;color:var(--ink)}
+.sort-label{font-size:13px;color:#3a4a5d;white-space:nowrap}
+
+/* 표 */
+.tablecard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 10px 6px;overflow-x:auto}
+.sch-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.sch-table col.c-no{width:7%}
+.sch-table col.c-when{width:15%}
+.sch-table col.c-deal{width:33%}
+.sch-table col.c-who{width:18%}
+.sch-table col.c-tpl{width:14%}
+.sch-table col.c-act{width:13%}
+.sch-table thead th{position:relative;background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;text-align:left;
+  padding:9px 10px 9px 12px;white-space:nowrap;border-right:8px solid #fff;line-height:1.35;user-select:none;-webkit-user-select:none}
+.sch-table thead th:last-child{border-right:0}
+.sch-table thead th[data-sort]{cursor:pointer}
+.sch-table thead th[data-sort]:hover{background:#18304f}
+.sort-ind{display:inline-block;margin-left:3px;font-size:10px;opacity:.75;transform:translateY(-1px)}
+.sch-table thead th.is-sorted .sort-ind{opacity:1}
+
+.sch-table tbody td{padding:11px 12px 10px;border-bottom:1px solid var(--line-soft);vertical-align:middle;font-size:13px;color:#1c2c40}
+.sch-table tbody tr:last-child td{border-bottom:0}
+.sch-table tbody tr:hover td{background:#f8fafd}
+.c-no{color:#4a5a6c;font-size:12.5px}
+.c-when{white-space:nowrap}
+.c-when .d,.c-when .t{display:block;font-size:12.5px;line-height:1.5;color:#1c2c40}
+.dday{display:inline-block;margin-left:2px;padding:0 4px;border-radius:4px;background:var(--blue-bg);color:var(--blue);font-size:10.5px;font-weight:700;line-height:1.5;vertical-align:1px}
+.c-deal .name{font-size:14px;font-weight:700;color:var(--ink);line-height:1.35;letter-spacing:-.1px}
+.trade{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1.55;white-space:nowrap}
+.trade.월세{background:var(--green-bg);color:#1d7a45}
+.trade.전세{background:#dcecfb;color:#1c5fa8}
+.trade.매매{background:var(--red-bg);color:#b03a35}
+.trade.kind{background:#e8ecf3;color:#3d4f66}
+.c-who{font-size:12.5px;line-height:1.6;color:#1c2c40}
+.c-who div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-who .more{color:var(--muted)}
+.c-tpl{font-size:13px;color:#1c2c40}
+.act-link,.act-btn{appearance:none;display:block;background:none;border:0;padding:0;font-size:12.5px;cursor:pointer;white-space:nowrap;line-height:1.5}
+.act-link{font-weight:700;color:var(--blue)}
+.act-btn{margin-top:2px;font-weight:600;color:#35465a}
+.act-link:hover,.act-btn:hover{text-decoration:underline}
+
+/* 열 너비 조절 손잡이 (가로만) */
+thead th .col-resizer{position:absolute;top:0;right:-9px;width:16px;height:100%;cursor:col-resize;z-index:3}
+thead th:last-child .col-resizer{right:0}
+thead th .col-resizer::after{content:"";position:absolute;top:8px;bottom:8px;right:3px;width:2px;border-radius:2px;background:rgba(255,255,255,.28)}
+thead th .col-resizer:hover::after,body.col-resizing thead th .col-resizer::after{background:#fff;width:3px}
+body.col-resizing{cursor:col-resize;user-select:none;-webkit-user-select:none}
+
+/* 빈 상태 */
+.empty{display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:36px 12px 32px;text-align:center}
+.empty.show{display:flex}
+.empty-title{font-size:14.5px;font-weight:700;color:var(--ink)}
+.empty-sub{font-size:12.5px;color:var(--muted)}
+.empty .btn{margin-top:8px}
+.tablecard.is-empty .sch-table,.tablecard.is-empty .mlist{display:none}
+
+/* 모바일 카드 목록 (기본 숨김) */
+.mlist{display:none}
+
+/* 모달 */
+.overlay{position:fixed;inset:0;background:rgba(14,24,38,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:560px;box-shadow:0 16px 48px rgba(10,20,40,.28);overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 32px)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--navy);color:#fff;font-size:16px;font-weight:800;letter-spacing:-.2px;flex:none}
+.modal-x{appearance:none;border:0;background:none;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0 2px}
+.modal-body{padding:12px 18px;overflow-y:auto}
+.d-row{display:grid;grid-template-columns:86px 1fr;gap:4px 10px;padding:7px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+.d-row:last-child{border-bottom:0}
+.d-k{color:#5a6a7c;font-weight:600}
+.d-v{color:var(--ink);min-width:0;word-break:break-word}
+.d-v b{font-weight:700}
+.rcp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:2px 0;font-size:13px}
+.rcp-role{color:#5a6a7c}
+.rcp-tel{color:#5a6a7c;font-size:12px}
+.rcp-st{margin-left:auto}
+.preview{padding:9px 11px;background:#f6f8fb;border:1px solid var(--line);border-radius:8px;font-size:12.5px;line-height:1.6;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
+.preview b{color:#1f4fae;font-weight:700}
+.md-note{margin-top:6px;padding:8px 10px;background:#f4f7fb;border:1px dashed #b9c4d2;border-radius:6px;font-size:12px;color:var(--ink2)}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:0 18px 16px;flex:none}
+.modal-foot .spacer{margin-right:auto}
+.btn{appearance:none;height:36px;padding:0 14px;border-radius:7px;border:1px solid #c9d2dd;background:#eef1f5;color:#222a33;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#e3e8ee}
+.btn-navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn-navy:hover{background:#16283d}
+.btn-primary{background:#2f6fb5;border-color:#2f6fb5;color:#fff}
+.btn-primary:hover{background:#285f9c}
+
+/* 상태 알약 */
+.st{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.st.b-upcoming{background:var(--blue-bg);color:var(--blue)}
+.st.b-done{background:var(--green-bg);color:var(--green)}
+.st.b-accepted{background:var(--orange-bg);color:var(--orange)}
+.st.b-failed{background:var(--red-bg);color:var(--red)}
+.st.b-cancelled{background:#eef1f5;color:var(--gray)}
+
+/* 하단 테스트 안내 */
+.testnote{margin:12px 4px 0;text-align:center;font-size:12px;color:#8a96a6}
+
+/* ── 모바일 (390px) ───────────────────────────────── */
+@media (max-width:820px){
+  .wrap{margin:8px auto 20px;padding:0 8px}
+  .panel{padding:14px 12px 14px;border-radius:14px}
+  .top{margin:0 0 10px}
+  .title{font-size:20px}
+  .cards{grid-template-columns:repeat(2,1fr);gap:8px}
+  .card{min-height:72px;padding:10px 12px 9px;gap:6px;border-radius:11px}
+  .card-label{font-size:13px}
+  .card-num{font-size:22px}
+  .subrow{margin:10px 0 8px}
+  .today-stats{font-size:12.5px}
+  .filterbox{padding:10px 10px;gap:8px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .tab{flex:none;padding:0 12px}
+  .search{height:40px;font-size:13.5px;padding:0 14px}
+  .filters{gap:6px}
+  .filters .pill-select{flex:0 1 auto;min-width:0;max-width:none;font-size:12px;padding:0 22px 0 9px;background-position:right 8px center}
+  .reset{flex:none;margin-left:auto;padding:0 2px;font-size:12.5px}
+  .listhead{margin:12px 2px 8px}
+  .listhead h2{font-size:16px}
+  .tablecard{background:transparent;border:0;border-radius:0;padding:0;overflow:visible}
+  .sch-table{display:none}
+  .mlist{display:flex;flex-direction:column;gap:8px}
+  thead th .col-resizer{display:none}
+  .m-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+  .m-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--ink2)}
+  .m-no{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:6px;background:#eef1f5;color:#4a5a6c;font-size:11.5px;font-weight:700;padding:0 5px}
+  .m-date{font-weight:600;color:var(--ink)}
+  .m-state{margin-left:auto}
+  .m-deal{margin-top:8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .m-name{font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-.2px}
+  .m-deal .trade{margin-top:0}
+  .m-who{margin-top:5px;font-size:12.5px;color:var(--ink2);line-height:1.5}
+  .m-foot{margin-top:9px;padding-top:9px;border-top:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .m-tpl{font-size:12.5px;color:var(--ink2)}
+  .m-acts{display:flex;align-items:center;gap:12px}
+  .empty{background:#fff;border:1px solid var(--line);border-radius:12px;padding:32px 12px}
+  .modal{max-width:100%}
+  .modal-body{padding:10px 14px}
+  .modal-foot{padding:0 14px 14px}
+  .d-row{grid-template-columns:76px 1fr;font-size:13px}
+  .testnote{margin-top:10px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="panel" aria-label="발송 일정">
+    <header class="top">
+      <h1 class="title">발송 일정</h1>
+      <div class="deposit">예치금 <b>13,635원</b></div>
+    </header>
+
+    <div class="cards" id="statusCards" role="tablist" aria-label="발송 상태">
+      <button type="button" class="card is-active" data-bucket="upcoming" role="tab" aria-selected="true">
+        <span class="card-label">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          발송 예정
+        </span>
+        <span class="card-num"><span data-count="upcoming">0</span><small>건</small></span>
+      </button>
+      <button type="button" class="card" data-bucket="done" role="tab" aria-selected="false">
+        <span class="card-label">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.4 12.4l2.4 2.4 4.8-5.2"/></svg>
+          발송 완료
+        </span>
+        <span class="card-num"><span data-count="done">0</span><small>건</small></span>
+      </button>
+      <button type="button" class="card" data-bucket="failed" role="tab" aria-selected="false">
+        <span class="card-label">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.6v5.4M12 16.4h.01"/></svg>
+          발송 실패
+        </span>
+        <span class="card-num"><span data-count="failed">0</span><small>건</small></span>
+      </button>
+      <button type="button" class="card" data-bucket="cancelled" role="tab" aria-selected="false">
+        <span class="card-label">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+          발송 취소
+        </span>
+        <span class="card-num"><span data-count="cancelled">0</span><small>건</small></span>
+      </button>
+    </div>
+
+    <div class="subrow">
+      <button type="button" class="accepted-badge" id="acceptedBadge" aria-pressed="false">접수확인중 <b id="acceptedCount">0</b>건</button>
+      <div class="today-stats">오늘 전송확인 <b id="todayConfirmed">0</b>건 · 정기예약 <b id="campaignScheduled">0</b>건</div>
+    </div>
+
+    <div class="filterbox">
+      <div class="tabs" id="kindTabs" role="tablist" aria-label="발송 유형">
+        <button type="button" class="tab is-active" data-kind="all" role="tab" aria-selected="true">전체</button>
+        <button type="button" class="tab" data-kind="instant" role="tab" aria-selected="false">지금발송</button>
+        <button type="button" class="tab" data-kind="campaign" role="tab" aria-selected="false">정기발송</button>
+        <button type="button" class="tab" data-kind="auto" role="tab" aria-selected="false">자동발송</button>
+      </div>
+      <input type="search" id="q" class="search" placeholder="계약명·고객명·전화번호·템플릿 검색" autocomplete="off" aria-label="검색">
+      <div class="filters">
+        <select id="fTemplate" class="pill-select" aria-label="템플릿"><option value="">전체 템플릿</option></select>
+        <select id="fPeriod" class="pill-select" aria-label="기간">
+          <option value="">기간 선택</option>
+          <option value="today">오늘</option>
+          <option value="tomorrow">내일</option>
+          <option value="week">이번 주</option>
+          <option value="month">이번 달</option>
+          <option value="next30">앞으로 30일</option>
+          <option value="recent30">최근 30일</option>
+        </select>
+        <select id="fGroup" class="pill-select" aria-label="고객 그룹">
+          <option value="">전체 그룹</option>
+          <option value="VIP">VIP</option>
+          <option value="단골">단골</option>
+          <option value="신규">신규</option>
+        </select>
+        <button type="button" id="resetBtn" class="reset">초기화</button>
+      </div>
+    </div>
+
+    <div class="listhead">
+      <h2 id="listTitle">발송 예정 목록</h2>
+      <span class="sort-label" id="sortLabel">가까운 일정순</span>
+    </div>
+
+    <div class="tablecard" id="tableCard">
+      <table class="sch-table" id="schTable">
+        <colgroup>
+          <col class="c-no">
+          <col class="c-when">
+          <col class="c-deal">
+          <col class="c-who">
+          <col class="c-tpl">
+          <col class="c-act">
+        </colgroup>
+        <thead>
+          <tr>
+            <th data-col-key="no">연번</th>
+            <th data-col-key="when" data-sort="send_at">발송일시<span class="sort-ind">▾</span></th>
+            <th data-col-key="deal" data-sort="deal">계약명<span class="sort-ind">▾</span></th>
+            <th data-col-key="who">대상 고객</th>
+            <th data-col-key="tpl">템플릿</th>
+            <th data-col-key="act">관리</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="mlist" id="mList"></div>
+      <div class="empty" id="emptyState">
+        <div class="empty-title">조건에 맞는 일정이 없습니다</div>
+        <div class="empty-sub">검색어나 필터를 바꿔 보세요.</div>
+        <button type="button" class="btn" id="emptyReset">필터 초기화</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="testnote">테스트 시안 v3 · 가상 샘플 데이터만 사용 · 실제 회원·고객·계약 정보 없음 · 본 서버 미적용</p>
+</main>
+
+<!-- 발송 상세 모달 -->
+<div class="overlay" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="modal">
+    <div class="modal-head"><span id="detailTitle">발송 상세</span><button type="button" class="modal-x" data-close aria-label="닫기">×</button></div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-foot" id="detailFoot"></div>
+  </div>
+</div>
+
+<!-- 계약 상세(가짜 계약 팝업) -->
+<div class="overlay" id="dealModal" role="dialog" aria-modal="true" aria-labelledby="dealTitle">
+  <div class="modal">
+    <div class="modal-head"><span id="dealTitle">계약 상세</span><button type="button" class="modal-x" data-close aria-label="닫기">×</button></div>
+    <div class="modal-body" id="dealBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-navy spacer" data-deal-back>← 발송 일정으로 돌아가기</button>
+      <button type="button" class="btn" data-close>닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+window.__SCHED_DATA__ = [{"id": 1, "bucket": "upcoming", "deal_id": 201, "deal_name": "샘플빌라 302호", "trade": "월세", "template_id": 1, "template_name": "잔금일 안내", "timing_label": "잔금일", "send_kind": "auto", "group": "VIP", "send_at": "2026-12-24T14:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "박○○", "phone": "010-0000-0001", "status": "예정", "content": "[중개톡] §§박○○§§님, §§샘플빌라 302호 월세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "정○○", "phone": "010-0000-0002", "status": "예정", "content": "[중개톡] §§정○○§§님, §§샘플빌라 302호 월세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 2, "bucket": "upcoming", "deal_id": 202, "deal_name": "힐스테이트 부평 105동 902호", "trade": "전세", "template_id": 3, "template_name": "만료 3개월 전", "timing_label": "임대차 만료일", "send_kind": "auto", "group": "단골", "send_at": "2026-12-25T10:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "김○○", "phone": "010-0000-0003", "status": "예정", "content": "[중개톡] §§김○○§§님, §§힐스테이트 부평 105동 902호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "이○○", "phone": "010-0000-0004", "status": "예정", "content": "[중개톡] §§이○○§§님, §§힐스테이트 부평 105동 902호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 3, "bucket": "upcoming", "deal_id": 203, "deal_name": "더샵부평센트럴시티 102동 1102호", "trade": "매매", "template_id": 2, "template_name": "계약일 안내", "timing_label": "계약일", "send_kind": "auto", "group": "VIP", "send_at": "2026-12-26T09:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "매도인", "name": "한○○", "phone": "010-0000-0005", "status": "예정", "content": "[중개톡] §§한○○§§님, §§더샵부평센트럴시티 102동 1102호 매매§§ 계약일 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "매수인", "name": "최○○", "phone": "010-0000-0006", "status": "예정", "content": "[중개톡] §§최○○§§님, §§더샵부평센트럴시티 102동 1102호 매매§§ 계약일 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 4, "bucket": "upcoming", "deal_id": 204, "deal_name": "부평금호어울림 104동 802호", "trade": "전세", "template_id": 4, "template_name": "입주 후 알림", "timing_label": "입주 후", "send_kind": "auto", "group": "신규", "send_at": "2027-01-05T09:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "이○○", "phone": "010-0000-0007", "status": "예정", "content": "[중개톡] §§이○○§§님, §§부평금호어울림 104동 802호 전세§§ 입주 후 알림 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "박○○", "phone": "010-0000-0008", "status": "예정", "content": "[중개톡] §§박○○§§님, §§부평금호어울림 104동 802호 전세§§ 입주 후 알림 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 5, "bucket": "upcoming", "deal_id": 205, "deal_name": "샘플아파트 101동 1201호", "trade": "매매", "template_id": 5, "template_name": "중도금 안내", "timing_label": "중도금일", "send_kind": "auto", "group": "VIP", "send_at": "2027-01-06T10:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "매도인", "name": "김○○", "phone": "010-0000-0009", "status": "예정", "content": "[중개톡] §§김○○§§님, §§샘플아파트 101동 1201호 매매§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "공동 매도인", "name": "박○○", "phone": "010-0000-0010", "status": "예정", "content": "[중개톡] §§박○○§§님, §§샘플아파트 101동 1201호 매매§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "매수인", "name": "이○○", "phone": "010-0000-0011", "status": "예정", "content": "[중개톡] §§이○○§§님, §§샘플아파트 101동 1201호 매매§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "공동 매수인", "name": "최○○", "phone": "010-0000-0012", "status": "예정", "content": "[중개톡] §§최○○§§님, §§샘플아파트 101동 1201호 매매§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 6, "bucket": "upcoming", "deal_id": 206, "deal_name": "샘플오피스텔 805호", "trade": "월세", "template_id": 6, "template_name": "월세 납부 알림", "timing_label": "월세 납부일", "send_kind": "auto", "group": "단골", "send_at": "2027-01-07T09:30:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "최○○", "phone": "010-0000-0013", "status": "예정", "content": "[중개톡] §§최○○§§님, §§샘플오피스텔 805호 월세§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "정○○", "phone": "010-0000-0014", "status": "예정", "content": "[중개톡] §§정○○§§님, §§샘플오피스텔 805호 월세§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 7, "bucket": "upcoming", "deal_id": 207, "deal_name": "샘플상가 1층 3호", "trade": "월세", "template_id": 6, "template_name": "월세 납부 알림", "timing_label": "월세 납부일", "send_kind": "auto", "group": null, "send_at": "2027-01-08T11:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "한○○", "phone": "010-0000-0015", "status": "예정", "content": "[중개톡] §§한○○§§님, §§샘플상가 1층 3호 월세§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "오○○", "phone": "010-0000-0016", "status": "예정", "content": "[중개톡] §§오○○§§님, §§샘플상가 1층 3호 월세§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 8, "bucket": "upcoming", "deal_id": 208, "deal_name": "샘플아파트 103동 704호", "trade": "전세", "template_id": 3, "template_name": "만료 3개월 전", "timing_label": "임대차 만료일", "send_kind": "auto", "group": "신규", "send_at": "2027-01-09T09:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "윤○○", "phone": "010-0000-0017", "status": "예정", "content": "[중개톡] §§윤○○§§님, §§샘플아파트 103동 704호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "강○○", "phone": "010-0000-0018", "status": "예정", "content": "[중개톡] §§강○○§§님, §§샘플아파트 103동 704호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 9, "bucket": "upcoming", "deal_id": 209, "deal_name": "샘플빌라 501호", "trade": "월세", "template_id": 1, "template_name": "잔금일 안내", "timing_label": "잔금일", "send_kind": "auto", "group": null, "send_at": "2027-01-10T10:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "서○○", "phone": "010-0000-0019", "status": "예정", "content": "[중개톡] §§서○○§§님, §§샘플빌라 501호 월세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "조○○", "phone": "010-0000-0020", "status": "예정", "content": "[중개톡] §§조○○§§님, §§샘플빌라 501호 월세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 10, "bucket": "upcoming", "deal_id": 210, "deal_name": "삼산동 샘플타워 201동 1503호", "trade": "매매", "template_id": 2, "template_name": "계약일 안내", "timing_label": "계약일", "send_kind": "auto", "group": "VIP", "send_at": "2027-01-12T14:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "매도인", "name": "임○○", "phone": "010-0000-0021", "status": "예정", "content": "[중개톡] §§임○○§§님, §§삼산동 샘플타워 201동 1503호 매매§§ 계약일 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "매수인", "name": "장○○", "phone": "010-0000-0022", "status": "예정", "content": "[중개톡] §§장○○§§님, §§삼산동 샘플타워 201동 1503호 매매§§ 계약일 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 11, "bucket": "upcoming", "deal_id": 211, "deal_name": "부평동 샘플오피스 302호", "trade": "월세", "template_id": 6, "template_name": "월세 납부 알림", "timing_label": "월세 납부일", "send_kind": "auto", "group": null, "send_at": "2027-01-13T09:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "배○○", "phone": "010-0000-0023", "status": "예정", "content": "[중개톡] §§배○○§§님, §§부평동 샘플오피스 302호 월세§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "신○○", "phone": "010-0000-0024", "status": "예정", "content": "[중개톡] §§신○○§§님, §§부평동 샘플오피스 302호 월세§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 12, "bucket": "upcoming", "deal_id": 212, "deal_name": "갈산동 샘플하이츠 3동 502호", "trade": "전세", "template_id": 3, "template_name": "만료 3개월 전", "timing_label": "임대차 만료일", "send_kind": "auto", "group": "단골", "send_at": "2027-01-15T10:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "권○○", "phone": "010-0000-0025", "status": "예정", "content": "[중개톡] §§권○○§§님, §§갈산동 샘플하이츠 3동 502호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "황○○", "phone": "010-0000-0026", "status": "예정", "content": "[중개톡] §§황○○§§님, §§갈산동 샘플하이츠 3동 502호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 13, "bucket": "upcoming", "deal_id": 213, "deal_name": "샘플빌딩 2층", "trade": "월세", "template_id": 6, "template_name": "월세 납부 알림", "timing_label": "월세 납부일", "send_kind": "auto", "group": "단골", "send_at": "2027-01-16T09:30:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "유○○", "phone": "010-0000-0027", "status": "예정", "content": "[중개톡] §§유○○§§님, §§샘플빌딩 2층 월세§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "송○○", "phone": "010-0000-0028", "status": "예정", "content": "[중개톡] §§송○○§§님, §§샘플빌딩 2층 월세§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 14, "bucket": "upcoming", "deal_id": 214, "deal_name": "부개동 샘플래미안 101동 1002호", "trade": "매매", "template_id": 5, "template_name": "중도금 안내", "timing_label": "중도금일", "send_kind": "auto", "group": null, "send_at": "2027-01-18T14:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "매도인", "name": "안○○", "phone": "010-0000-0029", "status": "예정", "content": "[중개톡] §§안○○§§님, §§부개동 샘플래미안 101동 1002호 매매§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "매수인", "name": "전○○", "phone": "010-0000-0030", "status": "예정", "content": "[중개톡] §§전○○§§님, §§부개동 샘플래미안 101동 1002호 매매§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 15, "bucket": "upcoming", "deal_id": 215, "deal_name": "산곡동 샘플자이 206동 801호", "trade": "전세", "template_id": 1, "template_name": "잔금일 안내", "timing_label": "잔금일", "send_kind": "auto", "group": "VIP", "send_at": "2027-01-20T09:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "홍○○", "phone": "010-0000-0031", "status": "예정", "content": "[중개톡] §§홍○○§§님, §§산곡동 샘플자이 206동 801호 전세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "고○○", "phone": "010-0000-0032", "status": "예정", "content": "[중개톡] §§고○○§§님, §§산곡동 샘플자이 206동 801호 전세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 16, "bucket": "upcoming", "deal_id": 216, "deal_name": "십정동 샘플빌라 201호", "trade": "월세", "template_id": 3, "template_name": "만료 3개월 전", "timing_label": "임대차 만료일", "send_kind": "auto", "group": null, "send_at": "2027-01-22T10:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "문○○", "phone": "010-0000-0033", "status": "예정", "content": "[중개톡] §§문○○§§님, §§십정동 샘플빌라 201호 월세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "양○○", "phone": "010-0000-0034", "status": "예정", "content": "[중개톡] §§양○○§§님, §§십정동 샘플빌라 201호 월세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 17, "bucket": "upcoming", "deal_id": 217, "deal_name": "청천동 샘플아파트 105동 304호", "trade": "매매", "template_id": 2, "template_name": "계약일 안내", "timing_label": "계약일", "send_kind": "auto", "group": "신규", "send_at": "2027-01-25T10:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "매도인", "name": "손○○", "phone": "010-0000-0035", "status": "예정", "content": "[중개톡] §§손○○§§님, §§청천동 샘플아파트 105동 304호 매매§§ 계약일 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "매수인", "name": "백○○", "phone": "010-0000-0036", "status": "예정", "content": "[중개톡] §§백○○§§님, §§청천동 샘플아파트 105동 304호 매매§§ 계약일 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 18, "bucket": "upcoming", "deal_id": 218, "deal_name": "일신동 샘플하우스 102호", "trade": "전세", "template_id": 4, "template_name": "입주 후 알림", "timing_label": "입주 후", "send_kind": "auto", "group": null, "send_at": "2027-01-27T09:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "남○○", "phone": "010-0000-0037", "status": "예정", "content": "[중개톡] §§남○○§§님, §§일신동 샘플하우스 102호 전세§§ 입주 후 알림 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "심○○", "phone": "010-0000-0038", "status": "예정", "content": "[중개톡] §§심○○§§님, §§일신동 샘플하우스 102호 전세§§ 입주 후 알림 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 19, "bucket": "upcoming", "deal_id": 219, "deal_name": "산곡동 샘플타운 8동 1204호", "trade": "월세", "template_id": 6, "template_name": "월세 납부 알림", "timing_label": "월세 납부일", "send_kind": "auto", "group": null, "send_at": "2027-01-29T09:30:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "노○○", "phone": "010-0000-0039", "status": "예정", "content": "[중개톡] §§노○○§§님, §§산곡동 샘플타운 8동 1204호 월세§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "하○○", "phone": "010-0000-0040", "status": "예정", "content": "[중개톡] §§하○○§§님, §§산곡동 샘플타운 8동 1204호 월세§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 20, "bucket": "upcoming", "deal_id": 220, "deal_name": "부평동 샘플센트럴 2동 705호", "trade": "전세", "template_id": 3, "template_name": "만료 3개월 전", "timing_label": "임대차 만료일", "send_kind": "auto", "group": "단골", "send_at": "2027-02-01T10:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "곽○○", "phone": "010-0000-0041", "status": "예정", "content": "[중개톡] §§곽○○§§님, §§부평동 샘플센트럴 2동 705호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "성○○", "phone": "010-0000-0042", "status": "예정", "content": "[중개톡] §§성○○§§님, §§부평동 샘플센트럴 2동 705호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 21, "bucket": "upcoming", "deal_id": 210, "deal_name": "삼산동 샘플타워 201동 1503호", "trade": "매매", "template_id": 5, "template_name": "중도금 안내", "timing_label": "중도금일", "send_kind": "auto", "group": "VIP", "send_at": "2027-02-03T09:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "매도인", "name": "임○○", "phone": "010-0000-0021", "status": "예정", "content": "[중개톡] §§임○○§§님, §§삼산동 샘플타워 201동 1503호 매매§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "매수인", "name": "장○○", "phone": "010-0000-0022", "status": "예정", "content": "[중개톡] §§장○○§§님, §§삼산동 샘플타워 201동 1503호 매매§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 22, "bucket": "upcoming", "deal_id": 213, "deal_name": "샘플빌딩 2층", "trade": "월세", "template_id": 1, "template_name": "잔금일 안내", "timing_label": "잔금일", "send_kind": "auto", "group": "단골", "send_at": "2027-02-05T09:30:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "유○○", "phone": "010-0000-0027", "status": "예정", "content": "[중개톡] §§유○○§§님, §§샘플빌딩 2층 월세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "송○○", "phone": "010-0000-0028", "status": "예정", "content": "[중개톡] §§송○○§§님, §§샘플빌딩 2층 월세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 23, "bucket": "upcoming", "deal_id": 214, "deal_name": "부개동 샘플래미안 101동 1002호", "trade": "매매", "template_id": 1, "template_name": "잔금일 안내", "timing_label": "잔금일", "send_kind": "auto", "group": null, "send_at": "2027-02-08T14:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "매도인", "name": "안○○", "phone": "010-0000-0029", "status": "예정", "content": "[중개톡] §§안○○§§님, §§부개동 샘플래미안 101동 1002호 매매§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "매수인", "name": "전○○", "phone": "010-0000-0030", "status": "예정", "content": "[중개톡] §§전○○§§님, §§부개동 샘플래미안 101동 1002호 매매§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 24, "bucket": "upcoming", "deal_id": 217, "deal_name": "청천동 샘플아파트 105동 304호", "trade": "매매", "template_id": 5, "template_name": "중도금 안내", "timing_label": "중도금일", "send_kind": "auto", "group": "신규", "send_at": "2027-02-10T10:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "매도인", "name": "손○○", "phone": "010-0000-0035", "status": "예정", "content": "[중개톡] §§손○○§§님, §§청천동 샘플아파트 105동 304호 매매§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "매수인", "name": "백○○", "phone": "010-0000-0036", "status": "예정", "content": "[중개톡] §§백○○§§님, §§청천동 샘플아파트 105동 304호 매매§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 25, "bucket": "upcoming", "deal_id": 220, "deal_name": "부평동 샘플센트럴 2동 705호", "trade": "전세", "template_id": 1, "template_name": "잔금일 안내", "timing_label": "잔금일", "send_kind": "auto", "group": "단골", "send_at": "2027-02-12T10:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "곽○○", "phone": "010-0000-0041", "status": "예정", "content": "[중개톡] §§곽○○§§님, §§부평동 샘플센트럴 2동 705호 전세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "성○○", "phone": "010-0000-0042", "status": "예정", "content": "[중개톡] §§성○○§§님, §§부평동 샘플센트럴 2동 705호 전세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 26, "bucket": "upcoming", "deal_id": 202, "deal_name": "힐스테이트 부평 105동 902호", "trade": "전세", "template_id": 7, "template_name": "계약 만료 안내", "timing_label": "계약 만료", "send_kind": "auto", "group": "단골", "send_at": "2027-02-15T10:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "김○○", "phone": "010-0000-0003", "status": "예정", "content": "[중개톡] §§김○○§§님, §§힐스테이트 부평 105동 902호 전세§§ 계약 만료 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "이○○", "phone": "010-0000-0004", "status": "예정", "content": "[중개톡] §§이○○§§님, §§힐스테이트 부평 105동 902호 전세§§ 계약 만료 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 27, "bucket": "upcoming", "deal_id": 203, "deal_name": "더샵부평센트럴시티 102동 1102호", "trade": "매매", "template_id": 1, "template_name": "잔금일 안내", "timing_label": "잔금일", "send_kind": "auto", "group": "VIP", "send_at": "2027-02-18T09:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "매도인", "name": "한○○", "phone": "010-0000-0005", "status": "예정", "content": "[중개톡] §§한○○§§님, §§더샵부평센트럴시티 102동 1102호 매매§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "매수인", "name": "최○○", "phone": "010-0000-0006", "status": "예정", "content": "[중개톡] §§최○○§§님, §§더샵부평센트럴시티 102동 1102호 매매§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 28, "bucket": "upcoming", "deal_id": 204, "deal_name": "부평금호어울림 104동 802호", "trade": "전세", "template_id": 8, "template_name": "계약 갱신 안내", "timing_label": "계약 갱신", "send_kind": "auto", "group": "신규", "send_at": "2027-02-20T09:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "이○○", "phone": "010-0000-0007", "status": "예정", "content": "[중개톡] §§이○○§§님, §§부평금호어울림 104동 802호 전세§§ 계약 갱신 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "박○○", "phone": "010-0000-0008", "status": "예정", "content": "[중개톡] §§박○○§§님, §§부평금호어울림 104동 802호 전세§§ 계약 갱신 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 29, "bucket": "upcoming", "deal_id": 211, "deal_name": "부평동 샘플오피스 302호", "trade": "월세", "template_id": 8, "template_name": "계약 갱신 안내", "timing_label": "계약 갱신", "send_kind": "auto", "group": null, "send_at": "2027-02-23T09:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "배○○", "phone": "010-0000-0023", "status": "예정", "content": "[중개톡] §§배○○§§님, §§부평동 샘플오피스 302호 월세§§ 계약 갱신 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "신○○", "phone": "010-0000-0024", "status": "예정", "content": "[중개톡] §§신○○§§님, §§부평동 샘플오피스 302호 월세§§ 계약 갱신 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 30, "bucket": "upcoming", "deal_id": 215, "deal_name": "산곡동 샘플자이 206동 801호", "trade": "전세", "template_id": 3, "template_name": "만료 3개월 전", "timing_label": "임대차 만료일", "send_kind": "auto", "group": "VIP", "send_at": "2027-02-25T09:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "홍○○", "phone": "010-0000-0031", "status": "예정", "content": "[중개톡] §§홍○○§§님, §§산곡동 샘플자이 206동 801호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "고○○", "phone": "010-0000-0032", "status": "예정", "content": "[중개톡] §§고○○§§님, §§산곡동 샘플자이 206동 801호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 31, "bucket": "upcoming", "deal_id": null, "deal_name": "약속 알림", "trade": null, "template_id": 11, "template_name": "약속 알림", "timing_label": "약속 알림", "send_kind": "auto", "group": "신규", "send_at": "2027-01-07T15:00:00", "sent_at": null, "confirm_state": null, "memo": "내일 오후 3시 사무실 방문 상담 예약", "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "강○○", "status": "예정", "phone": "010-0000-0043", "content": "[중개톡] §§강○○§§님, 약속 알림 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 32, "bucket": "upcoming", "deal_id": null, "deal_name": "약속 알림", "trade": null, "template_id": 11, "template_name": "약속 알림", "timing_label": "약속 알림", "send_kind": "auto", "group": null, "send_at": "2027-01-21T16:00:00", "sent_at": null, "confirm_state": null, "memo": "매물 현장 확인 약속", "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "조○○", "status": "예정", "phone": "010-0000-0044", "content": "[중개톡] §§조○○§§님, 약속 알림 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 33, "bucket": "upcoming", "deal_id": null, "deal_name": "환영인사", "trade": null, "template_id": 12, "template_name": "환영인사", "timing_label": "환영인사", "send_kind": "auto", "group": "신규", "send_at": "2027-01-24T09:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "윤○○", "status": "예정", "phone": "010-0000-0045", "content": "[중개톡] §§윤○○§§님, 환영인사 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 34, "bucket": "upcoming", "deal_id": null, "deal_name": "회원가입 환영인사", "trade": null, "template_id": 13, "template_name": "회원가입 환영인사", "timing_label": "회원가입", "send_kind": "auto", "group": "신규", "send_at": "2027-01-28T09:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "배○○", "status": "예정", "phone": "010-0000-0046", "content": "[중개톡] §§배○○§§님, 회원가입 환영인사 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 35, "bucket": "upcoming", "deal_id": null, "deal_name": "정기 레터", "trade": null, "template_id": 9, "template_name": "정기 레터", "timing_label": "정기발송", "send_kind": "campaign", "group": null, "send_at": "2027-01-31T09:00:00", "sent_at": null, "confirm_state": null, "memo": "1월 정기 레터 · 구독 고객 3명", "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "서○○", "status": "예정", "phone": "010-0000-0047", "content": "[중개톡] §§서○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "강○○", "status": "예정", "phone": "010-0000-0048", "content": "[중개톡] §§강○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "조○○", "status": "예정", "phone": "010-0000-0049", "content": "[중개톡] §§조○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 36, "bucket": "upcoming", "deal_id": null, "deal_name": "정기 레터", "trade": null, "template_id": 9, "template_name": "정기 레터", "timing_label": "정기발송", "send_kind": "campaign", "group": null, "send_at": "2027-02-28T09:00:00", "sent_at": null, "confirm_state": null, "memo": "2월 정기 레터 · 구독 고객 5명", "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "서○○", "status": "예정", "phone": "010-0000-0050", "content": "[중개톡] §§서○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "강○○", "status": "예정", "phone": "010-0000-0051", "content": "[중개톡] §§강○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "조○○", "status": "예정", "phone": "010-0000-0052", "content": "[중개톡] §§조○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "윤○○", "status": "예정", "phone": "010-0000-0053", "content": "[중개톡] §§윤○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "배○○", "status": "예정", "phone": "010-0000-0054", "content": "[중개톡] §§배○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 37, "bucket": "accepted", "deal_id": 206, "deal_name": "샘플오피스텔 805호", "trade": "월세", "template_id": 6, "template_name": "월세 납부 알림", "timing_label": "월세 납부일", "send_kind": "auto", "group": "단골", "send_at": "2026-12-24T16:40:00", "sent_at": "2026-12-24T16:40:00", "confirm_state": "accepted", "memo": "발송은 되었고 접수 확인을 기다리는 중", "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "최○○", "phone": "010-0000-0013", "status": "접수확인중", "content": "[중개톡] §§최○○§§님, §§샘플오피스텔 805호 월세§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "정○○", "phone": "010-0000-0014", "status": "접수확인중", "content": "[중개톡] §§정○○§§님, §§샘플오피스텔 805호 월세§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 38, "bucket": "done", "deal_id": null, "deal_name": "지금 안내", "trade": null, "template_id": 10, "template_name": "지금 안내", "timing_label": "지금발송", "send_kind": "instant", "group": "VIP", "send_at": "2026-12-24T09:00:00", "sent_at": "2026-12-24T09:00:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "정○○", "status": "전송확인", "phone": "010-0000-0055", "content": "[중개톡] §§정○○§§님, 지금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 39, "bucket": "done", "deal_id": 201, "deal_name": "샘플빌라 302호", "trade": "월세", "template_id": 1, "template_name": "잔금일 안내", "timing_label": "잔금일", "send_kind": "auto", "group": "VIP", "send_at": "2026-12-24T09:30:00", "sent_at": "2026-12-24T09:30:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "박○○", "phone": "010-0000-0001", "status": "전송확인", "content": "[중개톡] §§박○○§§님, §§샘플빌라 302호 월세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "정○○", "phone": "010-0000-0002", "status": "전송확인", "content": "[중개톡] §§정○○§§님, §§샘플빌라 302호 월세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 40, "bucket": "done", "deal_id": 203, "deal_name": "더샵부평센트럴시티 102동 1102호", "trade": "매매", "template_id": 2, "template_name": "계약일 안내", "timing_label": "계약일", "send_kind": "auto", "group": "VIP", "send_at": "2026-12-24T10:00:00", "sent_at": "2026-12-24T10:00:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "매도인", "name": "한○○", "phone": "010-0000-0005", "status": "전송확인", "content": "[중개톡] §§한○○§§님, §§더샵부평센트럴시티 102동 1102호 매매§§ 계약일 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "매수인", "name": "최○○", "phone": "010-0000-0006", "status": "전송확인", "content": "[중개톡] §§최○○§§님, §§더샵부평센트럴시티 102동 1102호 매매§§ 계약일 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 41, "bucket": "done", "deal_id": null, "deal_name": "정기 레터", "trade": null, "template_id": 9, "template_name": "정기 레터", "timing_label": "정기발송", "send_kind": "campaign", "group": null, "send_at": "2026-12-24T10:30:00", "sent_at": "2026-12-24T10:30:00", "confirm_state": null, "memo": "12월 정기 레터 · 구독 고객 3명", "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "서○○", "status": "발송완료", "phone": "010-0000-0056", "content": "[중개톡] §§서○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "강○○", "status": "발송완료", "phone": "010-0000-0057", "content": "[중개톡] §§강○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "조○○", "status": "발송완료", "phone": "010-0000-0058", "content": "[중개톡] §§조○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 42, "bucket": "done", "deal_id": 207, "deal_name": "샘플상가 1층 3호", "trade": "월세", "template_id": 6, "template_name": "월세 납부 알림", "timing_label": "월세 납부일", "send_kind": "auto", "group": null, "send_at": "2026-12-24T11:00:00", "sent_at": "2026-12-24T11:00:00", "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "한○○", "phone": "010-0000-0015", "status": "발송완료", "content": "[중개톡] §§한○○§§님, §§샘플상가 1층 3호 월세§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "오○○", "phone": "010-0000-0016", "status": "발송완료", "content": "[중개톡] §§오○○§§님, §§샘플상가 1층 3호 월세§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 43, "bucket": "done", "deal_id": 208, "deal_name": "샘플아파트 103동 704호", "trade": "전세", "template_id": 3, "template_name": "만료 3개월 전", "timing_label": "임대차 만료일", "send_kind": "auto", "group": "신규", "send_at": "2026-12-24T13:20:00", "sent_at": "2026-12-24T13:20:00", "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "윤○○", "phone": "010-0000-0017", "status": "발송완료", "content": "[중개톡] §§윤○○§§님, §§샘플아파트 103동 704호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "강○○", "phone": "010-0000-0018", "status": "발송완료", "content": "[중개톡] §§강○○§§님, §§샘플아파트 103동 704호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 44, "bucket": "done", "deal_id": 202, "deal_name": "힐스테이트 부평 105동 902호", "trade": "전세", "template_id": 3, "template_name": "만료 3개월 전", "timing_label": "임대차 만료일", "send_kind": "auto", "group": "VIP", "send_at": "2026-12-23T09:00:00", "sent_at": "2026-12-23T09:00:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "김○○", "phone": "010-0000-0003", "status": "발송완료", "content": "[중개톡] §§김○○§§님, §§힐스테이트 부평 105동 902호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "이○○", "phone": "010-0000-0004", "status": "발송완료", "content": "[중개톡] §§이○○§§님, §§힐스테이트 부평 105동 902호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 45, "bucket": "done", "deal_id": null, "deal_name": "정기 레터", "trade": null, "template_id": 9, "template_name": "정기 레터", "timing_label": "정기발송", "send_kind": "campaign", "group": null, "send_at": "2026-12-23T14:30:00", "sent_at": "2026-12-23T14:30:00", "confirm_state": null, "memo": "11월 정기 레터 · 구독 고객 3명", "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "강○○", "status": "발송완료", "phone": "010-0000-0059", "content": "[중개톡] §§강○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "조○○", "status": "발송완료", "phone": "010-0000-0060", "content": "[중개톡] §§조○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "윤○○", "status": "발송완료", "phone": "010-0000-0061", "content": "[중개톡] §§윤○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 46, "bucket": "done", "deal_id": 210, "deal_name": "삼산동 샘플타워 201동 1503호", "trade": "매매", "template_id": 5, "template_name": "중도금 안내", "timing_label": "중도금일", "send_kind": "auto", "group": "신규", "send_at": "2026-12-22T09:00:00", "sent_at": "2026-12-22T09:00:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "매도인", "name": "임○○", "phone": "010-0000-0021", "status": "발송완료", "content": "[중개톡] §§임○○§§님, §§삼산동 샘플타워 201동 1503호 매매§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "매수인", "name": "장○○", "phone": "010-0000-0022", "status": "발송완료", "content": "[중개톡] §§장○○§§님, §§삼산동 샘플타워 201동 1503호 매매§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 47, "bucket": "done", "deal_id": 213, "deal_name": "샘플빌딩 2층", "trade": "월세", "template_id": 3, "template_name": "만료 3개월 전", "timing_label": "임대차 만료일", "send_kind": "auto", "group": null, "send_at": "2026-12-22T14:30:00", "sent_at": "2026-12-22T14:30:00", "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "유○○", "phone": "010-0000-0027", "status": "발송완료", "content": "[중개톡] §§유○○§§님, §§샘플빌딩 2층 월세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "송○○", "phone": "010-0000-0028", "status": "발송완료", "content": "[중개톡] §§송○○§§님, §§샘플빌딩 2층 월세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 48, "bucket": "done", "deal_id": null, "deal_name": "지금 안내", "trade": null, "template_id": 10, "template_name": "지금 안내", "timing_label": "지금발송", "send_kind": "instant", "group": "VIP", "send_at": "2026-12-21T09:00:00", "sent_at": "2026-12-21T09:00:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "배○○", "status": "전송확인", "phone": "010-0000-0062", "content": "[중개톡] §§배○○§§님, 지금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 49, "bucket": "done", "deal_id": 217, "deal_name": "청천동 샘플아파트 105동 304호", "trade": "매매", "template_id": 6, "template_name": "월세 납부 알림", "timing_label": "월세 납부일", "send_kind": "auto", "group": "단골", "send_at": "2026-12-21T14:30:00", "sent_at": "2026-12-21T14:30:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "매도인", "name": "손○○", "phone": "010-0000-0035", "status": "발송완료", "content": "[중개톡] §§손○○§§님, §§청천동 샘플아파트 105동 304호 매매§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "매수인", "name": "백○○", "phone": "010-0000-0036", "status": "발송완료", "content": "[중개톡] §§백○○§§님, §§청천동 샘플아파트 105동 304호 매매§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 50, "bucket": "done", "deal_id": 220, "deal_name": "부평동 샘플센트럴 2동 705호", "trade": "전세", "template_id": 1, "template_name": "잔금일 안내", "timing_label": "잔금일", "send_kind": "auto", "group": "신규", "send_at": "2026-12-20T09:00:00", "sent_at": "2026-12-20T09:00:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "곽○○", "phone": "010-0000-0041", "status": "발송완료", "content": "[중개톡] §§곽○○§§님, §§부평동 샘플센트럴 2동 705호 전세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "성○○", "phone": "010-0000-0042", "status": "발송완료", "content": "[중개톡] §§성○○§§님, §§부평동 샘플센트럴 2동 705호 전세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 51, "bucket": "done", "deal_id": null, "deal_name": "정기 레터", "trade": null, "template_id": 9, "template_name": "정기 레터", "timing_label": "정기발송", "send_kind": "campaign", "group": null, "send_at": "2026-12-20T14:30:00", "sent_at": "2026-12-20T14:30:00", "confirm_state": null, "memo": "11월 정기 레터 · 구독 고객 3명", "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "권○○", "status": "발송완료", "phone": "010-0000-0063", "content": "[중개톡] §§권○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "황○○", "status": "발송완료", "phone": "010-0000-0064", "content": "[중개톡] §§황○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "송○○", "status": "발송완료", "phone": "010-0000-0065", "content": "[중개톡] §§송○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 52, "bucket": "done", "deal_id": 209, "deal_name": "샘플빌라 501호", "trade": "월세", "template_id": 5, "template_name": "중도금 안내", "timing_label": "중도금일", "send_kind": "auto", "group": "VIP", "send_at": "2026-12-19T09:00:00", "sent_at": "2026-12-19T09:00:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "서○○", "phone": "010-0000-0019", "status": "발송완료", "content": "[중개톡] §§서○○§§님, §§샘플빌라 501호 월세§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "조○○", "phone": "010-0000-0020", "status": "발송완료", "content": "[중개톡] §§조○○§§님, §§샘플빌라 501호 월세§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 53, "bucket": "done", "deal_id": null, "deal_name": "지금 안내", "trade": null, "template_id": 10, "template_name": "지금 안내", "timing_label": "지금발송", "send_kind": "instant", "group": "단골", "send_at": "2026-12-19T14:30:00", "sent_at": "2026-12-19T14:30:00", "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "송○○", "status": "발송완료", "phone": "010-0000-0066", "content": "[중개톡] §§송○○§§님, 지금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 54, "bucket": "done", "deal_id": null, "deal_name": "정기 레터", "trade": null, "template_id": 9, "template_name": "정기 레터", "timing_label": "정기발송", "send_kind": "campaign", "group": null, "send_at": "2026-12-18T09:00:00", "sent_at": "2026-12-18T09:00:00", "confirm_state": null, "memo": "11월 정기 레터 · 구독 고객 3명", "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "서○○", "status": "발송완료", "phone": "010-0000-0067", "content": "[중개톡] §§서○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "강○○", "status": "발송완료", "phone": "010-0000-0068", "content": "[중개톡] §§강○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "조○○", "status": "발송완료", "phone": "010-0000-0069", "content": "[중개톡] §§조○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 55, "bucket": "done", "deal_id": 218, "deal_name": "일신동 샘플하우스 102호", "trade": "전세", "template_id": 6, "template_name": "월세 납부 알림", "timing_label": "월세 납부일", "send_kind": "auto", "group": null, "send_at": "2026-12-18T14:30:00", "sent_at": "2026-12-18T14:30:00", "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "남○○", "phone": "010-0000-0037", "status": "발송완료", "content": "[중개톡] §§남○○§§님, §§일신동 샘플하우스 102호 전세§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "심○○", "phone": "010-0000-0038", "status": "발송완료", "content": "[중개톡] §§심○○§§님, §§일신동 샘플하우스 102호 전세§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 56, "bucket": "done", "deal_id": 219, "deal_name": "산곡동 샘플타운 8동 1204호", "trade": "월세", "template_id": 1, "template_name": "잔금일 안내", "timing_label": "잔금일", "send_kind": "auto", "group": "VIP", "send_at": "2026-12-17T09:00:00", "sent_at": "2026-12-17T09:00:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "노○○", "phone": "010-0000-0039", "status": "발송완료", "content": "[중개톡] §§노○○§§님, §§산곡동 샘플타운 8동 1204호 월세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "하○○", "phone": "010-0000-0040", "status": "발송완료", "content": "[중개톡] §§하○○§§님, §§산곡동 샘플타운 8동 1204호 월세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 57, "bucket": "done", "deal_id": null, "deal_name": "정기 레터", "trade": null, "template_id": 9, "template_name": "정기 레터", "timing_label": "정기발송", "send_kind": "campaign", "group": null, "send_at": "2026-12-17T14:30:00", "sent_at": "2026-12-17T14:30:00", "confirm_state": null, "memo": "11월 정기 레터 · 구독 고객 3명", "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "윤○○", "status": "발송완료", "phone": "010-0000-0070", "content": "[중개톡] §§윤○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "배○○", "status": "발송완료", "phone": "010-0000-0071", "content": "[중개톡] §§배○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "임○○", "status": "발송완료", "phone": "010-0000-0072", "content": "[중개톡] §§임○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 58, "bucket": "done", "deal_id": null, "deal_name": "지금 안내", "trade": null, "template_id": 10, "template_name": "지금 안내", "timing_label": "지금발송", "send_kind": "instant", "group": "신규", "send_at": "2026-12-16T09:00:00", "sent_at": "2026-12-16T09:00:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "배○○", "status": "전송확인", "phone": "010-0000-0073", "content": "[중개톡] §§배○○§§님, 지금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 59, "bucket": "done", "deal_id": 204, "deal_name": "부평금호어울림 104동 802호", "trade": "전세", "template_id": 3, "template_name": "만료 3개월 전", "timing_label": "임대차 만료일", "send_kind": "auto", "group": null, "send_at": "2026-12-16T14:30:00", "sent_at": "2026-12-16T14:30:00", "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "이○○", "phone": "010-0000-0007", "status": "발송완료", "content": "[중개톡] §§이○○§§님, §§부평금호어울림 104동 802호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "박○○", "phone": "010-0000-0008", "status": "발송완료", "content": "[중개톡] §§박○○§§님, §§부평금호어울림 104동 802호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 60, "bucket": "done", "deal_id": null, "deal_name": "정기 레터", "trade": null, "template_id": 9, "template_name": "정기 레터", "timing_label": "정기발송", "send_kind": "campaign", "group": null, "send_at": "2026-12-15T09:00:00", "sent_at": "2026-12-15T09:00:00", "confirm_state": null, "memo": "11월 정기 레터 · 구독 고객 3명", "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "장○○", "status": "발송완료", "phone": "010-0000-0074", "content": "[중개톡] §§장○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "권○○", "status": "발송완료", "phone": "010-0000-0075", "content": "[중개톡] §§권○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "황○○", "status": "발송완료", "phone": "010-0000-0076", "content": "[중개톡] §§황○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 61, "bucket": "done", "deal_id": 203, "deal_name": "더샵부평센트럴시티 102동 1102호", "trade": "매매", "template_id": 6, "template_name": "월세 납부 알림", "timing_label": "월세 납부일", "send_kind": "auto", "group": "단골", "send_at": "2026-12-15T14:30:00", "sent_at": "2026-12-15T14:30:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "매도인", "name": "한○○", "phone": "010-0000-0005", "status": "발송완료", "content": "[중개톡] §§한○○§§님, §§더샵부평센트럴시티 102동 1102호 매매§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "매수인", "name": "최○○", "phone": "010-0000-0006", "status": "발송완료", "content": "[중개톡] §§최○○§§님, §§더샵부평센트럴시티 102동 1102호 매매§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 62, "bucket": "done", "deal_id": 202, "deal_name": "힐스테이트 부평 105동 902호", "trade": "전세", "template_id": 3, "template_name": "만료 3개월 전", "timing_label": "임대차 만료일", "send_kind": "auto", "group": "신규", "send_at": "2026-12-14T09:00:00", "sent_at": "2026-12-14T09:00:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "김○○", "phone": "010-0000-0003", "status": "발송완료", "content": "[중개톡] §§김○○§§님, §§힐스테이트 부평 105동 902호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "이○○", "phone": "010-0000-0004", "status": "발송완료", "content": "[중개톡] §§이○○§§님, §§힐스테이트 부평 105동 902호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 63, "bucket": "done", "deal_id": null, "deal_name": "지금 안내", "trade": null, "template_id": 10, "template_name": "지금 안내", "timing_label": "지금발송", "send_kind": "instant", "group": null, "send_at": "2026-12-14T14:30:00", "sent_at": "2026-12-14T14:30:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "송○○", "status": "전송확인", "phone": "010-0000-0077", "content": "[중개톡] §§송○○§§님, 지금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 64, "bucket": "done", "deal_id": 210, "deal_name": "삼산동 샘플타워 201동 1503호", "trade": "매매", "template_id": 5, "template_name": "중도금 안내", "timing_label": "중도금일", "send_kind": "auto", "group": "VIP", "send_at": "2026-12-13T09:00:00", "sent_at": "2026-12-13T09:00:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "매도인", "name": "임○○", "phone": "010-0000-0021", "status": "발송완료", "content": "[중개톡] §§임○○§§님, §§삼산동 샘플타워 201동 1503호 매매§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "매수인", "name": "장○○", "phone": "010-0000-0022", "status": "발송완료", "content": "[중개톡] §§장○○§§님, §§삼산동 샘플타워 201동 1503호 매매§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 65, "bucket": "done", "deal_id": 213, "deal_name": "샘플빌딩 2층", "trade": "월세", "template_id": 3, "template_name": "만료 3개월 전", "timing_label": "임대차 만료일", "send_kind": "auto", "group": "단골", "send_at": "2026-12-13T14:30:00", "sent_at": "2026-12-13T14:30:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "유○○", "phone": "010-0000-0027", "status": "발송완료", "content": "[중개톡] §§유○○§§님, §§샘플빌딩 2층 월세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "송○○", "phone": "010-0000-0028", "status": "발송완료", "content": "[중개톡] §§송○○§§님, §§샘플빌딩 2층 월세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 66, "bucket": "done", "deal_id": null, "deal_name": "정기 레터", "trade": null, "template_id": 9, "template_name": "정기 레터", "timing_label": "정기발송", "send_kind": "campaign", "group": null, "send_at": "2026-12-12T09:00:00", "sent_at": "2026-12-12T09:00:00", "confirm_state": null, "memo": "11월 정기 레터 · 구독 고객 3명", "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "조○○", "status": "발송완료", "phone": "010-0000-0078", "content": "[중개톡] §§조○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "윤○○", "status": "발송완료", "phone": "010-0000-0079", "content": "[중개톡] §§윤○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "배○○", "status": "발송완료", "phone": "010-0000-0080", "content": "[중개톡] §§배○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 67, "bucket": "done", "deal_id": 217, "deal_name": "청천동 샘플아파트 105동 304호", "trade": "매매", "template_id": 6, "template_name": "월세 납부 알림", "timing_label": "월세 납부일", "send_kind": "auto", "group": null, "send_at": "2026-12-12T14:30:00", "sent_at": "2026-12-12T14:30:00", "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "매도인", "name": "손○○", "phone": "010-0000-0035", "status": "발송완료", "content": "[중개톡] §§손○○§§님, §§청천동 샘플아파트 105동 304호 매매§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "매수인", "name": "백○○", "phone": "010-0000-0036", "status": "발송완료", "content": "[중개톡] §§백○○§§님, §§청천동 샘플아파트 105동 304호 매매§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 68, "bucket": "done", "deal_id": null, "deal_name": "지금 안내", "trade": null, "template_id": 10, "template_name": "지금 안내", "timing_label": "지금발송", "send_kind": "instant", "group": "VIP", "send_at": "2026-12-11T09:00:00", "sent_at": "2026-12-11T09:00:00", "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "배○○", "status": "발송완료", "phone": "010-0000-0081", "content": "[중개톡] §§배○○§§님, 지금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 69, "bucket": "done", "deal_id": null, "deal_name": "정기 레터", "trade": null, "template_id": 9, "template_name": "정기 레터", "timing_label": "정기발송", "send_kind": "campaign", "group": null, "send_at": "2026-12-11T14:30:00", "sent_at": "2026-12-11T14:30:00", "confirm_state": null, "memo": "11월 정기 레터 · 구독 고객 3명", "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "임○○", "status": "발송완료", "phone": "010-0000-0082", "content": "[중개톡] §§임○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "장○○", "status": "발송완료", "phone": "010-0000-0083", "content": "[중개톡] §§장○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "권○○", "status": "발송완료", "phone": "010-0000-0084", "content": "[중개톡] §§권○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 70, "bucket": "done", "deal_id": 209, "deal_name": "샘플빌라 501호", "trade": "월세", "template_id": 5, "template_name": "중도금 안내", "timing_label": "중도금일", "send_kind": "auto", "group": "신규", "send_at": "2026-12-10T09:00:00", "sent_at": "2026-12-10T09:00:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "서○○", "phone": "010-0000-0019", "status": "발송완료", "content": "[중개톡] §§서○○§§님, §§샘플빌라 501호 월세§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "조○○", "phone": "010-0000-0020", "status": "발송완료", "content": "[중개톡] §§조○○§§님, §§샘플빌라 501호 월세§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 71, "bucket": "done", "deal_id": 212, "deal_name": "갈산동 샘플하이츠 3동 502호", "trade": "전세", "template_id": 3, "template_name": "만료 3개월 전", "timing_label": "임대차 만료일", "send_kind": "auto", "group": null, "send_at": "2026-12-10T14:30:00", "sent_at": "2026-12-10T14:30:00", "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "권○○", "phone": "010-0000-0025", "status": "발송완료", "content": "[중개톡] §§권○○§§님, §§갈산동 샘플하이츠 3동 502호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "황○○", "phone": "010-0000-0026", "status": "발송완료", "content": "[중개톡] §§황○○§§님, §§갈산동 샘플하이츠 3동 502호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 72, "bucket": "done", "deal_id": null, "deal_name": "정기 레터", "trade": null, "template_id": 9, "template_name": "정기 레터", "timing_label": "정기발송", "send_kind": "campaign", "group": null, "send_at": "2026-12-09T09:00:00", "sent_at": "2026-12-09T09:00:00", "confirm_state": null, "memo": "11월 정기 레터 · 구독 고객 3명", "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "황○○", "status": "발송완료", "phone": "010-0000-0085", "content": "[중개톡] §§황○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "송○○", "status": "발송완료", "phone": "010-0000-0086", "content": "[중개톡] §§송○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "서○○", "status": "발송완료", "phone": "010-0000-0087", "content": "[중개톡] §§서○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 73, "bucket": "done", "deal_id": null, "deal_name": "지금 안내", "trade": null, "template_id": 10, "template_name": "지금 안내", "timing_label": "지금발송", "send_kind": "instant", "group": "단골", "send_at": "2026-12-09T14:30:00", "sent_at": "2026-12-09T14:30:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "송○○", "status": "전송확인", "phone": "010-0000-0088", "content": "[중개톡] §§송○○§§님, 지금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 74, "bucket": "done", "deal_id": 219, "deal_name": "산곡동 샘플타운 8동 1204호", "trade": "월세", "template_id": 1, "template_name": "잔금일 안내", "timing_label": "잔금일", "send_kind": "auto", "group": "신규", "send_at": "2026-12-08T09:00:00", "sent_at": "2026-12-08T09:00:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "노○○", "phone": "010-0000-0039", "status": "발송완료", "content": "[중개톡] §§노○○§§님, §§산곡동 샘플타운 8동 1204호 월세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "하○○", "phone": "010-0000-0040", "status": "발송완료", "content": "[중개톡] §§하○○§§님, §§산곡동 샘플타운 8동 1204호 월세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 75, "bucket": "done", "deal_id": null, "deal_name": "정기 레터", "trade": null, "template_id": 9, "template_name": "정기 레터", "timing_label": "정기발송", "send_kind": "campaign", "group": null, "send_at": "2026-12-08T14:30:00", "sent_at": "2026-12-08T14:30:00", "confirm_state": null, "memo": "11월 정기 레터 · 구독 고객 3명", "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "강○○", "status": "발송완료", "phone": "010-0000-0089", "content": "[중개톡] §§강○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "조○○", "status": "발송완료", "phone": "010-0000-0090", "content": "[중개톡] §§조○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "윤○○", "status": "발송완료", "phone": "010-0000-0091", "content": "[중개톡] §§윤○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 76, "bucket": "done", "deal_id": 211, "deal_name": "부평동 샘플오피스 302호", "trade": "월세", "template_id": 5, "template_name": "중도금 안내", "timing_label": "중도금일", "send_kind": "auto", "group": "VIP", "send_at": "2026-12-07T09:00:00", "sent_at": "2026-12-07T09:00:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "배○○", "phone": "010-0000-0023", "status": "발송완료", "content": "[중개톡] §§배○○§§님, §§부평동 샘플오피스 302호 월세§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "신○○", "phone": "010-0000-0024", "status": "발송완료", "content": "[중개톡] §§신○○§§님, §§부평동 샘플오피스 302호 월세§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 77, "bucket": "done", "deal_id": 204, "deal_name": "부평금호어울림 104동 802호", "trade": "전세", "template_id": 3, "template_name": "만료 3개월 전", "timing_label": "임대차 만료일", "send_kind": "auto", "group": "단골", "send_at": "2026-12-07T14:30:00", "sent_at": "2026-12-07T14:30:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "이○○", "phone": "010-0000-0007", "status": "발송완료", "content": "[중개톡] §§이○○§§님, §§부평금호어울림 104동 802호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "박○○", "phone": "010-0000-0008", "status": "발송완료", "content": "[중개톡] §§박○○§§님, §§부평금호어울림 104동 802호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 78, "bucket": "done", "deal_id": null, "deal_name": "지금 안내", "trade": null, "template_id": 10, "template_name": "지금 안내", "timing_label": "지금발송", "send_kind": "instant", "group": "신규", "send_at": "2026-12-06T09:00:00", "sent_at": "2026-12-06T09:00:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "배○○", "status": "전송확인", "phone": "010-0000-0092", "content": "[중개톡] §§배○○§§님, 지금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 79, "bucket": "done", "deal_id": 203, "deal_name": "더샵부평센트럴시티 102동 1102호", "trade": "매매", "template_id": 6, "template_name": "월세 납부 알림", "timing_label": "월세 납부일", "send_kind": "auto", "group": null, "send_at": "2026-12-05T09:00:00", "sent_at": "2026-12-05T09:00:00", "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "매도인", "name": "한○○", "phone": "010-0000-0005", "status": "발송완료", "content": "[중개톡] §§한○○§§님, §§더샵부평센트럴시티 102동 1102호 매매§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "매수인", "name": "최○○", "phone": "010-0000-0006", "status": "발송완료", "content": "[중개톡] §§최○○§§님, §§더샵부평센트럴시티 102동 1102호 매매§§ 월세 납부 알림 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 80, "bucket": "done", "deal_id": 202, "deal_name": "힐스테이트 부평 105동 902호", "trade": "전세", "template_id": 3, "template_name": "만료 3개월 전", "timing_label": "임대차 만료일", "send_kind": "auto", "group": "VIP", "send_at": "2026-12-04T09:00:00", "sent_at": "2026-12-04T09:00:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "임대인", "name": "김○○", "phone": "010-0000-0003", "status": "발송완료", "content": "[중개톡] §§김○○§§님, §§힐스테이트 부평 105동 902호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "이○○", "phone": "010-0000-0004", "status": "발송완료", "content": "[중개톡] §§이○○§§님, §§힐스테이트 부평 105동 902호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 81, "bucket": "done", "deal_id": null, "deal_name": "정기 레터", "trade": null, "template_id": 9, "template_name": "정기 레터", "timing_label": "정기발송", "send_kind": "campaign", "group": null, "send_at": "2026-12-03T09:00:00", "sent_at": "2026-12-03T09:00:00", "confirm_state": null, "memo": "11월 정기 레터 · 구독 고객 3명", "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "권○○", "status": "발송완료", "phone": "010-0000-0093", "content": "[중개톡] §§권○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "황○○", "status": "발송완료", "phone": "010-0000-0094", "content": "[중개톡] §§황○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "송○○", "status": "발송완료", "phone": "010-0000-0095", "content": "[중개톡] §§송○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 82, "bucket": "done", "deal_id": 210, "deal_name": "삼산동 샘플타워 201동 1503호", "trade": "매매", "template_id": 5, "template_name": "중도금 안내", "timing_label": "중도금일", "send_kind": "auto", "group": "신규", "send_at": "2026-12-02T09:00:00", "sent_at": "2026-12-02T09:00:00", "confirm_state": "confirmed", "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "매도인", "name": "임○○", "phone": "010-0000-0021", "status": "발송완료", "content": "[중개톡] §§임○○§§님, §§삼산동 샘플타워 201동 1503호 매매§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "매수인", "name": "장○○", "phone": "010-0000-0022", "status": "발송완료", "content": "[중개톡] §§장○○§§님, §§삼산동 샘플타워 201동 1503호 매매§§ 중도금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 83, "bucket": "done", "deal_id": null, "deal_name": "지금 안내", "trade": null, "template_id": 10, "template_name": "지금 안내", "timing_label": "지금발송", "send_kind": "instant", "group": null, "send_at": "2026-12-01T09:00:00", "sent_at": "2026-12-01T09:00:00", "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": null, "recipients": [{"role": "고객", "name": "송○○", "status": "발송완료", "phone": "010-0000-0096", "content": "[중개톡] §§송○○§§님, 지금 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 84, "bucket": "failed", "deal_id": 209, "deal_name": "샘플빌라 501호", "trade": "월세", "template_id": 1, "template_name": "잔금일 안내", "timing_label": "잔금일", "send_kind": "auto", "group": null, "send_at": "2026-12-23T09:00:00", "sent_at": "2026-12-23T09:00:00", "confirm_state": null, "memo": null, "fail_reason": "수신 번호 오류 (임차인 조○○)", "cancel_reason": null, "recipients": [{"role": "임대인", "name": "서○○", "phone": "010-0000-0019", "status": "발송실패", "content": "[중개톡] §§서○○§§님, §§샘플빌라 501호 월세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "조○○", "phone": "010-0000-0020", "status": "발송실패", "content": "[중개톡] §§조○○§§님, §§샘플빌라 501호 월세§§ 잔금일 안내 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 85, "bucket": "failed", "deal_id": 212, "deal_name": "갈산동 샘플하이츠 3동 502호", "trade": "전세", "template_id": 3, "template_name": "만료 3개월 전", "timing_label": "임대차 만료일", "send_kind": "auto", "group": null, "send_at": "2026-12-22T10:00:00", "sent_at": "2026-12-22T10:00:00", "confirm_state": null, "memo": null, "fail_reason": "수신거부", "cancel_reason": null, "recipients": [{"role": "임대인", "name": "권○○", "phone": "010-0000-0025", "status": "발송실패", "content": "[중개톡] §§권○○§§님, §§갈산동 샘플하이츠 3동 502호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "황○○", "phone": "010-0000-0026", "status": "발송실패", "content": "[중개톡] §§황○○§§님, §§갈산동 샘플하이츠 3동 502호 전세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 86, "bucket": "failed", "deal_id": null, "deal_name": "정기 레터", "trade": null, "template_id": 9, "template_name": "정기 레터", "timing_label": "정기발송", "send_kind": "campaign", "group": null, "send_at": "2026-12-19T09:00:00", "sent_at": "2026-12-19T09:00:00", "confirm_state": null, "memo": null, "fail_reason": "예치금 잔액 부족", "cancel_reason": null, "recipients": [{"role": "고객", "name": "강○○", "status": "발송실패", "phone": "010-0000-0097", "content": "[중개톡] §§강○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "조○○", "status": "발송실패", "phone": "010-0000-0098", "content": "[중개톡] §§조○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 87, "bucket": "failed", "deal_id": 218, "deal_name": "일신동 샘플하우스 102호", "trade": "전세", "template_id": 4, "template_name": "입주 후 알림", "timing_label": "입주 후", "send_kind": "auto", "group": null, "send_at": "2026-12-17T14:00:00", "sent_at": "2026-12-17T14:00:00", "confirm_state": null, "memo": null, "fail_reason": "통신사 응답 없음", "cancel_reason": null, "recipients": [{"role": "임대인", "name": "남○○", "phone": "010-0000-0037", "status": "발송실패", "content": "[중개톡] §§남○○§§님, §§일신동 샘플하우스 102호 전세§§ 입주 후 알림 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "심○○", "phone": "010-0000-0038", "status": "발송실패", "content": "[중개톡] §§심○○§§님, §§일신동 샘플하우스 102호 전세§§ 입주 후 알림 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 88, "bucket": "cancelled", "deal_id": 216, "deal_name": "십정동 샘플빌라 201호", "trade": "월세", "template_id": 3, "template_name": "만료 3개월 전", "timing_label": "임대차 만료일", "send_kind": "auto", "group": null, "send_at": "2026-12-23T15:00:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": "계약 해지로 취소", "recipients": [{"role": "임대인", "name": "문○○", "phone": "010-0000-0033", "status": "발송취소", "content": "[중개톡] §§문○○§§님, §§십정동 샘플빌라 201호 월세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "임차인", "name": "양○○", "phone": "010-0000-0034", "status": "발송취소", "content": "[중개톡] §§양○○§§님, §§십정동 샘플빌라 201호 월세§§ 만료 3개월 전 안내드립니다. 문의 §§010-0000-0000§§"}]}, {"id": 89, "bucket": "cancelled", "deal_id": null, "deal_name": "정기 레터", "trade": null, "template_id": 9, "template_name": "정기 레터", "timing_label": "정기발송", "send_kind": "campaign", "group": null, "send_at": "2026-12-21T09:30:00", "sent_at": null, "confirm_state": null, "memo": null, "fail_reason": null, "cancel_reason": "발송 전 취소", "recipients": [{"role": "고객", "name": "서○○", "status": "발송취소", "phone": "010-0000-0099", "content": "[중개톡] §§서○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}, {"role": "고객", "name": "배○○", "status": "발송취소", "phone": "010-0000-0100", "content": "[중개톡] §§배○○§§님, 정기 레터 안내드립니다. 문의 §§010-0000-0000§§"}]}];
+window.__DEAL_DATA__ = {"201": {"name": "샘플빌라 302호 월세", "product": "샘플빌라 302호", "trade": "월세", "owner": "박○○", "buyer": "정○○", "price": "보증금 3,000만원 · 월세 80만원", "period": "2024-01-14 ~ 2026-01-14"}, "202": {"name": "힐스테이트 부평 105동 902호 전세", "product": "힐스테이트 부평 105동 902호", "trade": "전세", "owner": "김○○", "buyer": "이○○", "price": "전세가 28,000만원", "period": "2024-03-25 ~ 2026-03-25"}, "203": {"name": "더샵부평센트럴시티 102동 1102호 매매", "product": "더샵부평센트럴시티 102동 1102호", "trade": "매매", "owner": "한○○", "buyer": "최○○", "price": "매매가 42,000만원", "period": "계약 2026-12-26"}, "204": {"name": "부평금호어울림 104동 802호 전세", "product": "부평금호어울림 104동 802호", "trade": "전세", "owner": "이○○", "buyer": "박○○", "price": "전세가 24,000만원", "period": "2025-01-05 ~ 2027-01-05"}, "205": {"name": "샘플아파트 101동 1201호 매매", "product": "샘플아파트 101동 1201호", "trade": "매매", "owner": "김○○ · 박○○", "buyer": "이○○ · 최○○", "price": "매매가 45,500만원", "period": "계약 2027-01-06"}, "206": {"name": "샘플오피스텔 805호 월세", "product": "샘플오피스텔 805호", "trade": "월세", "owner": "최○○", "buyer": "정○○", "price": "보증금 1,000만원 · 월세 55만원", "period": "2025-01-07 ~ 2027-01-07"}, "207": {"name": "샘플상가 1층 3호 월세", "product": "샘플상가 1층 3호", "trade": "월세", "owner": "한○○", "buyer": "오○○", "price": "보증금 5,000만원 · 월세 220만원", "period": "2025-01-08 ~ 2027-01-08"}, "208": {"name": "샘플아파트 103동 704호 전세", "product": "샘플아파트 103동 704호", "trade": "전세", "owner": "윤○○", "buyer": "강○○", "price": "전세가 22,000만원", "period": "2025-04-09 ~ 2027-04-09"}, "209": {"name": "샘플빌라 501호 월세", "product": "샘플빌라 501호", "trade": "월세", "owner": "서○○", "buyer": "조○○", "price": "보증금 2,000만원 · 월세 65만원", "period": "2025-01-10 ~ 2027-01-10"}, "210": {"name": "삼산동 샘플타워 201동 1503호 매매", "product": "삼산동 샘플타워 201동 1503호", "trade": "매매", "owner": "임○○", "buyer": "장○○", "price": "매매가 31,500만원", "period": "계약 2027-01-12"}, "211": {"name": "부평동 샘플오피스 302호 월세", "product": "부평동 샘플오피스 302호", "trade": "월세", "owner": "배○○", "buyer": "신○○", "price": "보증금 500만원 · 월세 48만원", "period": "2025-01-13 ~ 2027-01-13"}, "212": {"name": "갈산동 샘플하이츠 3동 502호 전세", "product": "갈산동 샘플하이츠 3동 502호", "trade": "전세", "owner": "권○○", "buyer": "황○○", "price": "전세가 19,500만원", "period": "2025-04-15 ~ 2027-04-15"}, "213": {"name": "샘플빌딩 2층 월세", "product": "샘플빌딩 2층", "trade": "월세", "owner": "유○○", "buyer": "송○○", "price": "보증금 4,000만원 · 월세 180만원", "period": "2025-01-16 ~ 2027-01-16"}, "214": {"name": "부개동 샘플래미안 101동 1002호 매매", "product": "부개동 샘플래미안 101동 1002호", "trade": "매매", "owner": "안○○", "buyer": "전○○", "price": "매매가 36,000만원", "period": "계약 2027-01-18"}, "215": {"name": "산곡동 샘플자이 206동 801호 전세", "product": "산곡동 샘플자이 206동 801호", "trade": "전세", "owner": "홍○○", "buyer": "고○○", "price": "전세가 26,500만원", "period": "2025-01-20 ~ 2027-07-20"}, "216": {"name": "십정동 샘플빌라 201호 월세", "product": "십정동 샘플빌라 201호", "trade": "월세", "owner": "문○○", "buyer": "양○○", "price": "보증금 2,500만원 · 월세 70만원", "period": "2025-01-22 ~ 2027-01-22"}, "217": {"name": "청천동 샘플아파트 105동 304호 매매", "product": "청천동 샘플아파트 105동 304호", "trade": "매매", "owner": "손○○", "buyer": "백○○", "price": "매매가 27,800만원", "period": "계약 2027-01-25"}, "218": {"name": "일신동 샘플하우스 102호 전세", "product": "일신동 샘플하우스 102호", "trade": "전세", "owner": "남○○", "buyer": "심○○", "price": "전세가 17,000만원", "period": "2025-01-27 ~ 2027-01-27"}, "219": {"name": "산곡동 샘플타운 8동 1204호 월세", "product": "산곡동 샘플타운 8동 1204호", "trade": "월세", "owner": "노○○", "buyer": "하○○", "price": "보증금 3,000만원 · 월세 95만원", "period": "2025-01-29 ~ 2027-01-29"}, "220": {"name": "부평동 샘플센트럴 2동 705호 전세", "product": "부평동 샘플센트럴 2동 705호", "trade": "전세", "owner": "곽○○", "buyer": "성○○", "price": "전세가 23,500만원", "period": "2025-02-01 ~ 2027-02-01"}};
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = window.__SCHED_DATA__;
+  var DEALS = window.__DEAL_DATA__;
+  var TODAY = '2026-12-24';
+
+  var KIND_LABEL = { instant: '지금발송', campaign: '정기발송', auto: '자동발송' };
+  var BUCKET_LABEL = { upcoming: '발송 예정', done: '발송 완료', accepted: '접수확인중', failed: '발송 실패', cancelled: '발송 취소' };
+  var LIST_TITLE = { upcoming: '발송 예정 목록', done: '발송 완료 목록', accepted: '접수확인중 목록', failed: '발송 실패 목록', cancelled: '발송 취소 목록' };
+  var RCP_CLS = { '예정': 'b-upcoming', '발송완료': 'b-done', '전송확인': 'b-done', '접수확인중': 'b-accepted', '발송실패': 'b-failed', '발송취소': 'b-cancelled' };
+
+  var state = { bucket: 'upcoming', kind: 'all', q: '', template: '', period: '', group: '', sortField: '', sortDir: '' };
+  var savedScroll = 0;
+
+  function $(sel, el) { return (el || document).querySelector(sel); }
+  function $$(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function whenOf(r) { return r.sent_at || r.send_at; }
+  function dateOf(r) { return String(whenOf(r)).slice(0, 10); }
+  function fmtDate(iso) { return String(iso).slice(0, 10); }
+  function fmtTime(iso) { return String(iso).slice(11, 16); }
+  function ddayOf(r) {
+    if (r.bucket !== 'upcoming') return null;
+    var d = Math.round((Date.parse(dateOf(r)) - Date.parse(TODAY)) / 86400000);
+    return (d >= 1 && d <= 7) ? ('D-' + d) : null;
+  }
+  function hlContent(text) {
+    return esc(text).replace(/§§(.*?)§§/g, '<b>$1</b>');
+  }
+
+  /* ── 기간 필터 ── */
+  function inPeriod(d) {
+    switch (state.period) {
+      case 'today': return d === '2026-12-24';
+      case 'tomorrow': return d === '2026-12-25';
+      case 'week': return d >= '2026-12-21' && d <= '2026-12-27';
+      case 'month': return d.slice(0, 7) === '2026-12';
+      case 'next30': return d >= '2026-12-24' && d <= '2027-01-23';
+      case 'recent30': return d >= '2026-11-25' && d <= '2026-12-24';
+    }
+    return true;
+  }
+
+  /* ── 거르기 + 정렬 ── */
+  function filtered() {
+    var list = DATA.filter(function (r) { return r.bucket === state.bucket; });
+    if (state.kind !== 'all') list = list.filter(function (r) { return r.send_kind === state.kind; });
+    if (state.template) list = list.filter(function (r) { return String(r.template_id) === state.template; });
+    if (state.group) list = list.filter(function (r) { return r.group === state.group; });
+    if (state.period) list = list.filter(function (r) { return inPeriod(dateOf(r)); });
+    if (state.q) {
+      var q = state.q.replace(/\s+/g, '').toLowerCase();
+      list = list.filter(function (r) {
+        var parts = [r.deal_name, r.template_name, r.timing_label];
+        r.recipients.forEach(function (x) { parts.push(x.role, x.name, x.phone); });
+        return parts.join('').replace(/\s+/g, '').toLowerCase().indexOf(q) >= 0;
+      });
+    }
+    var field = state.sortField || 'send_at';
+    var dir = state.sortDir || (state.bucket === 'upcoming' ? 'asc' : 'desc');
+    list.sort(function (a, b) {
+      var c;
+      if (field === 'deal') c = String(a.deal_name).localeCompare(String(b.deal_name), 'ko', { numeric: true });
+      else c = Date.parse(whenOf(a)) - Date.parse(whenOf(b));
+      if (dir === 'desc') c = -c;
+      if (c === 0) c = a.id - b.id;
+      return c;
+    });
+    return list;
+  }
+
+  function sortLabelText() {
+    var f = state.sortField || 'send_at';
+    var dir = state.sortDir || (state.bucket === 'upcoming' ? 'asc' : 'desc');
+    if (f === 'deal') return dir === 'asc' ? '계약명 가나다순' : '계약명 역순';
+    return dir === 'asc' ? '가까운 일정순' : '최근 일정순';
+  }
+
+  /* ── 줄 만들기 ── */
+  function badgeHtml(r) {
+    if (r.trade) return '<span class="trade ' + esc(r.trade) + '">' + esc(r.trade) + '</span>';
+    return '<span class="trade kind">' + esc(KIND_LABEL[r.send_kind]) + '</span>';
+  }
+  function whoHtml(r) {
+    var rc = r.recipients || [];
+    var lines = [];
+    if (rc.length && rc[0].role === '고객' && rc.length > 2) {
+      lines.push('<div title="' + esc(rc[0].role + ' ' + rc[0].name + ' · ' + rc[0].status) + '">' + esc(rc[0].role) + ' ' + esc(rc[0].name) + '</div>');
+      lines.push('<div class="more">외 ' + (rc.length - 1) + '명</div>');
+    } else {
+      rc.forEach(function (x) {
+        lines.push('<div title="' + esc(x.role + ' ' + x.name + ' · ' + x.status) + '">' + esc(x.role) + ' ' + esc(x.name) + '</div>');
+      });
+    }
+    return lines.join('');
+  }
+  function actHtml(r) {
+    return (r.deal_id ? '<button type="button" class="act-link" data-deal="' + r.deal_id + '">계약 보기 →</button>' : '') +
+      '<button type="button" class="act-btn" data-detail="' + r.id + '">상세보기</button>';
+  }
+  function rowHtml(r, idx) {
+    var w = whenOf(r);
+    var dd = ddayOf(r);
+    return '<tr data-id="' + r.id + '">' +
+      '<td class="c-no">' + (idx + 1) + '</td>' +
+      '<td class="c-when"><span class="d">' + fmtDate(w) + '</span><span class="t">' + fmtTime(w) + (dd ? ' <span class="dday">' + dd + '</span>' : '') + '</span></td>' +
+      '<td class="c-deal"><div class="name">' + esc(r.deal_name) + '</div>' + badgeHtml(r) + '</td>' +
+      '<td class="c-who">' + whoHtml(r) + '</td>' +
+      '<td class="c-tpl">' + esc(r.template_name) + '</td>' +
+      '<td class="c-act">' + actHtml(r) + '</td>' +
+      '</tr>';
+  }
+  function mcardHtml(r, idx) {
+    var w = whenOf(r);
+    var dd = ddayOf(r);
+    var who = (r.recipients || []).map(function (x) { return esc(x.role) + ' ' + esc(x.name); }).join(' · ');
+    return '<article class="m-card" data-id="' + r.id + '">' +
+      '<div class="m-top"><span class="m-no">' + (idx + 1) + '</span><span class="m-date">' + fmtDate(w) + ' ' + fmtTime(w) + '</span>' +
+      (dd ? '<span class="dday">' + dd + '</span>' : '') +
+      '<span class="st m-state b-' + r.bucket + '">' + BUCKET_LABEL[r.bucket] + '</span></div>' +
+      '<div class="m-deal"><span class="m-name">' + esc(r.deal_name) + '</span>' + badgeHtml(r) + '</div>' +
+      '<div class="m-who">' + who + '</div>' +
+      '<div class="m-foot"><span class="m-tpl">' + esc(r.template_name) + '</span><span class="m-acts">' + actHtml(r) + '</span></div>' +
+      '</article>';
+  }
+
+  /* ── 그리기 ── */
+  function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  function paintSummary() {
+    var cnt = { upcoming: 0, done: 0, failed: 0, cancelled: 0, accepted: 0 };
+    DATA.forEach(function (r) { cnt[r.bucket] += 1; });
+    $$('#statusCards [data-count]').forEach(function (el) { el.textContent = fmtNum(cnt[el.getAttribute('data-count')]); });
+    $('#acceptedCount').textContent = fmtNum(cnt.accepted);
+    var todayConfirmed = DATA.filter(function (r) {
+      return r.bucket === 'done' && r.confirm_state === 'confirmed' && dateOf(r) === TODAY;
+    }).length;
+    var campaignScheduled = DATA.filter(function (r) {
+      return r.bucket === 'upcoming' && r.send_kind === 'campaign';
+    }).length;
+    $('#todayConfirmed').textContent = fmtNum(todayConfirmed);
+    $('#campaignScheduled').textContent = fmtNum(campaignScheduled);
+  }
+
+  function paintActive() {
+    $$('#statusCards .card').forEach(function (c) {
+      var on = c.getAttribute('data-bucket') === state.bucket;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var accOn = state.bucket === 'accepted';
+    $('#acceptedBadge').classList.toggle('is-active', accOn);
+    $('#acceptedBadge').setAttribute('aria-pressed', accOn ? 'true' : 'false');
+    $$('#kindTabs .tab').forEach(function (t) {
+      var on = t.getAttribute('data-kind') === state.kind;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('#fTemplate').classList.toggle('is-set', !!state.template);
+    $('#fPeriod').classList.toggle('is-set', !!state.period);
+    $('#fGroup').classList.toggle('is-set', !!state.group);
+  }
+
+  function paintSortUI() {
+    $$('#schTable thead th[data-sort]').forEach(function (th) {
+      var f = th.getAttribute('data-sort');
+      var ind = th.querySelector('.sort-ind');
+      var on = state.sortField === f;
+      th.classList.toggle('is-sorted', on);
+      ind.textContent = on ? (state.sortDir === 'asc' ? '▲' : '▼') : '▾';
+    });
+    $('#sortLabel').textContent = sortLabelText();
+  }
+
+  function render() {
+    var list = filtered();
+    $('#listTitle').textContent = LIST_TITLE[state.bucket];
+    $('#tbody').innerHTML = list.map(rowHtml).join('');
+    $('#mList').innerHTML = list.map(mcardHtml).join('');
+    var isEmpty = list.length === 0;
+    $('#tableCard').classList.toggle('is-empty', isEmpty);
+    $('#emptyState').classList.toggle('show', isEmpty);
+    paintActive();
+    paintSortUI();
+  }
+
+  /* ── 템플릿 선택지 채우기 ── */
+  function fillTemplateOptions() {
+    var map = {};
+    DATA.forEach(function (r) {
+      if (!map[r.template_id]) map[r.template_id] = { id: r.template_id, name: r.template_name, n: 0 };
+      map[r.template_id].n += 1;
+    });
+    var arr = Object.keys(map).map(function (k) { return map[k]; });
+    arr.sort(function (a, b) { return (b.n - a.n) || a.name.localeCompare(b.name, 'ko'); });
+    $('#fTemplate').innerHTML = '<option value="">전체 템플릿</option>' +
+      arr.map(function (t) { return '<option value="' + t.id + '">' + esc(t.name) + '</option>'; }).join('');
+  }
+
+  /* ── 열 너비 조절 + 저장 (가로만, localStorage) ── */
+  var COL_KEY = 'jgt_sched_v3_cols_v1';
+  function setupColumnResize() {
+    var table = $('#schTable');
+    var ths = $$('thead th', table);
+    var cols = $$('colgroup col', table);
+
+    function isMobile() { return window.matchMedia('(max-width: 820px)').matches; }
+    function clearInline() {
+      cols.forEach(function (c) { c.style.width = ''; });
+      table.style.tableLayout = '';
+      table.style.width = '';
+    }
+    function applySaved() {
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem(COL_KEY) || 'null'); } catch (e) {}
+      if (saved && saved.cols && !isMobile()) {
+        var total = 0;
+        cols.forEach(function (c, i) {
+          var w = saved.cols[ths[i].getAttribute('data-col-key')];
+          if (w > 0) { c.style.width = w + 'px'; total += w; }
+        });
+        if (total > 0) {
+          table.style.tableLayout = 'fixed';
+          table.style.width = total + 'px';
+        }
+      } else {
+        clearInline();
+      }
+    }
+    function saveWidths() {
+      var o = {};
+      ths.forEach(function (th) { o[th.getAttribute('data-col-key')] = Math.round(th.getBoundingClientRect().width); });
+      try { localStorage.setItem(COL_KEY, JSON.stringify({ v: 1, cols: o })); } catch (e) {}
+    }
+
+    ths.forEach(function (th) {
+      var g = document.createElement('span');
+      g.className = 'col-resizer';
+      g.title = '끌어서 열 너비 조절 · 더블클릭하면 기본 너비';
+      g.addEventListener('click', function (e) { e.stopPropagation(); });
+      g.addEventListener('dblclick', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        try { localStorage.removeItem(COL_KEY); } catch (err) {}
+        clearInline();
+      });
+      th.appendChild(g);
+    });
+
+    var drag = null;
+    table.addEventListener('mousedown', function (ev) {
+      var grip = ev.target.closest ? ev.target.closest('.col-resizer') : null;
+      if (!grip || ev.button !== 0) return;
+      ev.preventDefault(); ev.stopPropagation();
+      var th = grip.parentElement;
+      var idx = ths.indexOf(th);
+      if (idx < 0) return;
+      var ws = ths.map(function (t) { return t.getBoundingClientRect().width; });
+      cols.forEach(function (c, i) { c.style.width = Math.round(ws[i]) + 'px'; });
+      table.style.tableLayout = 'fixed';
+      table.style.width = Math.round(ws.reduce(function (a, b) { return a + b; }, 0)) + 'px';
+      drag = { idx: idx, startX: ev.clientX, w: ws[idx] };
+      document.body.classList.add('col-resizing');
+    });
+    document.addEventListener('mousemove', function (ev) {
+      if (!drag) return;
+      var w = Math.max(56, Math.round(drag.w + (ev.clientX - drag.startX)));
+      cols[drag.idx].style.width = w + 'px';
+      var total = 0;
+      cols.forEach(function (c) { if (c.style.width) total += parseInt(c.style.width, 10); });
+      table.style.width = total + 'px';
+    });
+    document.addEventListener('mouseup', function () {
+      if (!drag) return;
+      drag = null;
+      document.body.classList.remove('col-resizing');
+      saveWidths();
+    });
+
+    var rt = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(applySaved, 120);
+    });
+    applySaved();
+  }
+
+  /* ── 모달 ── */
+  function closeOverlay(el) { if (el) el.classList.remove('show'); }
+  function dRow(k, v) {
+    return '<div class="d-row"><div class="d-k">' + esc(k) + '</div><div class="d-v">' + v + '</div></div>';
+  }
+  function rcpCls(st) { return RCP_CLS[st] || 'b-upcoming'; }
+
+  function openDetail(id) {
+    var r = null;
+    for (var i = 0; i < DATA.length; i++) { if (DATA[i].id === id) { r = DATA[i]; break; } }
+    if (!r) return;
+    var w = whenOf(r);
+    var whenLabel = (r.bucket === 'done' || r.bucket === 'accepted') ? '발송일시' : '예정일시';
+    var html = '';
+    html += dRow('상태', '<span class="st b-' + r.bucket + '">' + BUCKET_LABEL[r.bucket] + '</span>');
+    html += dRow(r.deal_id ? '계약명' : '발송명', '<b>' + esc(r.deal_name) + '</b> ' + badgeHtml(r));
+    html += dRow(whenLabel, fmtDate(w) + ' ' + fmtTime(w));
+    html += dRow('발송유형', esc(KIND_LABEL[r.send_kind]) + ' · ' + esc(r.timing_label));
+    html += dRow('템플릿', esc(r.template_name));
+    html += dRow('고객 그룹', r.group ? esc(r.group) : '—');
+    html += dRow('대상 고객', (r.recipients || []).map(function (x) {
+      return '<div class="rcp"><span class="rcp-role">' + esc(x.role) + '</span> <b>' + esc(x.name) + '</b> ' +
+        '<span class="rcp-tel">' + esc(x.phone) + '</span><span class="st rcp-st ' + rcpCls(x.status) + '">' + esc(x.status) + '</span></div>';
+    }).join(''));
+    html += dRow('메시지 내용', '<div class="preview">' + hlContent((r.recipients[0] || {}).content || '') + '</div>');
+    if (r.fail_reason) html += dRow('실패 사유', esc(r.fail_reason));
+    if (r.cancel_reason) html += dRow('취소 사유', esc(r.cancel_reason));
+    html += dRow('메모', r.memo ? esc(r.memo) : '—');
+    $('#detailBody').innerHTML = html;
+    $('#detailFoot').innerHTML = '<button type="button" class="btn" data-close>닫기</button>' +
+      (r.deal_id ? '<button type="button" class="btn btn-primary" data-deal="' + r.deal_id + '">계약 보기 →</button>' : '');
+    $('#detailModal').classList.add('show');
+  }
+
+  function openDeal(dealId) {
+    $$('.overlay.show').forEach(closeOverlay);
+    savedScroll = window.scrollY || window.pageYOffset || 0;
+    var d = DEALS[String(dealId)] || { name: '(샘플 계약)', trade: '-', product: '-', owner: '-', buyer: '-', price: '-', period: '-' };
+    $('#dealBody').innerHTML =
+      dRow('계약명', '<b>' + esc(d.name) + '</b>') +
+      dRow('물건', esc(d.product) + ' · ' + esc(d.trade)) +
+      dRow('매도/임대인', esc(d.owner)) +
+      dRow('매수/임차인', esc(d.buyer)) +
+      dRow('금액', esc(d.price)) +
+      dRow('일정', esc(d.period)) +
+      '<div class="md-note">테스트 시안용 가짜 계약 상세입니다. 실제 화면에서는 계약 관리(/deals-page?open_deal=' + esc(dealId) + '&amp;from=schedules)의 계약 상세 팝업이 열리고, 돌아오면 보던 목록·필터·스크롤 위치가 그대로 유지됩니다.</div>';
+    $('#dealModal').classList.add('show');
+  }
+
+  function backFromDeal() {
+    closeOverlay($('#dealModal'));
+    window.scrollTo(0, savedScroll);
+  }
+
+  /* ── 이벤트 ── */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t.closest) return;
+    var closer = t.closest('[data-close]');
+    if (closer) { closeOverlay(closer.closest('.overlay')); return; }
+    var det = t.closest('[data-detail]');
+    if (det) { openDetail(parseInt(det.getAttribute('data-detail'), 10)); return; }
+    var dl = t.closest('[data-deal]');
+    if (dl) { openDeal(dl.getAttribute('data-deal')); return; }
+    var back = t.closest('[data-deal-back]');
+    if (back) { backFromDeal(); return; }
+    if (t.classList.contains('overlay')) { closeOverlay(t); return; }
+
+    var card = t.closest('#statusCards .card');
+    if (card) {
+      state.bucket = card.getAttribute('data-bucket');
+      state.sortField = ''; state.sortDir = '';
+      render();
+      return;
+    }
+    if (t.closest('#acceptedBadge')) {
+      state.bucket = 'accepted';
+      state.sortField = ''; state.sortDir = '';
+      render();
+      return;
+    }
+    var tab = t.closest('#kindTabs .tab');
+    if (tab) {
+      state.kind = tab.getAttribute('data-kind');
+      render();
+      return;
+    }
+    var sorter = t.closest('#schTable thead th[data-sort]');
+    if (sorter) {
+      if (t.closest('.col-resizer')) return;
+      var f = sorter.getAttribute('data-sort');
+      if (state.sortField === f) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+      else { state.sortField = f; state.sortDir = 'asc'; }
+      render();
+      return;
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') $$('.overlay.show').forEach(closeOverlay);
+  });
+
+  var qTimer = null;
+  $('#q').addEventListener('input', function () {
+    clearTimeout(qTimer);
+    var v = this.value;
+    qTimer = setTimeout(function () { state.q = v.trim(); render(); }, 120);
+  });
+  $('#fTemplate').addEventListener('change', function () { state.template = this.value; render(); });
+  $('#fPeriod').addEventListener('change', function () { state.period = this.value; render(); });
+  $('#fGroup').addEventListener('change', function () { state.group = this.value; render(); });
+
+  function resetFilters() {
+    state.q = ''; state.template = ''; state.period = ''; state.group = ''; state.kind = 'all';
+    $('#q').value = '';
+    $('#fTemplate').value = '';
+    $('#fPeriod').value = '';
+    $('#fGroup').value = '';
+    render();
+  }
+  $('#resetBtn').addEventListener('click', resetFilters);
+  $('#emptyReset').addEventListener('click', resetFilters);
+
+  /* ── 시작 ── */
+  fillTemplateOptions();
+  paintSummary();
+  render();
+  setupColumnResize();
+})();
+</script>
+</body>
+</html>
