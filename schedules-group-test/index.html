@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>발송 일정 — 계약 그룹 시안 (중개톡</title>
+<link rel="stylesheet" href="../schedules-ui-test/assets/app.css">
+<style>
+html, body { margin:0; padding:0; background:#f4f6f9; color:#12233a; font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
+.mock-wrap { max-width:1220px; margin:0 auto; padding:20px 22px 48px; }
+.mock-banner { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 12px; padding:9px 12px; border-radius:8px;
+    background:#1f3a5f; color:#fff; font-size:13px; font-weight:600; }
+.mock-banner code { font-size:12px; background:rgba(255,255,255,.16); padding:1px 6px; border-radius:4px; }
+.mock-banner .mb-note { font-weight:500; opacity:.92; }
+.mock-foot { margin-top:16px; text-align:right; color:#5f6b7a; font-size:12px; }
+.mn-overlay, .md-overlay { position:fixed; inset:0; background:rgba(14,24,38,.45); display:none; align-items:center; justify-content:center; z-index:9999; padding:16px; }
+.mn-overlay.show, .md-overlay.show { display:flex; }
+.mn-box, .md-box { background:#fff; border-radius:12px; max-width:520px; width:100%; box-shadow:0 12px 40px rgba(10,20,40,.3); overflow:hidden; }
+.mn-head, .md-head { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:#1f3a5f; color:#fff; font-weight:800; }
+.mn-body, .md-body { padding:16px; font-size:14px; line-height:1.6; white-space:pre-wrap; }
+.mn-btns, .md-btns { display:flex; gap:8px; justify-content:flex-end; padding:0 16px 16px; }
+.mn-head button, .md-head button { border:0; background:none; color:#fff; font-size:20px; cursor:pointer; }
+.md-row { display:grid; grid-template-columns:92px 1fr; gap:6px 10px; padding:5px 0; border-bottom:1px solid #eef1f5; }
+.md-row b { color:#1f3a5f; }
+.md-note { margin-top:10px; padding:8px 10px; background:#f4f7fb; border:1px dashed #b9c4d2; border-radius:6px; font-size:12.5px; color:#1a2a3d; }
+.md-btns .btn, .mn-btns .btn { min-width:96px; height:36px; padding:0 14px; border-radius:6px; font-size:14px; cursor:pointer; }
+.btn-primary { background:#2f6fb5; border:1px solid #2f6fb5; color:#fff; font-weight:700; }
+.btn-gray { background:#eef1f5; border:1px solid #c4ccd6; color:#222a33; }
+.md-btns .back { background:#1f3a5f; border:1px solid #1f3a5f; color:#fff; font-weight:700; margin-right:auto; }
+</style>
+</head>
+<body>
+<div class="mock-wrap">
+<div class="mock-banner">
+  <span>🧪 테스트 시안 · 발송 일정 계약 그룹</span>
+  <span class="mb-note">가상 샘플 데이터 (실제 회원·고객·계약 정보 없음) · <code>계약 바로가기 →</code> 는 가짜 계약 상세로 동작합니다</span>
+</div>
+<div id="mock_root">
+<script>
+window.__MOCK_DATA__ = [{"deal_id": null, "deal_name": "⚡지금발송", "timing": "instant", "timing_label": "지금발송", "send_kind": "instant", "template_id": 10, "template_name": "지금 안내", "send_at": "2026-12-25T10:00:00", "sent_at": null, "status": "pending", "effective_status": "pending", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": null, "recipients": [{"role": "수신 고객", "customer_id": null, "name": "정○○", "phone": "010-0000-0005", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§정○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 2, "message_count": 1}, {"deal_id": null, "deal_name": "📅 약속 알림", "timing": "appointment_reminder", "timing_label": "약속 알림", "send_kind": "auto", "template_id": 11, "template_name": "약속 알림", "send_at": "2026-12-25T10:00:00", "sent_at": null, "status": "pending", "effective_status": "pending", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": null, "recipients": [{"role": "수신 고객", "customer_id": null, "name": "강○○", "phone": "010-0000-0006", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§강○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 3, "message_count": 1}, {"deal_id": 105, "deal_name": "샘플아파트 102동 1102호 매매", "deal_trade_type": "매매", "property_name": "샘플아파트", "property_dong": "102", "property_ho": "1102", "property_type": "아파트", "timing": "contract", "timing_label": "계약일", "send_kind": "auto", "template_id": 2, "template_name": "계약일 안내", "send_at": "2026-12-26T09:00:00", "sent_at": null, "status": "pending", "effective_status": "pending", "confirm_state": null, "memo": null, "resendable": false, "recipients": [{"role": "매도/임대인", "customer_id": null, "name": "한○○", "phone": "010-0000-0001", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§한○○§§님, §§샘플아파트 102동 1102호 매매§§ 계약일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "매수/임차인", "customer_id": null, "name": "정○○", "phone": "010-0000-0002", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§정○○§§님, §§샘플아파트 102동 1102호 매매§§ 계약일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매도/임대인", "customer_id": null, "name": "박○○", "phone": "010-0000-0003", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§박○○§§님, §§샘플아파트 102동 1102호 매매§§ 계약일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매수/임차인", "customer_id": null, "name": "최○○", "phone": "010-0000-0004", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§최○○§§님, §§샘플아파트 102동 1102호 매매§§ 계약일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 4, "message_count": 4}, {"deal_id": 105, "deal_name": "샘플아파트 102동 1102호 매매", "deal_trade_type": "매매", "property_name": "샘플아파트", "property_dong": "102", "property_ho": "1102", "property_type": "아파트", "timing": "balance", "timing_label": "잔금일", "send_kind": "auto", "template_id": 1, "template_name": "잔금일 안내", "send_at": "2026-12-29T09:00:00", "sent_at": null, "status": "pending", "effective_status": "pending", "confirm_state": null, "memo": null, "resendable": false, "recipients": [{"role": "매도/임대인", "customer_id": null, "name": "한○○", "phone": "010-0000-0001", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§한○○§§님, §§샘플아파트 102동 1102호 매매§§ 잔금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "매수/임차인", "customer_id": null, "name": "정○○", "phone": "010-0000-0002", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§정○○§§님, §§샘플아파트 102동 1102호 매매§§ 잔금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매도/임대인", "customer_id": null, "name": "박○○", "phone": "010-0000-0003", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§박○○§§님, §§샘플아파트 102동 1102호 매매§§ 잔금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매수/임차인", "customer_id": null, "name": "최○○", "phone": "010-0000-0004", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§최○○§§님, §§샘플아파트 102동 1102호 매매§§ 잔금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 5, "message_count": 4}, {"deal_id": 101, "deal_name": "샘플아파트 101동 1201호 매매", "deal_trade_type": "매매", "property_name": "샘플아파트", "property_dong": "101", "property_ho": "1201", "property_type": "아파트", "timing": "balance", "timing_label": "잔금일", "send_kind": "auto", "template_id": 1, "template_name": "잔금일 안내", "send_at": "2026-12-26T10:00:00", "sent_at": null, "status": "pending", "effective_status": "pending", "confirm_state": null, "memo": null, "resendable": false, "recipients": [{"role": "매도/임대인", "customer_id": null, "name": "김○○", "phone": "010-0000-0001", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§김○○§§님, §§샘플아파트 101동 1201호 매매§§ 잔금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "매수/임차인", "customer_id": null, "name": "이○○", "phone": "010-0000-0002", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§이○○§§님, §§샘플아파트 101동 1201호 매매§§ 잔금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매도/임대인", "customer_id": null, "name": "박○○", "phone": "010-0000-0003", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§박○○§§님, §§샘플아파트 101동 1201호 매매§§ 잔금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매수/임차인", "customer_id": null, "name": "최○○", "phone": "010-0000-0004", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§최○○§§님, §§샘플아파트 101동 1201호 매매§§ 잔금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 6, "message_count": 4}, {"deal_id": 101, "deal_name": "샘플아파트 101동 1201호 매매", "deal_trade_type": "매매", "property_name": "샘플아파트", "property_dong": "101", "property_ho": "1201", "property_type": "아파트", "timing": "expire", "timing_label": "임대차 만료일", "send_kind": "auto", "template_id": 7, "template_name": "[중개톡] 계약 만료 3개월전", "send_at": "2028-02-27T09:00:00", "sent_at": null, "status": "pending", "effective_status": "pending", "confirm_state": null, "memo": null, "resendable": false, "recipients": [{"role": "매도/임대인", "customer_id": null, "name": "김○○", "phone": "010-0000-0001", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§김○○§§님, §§샘플아파트 101동 1201호 매매§§ 임대차 만료일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "매수/임차인", "customer_id": null, "name": "이○○", "phone": "010-0000-0002", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§이○○§§님, §§샘플아파트 101동 1201호 매매§§ 임대차 만료일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매도/임대인", "customer_id": null, "name": "박○○", "phone": "010-0000-0003", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§박○○§§님, §§샘플아파트 101동 1201호 매매§§ 임대차 만료일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매수/임차인", "customer_id": null, "name": "최○○", "phone": "010-0000-0004", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§최○○§§님, §§샘플아파트 101동 1201호 매매§§ 임대차 만료일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 7, "message_count": 4}, {"deal_id": 102, "deal_name": "샘플빌라 302호 월세", "deal_trade_type": "월세", "property_name": "샘플빌라", "property_dong": null, "property_ho": "302", "property_type": "빌라", "timing": "balance", "timing_label": "잔금일", "send_kind": "auto", "template_id": 1, "template_name": "잔금일 안내", "send_at": "2026-12-24T14:00:00", "sent_at": null, "status": "pending", "effective_status": "pending", "confirm_state": null, "memo": null, "resendable": false, "recipients": [{"role": "매도/임대인", "customer_id": null, "name": "박○○", "phone": "010-0000-0001", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§박○○§§님, §§샘플빌라 302호 월세§§ 잔금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "매수/임차인", "customer_id": null, "name": "정○○", "phone": "010-0000-0002", "status": "pending", "status_label": "예정", "detail": null, "sent_at": null, "content": "[중개톡] §§정○○§§님, §§샘플빌라 302호 월세§§ 잔금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 8, "message_count": 2}, {"deal_id": 101, "deal_name": "샘플아파트 101동 1201호 매매", "deal_trade_type": "매매", "property_name": "샘플아파트", "property_dong": "101", "property_ho": "1201", "property_type": "아파트", "timing": "contract", "timing_label": "계약일", "send_kind": "auto", "template_id": 2, "template_name": "계약일 안내", "send_at": "2026-12-18T09:00:00", "sent_at": "2026-12-18T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "recipients": [{"role": "매도/임대인", "customer_id": null, "name": "김○○", "phone": "010-0000-0001", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-18T09:03:00", "content": "[중개톡] §§김○○§§님, §§샘플아파트 101동 1201호 매매§§ 계약일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "매수/임차인", "customer_id": null, "name": "이○○", "phone": "010-0000-0002", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-18T09:03:00", "content": "[중개톡] §§이○○§§님, §§샘플아파트 101동 1201호 매매§§ 계약일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매도/임대인", "customer_id": null, "name": "박○○", "phone": "010-0000-0003", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-18T09:03:00", "content": "[중개톡] §§박○○§§님, §§샘플아파트 101동 1201호 매매§§ 계약일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매수/임차인", "customer_id": null, "name": "최○○", "phone": "010-0000-0004", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-18T09:03:00", "content": "[중개톡] §§최○○§§님, §§샘플아파트 101동 1201호 매매§§ 계약일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 9, "message_count": 4}, {"deal_id": 101, "deal_name": "샘플아파트 101동 1201호 매매", "deal_trade_type": "매매", "property_name": "샘플아파트", "property_dong": "101", "property_ho": "1201", "property_type": "아파트", "timing": "middle", "timing_label": "중도금일", "send_kind": "auto", "template_id": 3, "template_name": "중도금 안내", "send_at": "2026-12-22T09:00:00", "sent_at": "2026-12-22T09:04:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "recipients": [{"role": "매도/임대인", "customer_id": null, "name": "김○○", "phone": "010-0000-0001", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-22T09:04:00", "content": "[중개톡] §§김○○§§님, §§샘플아파트 101동 1201호 매매§§ 중도금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "매수/임차인", "customer_id": null, "name": "이○○", "phone": "010-0000-0002", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-22T09:04:00", "content": "[중개톡] §§이○○§§님, §§샘플아파트 101동 1201호 매매§§ 중도금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매도/임대인", "customer_id": null, "name": "박○○", "phone": "010-0000-0003", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-22T09:04:00", "content": "[중개톡] §§박○○§§님, §§샘플아파트 101동 1201호 매매§§ 중도금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매수/임차인", "customer_id": null, "name": "최○○", "phone": "010-0000-0004", "status": "excluded", "status_label": "제외", "detail": null, "sent_at": null, "content": "[중개톡] §§최○○§§님, §§샘플아파트 101동 1201호 매매§§ 중도금일 안내입니다. 문의 §§010-0000-0000§§", "consent": false}], "id": 10, "message_count": 3}, {"deal_id": 105, "deal_name": "샘플아파트 102동 1102호 매매", "deal_trade_type": "매매", "property_name": "샘플아파트", "property_dong": "102", "property_ho": "1102", "property_type": "아파트", "timing": "middle", "timing_label": "중도금일", "send_kind": "auto", "template_id": 3, "template_name": "중도금 안내", "send_at": "2026-12-23T09:00:00", "sent_at": "2026-12-23T09:05:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "recipients": [{"role": "매도/임대인", "customer_id": null, "name": "한○○", "phone": "010-0000-0001", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-23T09:05:00", "content": "[중개톡] §§한○○§§님, §§샘플아파트 102동 1102호 매매§§ 중도금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "매수/임차인", "customer_id": null, "name": "정○○", "phone": "010-0000-0002", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-23T09:05:00", "content": "[중개톡] §§정○○§§님, §§샘플아파트 102동 1102호 매매§§ 중도금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매도/임대인", "customer_id": null, "name": "박○○", "phone": "010-0000-0003", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-23T09:05:00", "content": "[중개톡] §§박○○§§님, §§샘플아파트 102동 1102호 매매§§ 중도금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매수/임차인", "customer_id": null, "name": "최○○", "phone": "010-0000-0004", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-23T09:05:00", "content": "[중개톡] §§최○○§§님, §§샘플아파트 102동 1102호 매매§§ 중도금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 11, "message_count": 4}, {"deal_id": 102, "deal_name": "샘플빌라 302호 월세", "deal_trade_type": "월세", "property_name": "샘플빌라", "property_dong": null, "property_ho": "302", "property_type": "빌라", "timing": "middle", "timing_label": "중도금일", "send_kind": "auto", "template_id": 3, "template_name": "중도금 안내", "send_at": "2026-12-15T09:00:00", "sent_at": "2026-12-15T09:06:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "recipients": [{"role": "매도/임대인", "customer_id": null, "name": "박○○", "phone": "010-0000-0001", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-15T09:06:00", "content": "[중개톡] §§박○○§§님, §§샘플빌라 302호 월세§§ 중도금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "매수/임차인", "customer_id": null, "name": "정○○", "phone": "010-0000-0002", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-15T09:06:00", "content": "[중개톡] §§정○○§§님, §§샘플빌라 302호 월세§§ 중도금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 12, "message_count": 2}, {"deal_id": 103, "deal_name": "샘플오피스텔 805호 전세", "deal_trade_type": "전세", "property_name": "샘플오피스텔", "property_dong": null, "property_ho": "805", "property_type": "오피스텔", "timing": "contract", "timing_label": "계약일", "send_kind": "auto", "template_id": 2, "template_name": "계약일 안내", "send_at": "2026-12-05T09:00:00", "sent_at": "2026-12-05T09:02:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "recipients": [{"role": "매도/임대인", "customer_id": null, "name": "최○○", "phone": "010-0000-0001", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-05T09:02:00", "content": "[중개톡] §§최○○§§님, §§샘플오피스텔 805호 전세§§ 계약일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "매수/임차인", "customer_id": null, "name": "정○○", "phone": "010-0000-0002", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-05T09:02:00", "content": "[중개톡] §§정○○§§님, §§샘플오피스텔 805호 전세§§ 계약일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 13, "message_count": 2}, {"deal_id": 104, "deal_name": "샘플상가 1층 3호 월세", "deal_trade_type": "월세", "property_name": "샘플상가", "property_dong": null, "property_ho": null, "property_type": "상가", "timing": "contract", "timing_label": "계약일", "send_kind": "auto", "template_id": 2, "template_name": "계약일 안내", "send_at": "2026-11-24T09:00:00", "sent_at": "2026-11-24T09:08:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "recipients": [{"role": "매도/임대인", "customer_id": null, "name": "한○○", "phone": "010-0000-0001", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-11-24T09:08:00", "content": "[중개톡] §§한○○§§님, §§샘플상가 1층 3호 월세§§ 계약일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "매수/임차인", "customer_id": null, "name": "오○○", "phone": "010-0000-0002", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-11-24T09:08:00", "content": "[중개톡] §§오○○§§님, §§샘플상가 1층 3호 월세§§ 계약일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 14, "message_count": 2}, {"deal_id": null, "deal_name": "🎉 환영인사", "timing": "customer_reg", "timing_label": "환영인사", "send_kind": "auto", "template_id": 8, "template_name": "환영인사", "send_at": "2026-12-21T10:00:00", "sent_at": "2026-12-21T10:02:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": null, "recipients": [{"role": "수신 고객", "customer_id": null, "name": "서○○", "phone": "010-0000-0007", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-21T10:02:00", "content": "[중개톡] §§서○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 15, "message_count": 1}, {"deal_id": null, "deal_name": "👋 회원가입 환영인사", "timing": "agent_signup", "timing_label": "회원가입 환영인사", "send_kind": "auto", "template_id": 12, "template_name": "회원가입 환영인사", "send_at": "2026-12-20T09:00:00", "sent_at": "2026-12-20T09:01:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": null, "recipients": [{"role": "수신 고객", "customer_id": null, "name": "신○○", "phone": "010-0000-0008", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-20T09:01:00", "content": "[중개톡] §§신○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 16, "message_count": 1}, {"deal_id": null, "deal_name": "⚡지금발송", "timing": "instant", "timing_label": "지금발송", "send_kind": "instant", "template_id": 10, "template_name": "지금 안내", "send_at": "2026-12-22T11:00:00", "sent_at": "2026-12-22T11:09:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": null, "recipients": [{"role": "수신 고객", "customer_id": null, "name": "한○○", "phone": "010-0000-0009", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-22T11:09:00", "content": "[중개톡] §§한○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 17, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-19T09:00:00", "sent_at": "2026-12-19T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "정○○", "phone": "010-0000-0010", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-19T09:03:00", "content": "[중개톡] §§정○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 18, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-18T09:00:00", "sent_at": "2026-12-18T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "한○○", "phone": "010-0000-0011", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-18T09:03:00", "content": "[중개톡] §§한○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 19, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-17T09:00:00", "sent_at": "2026-12-17T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "강○○", "phone": "010-0000-0012", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-17T09:03:00", "content": "[중개톡] §§강○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 20, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-16T09:00:00", "sent_at": "2026-12-16T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "서○○", "phone": "010-0000-0013", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-16T09:03:00", "content": "[중개톡] §§서○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 21, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-15T09:00:00", "sent_at": "2026-12-15T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "정○○", "phone": "010-0000-0010", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-15T09:03:00", "content": "[중개톡] §§정○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 22, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-14T09:00:00", "sent_at": "2026-12-14T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "한○○", "phone": "010-0000-0011", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-14T09:03:00", "content": "[중개톡] §§한○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 23, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-13T09:00:00", "sent_at": "2026-12-13T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "강○○", "phone": "010-0000-0012", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-13T09:03:00", "content": "[중개톡] §§강○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 24, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-12T09:00:00", "sent_at": "2026-12-12T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "서○○", "phone": "010-0000-0013", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-12T09:03:00", "content": "[중개톡] §§서○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 25, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-11T09:00:00", "sent_at": "2026-12-11T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "정○○", "phone": "010-0000-0010", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-11T09:03:00", "content": "[중개톡] §§정○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 26, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-10T09:00:00", "sent_at": "2026-12-10T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "한○○", "phone": "010-0000-0011", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-10T09:03:00", "content": "[중개톡] §§한○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 27, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-09T09:00:00", "sent_at": "2026-12-09T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "강○○", "phone": "010-0000-0012", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-09T09:03:00", "content": "[중개톡] §§강○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 28, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-08T09:00:00", "sent_at": "2026-12-08T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "서○○", "phone": "010-0000-0013", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-08T09:03:00", "content": "[중개톡] §§서○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 29, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-07T09:00:00", "sent_at": "2026-12-07T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "정○○", "phone": "010-0000-0010", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-07T09:03:00", "content": "[중개톡] §§정○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 30, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-06T09:00:00", "sent_at": "2026-12-06T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "한○○", "phone": "010-0000-0011", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-06T09:03:00", "content": "[중개톡] §§한○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 31, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-05T09:00:00", "sent_at": "2026-12-05T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "강○○", "phone": "010-0000-0012", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-05T09:03:00", "content": "[중개톡] §§강○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 32, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-04T09:00:00", "sent_at": "2026-12-04T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "서○○", "phone": "010-0000-0013", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-04T09:03:00", "content": "[중개톡] §§서○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 33, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-03T09:00:00", "sent_at": "2026-12-03T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "정○○", "phone": "010-0000-0010", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-03T09:03:00", "content": "[중개톡] §§정○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 34, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-02T09:00:00", "sent_at": "2026-12-02T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "한○○", "phone": "010-0000-0011", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-02T09:03:00", "content": "[중개톡] §§한○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 35, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-01T09:00:00", "sent_at": "2026-12-01T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "강○○", "phone": "010-0000-0012", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-01T09:03:00", "content": "[중개톡] §§강○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 36, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-11-30T09:00:00", "sent_at": "2026-11-30T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "서○○", "phone": "010-0000-0013", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-11-30T09:03:00", "content": "[중개톡] §§서○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 37, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-19T09:00:00", "sent_at": "2026-12-19T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "정○○", "phone": "010-0000-0010", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-19T09:03:00", "content": "[중개톡] §§정○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 38, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-18T09:00:00", "sent_at": "2026-12-18T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "한○○", "phone": "010-0000-0011", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-18T09:03:00", "content": "[중개톡] §§한○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 39, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-17T09:00:00", "sent_at": "2026-12-17T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "강○○", "phone": "010-0000-0012", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-17T09:03:00", "content": "[중개톡] §§강○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 40, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-16T09:00:00", "sent_at": "2026-12-16T09:03:00", "status": "sent", "effective_status": "sent", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "서○○", "phone": "010-0000-0013", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-16T09:03:00", "content": "[중개톡] §§서○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 41, "message_count": 1}, {"deal_id": null, "deal_name": "⚡지금발송", "timing": "instant", "timing_label": "지금발송", "send_kind": "instant", "template_id": 10, "template_name": "지금 안내", "send_at": "2026-12-23T10:00:00", "sent_at": "2026-12-23T10:01:00", "status": "sent", "effective_status": "sent", "confirm_state": "accepted", "memo": null, "resendable": false, "campaign_name": null, "recipients": [{"role": "수신 고객", "customer_id": null, "name": "임○○", "phone": "010-0000-0010", "status": "accepted", "status_label": "접수확인중", "detail": null, "sent_at": "2026-12-23T10:01:00", "content": "[중개톡] §§임○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 42, "message_count": 1}, {"deal_id": null, "deal_name": "⚡지금발송", "timing": "instant", "timing_label": "지금발송", "send_kind": "instant", "template_id": 10, "template_name": "지금 안내", "send_at": "2026-12-23T11:00:00", "sent_at": "2026-12-23T11:01:00", "status": "sent", "effective_status": "sent", "confirm_state": "accepted", "memo": null, "resendable": false, "campaign_name": null, "recipients": [{"role": "수신 고객", "customer_id": null, "name": "최○○", "phone": "010-0000-0011", "status": "accepted", "status_label": "접수확인중", "detail": null, "sent_at": "2026-12-23T11:01:00", "content": "[중개톡] §§최○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 43, "message_count": 1}, {"deal_id": null, "deal_name": "⚡지금발송", "timing": "instant", "timing_label": "지금발송", "send_kind": "instant", "template_id": 10, "template_name": "지금 안내", "send_at": "2026-12-24T10:00:00", "sent_at": null, "status": "processing", "effective_status": "processing", "confirm_state": null, "memo": null, "resendable": false, "campaign_name": null, "recipients": [{"role": "수신 고객", "customer_id": null, "name": "오○○", "phone": "010-0000-0012", "status": "processing", "status_label": "접수완료", "detail": null, "sent_at": null, "content": "[중개톡] §§오○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 44, "message_count": 1}, {"deal_id": null, "deal_name": "⚡지금발송", "timing": "instant", "timing_label": "지금발송", "send_kind": "instant", "template_id": 10, "template_name": "지금 안내", "send_at": "2026-12-24T09:00:00", "sent_at": null, "status": "failed", "effective_status": "failed", "confirm_state": "legacy_timeout", "memo": "결과확인 시간초과", "resendable": false, "campaign_name": null, "recipients": [{"role": "수신 고객", "customer_id": null, "name": "노○○", "phone": "010-0000-0013", "status": "accepted", "status_label": "접수확인중", "detail": null, "sent_at": null, "content": "[중개톡] §§노○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 45, "message_count": 1}, {"deal_id": 103, "deal_name": "샘플오피스텔 805호 전세", "deal_trade_type": "전세", "property_name": "샘플오피스텔", "property_dong": null, "property_ho": "805", "property_type": "오피스텔", "timing": "balance", "timing_label": "잔금일", "send_kind": "auto", "template_id": 1, "template_name": "잔금일 안내", "send_at": "2026-12-23T09:00:00", "sent_at": "2026-12-23T09:01:00", "status": "sent", "effective_status": "sent", "confirm_state": "accepted", "memo": null, "resendable": false, "recipients": [{"role": "매도/임대인", "customer_id": null, "name": "최○○", "phone": "010-0000-0001", "status": "accepted", "status_label": "접수확인중", "detail": null, "sent_at": null, "content": "[중개톡] §§최○○§§님, §§샘플오피스텔 805호 전세§§ 잔금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "매수/임차인", "customer_id": null, "name": "정○○", "phone": "010-0000-0002", "status": "accepted", "status_label": "접수확인중", "detail": null, "sent_at": null, "content": "[중개톡] §§정○○§§님, §§샘플오피스텔 805호 전세§§ 잔금일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 46, "message_count": 2}, {"deal_id": 105, "deal_name": "샘플아파트 102동 1102호 매매", "deal_trade_type": "매매", "property_name": "샘플아파트", "property_dong": "102", "property_ho": "1102", "property_type": "아파트", "timing": "expire", "timing_label": "임대차 만료일", "send_kind": "auto", "template_id": 7, "template_name": "[중개톡] 계약 만료 3개월전", "send_at": "2026-12-21T09:00:00", "sent_at": null, "status": "failed", "effective_status": "failed", "confirm_state": null, "memo": "알림톡 수신 차단", "resendable": true, "recipients": [{"role": "매도/임대인", "customer_id": null, "name": "한○○", "phone": "010-0000-0001", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-21T09:01:00", "content": "[중개톡] §§한○○§§님, §§샘플아파트 102동 1102호 매매§§ 임대차 만료일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "매수/임차인", "customer_id": null, "name": "정○○", "phone": "010-0000-0002", "status": "failed", "status_label": "실패", "detail": "알림톡 수신 차단", "sent_at": null, "content": "[중개톡] §§정○○§§님, §§샘플아파트 102동 1102호 매매§§ 임대차 만료일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매도/임대인", "customer_id": null, "name": "박○○", "phone": "010-0000-0003", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-21T09:01:00", "content": "[중개톡] §§박○○§§님, §§샘플아파트 102동 1102호 매매§§ 임대차 만료일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매수/임차인", "customer_id": null, "name": "최○○", "phone": "010-0000-0004", "status": "sent", "status_label": "완료", "detail": null, "sent_at": "2026-12-21T09:01:00", "content": "[중개톡] §§최○○§§님, §§샘플아파트 102동 1102호 매매§§ 임대차 만료일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 47, "message_count": 4}, {"deal_id": 103, "deal_name": "샘플오피스텔 805호 전세", "deal_trade_type": "전세", "property_name": "샘플오피스텔", "property_dong": null, "property_ho": "805", "property_type": "오피스텔", "timing": "expire", "timing_label": "임대차 만료일", "send_kind": "auto", "template_id": 7, "template_name": "[중개톡] 계약 만료 3개월전", "send_at": "2026-12-19T09:00:00", "sent_at": null, "status": "failed", "effective_status": "failed", "confirm_state": null, "memo": "알림톡 수신 차단", "resendable": true, "recipients": [{"role": "매도/임대인", "customer_id": null, "name": "최○○", "phone": "010-0000-0001", "status": "failed", "status_label": "실패", "detail": "알림톡 수신 차단", "sent_at": null, "content": "[중개톡] §§최○○§§님, §§샘플오피스텔 805호 전세§§ 임대차 만료일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "매수/임차인", "customer_id": null, "name": "정○○", "phone": "010-0000-0002", "status": "failed", "status_label": "실패", "detail": "알림톡 수신 차단", "sent_at": null, "content": "[중개톡] §§정○○§§님, §§샘플오피스텔 805호 전세§§ 임대차 만료일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 48, "message_count": 2}, {"deal_id": null, "deal_name": "⚡지금발송", "timing": "instant", "timing_label": "지금발송", "send_kind": "instant", "template_id": 10, "template_name": "지금 안내", "send_at": "2026-12-22T15:00:00", "sent_at": null, "status": "failed", "effective_status": "failed", "confirm_state": null, "memo": "전화번호 오류", "resendable": true, "campaign_name": null, "recipients": [{"role": "수신 고객", "customer_id": null, "name": "박○○", "phone": "010-0000-0014", "status": "failed", "status_label": "실패", "detail": "전화번호 오류", "sent_at": null, "content": "[중개톡] §§박○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 49, "message_count": 1}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-20T09:00:00", "sent_at": null, "status": "failed", "effective_status": "failed", "confirm_state": null, "memo": "알림톡 수신 차단", "resendable": true, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "서○○", "phone": "010-0000-0007", "status": "failed", "status_label": "실패", "detail": "알림톡 수신 차단", "sent_at": null, "content": "[중개톡] §§서○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 50, "message_count": 1}, {"deal_id": 101, "deal_name": "샘플아파트 101동 1201호 매매", "deal_trade_type": "매매", "property_name": "샘플아파트", "property_dong": "101", "property_ho": "1201", "property_type": "아파트", "timing": "expire", "timing_label": "임대차 만료일", "send_kind": "auto", "template_id": 7, "template_name": "[중개톡] 계약 만료 3개월전", "send_at": "2027-02-22T09:00:00", "sent_at": null, "status": "cancelled", "effective_status": "cancelled", "confirm_state": null, "memo": "계약 수정으로 취소 — 날짜가 지워졌습니다.", "resendable": false, "recipients": [{"role": "매도/임대인", "customer_id": null, "name": "김○○", "phone": "010-0000-0001", "status": "cancelled", "status_label": "취소", "detail": null, "sent_at": null, "content": "[중개톡] §§김○○§§님, §§샘플아파트 101동 1201호 매매§§ 임대차 만료일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "매수/임차인", "customer_id": null, "name": "이○○", "phone": "010-0000-0002", "status": "cancelled", "status_label": "취소", "detail": null, "sent_at": null, "content": "[중개톡] §§이○○§§님, §§샘플아파트 101동 1201호 매매§§ 임대차 만료일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매도/임대인", "customer_id": null, "name": "박○○", "phone": "010-0000-0003", "status": "cancelled", "status_label": "취소", "detail": null, "sent_at": null, "content": "[중개톡] §§박○○§§님, §§샘플아파트 101동 1201호 매매§§ 임대차 만료일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "공동 매수/임차인", "customer_id": null, "name": "최○○", "phone": "010-0000-0004", "status": "cancelled", "status_label": "취소", "detail": null, "sent_at": null, "content": "[중개톡] §§최○○§§님, §§샘플아파트 101동 1201호 매매§§ 임대차 만료일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 51, "message_count": 4}, {"deal_id": 104, "deal_name": "샘플상가 1층 3호 월세", "deal_trade_type": "월세", "property_name": "샘플상가", "property_dong": null, "property_ho": null, "property_type": "상가", "timing": "expire", "timing_label": "임대차 만료일", "send_kind": "auto", "template_id": 7, "template_name": "[중개톡] 계약 만료 3개월전", "send_at": "2026-12-27T09:00:00", "sent_at": null, "status": "cancelled", "effective_status": "cancelled", "confirm_state": null, "memo": "고객 거부로 취소", "resendable": false, "recipients": [{"role": "매도/임대인", "customer_id": null, "name": "한○○", "phone": "010-0000-0001", "status": "cancelled", "status_label": "취소", "detail": null, "sent_at": null, "content": "[중개톡] §§한○○§§님, §§샘플상가 1층 3호 월세§§ 임대차 만료일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}, {"role": "매수/임차인", "customer_id": null, "name": "오○○", "phone": "010-0000-0002", "status": "cancelled", "status_label": "취소", "detail": null, "sent_at": null, "content": "[중개톡] §§오○○§§님, §§샘플상가 1층 3호 월세§§ 임대차 만료일 안내입니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 52, "message_count": 2}, {"deal_id": null, "deal_name": "🔁 레터 정기", "timing": "campaign", "timing_label": "정기발송", "send_kind": "campaign", "template_id": 9, "template_name": "정기 레터", "send_at": "2026-12-18T09:00:00", "sent_at": null, "status": "cancelled", "effective_status": "cancelled", "confirm_state": null, "memo": "고객 거부로 취소", "resendable": false, "campaign_name": "레터 정기", "recipients": [{"role": "수신 고객", "customer_id": null, "name": "이○○", "phone": "010-0000-0002", "status": "cancelled", "status_label": "취소", "detail": null, "sent_at": null, "content": "[중개톡] §§이○○§§님, 안내드립니다. 문의 §§010-0000-0000§§", "consent": true}], "id": 53, "message_count": 1}];
+</script>
+<script>
+/* ══ 발송 일정 시안용 가상 서버 (2026-12-24) ═══════════════════════════════════════════
+   실제 서버·회원·고객 정보와 무관한 가상 샘플이다. 주소 '/schedules?...' 요청을 가로채
+   실제 API 와 같은 모양으로 답한다 — 화면 코드(schedules.html)는 거의 그대로 쓴다. */
+(function () {
+  'use strict';
+  try { localStorage.setItem('token', 'mock-token'); } catch (e) {}
+  const MOCK = window.__MOCK_DATA__ || [];
+  const sizeOf = (iso) => new Date(iso).getTime();
+
+  /* ── 그룹 만들기: 계약(deal_id) 있으면 deal 그룹, 없으면 1건=1그룹 ── */
+  function bucketOf(s) {
+    const st = s.effective_status || s.status;
+    const cs = s.confirm_state || null;
+    if (st === 'pending') return 'upcoming';
+    if (st === 'processing') return 'accepted';
+    if (st === 'sent') return cs === 'accepted' ? 'accepted' : 'done';
+    if (st === 'failed') return cs === 'legacy_timeout' ? 'accepted' : 'failed';
+    if (st === 'cancelled') return 'cancelled';
+    return 'upcoming';
+  }
+  function filterRows(P) {
+    let rows = MOCK.slice();
+    if (P.type) {
+      if (P.type === 'auto') rows = rows.filter(s => (s.send_kind || 'auto') === 'auto');
+      else rows = rows.filter(s => s.send_kind === P.type);
+    }
+    if (P.template_id) rows = rows.filter(s => String(s.template_id) === String(P.template_id));
+    if (P.q) {
+      const q = String(P.q).replace(/\s+/g, '').toLowerCase();
+      rows = rows.filter(s => {
+        const hay = [s.deal_name, s.template_name, ...(s.recipients || []).map(r => r.name + (r.phone || ''))].join(' ').replace(/\s+/g, '').toLowerCase();
+        return hay.indexOf(q) >= 0;
+      });
+    }
+    if (P.date_from) rows = rows.filter(s => String(s.sent_at || s.send_at).slice(0, 10) >= P.date_from || String(s.send_at).slice(0, 10) >= P.date_from);
+    if (P.date_to) rows = rows.filter(s => String(s.sent_at || s.send_at).slice(0, 10) <= P.date_to);
+    return rows;
+  }
+  function groupRows(rows) {
+    const map = new Map();
+    rows.forEach(s => {
+      const k = s.deal_id ? ('d' + s.deal_id) : ('s' + s.id);
+      if (!map.has(k)) map.set(k, []);
+      map.get(k).push(s);
+    });
+    map.forEach(list => list.sort((a, b) => (sizeOf(a.send_at) - sizeOf(b.send_at)) || (a.id - b.id)));
+    return map;
+  }
+  function sortGroups(list, sortBy, sortDir, bucket) {
+    const dir = (sortDir || 'asc').toLowerCase();
+    const keyOf = (g) => {
+      const first = g[0];
+      if (sortBy === 'customer') {
+        const rc = first.recipients || [];
+        const buyer = rc.find(r => r.role === '매수/임차인' || r.role === '공동 매수/임차인');
+        const owner = rc.find(r => r.role === '매도/임대인' || r.role === '공동 매도/임대인');
+        return (buyer && buyer.name) || (owner && owner.name) || (rc[0] && rc[0].name) || '';
+      }
+      if (sortBy === 'template') {
+        let best = null;
+        g.forEach(s => { if (!best || s.id > best.id) best = s; });
+        return (best && best.template_name) || '';
+      }
+      if (sortBy === 'status') {
+        const order = ['pending', 'processing', 'accepted', 'sent', 'failed', 'cancelled'];
+        let w = 99;
+        g.forEach(s => { const i = order.indexOf(bucketOf(s)); if (i >= 0 && i < w) w = i; });
+        return w;
+      }
+      // send_at — 그룹의 가장 늦은(desc)·가장 이른(asc)
+      const times = g.map(s => sizeOf(s.sent_at || s.send_at));
+      return dir === 'asc' ? Math.min(...times) : Math.max(...times);
+    };
+    const withKey = list.map(g => ({ g, k: keyOf(g) }));
+    withKey.sort((a, b) => {
+      const ka = a.k, kb = b.k;
+      const blankA = ka === '' || ka === null || ka === undefined, blankB = kb === '' || kb === null || kb === undefined;
+      if (blankA !== blankB) return blankA ? 1 : -1;   // 빈 값은 항상 맨 뒤
+      let c;
+      if (typeof ka === 'number' && typeof kb === 'number') c = ka - kb;
+      else c = String(ka).localeCompare(String(kb), 'ko', { numeric: true });
+      if (dir === 'desc') c = -c;
+      if (c === 0) c = (b.g[0].deal_id || 0) - (a.g[0].deal_id || 0);
+      return c;
+    });
+    return withKey.map(x => x.g);
+  }
+  function resp(data, ok) {
+    return Promise.resolve({ ok: ok !== false, status: 200, json: () => Promise.resolve(data) });
+  }
+  window.apiFetch = function (url, opts) {
+    const u = new URL(url, location.origin);
+    const path = u.pathname;
+    const P = Object.fromEntries(u.searchParams.entries());
+    if (path === '/schedules/summary') {
+      const rows = filterRows(P);
+      const st = { pending: 0, processing: 0, sent: 0, failed: 0, cancelled: 0 };
+      rows.forEach(s => { st[s.effective_status || s.status] = (st[s.effective_status || s.status] || 0) + 1; });
+      const bcs = { upcoming: bc0(), done: bc0(), accepted: bc0(), failed: bc0(), cancelled: bc0() };
+      const dealSets = {};
+      rows.forEach(s => {
+        const b = bucketOf(s); const d = dealSets[b] || (dealSets[b] = new Set());
+        if (s.deal_id) d.add(s.deal_id);
+        bcs[b].rows += 1; bcs[b].messages += (s.message_count || 1);
+        if (s.deal_id) bcs[b].contract_groups = d.size; else bcs[b].standalone += 1;
+      });
+      Object.keys(bcs).forEach(b => { bcs[b].groups = bcs[b].contract_groups + bcs[b].standalone; });
+      const allDeals = new Set(rows.filter(s => s.deal_id).map(s => s.deal_id));
+      const tpl = {};
+      rows.forEach(s => {
+        const k = s.template_id; if (!tpl[k]) tpl[k] = { template_id: k, name: s.template_name, total: 0 };
+        tpl[k].total += 1;
+      });
+      return resp({
+        total: rows.length, status_counts: st, confirm_counts: { confirmed: 0, accepted: 0, legacy_timeout: 0 },
+        templates: Object.values(tpl).sort((a, b) => b.total - a.total),
+        selected_template_id: P.template_id || null,
+        contract_count: allDeals.size, standalone_count: rows.filter(s => !s.deal_id).length,
+        message_count: bcs.upcoming.messages + bcs.done.messages + bcs.accepted.messages + bcs.failed.messages + bcs.cancelled.messages,
+        total_rows: rows.length, bucket_counts: bcs,
+      });
+    }
+    if (path === '/schedules/today-stats') {
+      return resp({ date: '2026-12-24', sent: 4, failed: 1, pending: 3, processing: 1, sent_confirmed: 3, sent_accepted: 1,
+        legacy_timeout: 1, planned: 4, total_today: 10, campaign_scheduled: 2, campaign_scheduled_today: 1 });
+    }
+    if (path === '/agents/me/balsongking/balance') return resp({ configured: true, ok: true, cash: 13635 });
+    if (path === '/schedules' && (u.searchParams.get('grouped') === '1')) {
+      const bucket = P.bucket || 'upcoming';
+      let rows = filterRows(P).filter(s => bucketOf(s) === bucket);
+      const map = groupRows(rows);
+      let groups = Array.from(map.values());
+      const sortBy = P.sort_by || '';
+      let sortDir = P.sort_dir || '';
+      if (!sortBy) sortDir = (bucket === 'upcoming') ? 'asc' : 'desc';
+      if (sortBy === 'send_at' && !sortDir) sortDir = 'asc';
+      groups = sortGroups(groups, sortBy, sortDir, bucket);
+      const pageSize = parseInt(P.page_size, 10) || 20;
+      const totalGroups = groups.length;
+      const totalPages = Math.max(1, Math.ceil(totalGroups / pageSize));
+      const page = Math.max(1, Math.min(parseInt(P.page, 10) || 1, totalPages));
+      const pageGroups = groups.slice((page - 1) * pageSize, page * pageSize);
+      const items = [];
+      pageGroups.forEach((g, gi) => {
+        const first = g[0];
+        g.forEach((s, si) => {
+          items.push(Object.assign({}, s, {
+            group_key: first.deal_id ? ('d' + first.deal_id) : ('s' + first.id),
+            group_no: (page - 1) * pageSize + gi + 1, group_index: si, group_size: g.length,
+          }));
+        });
+      });
+      return resp({ grouped: true, items, total: totalGroups, total_groups: totalGroups,
+        total_rows: rows.length, contract_count: new Set(rows.filter(s => s.deal_id).map(s => s.deal_id)).size,
+        page, page_size: pageSize, total_pages: totalPages });
+    }
+    const m = path.match(/^\/schedules\/(\d+)\/detail$/);
+    if (m) {
+      const s = MOCK.find(x => String(x.id) === m[1]);
+      if (!s) return resp({ detail: '없음' }, false);
+      return resp({
+        id: s.id, status: s.effective_status || s.status, status_label: ({ pending: '발송 예정', sent: '발송 완료', failed: '발송 실패', processing: '접수 완료', cancelled: '취소' })[s.effective_status || s.status] || s.status,
+        confirm_state: s.confirm_state || null, timing: s.timing, timing_label: s.timing_label,
+        send_kind: s.send_kind || 'auto', send_kind_label: ({ auto: '자동발송', campaign: '정기발송', instant: '지금발송' })[s.send_kind || 'auto'],
+        send_at: s.send_at, sent_at: s.sent_at, memo: s.memo || null, last_result: null, job_no: null,
+        template_id: s.template_id, template_name: s.template_name, resendable: !!s.resendable,
+        preview_text: (s.recipients && s.recipients[0] && s.recipients[0].content) || '',
+        deal: s.deal_id ? { id: s.deal_id, deal_name: s.deal_name, property_name: s.property_name } : null,
+        campaign_name: s.campaign_name || null,
+        recipients: (s.recipients || []).map(r => Object.assign({}, r, { content: r.content || '' })),
+      });
+    }
+    if (/^\/schedules\/\d+\/(send-now|cancel|cancel-all|resend|resend-group)$/.test(path)) {
+      const kind = path.split('/').pop();
+      if (kind === 'resend-group') return resp({ ok: true, siblings: [] });
+      if (kind === 'cancel-all') return resp({ ok: true, cancelled: 1 });
+      if (kind === 'cancel') return resp({ ok: true });
+      if (kind === 'resend') return resp({ ok: true, resent: 1, send_result: { total_targets: 4, sent: 4, failed: 0 } });
+      return resp({ ok: true, total_targets: 4, sent: 4, failed: 0, excluded_no_consent: 0, fail_details: [] });
+    }
+    if (path === '/schedules/failed-summary') return resp({ count: 3, oldest_send_at: MOCK[0].send_at });
+    if (path === '/schedules/delete-selected') return resp({ deleted: 1 });
+    if (path === '/schedules/failed' || path === '/schedules/cancelled') return resp({ deleted: 0 });
+    return resp({ detail: 'not found' }, false);
+  };
+  function bc0() { return { rows: 0, groups: 0, contract_groups: 0, standalone: 0, messages: 0 }; }
+
+  /* ── 공통 UI 조각 (실제 base.html 에 있는 것들의 시안용 최소 구현) ── */
+  window.ensureCustomerGroups = function () { return Promise.resolve([{ id: 1, name: 'VIP', emoji: '⭐', is_active: true }, { id: 2, name: '일반관심', emoji: '🙂', is_active: true }]); };
+  window.groupBadgeHtml = function () { return ''; };
+  window.cashHoldBannerHtml = function () { return ''; };
+  window.showNotice = function (msg, buttons) {
+    const dlg = document.getElementById('mock_notice');
+    dlg.querySelector('.mn-body').textContent = msg;
+    dlg.querySelector('.mn-btns').innerHTML = '';
+    (buttons || [{ label: '확인', className: 'btn btn-primary', onClick: window.closeNotice }]).forEach(b => {
+      const bt = document.createElement('button'); bt.className = b.className || 'btn btn-primary'; bt.textContent = b.label;
+      bt.onclick = function () { if (b.onClick) b.onClick(); };
+      dlg.querySelector('.mn-btns').appendChild(bt);
+    });
+    dlg.classList.add('show');
+  };
+  window.closeNotice = function () { document.getElementById('mock_notice').classList.remove('show'); };
+  window.showConfirm = function (msg) { return Promise.resolve(window.confirm(msg)); };
+
+  /* ── 공통 정렬 모듈 최소 구현 (실제 JGT_SORT_20261222 와 같은 동작) ── */
+  (function () {
+    if (window.JGTSort) return;
+    window.JGTSort = {
+      attach: function (opts) {
+        const table = document.querySelector(opts.table);
+        if (!table) return null;
+        const ths = Array.from(table.querySelectorAll('thead th[data-sort-field]'));
+        ths.forEach(th => {
+          if (th.querySelector('.jgt-sort-ind')) return;
+          const lab = document.createElement('span'); lab.className = 'jgt-sort-label';
+          const grip = th.querySelector('.col-resizer');
+          Array.from(th.childNodes).forEach(n => { if (n !== grip) lab.appendChild(n); });
+          const ind = document.createElement('span'); ind.className = 'jgt-sort-ind'; ind.textContent = '↕';
+          th.appendChild(lab); th.appendChild(ind);
+          th.addEventListener('click', function (ev) {
+            if (ev.target.closest && ev.target.closest('.col-resizer')) return;
+            const f = th.getAttribute('data-sort-field');
+            if (st.field === f) st.dir = st.dir === 'asc' ? 'desc' : 'asc';
+            else { st.field = f; st.dir = 'asc'; }
+            paint();
+            if (opts.onChange) opts.onChange({ field: st.field, dir: st.dir });
+          });
+        });
+        const st = { field: null, dir: 'asc' };
+        function paint() {
+          ths.forEach(th => {
+            const f = th.getAttribute('data-sort-field'); const on = st.field === f;
+            const ind = th.querySelector('.jgt-sort-ind');
+            if (ind) { ind.textContent = on ? (st.dir === 'asc' ? '▲' : '▼') : '↕'; ind.className = 'jgt-sort-ind' + (on ? (st.dir === 'asc' ? ' is-asc' : ' is-desc') : ''); }
+            th.classList.toggle('jgt-sorted', on);
+          });
+        }
+        paint();
+        return { state: st, set: function (f, d) { st.field = f; st.dir = d; paint(); if (opts.onChange) opts.onChange({ field: f, dir: d }); },
+                 clear: function () { st.field = null; st.dir = 'asc'; paint(); } };
+      }
+    };
+  })();
+
+  /* ── 열 너비 조절 + 저장 (실제 TableTools.enhance 와 같은 결과) ── */
+  (function () {
+    window.TableTools = {
+      enhance: function (table, opts) {
+        const key = opts.key || 'mock_cols';
+        const ths = Array.from(table.querySelectorAll('thead th'));
+        let cols = Array.from(table.querySelectorAll('colgroup col'));
+        if (cols.length !== ths.length) {
+          const cg = document.createElement('colgroup');
+          for (let i = 0; i < ths.length; i++) cg.appendChild(document.createElement('col'));
+          table.insertBefore(cg, table.firstChild); cols = Array.from(cg.children);
+        }
+        ths.forEach(th => {
+          if (getComputedStyle(th).position === 'static') th.style.position = 'relative';
+          if (!th.querySelector('.col-resizer')) {
+            const g = document.createElement('span'); g.className = 'col-resizer'; g.title = '끌어서 열 너비 조절 (더블클릭: 기본 너비)';
+            g.addEventListener('click', e => { e.stopPropagation(); });
+            g.addEventListener('dblclick', e => { e.stopPropagation(); try { localStorage.removeItem(key); } catch (err) {} cols.forEach(c => c.style.width = ''); table.style.width = ''; table.style.tableLayout = ''; });
+            th.appendChild(g);
+          }
+        });
+        const saved = (() => { try { const r = JSON.parse(localStorage.getItem(key) || 'null'); return r && r.cols ? r.cols : null; } catch (e) { return null; } })();
+        if (saved && !window.matchMedia('(max-width:768px)').matches) {
+          cols.forEach((c, i) => { const w = saved[ths[i].dataset.colKey]; if (w > 0) c.style.width = w + 'px'; });
+          let total = 0; cols.forEach(c => { if (c.style.width) total += parseInt(c.style.width, 10); });
+          if (total > 0) { table.style.tableLayout = 'fixed'; table.style.width = total + 'px'; }
+        }
+        let drag = null;
+        table.addEventListener('mousedown', function (ev) {
+          const grip = ev.target.closest ? ev.target.closest('.col-resizer') : null;
+          if (!grip || ev.button !== 0) return;
+          ev.preventDefault(); ev.stopPropagation();
+          const th = grip.parentElement; const idx = ths.indexOf(th);
+          if (idx < 0) return;
+          const ws = ths.map(t => t.getBoundingClientRect().width);
+          cols.forEach((c, i) => { c.style.width = Math.round(ws[i]) + 'px'; });
+          table.style.tableLayout = 'fixed'; table.style.width = ws.reduce((a, b) => a + b, 0) + 'px';
+          drag = { idx, startX: ev.clientX, w: ws[idx], thumb: ths };
+          document.body.classList.add('col-resizing');
+        });
+        document.addEventListener('mousemove', function (ev) {
+          if (!drag) return;
+          const w = Math.max(40, Math.round(drag.w + (ev.clientX - drag.startX)));
+          cols[drag.idx].style.width = w + 'px';
+          let total = 0; cols.forEach(c => { total += Math.round(c.style.width ? parseInt(c.style.width, 10) : ths[cols.indexOf(c)].getBoundingClientRect().width); });
+          table.style.width = total + 'px';
+          drag.w2 = w;
+        });
+        document.addEventListener('mouseup', function () {
+          if (!drag) return;
+          const s = {}; ths.forEach((t, i) => { if (t.dataset.colKey) s[t.dataset.colKey] = Math.round(cols[i].getBoundingClientRect().width); });
+          try { localStorage.setItem(key, JSON.stringify({ _v: 1, cols: s })); } catch (e) {}
+          drag = null; document.body.classList.remove('col-resizing');
+        });
+      }
+    };
+    const st = document.createElement('style');
+    st.textContent = 'thead th .col-resizer{position:absolute;top:0;right:0;width:10px;height:100%;cursor:col-resize;z-index:4;}' +
+      'thead th .col-resizer::after{content:"";position:absolute;top:0;bottom:0;right:0;width:3px;background:rgba(255,255,255,.55);}' +
+      'thead th .col-resizer:hover::after{background:#fff;width:4px;}' +
+      'body.col-resizing{cursor:col-resize;user-select:none;}' +
+      '@media (max-width:768px){thead th .col-resizer{display:none;}}';
+    document.head.appendChild(st);
+  })();
+
+  /* ── 계약 바로가기 시안: 같은 화면 안에서 계약 상세 팝업 → 돌아오기(조건·스크롤 유지) ── */
+  const DEAL_MOCK = {
+    101: { name: '샘플아파트 101동 1201호 매매', trade: '매매', product: '샘플아파트 101동 1201호', owner: '김○○·박○○(공동)', buyer: '이○○·최○○(공동)', price: '매매가 52,000만원 · 계약금 5,000 · 잔금 47,000', period: '계약일 2026-12-18 · 잔금일 2026-12-26 · 만기 2028-02-29' },
+    102: { name: '샘플빌라 302호 월세', trade: '월세', product: '샘플빌라 302호', owner: '박○○', buyer: '정○○', price: '보증금 3,000만원 · 월세 120만원', period: '계약일 2026-12-01 · 잔금일 2026-12-29 · 만기 2027-11-30' },
+    103: { name: '샘플오피스텔 805호 전세', trade: '전세', product: '샘플오피스텔 805호', owner: '최○○', buyer: '정○○', price: '전세가 25,000만원 · 계약금 2,500 · 잔금 22,500', period: '계약일 2026-12-05 · 만기 2028-01-31' },
+    104: { name: '샘플상가 1층 3호 월세', trade: '월세', product: '샘플상가 1층 3호', owner: '한○○', buyer: '오○○', price: '보증금 5,000만원 · 월세 250만원', period: '계약일 2026-11-20 · 만기 2026-12-27' },
+  };
+  function openMockDeal(dealId) {
+    try {
+      sessionStorage.setItem('jgt_sched_return_v1', JSON.stringify({ url: location.pathname + location.search, scrollY: window.scrollY, ts: Date.now() }));
+    } catch (e) {}
+    const d = DEAL_MOCK[dealId] || { name: '(샘플 계약)', trade: '-', product: '-', owner: '-', buyer: '-', price: '-', period: '-' };
+    const box = document.getElementById('mock_deal');
+    box.querySelector('.md-body').innerHTML =
+      '<div class="md-row"><b>계약명</b><span>' + d.name + '</span></div>' +
+      '<div class="md-row"><b>물건</b><span>' + d.product + ' · ' + d.trade + '</span></div>' +
+      '<div class="md-row"><b>매도/임대인</b><span>' + d.owner + '</span></div>' +
+      '<div class="md-row"><b>매수/임차인</b><span>' + d.buyer + '</span></div>' +
+      '<div class="md-row"><b>금액</b><span>' + d.price + '</span></div>' +
+      '<div class="md-row"><b>일정</b><span>' + d.period + '</span></div>' +
+      '<div class="md-note">실제 화면에서는 이 자리에 계약 관리(/deals-page?open_deal=' + dealId + '&from=schedules)의 계약 상세 팝업이 열립니다.</div>';
+    box.classList.add('show');
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+  function backToSchedules() {
+    document.getElementById('mock_deal').classList.remove('show');
+    let ret = null;
+    try { ret = JSON.parse(sessionStorage.getItem('jgt_sched_return_v1') || 'null'); } catch (e) {}
+    if (ret && ret.scrollY != null) setTimeout(function () { window.scrollTo(0, ret.scrollY || 0); }, 60);
+  }
+  document.addEventListener('click', function (ev) {
+    const a = ev.target.closest ? ev.target.closest('a.deal-link') : null;
+    if (a) {
+      ev.preventDefault();
+      const m = (a.getAttribute('href') || '').match(/open_deal=(\d+)/);
+      openMockDeal(m ? m[1] : '');
+    }
+  }, true);
+  document.addEventListener('DOMContentLoaded', function () {
+    const b = document.getElementById('mock_back_btn');
+    if (b) b.addEventListener('click', backToSchedules);
+  });
+})();
+
+</script>
+
+
+
+<style>
+/* ══ 발송 일정 — 계약 단위 그룹 + 상태 영역 5분할 (2026-12-24 · SCHEDULE_GROUP_VIEW_V1) ═══════════
+   · 위: 제목·예치금·계약/발송 건수 → 발송유형 탭 → 템플릿·검색·기간·그룹 도구
+   · 표 하나에 상태 영역 5개(앞으로 발송할 일정 / 발송 완료 내역 / 접수확인중 / 발송 실패 / 발송 취소)를
+     <tbody> 로 나눠 넣는다 — 제목줄 클릭으로 펼치기·접기, 제목줄 정렬·열 너비 조절은 표 전체 한 벌.
+   · 같은 계약(deal_id)의 일정은 연번·계약명 칸을 세로로 합쳐(rowspan) 한 그룹으로 보여 준다.
+   · 디자인: 딥네이비(#1f3a5f)·화이트, 흐린 회색 글씨 최소, !important 없음(필요한 곳은 TableTools 가 인라인으로). */
+.sch-top { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:0 0 6px; }
+.sch-title { font-size:22px; font-weight:800; letter-spacing:-.4px; margin:0; line-height:1.2; color:#16283d; }
+.sch-deposit { display:flex; align-items:center; gap:8px; font-size:14px; color:#3a4654; }
+.sch-deposit-label { color:#3a4654; }
+.sch-deposit-amt { font-size:16px; font-weight:800; color:#123f74; letter-spacing:-.2px; }
+.sch-charge-btn { display:inline-flex; align-items:center; height:32px; padding:0 12px; border-radius:6px;
+    border:1px solid #1f3a5f; background:#1f3a5f; color:#fff; font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; }
+.sch-charge-btn:hover { background:#16283d; }
+#sch_cash_notice:empty { display:none; }
+
+/* 계약·발송 메시지 건수 — 두 숫자를 이름표와 함께 분명히 구분한다 */
+.sch-countline { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 8px; font-size:13.5px; color:#1a2a3d; }
+.sch-count-pill { display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 11px; border-radius:8px;
+    border:1.5px solid #c9d2dd; background:#fff; color:#1a2a3d; font-size:13.5px; }
+.sch-count-pill .cc-k { color:#3a4654; }
+.sch-count-pill .cc-v { font-size:16px; font-weight:800; color:#123f74; letter-spacing:-.2px; }
+.sch-count-pill.deal { border-color:#1f3a5f; }
+.sch-count-pill.msg { border-color:#2f6fb5; }
+.sch-count-pill.msg .cc-v { color:#1f5fae; }
+.sch-count-pill.out .cc-v { color:#5a4a2a; }
+
+.sch-tabs { display:flex; gap:4px; flex-wrap:wrap; margin:8px 0 8px; }
+.sch-tab { height:34px; padding:0 16px; border:1px solid #c9d2dd; border-radius:8px; background:#fff;
+    color:#33404f; font-size:14px; font-weight:600; cursor:pointer; white-space:nowrap; }
+.sch-tab:hover { background:#f3f6fa; }
+.sch-tab.is-active { background:#1f3a5f; border-color:#1f3a5f; color:#fff; }
+
+/* 오늘 발송·정기발송 예약 배지 — 기존 화면(2026-12-05) 그대로 유지 */
+.sch-today-badge { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:0 0 10px; }
+.sch-today-badge .tb-main,
+.sch-today-badge .tb-camp {
+    display:inline-flex; flex-direction:row; align-items:center; gap:0;
+    box-sizing:border-box; min-height:40px;
+    font-size:14px; font-weight:800; line-height:1.25;
+    padding:6px 13px; border-radius:9px; white-space:nowrap;
+    box-shadow:0 1px 2px rgba(20, 40, 70, .08);
+}
+.sch-today-badge .tb-main { color:#123f74; background:#ffffff; border:1.5px solid #2f6fb5; border-left:5px solid #2f6fb5; }
+.sch-today-badge .tb-main .tb-num { font-size:18px; font-weight:900; color:#1565b3; letter-spacing:-.3px; }
+.sch-today-badge .tb-main-line { display:inline; }
+.sch-today-badge .tb-camp { color:#6b4400; background:#fff8e6; border:1.5px solid #e2b64a; border-left:5px solid #e2a72b; }
+.sch-today-badge .tb-camp .tb-num { font-size:18px; font-weight:900; color:#96620a; letter-spacing:-.3px; }
+.sch-today-badge .tb-sub,
+.sch-today-badge .tb-camp-today { display:inline; font-size:13px; font-weight:600; color:#3a4654; white-space:nowrap; }
+.sch-today-badge .tb-sub b { color:#1f7a4a; font-weight:800; }
+.sch-today-badge .tb-sub .tb-fail b { color:#c0392b; }
+.sch-today-badge .tb-camp-today { color:#8a5d12; }
+.sch-today-badge a.tb-camp { cursor:pointer; text-decoration:none; }
+.sch-today-badge a.tb-camp:hover { background:#fff1c9; border-color:#d1a032; }
+.sch-today-badge a.tb-camp:focus-visible { outline:3px solid #f0c469; outline-offset:2px; }
+.sch-today-badge .tb-go { font-size:15px; font-weight:900; color:#b07c14; margin-left:1px; }
+
+.sch-mobile-sortbar { display:none; }
+.sch-tools { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:0 0 8px; }
+.sch-ctl { height:36px; box-sizing:border-box; padding:0 10px; border:1px solid #c4ccd6; border-radius:6px;
+    font-size:14px; color:#222a33; background:#fff; }
+.sch-ctl:focus { outline:none; border-color:#2f6fb5; box-shadow:0 0 0 2px rgba(47,111,181,.15); }
+.sch-search { flex:1 1 220px; min-width:170px; max-width:340px; }
+.sch-btn { height:36px; padding:0 14px; border:1px solid #c4ccd6; border-radius:6px; background:#eef1f5;
+    color:#222a33; font-size:14px; font-weight:600; cursor:pointer; white-space:nowrap; }
+.sch-btn:hover { background:#e3e8ee; }
+.sch-btn-primary { background:#2f6fb5; border-color:#2f6fb5; color:#fff; }
+.sch-btn-primary:hover { background:#285f9c; }
+#sch_custom_period { margin:-2px 0 8px; }
+#sch_custom_period .sch-ctl { width:150px; }
+.sch-banner { display:none; margin:0 0 8px; padding:7px 12px; border-radius:6px; background:#eaf2fa; color:#1f5fae; font-size:13px; }
+.sch-banner.show { display:block; }
+
+/* 표 — 전역 .grid 규칙(좁은 화면 min-width)에 걸리지 않게 이 화면 안에서 직접 정의한다 */
+.schedule-table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; width:100%; }
+.schedule-table { width:100%; border-collapse:collapse; border-spacing:0; table-layout:fixed; font-size:14px; background:#fff; }
+.schedule-table td, .schedule-table th { text-align:left; }
+.schedule-table thead th { background:#1f3a5f; color:#fff; font-weight:700; height:42px; box-sizing:border-box;
+    padding:0 10px; vertical-align:middle; font-size:14px; white-space:nowrap; }
+.schedule-table thead th[data-sort-field] { cursor:pointer; user-select:none; }
+.schedule-table thead th .jgt-sort-ind { display:inline-block; margin-left:4px; font-size:12px; font-weight:400;
+    line-height:1; vertical-align:0.5px; color:rgba(255,255,255,.62); }
+.schedule-table thead th.jgt-sorted .jgt-sort-ind,
+.schedule-table thead th .jgt-sort-ind.is-asc,
+.schedule-table thead th .jgt-sort-ind.is-desc { color:#ffffff; font-weight:700; }
+.schedule-table thead th.jgt-sorted .jgt-sort-label { color:#ffffff; text-decoration:underline;
+    text-decoration-thickness:2px; text-underline-offset:4px; }
+.schedule-table thead th[data-sort-field]:not(.jgt-sorted):hover .jgt-sort-ind { color:rgba(255,255,255,.95); }
+
+/* ── 상태 영역(tbody) 제목줄 ─────────────────────────────────────────────── */
+.sch-bucket tr.sch-sec-row td { padding:0; border-top:2px solid #1f3a5f; }
+.sch-bucket:first-of-type tr.sch-sec-row td { border-top:0; }
+.sch-sec-btn { display:flex; align-items:center; gap:8px; width:100%; min-height:44px; padding:8px 12px;
+    border:0; background:#fff; cursor:pointer; text-align:left; font-size:15px; color:#16283d; }
+.sch-sec-btn:hover { background:#f5f7fa; }
+.sch-sec-btn .sec-arrow { width:16px; font-size:13px; color:#1a2a3d; }
+.sch-sec-btn .sec-t { font-weight:800; letter-spacing:-.2px; }
+.sch-sec-btn .sec-c { font-size:13px; font-weight:600; color:#1a2a3d; margin-left:4px; }
+.sch-sec-btn:focus-visible { outline:2px solid #2f6fb5; outline-offset:-2px; }
+
+/* 영역 색 — 앞으로(파랑) · 완료(초록) · 접수확인중(주황) · 실패(빨강) · 취소(회색) */
+.sch-bucket[data-bucket="upcoming"]  tr.sch-sec-row td { background:#eaf2fb; border-top-color:#1f5fae; }
+.sch-bucket[data-bucket="upcoming"]  .sch-sec-btn { background:#eaf2fb; color:#123f74; }
+.sch-bucket[data-bucket="upcoming"]  .sch-sec-btn:hover { background:#dfebf9; }
+.sch-bucket[data-bucket="upcoming"]  .sec-t { color:#123f74; }
+.sch-bucket[data-bucket="done"]      tr.sch-sec-row td { background:#e9f6ee; border-top-color:#1f7a4a; }
+.sch-bucket[data-bucket="done"]      .sch-sec-btn { background:#e9f6ee; color:#145c37; }
+.sch-bucket[data-bucket="done"]      .sch-sec-btn:hover { background:#dcf0e4; }
+.sch-bucket[data-bucket="done"]      .sec-t { color:#145c37; }
+.sch-bucket[data-bucket="accepted"]  tr.sch-sec-row td { background:#fff4e0; border-top-color:#b26a00; }
+.sch-bucket[data-bucket="accepted"]  .sch-sec-btn { background:#fff4e0; color:#8a5200; }
+.sch-bucket[data-bucket="accepted"]  .sch-sec-btn:hover { background:#ffedd0; }
+.sch-bucket[data-bucket="accepted"]  .sec-t { color:#8a5200; }
+.sch-bucket[data-bucket="failed"]    tr.sch-sec-row td { background:#fdecec; border-top-color:#c0392b; }
+.sch-bucket[data-bucket="failed"]    .sch-sec-btn { background:#fdecec; color:#9c2d21; }
+.sch-bucket[data-bucket="failed"]    .sch-sec-btn:hover { background:#fae0de; }
+.sch-bucket[data-bucket="failed"]    .sec-t { color:#9c2d21; }
+.sch-bucket[data-bucket="cancelled"] tr.sch-sec-row td { background:#f1f3f6; border-top-color:#5f6b7a; }
+.sch-bucket[data-bucket="cancelled"] .sch-sec-btn { background:#f1f3f6; color:#3c4653; }
+.sch-bucket[data-bucket="cancelled"] .sch-sec-btn:hover { background:#e7eaef; }
+.sch-bucket[data-bucket="cancelled"] .sec-t { color:#3c4653; }
+
+/* 접힌 영역 — 제목줄만 남기고 내용 줄은 숨긴다 */
+.sch-bucket.is-collapsed tr:not(.sch-sec-row) { display:none; }
+
+/* ── 계약 그룹 ─────────────────────────────────────────────────────────── */
+.schedule-table tbody tr.sch-ghead td { border-top:1px solid #dfe5ec; background:#f8fafc; vertical-align:top; padding:10px 10px; }
+.schedule-table tbody tr.sch-ghead td.gno { text-align:center; border-right:1px solid #e1e7ee; }
+.gno-num { display:inline-flex; align-items:center; justify-content:center; min-width:26px; height:26px; padding:0 5px;
+    border-radius:6px; background:#1f3a5f; color:#fff; font-size:13px; font-weight:800; }
+.schedule-table tbody tr.schedule-row td.gno { text-align:center; color:#1a2a3d; font-size:13px; font-weight:700;
+    border-right:1px solid #eef1f5; padding:10px 6px; }
+.gno-num.sm { min-width:22px; height:22px; font-size:12px; background:#fff; color:#1a2a3d; border:1px solid #b9c4d2; }
+
+.deal-cell { border-right:1px solid #e1e7ee; }
+.deal-name { font-size:15px; font-weight:800; color:#12233a; letter-spacing:-.2px; line-height:1.3; word-break:keep-all; }
+.deal-meta { margin-top:4px; display:flex; flex-wrap:wrap; gap:4px 6px; align-items:center; font-size:12.5px; color:#1a2a3d; }
+.deal-tag { display:inline-flex; align-items:center; height:22px; padding:0 7px; border-radius:5px; background:#1f3a5f; color:#fff; font-size:12px; font-weight:700; }
+.deal-tag.rent { background:#2f6fb5; }
+.deal-prop { font-size:12.5px; color:#1a2a3d; word-break:keep-all; }
+.deal-parties { margin-top:5px; display:flex; flex-wrap:wrap; align-items:center; gap:3px 7px; font-size:13px; color:#12233a; }
+.deal-parties b { font-weight:700; color:#1f3a5f; margin-right:3px; }
+.deal-parties .dp-to { color:#5f6b7a; }
+
+.gh-strip { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.gh-strip .gh-chips { display:flex; flex-wrap:wrap; gap:4px 6px; align-items:center; }
+.gh-strip .gh-n { font-size:12.5px; color:#1a2a3d; }
+.deal-link { display:inline-flex; align-items:center; height:32px; padding:0 12px; border-radius:6px;
+    background:#1f3a5f; color:#fff; font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; }
+.deal-link:hover { background:#16283d; }
+.deal-link:focus-visible { outline:2px solid #f0c469; outline-offset:2px; }
+
+/* ── 일정 줄 ───────────────────────────────────────────────────────────── */
+.schedule-table tbody tr.schedule-row td { padding:10px 10px; vertical-align:middle; font-size:14px;
+    border-top:1px solid #e8edf3; }
+.schedule-table tbody tr.schedule-row:hover { background:#f5f9fd; }
+.schedule-table tbody tr.schedule-row.g-start td { border-top:1px dashed #c9d2dd; }
+.when-main { display:block; font-size:14px; font-weight:700; color:#12233a; letter-spacing:-.1px; }
+.when-time { display:inline-block; font-size:13px; font-weight:600; color:#1a2a3d; margin-top:1px; }
+.sch-when-sub { display:block; font-size:11.5px; color:#5f6b7a; margin-top:2px; white-space:normal; }
+.dday { display:inline-flex; align-items:center; height:22px; padding:0 7px; margin:0 0 3px 0; border-radius:5px;
+    font-size:12px; font-weight:800; letter-spacing:-.1px; white-space:nowrap; }
+.dday.d-future { background:#dcebf9; color:#123f74; border:1px solid #b9d3ef; }
+.dday.d-today { background:#1f5fae; color:#fff; }
+.dday.d-over { background:#fdecec; color:#9c2d21; border:1px solid #f1c6c1; }
+
+/* 수신 고객 — 사람마다 상태를 따로 표시(한 사람만 성공한 것을 둘 다 완료로 보이지 않는다) */
+.sch-rcs { display:flex; flex-wrap:wrap; gap:4px 6px; }
+.sch-rc { display:inline-flex; align-items:center; gap:4px; min-height:26px; padding:2px 7px; border-radius:6px;
+    border:1px solid #d4dbe4; background:#fff; font-size:13px; color:#12233a; white-space:nowrap; }
+.sch-rc .rc-role { font-size:11.5px; font-weight:700; color:#3a4654; }
+.sch-rc .rc-name { font-weight:700; }
+.sch-rc .rc-st { font-weight:700; }
+.sch-rc.rc-pending { border-color:#b9d3ef; background:#eef5fc; }
+.sch-rc.rc-pending .rc-st { color:#1f5fae; }
+.sch-rc.rc-sent { border-color:#b7dfc7; background:#eef8f2; }
+.sch-rc.rc-sent .rc-st { color:#1f7a4a; }
+.sch-rc.rc-failed { border-color:#f1c6c1; background:#fdeeee; }
+.sch-rc.rc-failed .rc-st { color:#c0392b; }
+.sch-rc.rc-processing, .sch-rc.rc-accepted { border-color:#f0d5a6; background:#fff6e8; }
+.sch-rc.rc-processing .rc-st, .sch-rc.rc-accepted .rc-st { color:#8a5200; }
+.sch-rc.rc-cancelled, .sch-rc.rc-excluded { border-color:#d9dee5; background:#f4f6f8; }
+.sch-rc.rc-cancelled .rc-st, .sch-rc.rc-excluded .rc-st { color:#4a5562; }
+
+/* 상태 칸 — 사람별 결과를 상태 이름과 숫자로 묶어 보여 준다 */
+.sch-st-wrap { display:flex; flex-wrap:wrap; gap:4px 4px; }
+.st-badge { display:inline-flex; align-items:center; gap:3px; height:24px; padding:0 7px; border-radius:6px;
+    border:1px solid #d4dbe4; background:#fff; font-size:12.5px; font-weight:700; white-space:nowrap; }
+.st-badge b { font-weight:800; }
+.st-badge.st-pending { border-color:#b9d3ef; background:#eef5fc; color:#1f5fae; }
+.st-badge.st-sent { border-color:#b7dfc7; background:#eef8f2; color:#1f7a4a; }
+.st-badge.st-failed { border-color:#f1c6c1; background:#fdeeee; color:#c0392b; }
+.st-badge.st-processing, .st-badge.st-accepted { border-color:#f0d5a6; background:#fff6e8; color:#8a5200; }
+.st-badge.st-cancelled, .st-badge.st-excluded { border-color:#d9dee5; background:#f4f6f8; color:#4a5562; }
+
+.sch-actions { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+.sch-chip { display:inline-flex; align-items:center; height:24px; padding:0 8px; border-radius:10px;
+    border:1px solid #d4dbe4; background:#f5f7fa; color:#2b3340; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap; }
+.sch-chip:hover { background:#e9eef4; }
+.sch-chip.blue { background:#dcebf7; border-color:#b9d6ec; color:#1f5fae; }
+.sch-chip.danger { background:#fbeaea; border-color:#f0c6c2; color:#b3382c; }
+
+.sch-empty { text-align:center; color:#5f6b7a; padding:20px 8px; font-size:13.5px; }
+.sch-bk-foot td { padding:8px 10px 12px; border-top:1px solid #e8edf3; }
+.sch-bk-pager { display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; color:#1a2a3d; }
+.sch-bk-pager button { height:30px; padding:0 10px; border:1px solid #c4ccd6; border-radius:6px; background:#fff;
+    color:#222a33; font-size:13px; cursor:pointer; }
+.sch-bk-pager button:disabled { color:#8b95a3; cursor:default; }
+.sch-more { display:flex; justify-content:flex-end; gap:8px; margin:10px 2px 0; }
+.sch-linkbtn { border:none; background:none; padding:2px 4px; color:#5f6b7a; font-size:12.5px; cursor:pointer; text-decoration:underline; }
+.sch-linkbtn:hover { color:#b3382c; }
+.btn-red { background-color:#c0392b; color:#fff; }
+.btn-red:hover { background-color:#a53225; }
+
+/* 좁은 화면에서만 보이는 줄 머리(연번·계약명) — PC 에서는 rowspan 칸이 보여 준다 */
+.sch-m-head { display:none; }
+
+/* 상세보기 팝업 */
+#sch_detail_modal .modal-box { max-width:720px; }
+.sch-d-grid { display:grid; grid-template-columns:104px 1fr; gap:7px 12px; font-size:14px; line-height:1.45; margin:0 0 12px; }
+.sch-d-k { color:#3a4654; font-weight:600; }
+.sch-d-v { color:#12233a; word-break:break-word; }
+.sch-d-sec { font-size:13px; font-weight:800; color:#1f3a5f; margin:14px 0 6px; }
+.sch-msg { white-space:pre-wrap; word-break:break-word; background:#f4f7fb; border:1px solid #dbe4ef; border-radius:8px;
+    padding:12px 14px; font-size:14px; line-height:1.6; color:#12233a; max-height:260px; overflow-y:auto; }
+.sch-rc-table { width:100%; border-collapse:collapse; font-size:13px; }
+.sch-rc-table th { background:#eef2f7; color:#1a2a3d; text-align:left; padding:7px 8px; font-weight:700; border-bottom:1px solid #d5dde7; }
+.sch-rc-table td { padding:7px 8px; border-bottom:1px solid #e6ebf1; vertical-align:top; word-break:break-word; }
+.sch-rc-table a.tel { color:#123f74; font-weight:700; text-decoration:none; }
+.sch-rc-table a.tel:hover { text-decoration:underline; }
+.sch-rc-btn { border:none; background:none; padding:0; color:#12233a; font-weight:700; font-size:13px; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+.sch-d-actions { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; margin-top:14px; }
+.sch-rst { font-weight:700; }
+.sch-rst.sent { color:#1f7a4a; } .sch-rst.failed { color:#c0392b; } .sch-rst.pending { color:#1f5fae; }
+.sch-rst.processing, .sch-rst.accepted { color:#8a5200; } .sch-rst.cancelled, .sch-rst.excluded { color:#4a5562; }
+
+/* 좁은 화면(≤768px) — 표 대신 계약별 카드 */
+@media (max-width: 768px) {
+    .sch-title { font-size:19px; }
+    .sch-search { max-width:none; }
+    .sch-countline { font-size:12.5px; gap:6px; }
+    .sch-count-pill { height:28px; padding:0 9px; font-size:12.5px; }
+    .sch-count-pill .cc-v { font-size:14px; }
+    .sch-today-badge .tb-main, .sch-today-badge .tb-camp { font-size:13px; padding:6px 10px; min-height:40px;
+        white-space:normal; max-width:100%; overflow-wrap:anywhere; }
+    .sch-today-badge .tb-main .tb-num, .sch-today-badge .tb-camp .tb-num { font-size:15px; }
+    .sch-mobile-sortbar { display:flex; align-items:center; gap:6px; margin:0 0 10px; font-size:13px; }
+    .sch-mobile-sortbar .msb-label { color:#3a4654; font-size:12.5px; white-space:nowrap; }
+    .sch-mobile-sortbar select { flex:1 1 auto; min-width:0; width:auto; }
+    .sch-mobile-sortbar button { flex:0 0 auto; white-space:nowrap; }
+    .schedule-table-wrap { overflow:visible; }
+    .schedule-table { display:block; border:0; }
+    .schedule-table colgroup, .schedule-table thead { display:none; }
+    .schedule-table tbody { display:block; }
+    .schedule-table tbody tr.sch-sec-row { display:block; margin:12px 0 6px; }
+    .schedule-table tbody tr.sch-sec-row td { display:block; border-top:0; border-radius:8px; }
+    .schedule-table tbody tr.sch-sec-row td { padding:0; }
+    .sch-sec-btn { flex-wrap:wrap; row-gap:2px; }
+    .sch-sec-btn .sec-t { white-space:nowrap; }
+    .sch-sec-btn .sec-c { flex-basis:100%; margin-left:24px; }
+    .schedule-table tbody tr.sch-ghead { display:block; }
+    .schedule-table tbody tr.sch-ghead td { display:none; }
+    .schedule-table tbody tr.schedule-row { display:block; position:relative; margin:0 0 8px; padding:10px 12px 10px;
+        background:#fff; border:1px solid #dde4ee; border-radius:10px; }
+    .schedule-table tbody tr.schedule-row.g-start { margin-top:10px; border-top:3px solid #1f3a5f; }
+    .schedule-table tbody tr.schedule-row > td { display:block; width:auto; max-width:100%; padding:0; border:0;
+        white-space:normal; word-break:keep-all; overflow-wrap:anywhere; }
+    .schedule-table tbody tr.schedule-row.g-start td { border-top:0; }
+    .schedule-table tbody tr.schedule-row > td.gno,
+    .schedule-table tbody tr.schedule-row > td.deal-cell { display:none; }
+    .sch-m-head { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:0 0 6px; font-size:13px; }
+    .sch-m-head .m-gno { display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:22px;
+        padding:0 5px; border-radius:5px; background:#1f3a5f; color:#fff; font-size:12px; font-weight:800; }
+    .sch-m-head .m-deal { font-weight:800; color:#12233a; }
+    .sch-m-head .m-tag { display:inline-flex; align-items:center; height:20px; padding:0 6px; border-radius:4px;
+        background:#eef2f7; color:#1f3a5f; font-size:11.5px; font-weight:700; }
+    .sch-m-head .deal-link { height:28px; padding:0 9px; font-size:12px; margin-left:auto; }
+    .schedule-table tbody tr.schedule-row > td.when-cell { font-size:14px; }
+    .when-main { display:inline; margin-right:6px; }
+    .when-time { display:inline; margin-top:0; }
+    .schedule-table tbody tr.schedule-row > td.name-cell { margin-top:7px; }
+    .schedule-table tbody tr.schedule-row > td.tpl-cell { margin-top:6px; font-size:13px; color:#1a2a3d; }
+    .schedule-table tbody tr.schedule-row > td.tpl-cell::before { content:"템플릿 "; font-size:12px; color:#3a4654; font-weight:700; }
+    .schedule-table tbody tr.schedule-row > td.state-cell { margin-top:6px; }
+    .schedule-table tbody tr.schedule-row > td.act-cell { margin-top:8px; }
+    .schedule-table tbody tr.sch-bk-foot { display:block; }
+    .schedule-table tbody tr.sch-bk-foot td { display:block; border:0; padding:4px 0 10px; }
+    .schedule-table tbody tr.sch-empty-row { display:block; }
+    .schedule-table tbody tr.sch-empty-row td { display:block; border:0; padding:14px 8px; }
+    .sch-d-grid { grid-template-columns:88px 1fr; }
+    .sch-rc-table thead { display:none; }
+    .sch-rc-table tr { display:block; border-bottom:1px solid #e6ebf1; padding:6px 0; }
+    .sch-rc-table td { display:inline-block; border:0; padding:2px 6px 2px 0; }
+}
+</style>
+
+<div class="sch-top">
+    <h2 class="sch-title">발송 일정</h2>
+    <div class="sch-deposit" id="sch_deposit" style="display:none;">
+        <span class="sch-deposit-label">예치금</span>
+        <span class="sch-deposit-amt" id="sch_deposit_amt">-</span>
+        <a class="sch-charge-btn" id="sch_charge_btn" href="https://www.balsongking.com/Web/" target="_blank" rel="noopener">충전하기</a>
+    </div>
+</div>
+<div id="sch_cash_notice"></div>
+
+<!-- 계약 건수와 발송 메시지 건수 — 두 숫자를 분명히 구분한다 (2026-12-24 지침 6) -->
+<div class="sch-countline" id="sch_countline" aria-live="polite">
+    <span class="sch-count-pill deal" title="현재 조회 조건에 걸린 서로 다른 계약(deal) 수"><span class="cc-k">계약 그룹</span> <span class="cc-v" id="sch_count_contract">0</span><span class="cc-k">건</span></span>
+    <span class="sch-count-pill msg" title="수신 고객별 알림톡 건수 — 동일 계약에 발송 대상 2명이면 계약 1건·발송 2건 (수신동의·전화번호 없는 제외 대상은 세지 않음)"><span class="cc-k">발송 메시지</span> <span class="cc-v" id="sch_count_msg">0</span><span class="cc-k">건</span></span>
+    <span class="sch-count-pill out" id="sch_count_out_pill" style="display:none;" title="계약과 관계없는 발송 수(환영인사·정기발송·지금발송·약속 알림 등)"><span class="cc-k">계약 외</span> <span class="cc-v" id="sch_count_out">0</span><span class="cc-k">건</span></span>
+</div>
+
+<div class="sch-tabs" id="sch_type_tabs" role="tablist" aria-label="발송 유형">
+    <button type="button" class="sch-tab is-active" data-type="">전체</button>
+    <button type="button" class="sch-tab" data-type="instant">지금발송</button>
+    <button type="button" class="sch-tab" data-type="campaign">정기발송</button>
+    <button type="button" class="sch-tab" data-type="auto">자동발송</button>
+</div>
+
+<!-- 오늘 발송 현황 · 정기발송 예약 (기존 화면 유지) -->
+<div id="today_send_badge" class="sch-today-badge" style="display:none;"></div>
+
+<div class="sch-tools">
+    <select id="sch_template" class="sch-ctl" aria-label="템플릿 필터" style="min-width:150px; max-width:230px;">
+        <option value="">전체 템플릿 ▾</option>
+    </select>
+    <input type="text" id="sch_q" class="sch-ctl sch-search" placeholder="계약명·고객명·전화번호 검색" autocomplete="off">
+    <button type="button" class="sch-btn sch-btn-primary" id="sch_search_btn">검색</button>
+    <select id="sch_period" class="sch-ctl" aria-label="기간 선택">
+        <option value="">기간 선택 ▾</option>
+        <option value="today">오늘</option>
+        <option value="7">최근 7일</option>
+        <option value="30">최근 30일</option>
+        <option value="custom">기간 직접 선택</option>
+    </select>
+    <select id="sch_group" class="sch-ctl" aria-label="고객 그룹">
+        <option value="">전체 그룹 ▾</option>
+    </select>
+    <button type="button" class="sch-btn" id="sch_refresh_btn">새로고침</button>
+    <button type="button" class="sch-btn" id="sch_reset_btn">초기화</button>
+</div>
+<div class="sch-tools" id="sch_custom_period" style="display:none;">
+    <input type="date" id="sch_date_from" class="sch-ctl" aria-label="시작일">
+    <span style="color:#3a4654;">~</span>
+    <input type="date" id="sch_date_to" class="sch-ctl" aria-label="종료일">
+</div>
+<div class="sch-banner" id="sch_banner"></div>
+
+<!-- 좁은 화면(카드형)에서만 보이는 정렬 막대 — 공통 정렬 상태와 같은 값을 본다 -->
+<div class="sch-mobile-sortbar">
+    <span class="msb-label">정렬</span>
+    <select id="mobile_sort_field" class="sch-ctl" onchange="onScheduleMobileSortField(this.value)">
+        <option value="send_at">발송일시</option>
+        <option value="customer">고객명</option>
+        <option value="template">템플릿</option>
+        <option value="status">상태</option>
+    </select>
+    <button type="button" class="sch-btn" id="mobile_sort_dir" onclick="toggleMobileSortDir()">내림차순 ▼</button>
+</div>
+
+<div class="schedule-table-wrap">
+<table id="schedule_table" class="schedule-table">
+    <colgroup>
+        <col style="width:4%;">
+        <col style="width:14%;">
+        <col style="width:20%;">
+        <col style="width:20.5%;">
+        <col style="width:11.5%;">
+        <col style="width:9.5%;">
+        <col style="width:20.5%;">
+    </colgroup>
+    <thead>
+        <tr>
+            <th data-col-key="gno">연번</th>
+            <th data-sort-field="send_at" data-col-key="when">발송일시</th>
+            <th data-col-key="deal">계약명</th>
+            <th data-sort-field="customer" data-col-key="cust">고객명</th>
+            <th data-sort-field="template" data-col-key="tpl">템플릿</th>
+            <th data-sort-field="status" data-col-key="status">상태</th>
+            <th data-col-key="act">관리</th>
+        </tr>
+    </thead>
+    <tbody id="bucket_upcoming"  class="sch-bucket" data-bucket="upcoming"></tbody>
+    <tbody id="bucket_done"      class="sch-bucket" data-bucket="done"></tbody>
+    <tbody id="bucket_accepted"  class="sch-bucket" data-bucket="accepted"></tbody>
+    <tbody id="bucket_failed"    class="sch-bucket" data-bucket="failed"></tbody>
+    <tbody id="bucket_cancelled" class="sch-bucket" data-bucket="cancelled"></tbody>
+</table>
+</div>
+
+<div class="sch-more">
+    <span id="sch_auto_label" style="font-size:12px; color:#5f6b7a; margin-right:auto; padding-left:2px;"></span>
+    <button type="button" class="sch-linkbtn" onclick="purgeFailed()">실패건 전체삭제</button>
+    <button type="button" class="sch-linkbtn" onclick="purgeCancelled()">취소건 전체삭제</button>
+</div>
+
+<!-- 발송 상세 팝업 — 클릭했을 때만 열린다 -->
+<div class="modal-overlay" id="sch_detail_modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span class="modal-title" id="sch_detail_title">발송 상세</span>
+            <button type="button" class="modal-close" onclick="closeDetail()" aria-label="닫기">&times;</button>
+        </div>
+        <div class="modal-body" id="sch_detail_body"></div>
+    </div>
+</div>
+
+<!-- 목록 공통 정렬 모듈 — JGT_SORT_20261222 -->
+<script>
+const token = localStorage.getItem('token');
+if (!token) location.href = '/login';
+
+/* ══ 상태 영역 5개 (2026-12-24 지침 1) ═══════════════════════════════════════════
+   앞으로 발송할 일정(파랑·펼침) / 발송 완료 내역(초록·펼침) / 접수확인중(주황·접힘) /
+   발송 실패(빨강·접힘) / 발송 취소(회색·접힘) */
+const BUCKETS = [
+    { key: 'upcoming',  label: '앞으로 발송할 일정', open: true },
+    { key: 'done',      label: '발송 완료 내역',     open: true },
+    { key: 'accepted',  label: '접수확인중',        open: false },
+    { key: 'failed',    label: '발송 실패',          open: false },
+    { key: 'cancelled', label: '발송 취소',          open: false },
+];
+const BUCKET_KEYS = BUCKETS.map(function (b) { return b.key; });
+const BUCKET_LABEL = {}; BUCKETS.forEach(function (b) { BUCKET_LABEL[b.key] = b.label; });
+const ST_LABEL = { pending: '예정', processing: '접수완료', accepted: '접수확인중', sent: '완료',
+                   failed: '실패', cancelled: '취소', excluded: '제외' };
+const ST_ORDER = ['failed', 'accepted', 'processing', 'pending', 'sent', 'cancelled', 'excluded'];
+const COLLAPSE_STORE = 'jgt_sched_sections_v1';
+const RETURN_STORE = 'jgt_sched_return_v1';
+
+const state = {
+    type: '', q: '', template: '', date_from: '', date_to: '', group: '',
+    sort_by: '', sort_dir: '', page_size: 20,
+    bucket_page: {}, collapsed: {}, bucket_data: {}, bucket_stale: {},
+    summary: null, focus_bucket: null,
+    batch_id: null, schedule_id: null, customer_id: null,
+};
+BUCKET_KEYS.forEach(function (k) { state.bucket_page[k] = 1; state.collapsed[k] = true; });
+const _bucketSeq = {}; BUCKET_KEYS.forEach(function (k) { _bucketSeq[k] = 0; });
+let _scheduleSort = null;
+
+function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function escAttr(s) { return esc(s); }
+const SCH_WEEKDAY = ['일', '월', '화', '수', '목', '금', '토'];
+function toDate(iso) { const d = new Date(iso); return isNaN(d.getTime()) ? null : d; }
+function pad2(n) { return String(n).padStart(2, '0'); }
+function fmtShort(iso) {
+    if (!iso) return '-';
+    const d = toDate(iso);
+    if (!d) return String(iso).substring(0, 16).replace('T', ' ');
+    return pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function fmtDate(iso) {
+    const d = toDate(iso);
+    if (!d) return iso ? String(iso).substring(0, 10) : '-';
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' (' + SCH_WEEKDAY[d.getDay()] + ')';
+}
+function fmtTime(iso) {
+    const d = toDate(iso);
+    if (!d) return '';
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function fmtFull(iso) {
+    if (!iso) return '-';
+    const d = toDate(iso);
+    if (!d) return String(iso).substring(0, 16).replace('T', ' ');
+    return fmtDate(iso) + ' ' + fmtTime(iso);
+}
+function sameDay(a, b) { return a && b && String(a).substring(0, 10) === String(b).substring(0, 10); }
+function effStatus(s) { return s.effective_status || s.status; }
+function fmtDateInput(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function extractFailMessage(lastResult) {
+    if (!lastResult) return null;
+    const m = String(lastResult).match(/'Message':\s*'([^']*)'/) || String(lastResult).match(/"Message":\s*"([^"]*)"/);
+    return m ? m[1] : null;
+}
+function renderPreviewText(text) {
+    if (!text) return '';
+    return esc(text).replace(/§§(.+?)§§/g, '<b>$1</b>');
+}
+
+/* D-day — 앞으로 발송할 일정에 표시 (오늘이 D-DAY, 지났으면 D+n) */
+function ddayBadge(iso) {
+    const d = toDate(iso);
+    if (!d) return '';
+    const now = new Date();
+    const a = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    const b = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const n = Math.round((a - b) / 86400000);
+    if (n > 0) return '<span class="dday d-future">D-' + n + '</span>';
+    if (n === 0) return '<span class="dday d-today">D-DAY</span>';
+    return '<span class="dday d-over">D+' + (-n) + '</span>';
+}
+
+/* ══ 접힘 상태 저장(localStorage) ═══════════════════════════════════════════════ */
+function loadCollapsed() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(COLLAPSE_STORE) || 'null');
+        if (raw && typeof raw === 'object') {
+            BUCKET_KEYS.forEach(function (k) { if (typeof raw[k] === 'boolean') state.collapsed[k] = raw[k]; });
+            return;
+        }
+    } catch (e) { /* 무시 */ }
+    BUCKETS.forEach(function (b) { state.collapsed[b.key] = !b.open; });
+}
+function saveCollapsed() {
+    try { localStorage.setItem(COLLAPSE_STORE, JSON.stringify(state.collapsed)); } catch (e) { /* 무시 */ }
+}
+
+/* ══ 조회 조건 ════════════════════════════════════════════════════════════════ */
+function filterParams() {
+    const p = {};
+    if (state.schedule_id) { p.schedule_id = state.schedule_id; return p; }
+    if (state.type) p.type = state.type;
+    if (state.batch_id) p.batch_id = state.batch_id;
+    if (state.template) p.template_id = state.template;
+    if (state.q) p.q = state.q;
+    if (state.date_from) p.date_from = state.date_from;
+    if (state.date_to) p.date_to = state.date_to;
+    if (state.group !== '') p.group_id = state.group;
+    if (state.customer_id) p.customer_id = state.customer_id;
+    return p;
+}
+function qs(p) { return new URLSearchParams(p).toString(); }
+
+/* 현재 조건을 주소(URL query)에 반영 — 계약 바로가기 → 돌아오기 때 그대로 되살린다 */
+function syncUrl() {
+    const p = new URLSearchParams();
+    if (state.type) p.set('type', state.type);
+    if (state.q) p.set('q', state.q);
+    if (state.template) p.set('template_id', state.template);
+    if (state.date_from) p.set('date_from', state.date_from);
+    if (state.date_to) p.set('date_to', state.date_to);
+    if (state.group !== '') p.set('group_id', state.group);
+    if (state.customer_id) p.set('customer_id', state.customer_id);
+    if (state.batch_id) p.set('batch_id', state.batch_id);
+    if (state.schedule_id) p.set('schedule_id', state.schedule_id);
+    if (state.sort_by) { p.set('sort_by', state.sort_by); p.set('sort_dir', state.sort_dir || 'asc'); }
+    const s = p.toString();
+    try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '')); } catch (e) { /* 무시 */ }
+}
+
+/* 계약 바로가기를 누르기 전 화면 상태(주소·스크롤 위치)를 기억 */
+function saveReturnState() {
+    try {
+        sessionStorage.setItem(RETURN_STORE, JSON.stringify({
+            url: location.pathname + location.search,
+            scrollY: window.scrollY || window.pageYOffset || 0,
+            ts: Date.now(),
+        }));
+    } catch (e) { /* 무시 */ }
+}
+function readReturnState() {
+    try {
+        const raw = JSON.parse(sessionStorage.getItem(RETURN_STORE) || 'null');
+        if (!raw || !raw.ts || (Date.now() - raw.ts) > 2 * 3600 * 1000) return null;
+        return raw;
+    } catch (e) { return null; }
+}
+
+/* ══ 탭 ══════════════════════════════════════════════════════════════════════ */
+function paintTabs() {
+    document.querySelectorAll('#sch_type_tabs .sch-tab').forEach(function (b) {
+        b.classList.toggle('is-active', (b.dataset.type || '') === (state.type || ''));
+    });
+}
+
+/* ══ 공통 정렬 (JGTSort) ══════════════════════════════════════════════════════ */
+function initScheduleSort() {
+    if (!window.JGTSort) return;
+    _scheduleSort = JGTSort.attach({
+        table: '#schedule_table',
+        key: 'schedules',
+        onChange: function (st) {
+            state.sort_by = st.field || '';
+            state.sort_dir = st.field ? st.dir : '';
+            resetBucketPages();
+            syncUrl();
+            reload();
+        }
+    });
+    if (_scheduleSort) {
+        state.sort_by = _scheduleSort.state.field || '';
+        state.sort_dir = _scheduleSort.state.field ? _scheduleSort.state.dir : '';
+    }
+    syncMobileSortBar();
+}
+function syncMobileSortBar() {
+    const st = (_scheduleSort && _scheduleSort.state) || { field: null, dir: 'desc' };
+    const sel = document.getElementById('mobile_sort_field');
+    if (sel) sel.value = st.field || 'send_at';
+    const dirBtn = document.getElementById('mobile_sort_dir');
+    if (dirBtn) dirBtn.textContent = (st.field ? st.dir : 'desc') === 'asc' ? '오름차순 ▲' : '내림차순 ▼';
+}
+function onScheduleMobileSortField(field) {
+    const st = (_scheduleSort && _scheduleSort.state) || {};
+    const dir = (st.field === field) ? st.dir : 'asc';
+    if (_scheduleSort) _scheduleSort.set(field, dir);
+}
+function toggleMobileSortDir() {
+    const st = (_scheduleSort && _scheduleSort.state) || { field: null, dir: 'desc' };
+    const sel = document.getElementById('mobile_sort_field');
+    const field = st.field || (sel ? sel.value : 'send_at');
+    const curDir = st.field ? st.dir : 'desc';
+    if (_scheduleSort) _scheduleSort.set(field, curDir === 'asc' ? 'desc' : 'asc');
+}
+
+/* ══ 건수 요약 ═══════════════════════════════════════════════════════════════ */
+function bucketCountText(bucket) {
+    const bc = (state.summary && state.summary.bucket_counts && state.summary.bucket_counts[bucket]) || null;
+    if (!bc) return '';
+    const parts = [];
+    if (bc.contract_groups) parts.push('계약 ' + bc.contract_groups.toLocaleString() + '건');
+    if (bc.standalone) parts.push('계약 외 ' + bc.standalone.toLocaleString() + '건');
+    if (!parts.length) parts.push('0건');
+    parts.push('발송 ' + (bc.messages || 0).toLocaleString() + '건');
+    return parts.join(' · ');
+}
+function paintSummary(s) {
+    state.summary = s || {};
+    const sc = state.summary || {};
+    document.getElementById('sch_count_contract').textContent = (sc.contract_count || 0).toLocaleString();
+    document.getElementById('sch_count_msg').textContent = (sc.message_count || 0).toLocaleString();
+    const outPill = document.getElementById('sch_count_out_pill');
+    if (sc.standalone_count) {
+        document.getElementById('sch_count_out').textContent = sc.standalone_count.toLocaleString();
+        outPill.style.display = '';
+    } else { outPill.style.display = 'none'; }
+    BUCKET_KEYS.forEach(function (k) {
+        const el = document.getElementById('sec_cnt_' + k);
+        if (el) el.textContent = bucketCountText(k);
+    });
+    const sel = document.getElementById('sch_template');
+    let html = '<option value="">전체 템플릿 ▾</option>';
+    (sc.templates || []).forEach(function (t) {
+        const label = (t.name || '(이름 없음)') + ' (' + (t.total || 0) + ')';
+        html += '<option value="' + escAttr(t.template_id) + '">' + esc(label) + '</option>';
+    });
+    sel.innerHTML = html;
+    sel.value = state.template || '';
+}
+let _sumSeq = 0;
+async function loadSummary() {
+    const seq = ++_sumSeq;
+    try {
+        const res = await apiFetch('/schedules/summary?' + qs(filterParams()));
+        if (!res.ok) return;
+        const s = await res.json();
+        if (seq === _sumSeq) paintSummary(s);
+    } catch (e) { /* 건수는 없어도 목록은 뜬다 */ }
+}
+
+/* ══ 영역(버킷) 그리기 ════════════════════════════════════════════════════════ */
+function sectionHeadHtml(bucket) {
+    const collapsed = !!state.collapsed[bucket];
+    return '<tr class="sch-sec-row" data-bucket="' + bucket + '"><td colspan="7">'
+        + '<button type="button" class="sch-sec-btn" onclick="toggleBucket(\'' + bucket + '\')" aria-expanded="' + (!collapsed) + '">'
+        + '<span class="sec-arrow" aria-hidden="true">' + (collapsed ? '▸' : '▾') + '</span>'
+        + '<span class="sec-t">' + esc(BUCKET_LABEL[bucket]) + '</span>'
+        + '<span class="sec-c" id="sec_cnt_' + bucket + '">' + esc(bucketCountText(bucket)) + '</span>'
+        + '</button></td></tr>';
+}
+function emptyRowHtml() {
+    return '<tr class="sch-empty-row"><td colspan="7" class="sch-empty">표시할 일정이 없습니다.</td></tr>';
+}
+function pagerRowHtml(bucket, data) {
+    const page = data.page || 1;
+    const totalPages = data.total_pages || 1;
+    if (totalPages <= 1) return '';
+    return '<tr class="sch-bk-foot"><td colspan="7"><div class="sch-bk-pager">'
+        + '<button type="button" onclick="gotoBucketPage(\'' + bucket + '\',' + (page - 1) + ')"' + (page <= 1 ? ' disabled' : '') + '>← 이전</button>'
+        + '<span>계약 ' + (data.total_groups || 0).toLocaleString() + '건 · ' + page + ' / ' + totalPages + ' 페이지</span>'
+        + '<button type="button" onclick="gotoBucketPage(\'' + bucket + '\',' + (page + 1) + ')"' + (page >= totalPages ? ' disabled' : '') + '>다음 →</button>'
+        + '</div></td></tr>';
+}
+
+function shortRole(role, tradeType) {
+    const r = role || '';
+    const lease = (tradeType === '전세' || tradeType === '월세');
+    if (r === '매도/임대인') return lease ? '임대인' : '매도';
+    if (r === '공동 매도/임대인') return lease ? '임대인·공동' : '매도·공동';
+    if (r === '매수/임차인') return lease ? '임차인' : '매수';
+    if (r === '공동 매수/임차인') return lease ? '임차인·공동' : '매수·공동';
+    if (r === '매도/임대인 겸 매수/임차인') return lease ? '임대인 겸 임차인' : '매도 겸 매수';
+    if (r === '수신 고객' || !r) return '';
+    return r;
+}
+
+function recipientsHtml(s) {
+    const list = s.recipients || [];
+    if (!list.length) return '<span class="sch-rc">-</span>';
+    return list.map(function (r) {
+        const st = r.status || 'pending';
+        const role = shortRole(r.role, s.deal_trade_type);
+        const tip = (r.detail || '') + (r.status_label ? '' : '');
+        return '<span class="sch-rc rc-' + esc(st) + '" title="' + escAttr(tip || (r.status_label || '')) + '">'
+            + (role ? '<span class="rc-role">' + esc(role) + '</span>' : '')
+            + '<span class="rc-name">' + esc(r.name || '-') + '</span>'
+            + '<b class="rc-st">' + esc(r.status_label || ST_LABEL[st] || st) + '</b>'
+            + '</span>';
+    }).join('');
+}
+
+function stateChipsHtml(s) {
+    const cnt = {};
+    (s.recipients || []).forEach(function (r) { const st = r.status || 'pending'; cnt[st] = (cnt[st] || 0) + 1; });
+    const keys = ST_ORDER.filter(function (k) { return cnt[k]; });
+    if (!keys.length) return '<span class="st-badge">-</span>';
+    // 숫자를 붙여 한 글자 덩어리로 둔다 — 전역 색 자동입히기(jgt-tones)가 '완료'·'예정' 같은 낱말만 보고
+    // 다른 색으로 덮지 않게(상태 색은 이 화면의 영역 색과 맞춘다)
+    return '<div class="sch-st-wrap">' + keys.map(function (k) {
+        return '<span class="st-badge st-' + esc(k) + '">' + esc(ST_LABEL[k] || k) + ' ' + cnt[k] + '</span>';
+    }).join('') + '</div>';
+}
+
+function groupStripHtml(g) {
+    const first = g[0];
+    const cnt = {};
+    g.forEach(function (s) { (s.recipients || []).forEach(function (r) { const st = r.status || 'pending'; cnt[st] = (cnt[st] || 0) + 1; }); });
+    const keys = ST_ORDER.filter(function (k) { return cnt[k]; });
+    const chips = keys.map(function (k) {
+        return '<span class="st-badge st-' + esc(k) + '">' + esc(ST_LABEL[k] || k) + ' ' + cnt[k] + '</span>';
+    }).join('');
+    let out = '<div class="gh-strip"><div class="gh-chips"><span class="gh-n">일정 <b>' + g.length + '</b>건</span>' + chips + '</div>';
+    if (first.deal_id && first.deal_name !== '(삭제된 계약)') {
+        out += '<a class="deal-link" href="/deals-page?open_deal=' + first.deal_id + '&from=schedules" onclick="saveReturnState()" title="계약 관리에서 이 계약 상세를 바로 엽니다. 돌아오면 검색 조건과 위치를 그대로 되살립니다.">계약 바로가기 →</a>';
+    }
+    out += '</div>';
+    return out;
+}
+
+function dealBlockHtml(d) {
+    const lease = (d.deal_trade_type === '전세' || d.deal_trade_type === '월세');
+    let html = '<div class="deal-name">' + esc(d.deal_name || '(계약명 없음)') + '</div>';
+    html += '<div class="deal-meta">';
+    if (d.deal_trade_type) html += '<span class="deal-tag' + (lease ? ' rent' : '') + '">' + esc(d.deal_trade_type) + '</span>';
+    const props = [];
+    if (d.property_name) props.push(esc(d.property_name));
+    let ho = '';
+    if (d.property_dong) ho += d.property_dong + '동 ';
+    if (d.property_ho) ho += d.property_ho + '호';
+    if (ho.trim()) props.push(esc(ho.trim()));
+    if (d.property_type) props.push(esc(d.property_type));
+    if (props.length) html += '<span class="deal-prop">' + props.join(' · ') + '</span>';
+    html += '</div>';
+    // 당사자 — 공동명의자까지 (recipients 에 매도/임대인·매수/임차인·공동이 모두 있다)
+    const ownerRoles = ['매도/임대인', '공동 매도/임대인'];
+    const buyerRoles = ['매수/임차인', '공동 매수/임차인'];
+    const owners = [], buyers = [];
+    (d.recipients || []).forEach(function (r) {
+        if (ownerRoles.indexOf(r.role) >= 0) owners.push(r.name);
+        else if (buyerRoles.indexOf(r.role) >= 0) buyers.push(r.name);
+        else if (r.role === '매도/임대인 겸 매수/임차인') { owners.push(r.name); buyers.push(r.name); }
+    });
+    const owLb = lease ? '임대인' : '매도', bwLb = lease ? '임차인' : '매수';
+    html += '<div class="deal-parties">';
+    if (owners.length) html += '<span class="dp-owner"><b>' + owLb + '</b>' + esc(owners.join('·')) + '</span>';
+    if (owners.length && buyers.length) html += '<span class="dp-to">→</span>';
+    if (buyers.length) html += '<span class="dp-buyer"><b>' + bwLb + '</b>' + esc(buyers.join('·')) + '</span>';
+    html += '</div>';
+    return html;
+}
+
+function dealGroupHeadHtml(g) {
+    const first = g[0];
+    // 세로 합치기 칸(rowspan)은 그룹 머리줄 1줄 + 일정 줄 g.length 줄 = g.length + 1 줄을 덮는다
+    const span = g.length + 1;
+    return '<tr class="sch-ghead" data-gkey="' + escAttr(first.group_key) + '">'
+        + '<td class="gno" rowspan="' + span + '"><span class="gno-num">' + first.group_no + '</span></td>'
+        + '<td class="deal-cell" rowspan="' + span + '">' + dealBlockHtml(first) + '</td>'
+        + '<td class="gh-strip" colspan="5">' + groupStripHtml(g) + '</td>'
+        + '</tr>';
+}
+
+function scheduleRowHtml(s, bucket, opts) {
+    opts = opts || {};
+    const st = effStatus(s);
+    const whenIso = s.sent_at || s.send_at;
+    let whenHtml = '';
+    if (bucket === 'upcoming') whenHtml += ddayBadge(s.send_at);
+    whenHtml += '<span class="when-main">' + esc(fmtDate(whenIso)) + '</span>'
+        + '<span class="when-time">' + esc(fmtTime(whenIso)) + '</span>';
+    if (s.sent_at && !sameDay(s.sent_at, s.send_at)) {
+        whenHtml += '<span class="sch-when-sub">예정 ' + esc(fmtShort(s.send_at)) + '</span>';
+    }
+    // 좁은 화면(카드)에서만 보이는 줄 머리 — 연번·계약명(그룹 머리와 같은 연번)
+    const lease = (s.deal_trade_type === '전세' || s.deal_trade_type === '월세');
+    let mHead = '<div class="sch-m-head"><span class="m-gno">' + s.group_no + '</span>'
+        + '<span class="m-deal">' + esc(s.deal_name || '-') + '</span>'
+        + (s.deal_trade_type ? '<span class="m-tag">' + esc(s.deal_trade_type) + '</span>' : '');
+    if (opts.inGroup && opts.first && s.deal_id && s.deal_name !== '(삭제된 계약)') {
+        mHead += '<a class="deal-link" href="/deals-page?open_deal=' + s.deal_id + '&from=schedules" onclick="saveReturnState()">계약 바로가기 →</a>';
+    }
+    mHead += '</div>';
+
+    let act = '<button type="button" class="btn-small" onclick="openDetail(' + s.id + ')">상세보기</button>';
+    if (st === 'pending') {
+        act += '<button type="button" class="sch-chip" onclick="sendOneNow(' + s.id + ')">지금전송</button>'
+            + '<button type="button" class="sch-chip danger" onclick="cancelSchedule(' + s.id + ')">취소</button>';
+    } else if (s.status === 'failed' && s.resendable) {
+        act += '<button type="button" class="sch-chip blue" onclick="resendSchedule(' + s.id + ')">재발송</button>';
+    }
+    let tds = '';
+    if (!opts.inGroup) {
+        tds += '<td class="gno"><span class="gno-num sm">' + s.group_no + '</span></td>';
+        tds += '<td class="when-cell">' + mHead + whenHtml + '</td>';
+        tds += '<td class="deal-cell"><div class="deal-name" style="font-size:13.5px;">' + esc(s.deal_name || '-') + '</div></td>';
+        tds += '<td class="name-cell"><div class="sch-rcs">' + recipientsHtml(s) + '</div></td>';
+    } else {
+        tds += '<td class="when-cell">' + mHead + whenHtml + '</td>';
+        tds += '<td class="name-cell"><div class="sch-rcs">' + recipientsHtml(s) + '</div></td>';
+    }
+    tds += '<td class="tpl-cell">' + esc(s.template_name || '-') + '</td>';
+    tds += '<td class="state-cell">' + stateChipsHtml(s) + '</td>';
+    tds += '<td class="act-cell"><div class="sch-actions">' + act + '</div></td>';
+    const cls = 'schedule-row' + (opts.inGroup ? (opts.first ? ' g-start' : '') : ' g-single');
+    return '<tr class="' + cls + '" data-id="' + s.id + '" data-gkey="' + escAttr(s.group_key || '') + '" data-gno="' + s.group_no + '">' + tds + '</tr>';
+}
+
+function buildBucketRows(bucket, items) {
+    const out = [];
+    let i = 0;
+    while (i < items.length) {
+        const gkey = items[i].group_key;
+        const g = [];
+        while (i < items.length && items[i].group_key === gkey) { g.push(items[i]); i++; }
+        const first = g[0];
+        if (first.deal_id) {
+            out.push(dealGroupHeadHtml(g));
+            g.forEach(function (s, k) { out.push(scheduleRowHtml(s, bucket, { inGroup: true, first: k === 0 })); });
+        } else {
+            g.forEach(function (s) { out.push(scheduleRowHtml(s, bucket, { inGroup: false })); });
+        }
+    }
+    return out;
+}
+
+function renderBucket(bucket) {
+    const tbody = document.getElementById('bucket_' + bucket);
+    if (!tbody) return;
+    const data = state.bucket_data[bucket];
+    const rows = [sectionHeadHtml(bucket)];
+    if (data) {
+        const items = data.items || [];
+        if (!items.length) rows.push(emptyRowHtml());
+        else rows.push.apply(rows, buildBucketRows(bucket, items));
+        const pg = pagerRowHtml(bucket, data);
+        if (pg) rows.push(pg);
+    } else if (!state.collapsed[bucket]) {
+        rows.push('<tr class="sch-empty-row"><td colspan="7" class="sch-empty">불러오는 중...</td></tr>');
+    }
+    tbody.innerHTML = rows.join('');
+    tbody.classList.toggle('is-collapsed', !!state.collapsed[bucket]);
+}
+
+function updateSectionHead(bucket) {
+    const tbody = document.getElementById('bucket_' + bucket);
+    if (!tbody) return;
+    const old = tbody.querySelector('tr.sch-sec-row');
+    if (old) old.outerHTML = sectionHeadHtml(bucket);
+    tbody.classList.toggle('is-collapsed', !!state.collapsed[bucket]);
+}
+
+async function loadBucket(bucket) {
+    const seq = ++_bucketSeq[bucket];
+    const p = Object.assign(filterParams(), {
+        grouped: 1, bucket: bucket,
+        page: state.bucket_page[bucket] || 1, page_size: state.page_size,
+    });
+    if (state.sort_by) { p.sort_by = state.sort_by; p.sort_dir = state.sort_dir || 'asc'; }
+    try {
+        const res = await apiFetch('/schedules?' + qs(p));
+        if (!res.ok) return;
+        const data = await res.json();
+        if (seq !== _bucketSeq[bucket]) return;
+        state.bucket_page[bucket] = data.page || 1;
+        state.bucket_data[bucket] = data;
+        state.bucket_stale[bucket] = false;
+        renderBucket(bucket);
+    } catch (e) {
+        if (!state.bucket_data[bucket]) {
+            state.bucket_data[bucket] = { items: [], total_groups: 0, page: 1, total_pages: 1 };
+        }
+        renderBucket(bucket);
+    }
+}
+
+function toggleBucket(bucket) {
+    state.collapsed[bucket] = !state.collapsed[bucket];
+    saveCollapsed();
+    updateSectionHead(bucket);
+    if (!state.collapsed[bucket] && (!state.bucket_data[bucket] || state.bucket_stale[bucket])) {
+        loadBucket(bucket);
+    }
+}
+function gotoBucketPage(bucket, p) {
+    if (p < 1) return;
+    state.bucket_page[bucket] = p;
+    loadBucket(bucket);
+}
+function resetBucketPages() {
+    BUCKET_KEYS.forEach(function (k) { state.bucket_page[k] = 1; state.bucket_stale[k] = true; });
+}
+async function reload(opts) {
+    opts = opts || {};
+    await Promise.all([loadSummary()].concat(BUCKET_KEYS.filter(function (k) { return !state.collapsed[k]; })
+        .map(function (k) { return loadBucket(k); })));
+    BUCKET_KEYS.forEach(function (k) { if (state.collapsed[k]) updateSectionHead(k); });
+    _restartAutoRefreshCountdown();
+    renderTodaySendStats();
+}
+function afterFilterChange() {
+    resetBucketPages();
+    syncUrl();
+    reload();
+}
+
+/* ══ 탭·필터 조작 ═════════════════════════════════════════════════════════════ */
+document.getElementById('sch_type_tabs').addEventListener('click', function (e) {
+    const b = e.target.closest('.sch-tab');
+    if (!b) return;
+    state.type = b.dataset.type || '';
+    paintTabs();
+    afterFilterChange();
+});
+document.getElementById('sch_template').addEventListener('change', function () {
+    state.template = this.value || '';
+    afterFilterChange();
+});
+function applySearch() {
+    state.q = document.getElementById('sch_q').value.trim();
+    afterFilterChange();
+}
+document.getElementById('sch_search_btn').addEventListener('click', applySearch);
+document.getElementById('sch_q').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); applySearch(); }
+});
+let _lastScheduleTypingAt = 0;
+document.getElementById('sch_q').addEventListener('input', function () { _lastScheduleTypingAt = Date.now(); });
+
+document.getElementById('sch_period').addEventListener('change', function () {
+    const v = this.value;
+    const today = new Date();
+    const box = document.getElementById('sch_custom_period');
+    if (v === 'custom') { box.style.display = 'flex'; return; }
+    box.style.display = 'none';
+    if (!v) { state.date_from = ''; state.date_to = ''; }
+    else if (v === 'today') { state.date_from = state.date_to = fmtDateInput(today); }
+    else { const days = parseInt(v, 10) || 6; state.date_from = fmtDateInput(new Date(today.getTime() - (days - 1) * 86400000)); state.date_to = fmtDateInput(today); }
+    afterFilterChange();
+});
+function onCustomDateChange() {
+    state.date_from = document.getElementById('sch_date_from').value || '';
+    state.date_to = document.getElementById('sch_date_to').value || '';
+    document.getElementById('sch_period').value = 'custom';
+    document.getElementById('sch_custom_period').style.display = 'flex';
+    afterFilterChange();
+}
+document.getElementById('sch_date_from').addEventListener('change', onCustomDateChange);
+document.getElementById('sch_date_to').addEventListener('change', onCustomDateChange);
+
+document.getElementById('sch_group').addEventListener('change', function () {
+    state.group = this.value;
+    afterFilterChange();
+});
+document.getElementById('sch_refresh_btn').addEventListener('click', function () { reload(); });
+document.getElementById('sch_reset_btn').addEventListener('click', resetFilters);
+
+function resetFilters() {
+    state.type = ''; state.q = ''; state.template = '';
+    state.date_from = ''; state.date_to = ''; state.group = '';
+    state.sort_by = ''; state.sort_dir = '';
+    state.batch_id = null; state.schedule_id = null; state.customer_id = null;
+    document.getElementById('sch_q').value = '';
+    document.getElementById('sch_period').value = '';
+    document.getElementById('sch_custom_period').style.display = 'none';
+    document.getElementById('sch_date_from').value = '';
+    document.getElementById('sch_date_to').value = '';
+    document.getElementById('sch_group').value = '';
+    hideBanner();
+    try { sessionStorage.removeItem(RETURN_STORE); } catch (e) { /* 무시 */ }
+    if (_scheduleSort) _scheduleSort.clear(true);
+    state.sort_by = ''; state.sort_dir = '';
+    paintTabs(); syncMobileSortBar();
+    history.replaceState(null, '', location.pathname);
+    BUCKET_KEYS.forEach(function (k) { state.bucket_data[k] = null; });
+    resetBucketPages();
+    reload();
+}
+
+/* ══ 자동 새로고침 ═══════════════════════════════════════════════════════════ */
+let _autoTimer = null, _autoRemain = 0, _autoPaused = false, _hasPendingOnScreen = false;
+function _autoIntervalSec() { return _hasPendingOnScreen ? 10 : 60; }
+function _autoShouldPause() {
+    if (document.hidden) return true;
+    if (document.querySelector('#sch_detail_modal.show')) return true;
+    if (Date.now() - _lastScheduleTypingAt < 4000) return true;
+    const ae = document.activeElement;
+    if (ae && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) return true;
+    return false;
+}
+function _updateAutoLabel() {
+    const el = document.getElementById('sch_auto_label');
+    if (!el) return;
+    el.textContent = _autoPaused ? '자동 새로고침 일시정지' : ('자동 새로고침 ' + _autoRemain + '초');
+}
+function _autoTick() {
+    if (_autoShouldPause()) { _autoPaused = true; _updateAutoLabel(); return; }
+    _autoPaused = false;
+    _autoRemain = Math.max(0, _autoRemain - 1);
+    if (_autoRemain <= 0) {
+        _autoRemain = _autoIntervalSec();
+        reload({ auto: true });
+    }
+    _updateAutoLabel();
+}
+function _restartAutoRefreshCountdown() {
+    const upd = (state.bucket_data.upcoming && (state.bucket_data.upcoming.items || []).length) ? 1 : 0;
+    _hasPendingOnScreen = !!upd;
+    _autoRemain = _autoIntervalSec();
+    _updateAutoLabel();
+}
+function startAutoRefresh() {
+    if (_autoTimer) clearInterval(_autoTimer);
+    _autoRemain = _autoIntervalSec();
+    _autoTimer = setInterval(_autoTick, 1000);
+}
+document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) { _autoRemain = 1; _updateAutoLabel(); }
+});
+
+/* ══ 예치금 ══════════════════════════════════════════════════════════════════ */
+async function renderDeposit() {
+    try {
+        const res = await apiFetch('/agents/me/balsongking/balance');
+        if (!res.ok) return;
+        const d = await res.json();
+        if (!d.configured) return;
+        document.getElementById('sch_deposit').style.display = 'flex';
+        if (!d.ok) { document.getElementById('sch_deposit_amt').textContent = '조회 실패'; return; }
+        document.getElementById('sch_deposit_amt').textContent = Number(d.cash || 0).toLocaleString() + '원';
+        if (d.cash_notice && window.cashHoldBannerHtml) {
+            document.getElementById('sch_cash_notice').innerHTML = cashHoldBannerHtml(d.cash_notice);
+        }
+    } catch (e) { /* 무시 */ }
+}
+
+/* ══ 오늘 발송·정기발송 예약 배지 ════════════════════════════════════════════ */
+let _todayStatsSeq = 0;
+async function renderTodaySendStats() {
+    const el = document.getElementById('today_send_badge');
+    if (!el) return;
+    const seq = ++_todayStatsSeq;
+    try {
+        const res = await apiFetch('/schedules/today-stats');
+        if (!res.ok) return;
+        const d = await res.json();
+        if (seq !== _todayStatsSeq) return;
+        const sub = [];
+        if (d.planned) sub.push('예정 <b>' + d.planned + '</b>건');
+        if (d.failed) sub.push('<span class="tb-fail">실패 <b>' + d.failed + '</b>건</span>');
+        if (d.legacy_timeout) sub.push('<span title="옛 규칙으로 실패로 남았지만 실제로는 발송킹 접수된 건">확인중(과거) <b>' + d.legacy_timeout + '</b>건</span>');
+        const confirmed = (d.sent_confirmed != null) ? d.sent_confirmed : (d.sent || 0);
+        const accepted = d.sent_accepted || 0;
+        let html = '<span class="tb-main" title="오늘 00:00부터 지금까지: 전송확인 = 발송킹 결과로 수신 성공을 확인한 건 / 접수확인중 = 발송킹 접수(Result:OK·job_no)만 되고 결과 회신이 지연된 건">'
+            + '<span class="tb-main-line">📨 오늘 발송: 전송확인 <span class="tb-num">' + confirmed + '</span>건'
+            + ' · 접수확인중 <span class="tb-num">' + accepted + '</span>건';
+        if (sub.length) html += '<span class="tb-sub"> · ' + sub.join(' · ') + '</span>';
+        html += '</span></span>';
+        const campTotal = d.campaign_scheduled || 0;
+        const campToday = d.campaign_scheduled_today || 0;
+        const tip = '정기발송으로 예약된 알림톡 중 아직 나가지 않은 건수'
+            + (campToday > 0 ? ' (그중 오늘 ' + campToday + '건)' : '')
+            + ' — 누르면 정기발송 화면으로 이동합니다';
+        html += '<a class="tb-camp" href="/campaigns-page" title="' + tip + '">'
+            + '<span>🔁 정기발송 예약: <span class="tb-num">' + campTotal + '</span>건'
+            + ' <span class="tb-go" aria-hidden="true">›</span>'
+            + (campToday > 0 ? ' <span class="tb-camp-today">(오늘 ' + campToday + '건)</span>' : '') + '</span></a>';
+        el.innerHTML = html;
+        el.style.display = 'flex';
+    } catch (e) { /* 무시 */ }
+}
+
+/* ══ 상세보기 팝업 ════════════════════════════════════════════════════════════ */
+let _detailData = null;
+async function openDetail(id) {
+    const modal = document.getElementById('sch_detail_modal');
+    const body = document.getElementById('sch_detail_body');
+    document.getElementById('sch_detail_title').textContent = '발송 상세';
+    body.innerHTML = '<div style="padding:24px 0; text-align:center; color:#5f6b7a;">불러오는 중...</div>';
+    modal.classList.add('show');
+    try {
+        const res = await apiFetch('/schedules/' + id + '/detail');
+        if (!res.ok) { body.innerHTML = '<div style="padding:24px 0; text-align:center; color:#b3382c;">상세 정보를 불러오지 못했습니다.</div>'; return; }
+        _detailData = await res.json();
+        renderDetail(_detailData);
+    } catch (e) {
+        body.innerHTML = '<div style="padding:24px 0; text-align:center; color:#b3382c;">서버에 연결할 수 없습니다.</div>';
+    }
+}
+function closeDetail() {
+    document.getElementById('sch_detail_modal').classList.remove('show');
+    _detailData = null;
+}
+function telLink(phone) {
+    const raw = String(phone || '').trim();
+    if (!raw) return '-';
+    const digits = raw.replace(/[^0-9+]/g, '');
+    if (!digits) return esc(raw);
+    return '<a class="tel" href="tel:' + escAttr(digits) + '">' + esc(raw) + '</a>';
+}
+function renderDetail(d) {
+    document.getElementById('sch_detail_title').textContent = '발송 상세 — ' + (d.template_name || '');
+    const rc = d.recipients || [];
+    const first = rc[0] || {};
+    let dealLine = '-';
+    if (d.deal) {
+        dealLine = esc(d.deal.deal_name || '-');
+        if (d.deal.property_name) dealLine += ' <span style="color:#3a4654;">·</span> ' + esc(d.deal.property_name);
+    } else if (d.campaign_name) {
+        dealLine = '정기발송 · ' + esc(d.campaign_name);
+    } else if (d.send_kind === 'instant') {
+        dealLine = '지금발송';
+    }
+    const failReason = (d.status === 'failed' && d.confirm_state !== 'legacy_timeout') ? (d.memo || extractFailMessage(d.last_result) || '사유 확인 불가') : (d.memo || '');
+    let html = '<div class="sch-d-grid">'
+        + '<div class="sch-d-k">상태</div><div class="sch-d-v"><span class="sch-rst ' + esc(d.status) + '">' + esc(d.status_label) + '</span>'
+        + (d.confirm_state === 'accepted' ? ' <span style="color:#8a5200;">발송킹 접수(Result:OK·job_no) 완료 · 실제 전송 결과 회신 지연</span>' : '')
+        + (d.confirm_state === 'legacy_timeout' ? ' <span style="color:#8a5200;">옛 규칙으로 실패로 남은 행 — 실제로는 발송킹 접수된 건이니 재발송하지 말고 고객 수신 여부를 확인하세요</span>' : '')
+        + (d.status === 'failed' && failReason ? ' — ' + esc(failReason) : '') + '</div>'
+        + '<div class="sch-d-k">발송 유형</div><div class="sch-d-v">' + esc(d.send_kind_label) + ' · ' + esc(d.timing_label) + '</div>'
+        + '<div class="sch-d-k">관련 계약</div><div class="sch-d-v">' + dealLine + '</div>'
+        + '<div class="sch-d-k">발송 예정일시</div><div class="sch-d-v">' + esc(fmtFull(d.send_at)) + '</div>'
+        + '<div class="sch-d-k">실제 발송일시</div><div class="sch-d-v">' + esc(d.sent_at ? fmtFull(d.sent_at) : (d.status === 'sent' ? '-' : '아직 발송 전')) + '</div>';
+    if (rc.length === 1) {
+        html += '<div class="sch-d-k">수신 고객</div><div class="sch-d-v">' + esc(first.name || '-') + ' ' + telLink(first.phone) + '</div>';
+    }
+    if (failReason && d.status === 'failed') {
+        html += '<div class="sch-d-k">실패 사유</div><div class="sch-d-v" style="color:#c0392b;">' + esc(failReason) + '</div>';
+    }
+    html += '</div>';
+
+    html += '<div class="sch-d-sec">실제 발송된 알림톡 내용' + (rc.length > 1 ? ' <span style="font-weight:500; color:#3a4654;">(고객 이름을 누르면 그 고객에게 간 내용)</span>' : '') + '</div>'
+        + '<div class="sch-msg" id="sch_detail_msg">' + renderPreviewText((first && first.content) || d.preview_text || '(내용 없음)') + '</div>';
+
+    if (rc.length) {
+        html += '<div class="sch-d-sec">고객별 발송 결과 <span style="font-weight:500; color:#3a4654;">(' + rc.length + '명)</span></div>'
+            + '<table class="sch-rc-table"><thead><tr><th>구분</th><th>고객명</th><th>연락처</th><th>결과</th><th>사유 · 발송일시</th></tr></thead><tbody>';
+        rc.forEach(function (r, i) {
+            const extra = [];
+            if (r.detail) extra.push(esc(r.detail));
+            if (r.sent_at) extra.push(fmtFull(r.sent_at));
+            html += '<tr>'
+                + '<td>' + esc(r.role || '-') + '</td>'
+                + '<td>' + (r.content ? '<button type="button" class="sch-rc-btn" onclick="showDetailContent(' + i + ')">' + esc(r.name || '-') + '</button>' : esc(r.name || '-')) + '</td>'
+                + '<td>' + telLink(r.phone) + '</td>'
+                + '<td><span class="sch-rst ' + esc(r.status) + '">' + esc(r.status_label) + '</span></td>'
+                + '<td>' + (extra.join(' · ') || '-') + '</td>'
+                + '</tr>';
+        });
+        html += '</tbody></table>';
+    }
+
+    let acts = '';
+    if (d.status === 'pending') {
+        acts += '<button type="button" class="btn btn-primary" onclick="sendOneNow(' + d.id + ')">지금전송</button>'
+            + '<button type="button" class="btn btn-gray" onclick="cancelSchedule(' + d.id + ')">이 건 취소</button>'
+            + '<button type="button" class="btn btn-gray" onclick="cancelAllSchedule(' + d.id + ')">함께 편성된 예정 전체 취소</button>';
+    } else if (d.status === 'failed' && d.resendable) {
+        acts += '<button type="button" class="btn btn-primary" onclick="resendSchedule(' + d.id + ')">재발송</button>';
+    }
+    if (['sent', 'failed', 'cancelled'].indexOf(d.status) >= 0) {
+        acts += '<button type="button" class="btn btn-gray" style="color:#b3382c;" onclick="deleteOneSchedule(' + d.id + ')">삭제</button>';
+    }
+    acts += '<button type="button" class="btn btn-gray" onclick="closeDetail()">닫기</button>';
+    html += '<div class="sch-d-actions">' + acts + '</div>';
+    document.getElementById('sch_detail_body').innerHTML = html;
+}
+function showDetailContent(idx) {
+    if (!_detailData || !_detailData.recipients || !_detailData.recipients[idx]) return;
+    const r = _detailData.recipients[idx];
+    document.getElementById('sch_detail_msg').innerHTML = renderPreviewText(r.content || '(내용 없음)');
+}
+document.getElementById('sch_detail_modal').addEventListener('click', function (e) { if (e.target === this) closeDetail(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.getElementById('sch_detail_modal').classList.contains('show')) closeDetail(); });
+
+/* ══ 동작 (기존 기능 유지) ══════════════════════════════════════════════════ */
+async function sendOneNow(scheduleId) {
+    if (!await showConfirm('이 알림톡을 지금 즉시 발송합니다.\n예정 시각이 아니어도 강제 발송됩니다.\n\n계속하시겠습니까?')) return;
+    try {
+        const res = await apiFetch('/schedules/' + scheduleId + '/send-now', { method: 'POST' });
+        const result = await res.json();
+        if (res.ok) {
+            let msg = '발송 처리 완료\n\n대상: ' + result.total_targets + '건\n접수: ' + result.sent + '건\n접수 실패: ' + result.failed + '건';
+            if (result.excluded_no_consent > 0) msg += '\n제외(수신미동의): ' + result.excluded_no_consent + '건';
+            if (result.fail_details && result.fail_details.length) {
+                msg += '\n\n[실패 사유]';
+                result.fail_details.forEach(function (f) { msg += '\n· ' + f.name + ' → ' + f.message + ' (코드: ' + f.code + ')'; });
+            }
+            showNotice(msg);
+            closeDetail();
+            await reload();
+        } else {
+            showNotice('발송 처리 실패: ' + (result.detail || '알 수 없는 오류'));
+        }
+    } catch (e) { showNotice('서버에 연결할 수 없습니다.'); }
+}
+async function cancelSchedule(scheduleId) {
+    if (!await showConfirm('이 알림톡 발송 예정을 취소합니다.\n계속하시겠습니까?')) return;
+    try {
+        const res = await apiFetch('/schedules/' + scheduleId + '/cancel', { method: 'POST' });
+        const result = await res.json();
+        if (res.ok) { showNotice('취소되었습니다.'); closeDetail(); await reload(); }
+        else showNotice('취소 실패: ' + (result.detail || '알 수 없는 오류'));
+    } catch (e) { showNotice('서버에 연결할 수 없습니다.'); }
+}
+async function cancelAllSchedule(scheduleId) {
+    if (!await showConfirm('이 건과 함께 편성된 발송 예정 건 전체를 취소합니다.\n계속하시겠습니까?')) return;
+    try {
+        const res = await apiFetch('/schedules/' + scheduleId + '/cancel-all', { method: 'POST' });
+        const result = await res.json();
+        if (res.ok) { showNotice((result.cancelled || 0) + '건이 취소되었습니다.'); closeDetail(); await reload(); }
+        else showNotice('취소 실패: ' + (result.detail || '알 수 없는 오류'));
+    } catch (e) { showNotice('서버에 연결할 수 없습니다.'); }
+}
+async function resendSchedule(scheduleId) {
+    let group;
+    try {
+        const res = await apiFetch('/schedules/' + scheduleId + '/resend-group');
+        group = await res.json();
+        if (!res.ok) { showNotice('재발송 확인 실패: ' + (group.detail || '알 수 없는 오류')); return; }
+    } catch (e) { showNotice('서버에 연결할 수 없습니다.'); return; }
+    if (group.siblings && group.siblings.length > 0) {
+        showNotice('이 건과 함께 편성된 재발송 가능한 실패건이 ' + group.siblings.length + '건 더 있습니다.\n\n재발송하면 발송예정일시를 현재시각으로 해 새 건으로 등록되고, 즉시 발송을 시도합니다.',
+            [
+                { label: '선택 1건만 재발송', className: 'btn btn-gray', order: 1, onClick: function () { closeNotice(); doResendSchedule(scheduleId, 'one'); } },
+                { label: '함께 편성된 모든 실패건 재발송(' + (group.siblings.length + 1) + '건)', className: 'btn btn-primary', order: 1, onClick: function () { closeNotice(); doResendSchedule(scheduleId, 'group'); } },
+            ], { order: -1, breakAfter: true });
+        return;
+    }
+    if (!await showConfirm('이 실패 건을 재발송합니다.\n발송예정일시를 현재시각으로 해 새 건으로 등록되고 즉시 발송을 시도합니다.\n계속하시겠습니까?')) return;
+    await doResendSchedule(scheduleId, 'one');
+}
+async function doResendSchedule(scheduleId, scope) {
+    try {
+        const res = await apiFetch('/schedules/' + scheduleId + '/resend', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scope: scope }),
+        });
+        const result = await res.json();
+        if (res.ok) {
+            let msg = (result.resent || 0) + '건이 재발송 등록되었습니다.';
+            const sr = result.send_result;
+            if (sr && sr.queued) msg += '\n\n지금발송 배치로 접수되어 순차 발송 중입니다.';
+            else if (sr) msg += '\n\n대상: ' + (sr.total_targets ?? '-') + '건\n접수: ' + (sr.sent ?? '-') + '건\n접수 실패: ' + (sr.failed ?? '-') + '건';
+            showNotice(msg);
+            closeDetail();
+            await reload();
+        } else showNotice('재발송 실패: ' + (result.detail || '알 수 없는 오류'));
+    } catch (e) { showNotice('서버에 연결할 수 없습니다.'); }
+}
+async function deleteOneSchedule(id) {
+    if (!await showConfirm('이 스케줄을 완전 삭제합니다.\n삭제 후에는 복구할 수 없습니다.\n계속하시겠습니까?')) return;
+    try {
+        const res = await apiFetch('/schedules/delete-selected', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids: [id] }),
+        });
+        const r = await res.json().catch(function () { return {}; });
+        if (!res.ok) { showNotice('삭제 실패: ' + (r.detail || '알 수 없는 오류')); return; }
+        showNotice((r.deleted || 0) + '건이 삭제되었습니다.');
+        closeDetail();
+        await reload();
+    } catch (e) { showNotice('서버에 연결할 수 없습니다.'); }
+}
+async function purgeFailed() {
+    let sum;
+    try {
+        const res = await apiFetch('/schedules/failed-summary');
+        if (!res.ok) { showNotice('실패건 조회에 실패했습니다.'); return; }
+        sum = await res.json();
+    } catch (e) { showNotice('서버에 연결할 수 없습니다.'); return; }
+    if (!sum.count) { showNotice('삭제할 실패건이 없습니다.'); return; }
+    const oldest = sum.oldest_send_at ? fmtFull(sum.oldest_send_at) : '-';
+    showNotice('실패건 ' + sum.count.toLocaleString() + '건을 모두 완전 삭제합니다.\n가장 오래된 건의 발송예정일시: ' + oldest + '\n\n삭제 후에는 복구할 수 없습니다.', [
+        { label: '삭제실행', className: 'btn btn-red', order: -1, onClick: async function () { closeNotice(); await runPurge('/schedules/failed'); } },
+        { label: '실패건 전체보기', className: 'btn btn-gray', order: 0, onClick: function () { closeNotice(); focusBucket('failed'); } },
+    ], { label: '취소', order: 1 });
+}
+async function purgeCancelled() {
+    if (!await showConfirm('취소된 스케줄을 전체 완전 삭제합니다.\n삭제 후에는 복구할 수 없습니다.\n계속하시겠습니까?')) return;
+    await runPurge('/schedules/cancelled');
+}
+async function runPurge(url) {
+    try {
+        const res = await apiFetch(url, { method: 'DELETE' });
+        const r = await res.json().catch(function () { return {}; });
+        if (!res.ok) { showNotice('삭제 실패: ' + (r.detail || '알 수 없는 오류')); return; }
+        showNotice((r.deleted || 0).toLocaleString() + '건이 삭제되었습니다.');
+        await reload();
+    } catch (e) { showNotice('서버에 연결할 수 없습니다.'); }
+}
+function focusBucket(bucket) {
+    if (!bucket) return;
+    BUCKET_KEYS.forEach(function (k) { state.collapsed[k] = (k !== bucket); });
+    saveCollapsed();
+    BUCKET_KEYS.forEach(function (k) { updateSectionHead(k); });
+    state.bucket_stale[bucket] = true;
+    if (!state.bucket_data[bucket]) loadBucket(bucket); else loadBucket(bucket);
+    const el = document.getElementById('bucket_' + bucket);
+    if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
+}
+
+/* ══ 배너·초기 진입 ═════════════════════════════════════════════════════════ */
+function showBanner(text) {
+    const b = document.getElementById('sch_banner');
+    b.textContent = text; b.classList.add('show');
+}
+function hideBanner() {
+    const b = document.getElementById('sch_banner');
+    b.textContent = ''; b.classList.remove('show');
+}
+let _pendingGroupId = null;
+function applyUrlFilter() {
+    const p = new URLSearchParams(location.search);
+    const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+    const type = p.get('type');
+    if (type && ['instant', 'campaign', 'auto', 'deal', 'welcome'].indexOf(type) >= 0) state.type = type;
+    const tpl = p.get('template_id');
+    if (tpl && /^\d+$/.test(tpl)) state.template = tpl;
+    const q = p.get('q');
+    if (q && q.trim()) { state.q = q.trim().slice(0, 100); document.getElementById('sch_q').value = state.q; }
+    const sb = p.get('sort_by');
+    if (sb) { state.sort_by = sb; state.sort_dir = (p.get('sort_dir') === 'desc' ? 'desc' : 'asc'); }
+    const df = p.get('date_from'), dt = p.get('date_to');
+    if ((df && isoDate.test(df)) || (dt && isoDate.test(dt))) {
+        if (df && isoDate.test(df)) { state.date_from = df; document.getElementById('sch_date_from').value = df; }
+        if (dt && isoDate.test(dt)) { state.date_to = dt; document.getElementById('sch_date_to').value = dt; }
+        document.getElementById('sch_period').value = 'custom';
+        document.getElementById('sch_custom_period').style.display = 'flex';
+        showBanner('선택한 날짜(' + (df || '') + (dt && dt !== df ? ' ~ ' + dt : '') + ')의 건만 보고 있습니다. 다른 스케줄을 보려면 "초기화"를 눌러주세요.');
+    }
+    const batchId = p.get('batch_id');
+    if (batchId && /^\d+$/.test(batchId)) {
+        state.batch_id = parseInt(batchId, 10); state.type = 'instant';
+        showBanner('지금발송 배치 #' + state.batch_id + '의 건만 보고 있습니다. 다른 스케줄을 보려면 "초기화"를 눌러주세요.');
+    }
+    const cid = p.get('customer_id');
+    if (cid && /^\d+$/.test(cid)) {
+        state.customer_id = parseInt(cid, 10);
+        showBanner('고객 "' + ((p.get('customer_name') || ('#' + state.customer_id)).slice(0, 50)) + '"의 알림톡 내역만 보고 있습니다. 다른 스케줄을 보려면 "초기화"를 눌러주세요.');
+    }
+    const sid = p.get('schedule_id');
+    if (sid && /^\d+$/.test(sid)) {
+        state.schedule_id = parseInt(sid, 10);
+        showBanner('대시보드에서 지정한 건만 보고 있습니다. 다른 스케줄을 보려면 "초기화"를 눌러주세요.');
+    }
+    const gid = p.get('group_id');
+    if (gid !== null && /^\d+$/.test(gid)) _pendingGroupId = gid;
+    // 옛 주소의 status= (대시보드 알림 링크 등) → 그 상태 영역만 펼쳐 보여 준다
+    const st = p.get('status');
+    if (st) {
+        const bk = { pending: 'upcoming', processing: 'accepted', sent: 'done', failed: 'failed', cancelled: 'cancelled' }[st];
+        if (bk) state.focus_bucket = bk;
+    }
+}
+
+async function loadGroupFilter() {
+    const sel = document.getElementById('sch_group');
+    let groups = [];
+    try { groups = await ensureCustomerGroups(); } catch (e) { groups = []; }
+    let html = '<option value="">전체 그룹 ▾</option>';
+    (groups || []).forEach(function (g) {
+        if (!g.is_active) return;
+        html += '<option value="' + g.id + '">' + esc((g.emoji || '🙂') + ' ' + g.name) + '</option>';
+    });
+    html += '<option value="0">미분류</option>';
+    sel.innerHTML = html;
+    if (_pendingGroupId !== null) { state.group = _pendingGroupId; sel.value = _pendingGroupId; _pendingGroupId = null; }
+}
+
+(function initSchedulesPage() {
+    loadCollapsed();
+    applyUrlFilter();
+    if (state.focus_bucket) {
+        BUCKET_KEYS.forEach(function (k) { state.collapsed[k] = (k !== state.focus_bucket); });
+        saveCollapsed();
+    }
+    paintTabs();
+    initScheduleSort();
+    if (window.TableTools) {
+        // 열 너비 조절 + localStorage 저장(새로고침·재접속 후에도 유지). 행 높이 조절은 넣지 않는다.
+        TableTools.enhance(document.getElementById('schedule_table'), {
+            key: 'schedule_group_col_widths',
+            container: document.querySelector('.schedule-table-wrap'),
+        });
+    }
+    BUCKET_KEYS.forEach(function (k) { renderBucket(k); });
+    (async function () {
+        await loadGroupFilter();
+        if (state.template) document.getElementById('sch_template').value = state.template;
+        renderDeposit();
+        await reload();
+        startAutoRefresh();
+        const ret = readReturnState();
+        if (ret && ret.url === (location.pathname + location.search)) {
+            setTimeout(function () {
+                try { window.scrollTo(0, ret.scrollY || 0); } catch (e) { /* 무시 */ }
+                try { sessionStorage.removeItem(RETURN_STORE); } catch (e) { /* 무시 */ }
+            }, 250);
+        }
+    })();
+})();
+</script>
+
+
+</div>
+<div class="mock-foot">2026-12-24 시안 — 상태 영역 5분할 · 계약 단위 그룹 · 연번 · 사람별 상태 · 열 너비 조절(저장) · D-day</div>
+</div>
+<div class="mn-overlay" id="mock_notice"><div class="mn-box">
+  <div class="mn-head"><span>안내</span><button type="button" onclick="closeNotice()">&times;</button></div>
+  <div class="mn-body"></div><div class="mn-btns"></div>
+</div></div>
+<div class="md-overlay" id="mock_deal"><div class="md-box">
+  <div class="md-head"><span>계약 상세 (가상)</span><button type="button" onclick="document.getElementById('mock_deal').classList.remove('show')">&times;</button></div>
+  <div class="md-body"></div>
+  <div class="md-btns"><button type="button" class="back" id="mock_back_btn">← 발송 내역으로 돌아가기</button>
+  <button type="button" class="btn btn-primary" onclick="document.getElementById('mock_deal').classList.remove('show')">닫기</button></div>
+</div></div>
+</body>
+</html>
