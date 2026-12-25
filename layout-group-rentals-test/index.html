@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>동호수 배치도 — 그룹 선택 → 내 전세·월세 · 네이버 매물 2분할 시안 (중개톡 테스트 링크)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Pretendard Variable',Pretendard,'Malgun Gothic','맑은 고딕',sans-serif;background:#eef4fc;color:#0f172a;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+/* ── 테스트 링크 셸 (기존 시안과 동일) ───────────────────────────────── */
+.tst-bar{background:#0f2342;color:#fff;padding:9px 18px;font-size:12.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tst-bar b{font-size:13px}
+.tst-bar span{color:#c3d2e6;font-weight:600}
+.tst-wrap{display:flex;min-height:calc(100vh - 40px);align-items:stretch}
+.tst-side{width:218px;flex:0 0 218px;background:#0f2342;color:#fff;padding:16px 12px}
+.tst-logo{display:flex;align-items:center;gap:8px;padding:4px 8px 14px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.tst-logo i{display:inline-flex;width:34px;height:34px;border-radius:9px;background:#1d4ed8;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:16px}
+.tst-logo b{font-size:19px;font-weight:800;line-height:1.1}
+.tst-logo small{display:block;font-size:10.5px;color:#a9bcd6;font-weight:500}
+.tst-side a{display:flex;align-items:center;height:38px;padding:0 10px;border-radius:8px;color:#c7d5e8;font-size:13.5px;font-weight:600;text-decoration:none;margin-bottom:2px}
+.tst-side a.on{background:#1d4ed8;color:#fff;font-weight:800}
+.tst-main{flex:1 1 auto;min-width:0;padding:18px 20px 34px;display:flex;align-items:flex-start;justify-content:center}
+.tst-page{width:100%;max-width:1240px;min-width:0}
+
+/* ── 배치도 첫 화면 (2분할) ─────────────────────────────────────────── */
+.gr-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 2px 10px}
+.gr-head h1{margin:0;font-size:22px;font-weight:800;color:#0f2342;letter-spacing:-.4px;line-height:1.25}
+.gr-badge{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:#e8f1fd;color:#1d4ed8;font-size:12.5px;font-weight:800;white-space:nowrap;letter-spacing:-.2px}
+.gr-search{margin-left:auto;flex:0 1 300px;min-width:180px}
+.gr-search input{width:100%;height:42px;padding:0 14px;border:1px solid #cfd8e3;border-radius:11px;background:#fff;color:#0f172a;font-size:14px;font-weight:600;outline:none}
+.gr-search input::placeholder{color:#69788c}
+.gr-search input:focus{border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+
+.gr-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px 18px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.gr-split{display:flex;align-items:flex-start;gap:14px}
+.gr-left{flex:0 0 38%;min-width:0;display:flex;align-items:flex-start;gap:12px;padding-right:14px;border-right:1px solid #e6ecf3}
+.gr-right{flex:1 1 auto;min-width:0}
+
+/* 왼쪽 — 그룹 목록 */
+.gr-groups{flex:0 0 124px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.gr-g{display:flex;align-items:center;gap:7px;width:100%;height:40px;padding:0 8px;border:0;border-radius:9px;background:transparent;color:#22334b;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;text-align:left;white-space:nowrap}
+.gr-g:hover{background:#f2f6fb}
+.gr-g .dot{flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:var(--dc)}
+.gr-g .name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.gr-g .n{flex:0 0 auto;font-size:12.5px;font-weight:800;color:#4a5b72}
+.gr-g.on{background:#e8f0fe;color:#1d4ed8;font-weight:800}
+.gr-g.on .n{color:#1d4ed8}
+.gr-gadd{margin-top:6px;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:34px;padding:0 8px;border:1px dashed #b9c6d8;border-radius:9px;background:#fff;color:#2c3e58;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
+.gr-gadd:hover{border-color:#1d4ed8;color:#1d4ed8}
+
+/* 왼쪽 — 단지 목록 */
+.gr-complexes{flex:1 1 auto;min-width:0}
+.gr-lhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;min-height:30px}
+.gr-lname{font-size:17px;font-weight:800;color:#0f2342;letter-spacing:-.3px;line-height:1.3}
+.gr-lchip{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;letter-spacing:-.2px}
+.gr-lchip.sale{background:#fde8e6;color:#b42318}
+.gr-lchip.jeonse{background:#e5effd;color:#1d4ed8}
+.gr-lchip.wolse{background:#ddf3e6;color:#157347}
+.gr-clist{display:flex;flex-direction:column;gap:6px}
+.gr-crow{display:flex;align-items:center;gap:6px;width:100%;padding:8px 9px 8px 6px;border:1px solid #dfe5ec;border-radius:11px;background:#fff;cursor:pointer;text-align:left;font-family:inherit;transition:border-color .12s,background-color .12s}
+.gr-crow:hover{border-color:#b9cde6;background:#fbfdff}
+.gr-crow.on{border-color:#1d4ed8;background:#eff4ff}
+.gr-crow:focus-visible{outline:2px solid #1d4ed8;outline-offset:1px}
+.gr-star{flex:0 0 26px;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:7px;background:transparent;color:#b7c2d0;font-size:15px;line-height:1;cursor:pointer}
+.gr-star:hover{background:#eef2f7}
+.gr-star.on{color:#f5b301}
+.gr-cmain{flex:1 1 auto;min-width:0}
+.gr-cname{font-size:14.5px;font-weight:800;color:#0f2342;line-height:1.35;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gr-csub{margin-top:1px;font-size:12.5px;font-weight:600;color:#42526b;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gr-carrow{flex:0 0 auto;color:#5b6b80;font-size:19px;line-height:1;padding:0 1px}
+.gr-empty{padding:22px 10px;text-align:center;color:#2c3e58;font-size:13.5px;font-weight:600;line-height:1.7;border:1px dashed #cfd8e3;border-radius:11px;background:#fbfcfe}
+.gr-empty .gr-linkbtn{margin-top:8px}
+
+/* 오른쪽 — 탭·필터·목록 */
+.gr-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#eef3f9;padding:5px;border-radius:12px}
+.gr-tab{height:44px;border:1px solid transparent;border-radius:9px;background:transparent;color:#1c2e49;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;letter-spacing:-.2px}
+.gr-tab:hover{background:#e3ecf7}
+.gr-tab .n{display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:22px;padding:0 6px;border-radius:999px;background:#dbe7fb;color:#1d4ed8;font-size:12.5px;font-weight:800}
+.gr-tab.on{background:#0f2342;border-color:#0f2342;color:#fff;box-shadow:0 2px 6px rgba(15,23,42,.18)}
+.gr-tab.on .n{background:#2f4a78;color:#fff}
+
+.gr-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.gr-chip{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:999px;border:1px solid #c7d7fb;background:#fff;color:#1e3a8a;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
+.gr-chip:hover{border-color:#1d4ed8;background:#f5f8ff}
+.gr-chip .c{font-weight:800;color:#1d4ed8}
+.gr-chip.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.gr-chip.on .c{color:#fff}
+
+.gr-note{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:700;color:#1f2f45;margin:0 0 10px}
+.gr-note b{font-weight:800;color:#0f2342}
+.gr-note .ex{color:#b42318;font-weight:800}
+
+.gr-panel{min-width:0}
+.gr-sec + .gr-sec{margin-top:12px}
+.gr-sec-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.gr-sec-name{font-size:16.5px;font-weight:800;color:#0f2342;letter-spacing:-.25px;line-height:1.3}
+.gr-sec-meta{font-size:12.5px;font-weight:700;color:#3d4c61}
+.gr-nbadge{margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 11px;border-radius:999px;border:1px solid #bfd4fb;background:#e8f0fe;color:#1d4ed8;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap}
+.gr-nbadge:hover{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+
+.gr-rent{display:flex;align-items:center;gap:10px;padding:9px 10px 9px 11px;border:1px solid #dfe5ec;border-radius:11px;background:#fff;cursor:pointer;transition:border-color .12s,background-color .12s}
+.gr-rent + .gr-rent{margin-top:6px}
+.gr-rent:hover{border-color:#b9cde6;background:#fbfdff}
+.gr-rent:focus-visible{outline:2px solid #1d4ed8;outline-offset:1px}
+.gr-trade{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:800;color:#fff;white-space:nowrap;letter-spacing:-.2px}
+.gr-trade.jeonse{background:#1d4ed8}
+.gr-trade.wolse{background:#157347}
+.gr-rent-mid{flex:1 1 auto;min-width:0}
+.gr-rent-price{font-size:15px;font-weight:800;color:#0f172a;line-height:1.3;letter-spacing:-.2px;white-space:nowrap}
+.gr-rent-sub{margin-top:1px;font-size:12.5px;font-weight:600;color:#3d4c61;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;word-break:keep-all}
+.gr-tel{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 9px;border-radius:999px;border:1px solid #cfe0f4;background:#eaf2fb;color:#17375e;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+.gr-tel:hover{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.gr-tel svg{flex:0 0 12px}
+.gr-chev{flex:0 0 auto;color:#5b6b80;font-size:19px;line-height:1;padding:0 1px}
+
+/* 네이버 매물 표 */
+.gr-tblwrap{border:1px solid #dfe5ec;border-radius:12px;overflow:hidden;background:#fff}
+table.gr-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+.gr-tbl th{background:#eef3f9;color:#1c2c44;font-size:12.5px;font-weight:800;text-align:left;padding:8px 5px;border-bottom:1px solid #dfe5ec;white-space:nowrap;letter-spacing:-.2px}
+.gr-tbl td{padding:8px 5px;border-top:1px solid #edf1f6;vertical-align:middle;font-size:13px;font-weight:600;color:#182a40;line-height:1.4;word-break:normal;overflow-wrap:anywhere}
+.gr-tbl tbody tr:first-child td{border-top:0}
+.gr-tbl tbody tr:hover td{background:#f7faff}
+.gr-tbl td.cx{font-weight:800;color:#0f2342;letter-spacing:-.2px}
+.gr-tbl td.pr{font-weight:800;color:#0f172a;white-space:nowrap}
+.gr-tbl td.pr .num{display:block;margin-top:2px;font-size:13px}
+.gr-tbl td .sub{display:block;font-size:12px;font-weight:600;color:#3d4c61;margin-top:1px}
+.gr-tbl .gtel{display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 6px;border-radius:999px;border:1px solid #cfe0f4;background:#eaf2fb;color:#17375e;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap}
+.gr-tbl .gtel:hover{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.gr-tbl .gtel svg{flex:0 0 11px}
+
+.gr-linkbtn{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 13px;border-radius:9px;border:1px solid #1d4ed8;background:#1d4ed8;color:#fff;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer}
+.gr-linkbtn:hover{background:#1a44bd;border-color:#1a44bd}
+
+/* 상세 모달 */
+.gr-mask{position:fixed;inset:0;z-index:1000;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:16px}
+.gr-mask.show{display:flex}
+.gr-modal{width:100%;max-width:430px;max-height:86vh;overflow-y:auto;background:#fff;border-radius:16px;padding:16px 16px 16px;box-shadow:0 18px 44px rgba(15,23,42,.24)}
+.gr-mhead{display:flex;align-items:flex-start;gap:8px;padding-bottom:10px;border-bottom:1px solid #e6ecf3;margin-bottom:10px}
+.gr-mtitle{flex:1 1 auto;min-width:0;font-size:17px;font-weight:800;color:#0f2342;line-height:1.35;letter-spacing:-.25px}
+.gr-msub{font-size:12.5px;font-weight:700;color:#3d4c61;margin-top:2px}
+.gr-mx{flex:0 0 34px;width:34px;height:34px;border:1px solid #d5dde8;border-radius:9px;background:#fff;color:#2c3e58;font-size:19px;line-height:1;cursor:pointer}
+.gr-mtable{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:12px}
+.gr-mtable th{width:84px;text-align:left;padding:7px 6px;color:#1f2f45;font-weight:800;font-size:12.5px;border-bottom:1px solid #edf1f6;vertical-align:top}
+.gr-mtable td{padding:7px 4px;border-bottom:1px solid #edf1f6;font-weight:600;color:#0f172a}
+.gr-mtable td b{font-weight:800}
+.gr-mbtns{display:flex;gap:8px;flex-wrap:wrap}
+.gr-mbtn{flex:1 1 130px;height:40px;border-radius:10px;border:1px solid #1d4ed8;background:#1d4ed8;color:#fff;font-size:13.5px;font-weight:800;font-family:inherit;cursor:pointer}
+.gr-mbtn.ghost{background:#fff;color:#1f2f45;border-color:#c3cedd}
+.gr-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1100;max-width:min(92vw,520px);padding:11px 16px;border-radius:11px;background:#0f2342;color:#fff;font-size:13.5px;font-weight:700;line-height:1.45;box-shadow:0 10px 28px rgba(15,23,42,.28);display:none;text-align:center}
+.gr-toast.show{display:block}
+
+/* ── 모바일 ─────────────────────────────────────────────────────────── */
+@media (max-width: 900px){
+  .tst-side{display:none}
+  .tst-main{padding:12px 10px 28px}
+  .tst-bar{padding:8px 12px;font-size:11.5px}
+  .gr-head{margin:0 2px 10px}
+  .gr-head h1{font-size:20px}
+  .gr-search{flex:1 1 100%;margin-left:0}
+  .gr-card{border-radius:14px;padding:12px 10px 14px}
+  .gr-split{display:block}
+  .gr-left{display:block;flex:none;width:100%;padding:0 0 12px;margin-bottom:12px;border-right:0;border-bottom:1px solid #e6ecf3}
+  .gr-groups{flex:none;flex-direction:row;gap:6px;width:100%;overflow-x:auto;padding:0 0 8px;scrollbar-width:none}
+  .gr-groups::-webkit-scrollbar{display:none}
+  .gr-g{flex:0 0 auto;width:auto;height:38px;padding:0 11px;font-size:13.5px}
+  .gr-gadd{flex:0 0 auto;margin-top:0;height:38px}
+  .gr-complexes{margin-top:2px}
+  .gr-clist{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}
+  .gr-clist::-webkit-scrollbar{display:none}
+  .gr-crow{flex:0 0 190px;width:190px}
+  .gr-cname{font-size:14px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+  .gr-tabs{border-radius:11px}
+  .gr-tab{height:44px;font-size:14px}
+  .gr-chips{flex-wrap:nowrap;overflow-x:auto;margin:10px 0 8px;padding-bottom:2px;scrollbar-width:none}
+  .gr-chips::-webkit-scrollbar{display:none}
+  .gr-chip{flex:0 0 auto;height:34px;font-size:13px}
+  .gr-rent{flex-wrap:wrap;gap:6px 8px;padding:10px 10px 10px 11px}
+  .gr-rent-mid{flex:1 1 calc(100% - 52px)}
+  .gr-rent-sub{white-space:normal}
+  .gr-tel{margin-left:auto}
+  .gr-chev{display:none}
+  .gr-nbadge{margin-left:0}
+  .gr-sec-head{gap:4px 8px}
+  .gr-sec-name{flex:1 1 100%}
+  .gr-tblwrap{border:0;border-radius:0;overflow:visible;background:transparent}
+  table.gr-tbl, .gr-tbl tbody, .gr-tbl tr, .gr-tbl td{display:block;width:auto}
+  .gr-tbl colgroup, .gr-tbl thead{display:none}
+  .gr-tbl tr{border:1px solid #dfe5ec;border-radius:12px;padding:6px 12px;margin-bottom:8px;background:#fff}
+  .gr-tbl tbody tr:hover td{background:transparent}
+  .gr-tbl td{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:start;padding:7px 0;border-top:1px solid #edf1f6;font-size:13.5px}
+  .gr-tbl tbody tr td:first-child{border-top:0}
+  .gr-tbl td::before{content:attr(data-label);font-size:12.5px;font-weight:800;color:#3d4c61;padding-top:1px}
+  .gr-tbl td.pr .num{display:block;margin-top:3px}
+  .gr-tbl td .gtel{justify-self:start;height:30px;font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<div class="tst-bar"><b>테스트 시안</b><span>동호수 배치도 · 그룹 선택 → 오른쪽 내 전세·월세 | 네이버 매물 · 2026-12-25 · 가상 데이터 · 본 서버 미적용</span></div>
+<div class="tst-wrap">
+  <aside class="tst-side">
+    <div class="tst-logo"><i>중</i><div><b>중개톡</b><small>부동산판공인중개사사무소</small></div></div>
+    <a href="#">📊 대시보드</a>
+    <a href="#">🏠 물건 관리</a>
+    <a href="#">👥 고객 관리</a>
+    <a href="#">📄 계약 관리</a>
+    <a class="on" href="#">🏢 동호수 배치도</a>
+  </aside>
+  <main class="tst-main">
+    <div class="tst-page">
+      <div class="gr-head">
+        <h1>동호수 배치도</h1>
+        <span class="gr-badge" id="grTotalBadge">관심 건물 15곳</span>
+        <div class="gr-search"><input id="grSearch" type="text" placeholder="단지명 또는 주소 검색" autocomplete="off" aria-label="단지명 또는 주소 검색"></div>
+      </div>
+      <div class="gr-card">
+        <div class="gr-split">
+          <section class="gr-left" aria-label="그룹과 단지 목록">
+            <aside class="gr-groups" id="grGroups" aria-label="그룹 목록"></aside>
+            <div class="gr-complexes">
+              <div class="gr-lhead" id="grLHead"></div>
+              <div class="gr-clist" id="grComplexList"></div>
+            </div>
+          </section>
+          <section class="gr-right" aria-label="전세·월세 및 네이버 매물">
+            <div class="gr-tabs" role="tablist" aria-label="오른쪽 화면 전환">
+              <button type="button" class="gr-tab on" id="grTabOurs" role="tab" aria-selected="true" onclick="grSetTab('ours')">내 전세·월세 <span class="n" id="grTabOursN">0</span></button>
+              <button type="button" class="gr-tab" id="grTabNaver" role="tab" aria-selected="false" onclick="grSetTab('naver')">네이버 매물 <span class="n" id="grTabNaverN">0</span></button>
+            </div>
+            <div class="gr-chips" id="grChips" aria-label="단지별 필터"></div>
+            <div class="gr-panel" id="grPanel"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="gr-mask" id="grModalMask" role="dialog" aria-modal="true" aria-labelledby="grModalTitle">
+  <div class="gr-modal">
+    <div class="gr-mhead">
+      <div style="flex:1 1 auto;min-width:0">
+        <div class="gr-mtitle" id="grModalTitle"></div>
+        <div class="gr-msub" id="grModalSub"></div>
+      </div>
+      <button type="button" class="gr-mx" aria-label="닫기" onclick="grCloseModal()">&times;</button>
+    </div>
+    <div id="grModalBody"></div>
+  </div>
+</div>
+<div class="gr-toast" id="grToast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── 가상 데이터 (실제 회원·고객·매물 정보 0건) ───────────────────── */
+  var GROUPS = [
+    { id: 1, name: '아파트', color: '#1d4ed8' },
+    { id: 2, name: '건물', color: '#475569' },
+    { id: 3, name: '오피스텔', color: '#6d28d9' },
+    { id: 4, name: '상가', color: '#b45309' },
+    { id: 5, name: '빌라', color: '#be123c' },
+    { id: 6, name: '주상복합', color: '#0e7490' },
+    { id: null, name: '그룹없음', color: '#94a3b8' }
+  ];
+
+  var COMPLEXES = [
+    { id: 'c1', group: 1, name: '서희스타힐스 부평센트럴', short: '서희스타힐스 부평', addr: '십정동 629', dong: '6개 동', fav: true },
+    { id: 'c2', group: 1, name: '힐스테이트 부평', short: '힐스테이트 부평', addr: '십정동 642', dong: '10개 동', fav: true },
+    { id: 'c3', group: 1, name: '더샵부평센트럴시티', short: '더샵부평센트럴', addr: '십정동 630', dong: '38개 동', fav: false },
+    { id: 'c4', group: 1, name: '동암신동아아파트', short: '동암신동아', addr: '십정동 607', dong: '19개 동', fav: false },
+    { id: 'c5', group: 1, name: '동암역 북동 휘버스아파트', short: '동암역 휘버스', addr: '십정동 487-2', dong: '단일동', fav: false },
+    { id: 'c6', group: 1, name: '부평금호어울림아파트', short: '부평금호어울림', addr: '십정동 609', dong: '7개 동', fav: false },
+    { id: 'c7', group: 1, name: '십정동 대원아파트', short: '십정동 대원', addr: '십정동 505', dong: '6개 동', fav: false },
+    { id: 'c8', group: 1, name: '부평동아아파트', short: '부평동아', addr: '십정동 582', dong: '8개 동', fav: false },
+    { id: 'b1', group: 2, name: '십정동 399-10 근린생활시설', short: '십정동 399-10', addr: '십정동 399-10', dong: '지상 2층', fav: false },
+    { id: 'b2', group: 2, name: '부평대로 상가주택', short: '부평대로 상가주택', addr: '십정동 360-5', dong: '지상 4층', fav: false },
+    { id: 'o1', group: 3, name: '동암역 지웰시티 오피스텔', short: '동암역 지웰시티', addr: '십정동 501', dong: '단일동', fav: false },
+    { id: 'v1', group: 5, name: '십정동 해피빌라', short: '십정동 해피빌라', addr: '십정동 512-3', dong: '단일동', fav: false },
+    { id: 'v2', group: 5, name: '부평 청솔빌라트', short: '부평 청솔빌라트', addr: '십정동 455-1', dong: '단일동', fav: false },
+    { id: 'm1', group: 6, name: '동암역 푸르지오 주상복합', short: '동암역 푸르지오', addr: '십정동 470', dong: '단일동', fav: false },
+    { id: 'n1', group: null, name: '열우물로 근린상가', short: '열우물로 근린상가', addr: '십정동 388-2', dong: '지상 3층', fav: false }
+  ];
+
+  // 내 물건 (진행 중) — 이 패널에서는 매매는 빼고 전세·월세만 보여 준다
+  var OUR_PROPS = [
+    { complex: 'c1', trade: '전세', dong: '102동', ho: '1503호', area: '84㎡', pyeong: '25.7평', floor: '15/29층', deposit: 32000, rent: 0, feature: '남향 · 즉시입주', owner: '김○수', phone: '010-2345-6789', updated: '2026-12-24' },
+    { complex: 'c1', trade: '월세', dong: '103동', ho: '606호', area: '59㎡', pyeong: '17.9평', floor: '6/29층', deposit: 500, rent: 70, feature: '신혼 추천 · 즉시입주', owner: '오○석', phone: '010-8901-2345', updated: '2026-12-23' },
+    { complex: 'c2', trade: '전세', dong: '108동', ho: '802호', area: '59㎡', pyeong: '17.9평', floor: '8/25층', deposit: 26000, rent: 0, feature: '로얄층 · 주차 1대', owner: '박○진', phone: '010-3456-7890', updated: '2026-12-22' },
+    { complex: 'c3', trade: '전세', dong: '205동', ho: '1201호', area: '97㎡', pyeong: '29.3평', floor: '12/35층', deposit: 38000, rent: 0, feature: '판상형 · 채광 좋음', owner: '이○우', phone: '010-4567-8901', updated: '2026-12-24' },
+    { complex: 'c4', trade: '전세', dong: '4동', ho: '502호', area: '76㎡', pyeong: '23.0평', floor: '5/15층', deposit: 21500, rent: 0, feature: '즉시입주', owner: '최○윤', phone: '010-5678-9012', updated: '2026-12-21' },
+    { complex: 'c5', trade: '전세', dong: '1동', ho: '903호', area: '66㎡', pyeong: '20.0평', floor: '9/20층', deposit: 23000, rent: 0, feature: '역세권 · 리모델링', owner: '정○은', phone: '010-6789-0123', updated: '2026-12-20' },
+    { complex: 'c6', trade: '월세', dong: '101동', ho: '1104호', area: '84㎡', pyeong: '25.7평', floor: '11/18층', deposit: 1000, rent: 85, feature: '풀옵션 · 즉시입주', owner: '한○민', phone: '010-7890-1234', updated: '2026-12-24' },
+    { complex: 'c7', trade: '월세', dong: '2동', ho: '304호', area: '72㎡', pyeong: '21.8평', floor: '3/12층', deposit: 1000, rent: 55, feature: '주차 가능', owner: '서○아', phone: '010-9012-3456', updated: '2026-12-19' },
+    { complex: 'c2', trade: '매매', dong: '101동', ho: '2002호', area: '84㎡', pyeong: '25.7평', floor: '20/25층', deposit: 42000, rent: 0, feature: '매매 · 이 패널에 표시 안 함', owner: '윤○호', phone: '010-9012-7777', updated: '2026-12-18' },
+    { complex: 'c3', trade: '매매', dong: '201동', ho: '1801호', area: '84㎡', pyeong: '25.7평', floor: '18/35층', deposit: 45000, rent: 0, feature: '매매 · 이 패널에 표시 안 함', owner: '장○희', phone: '010-9012-8888', updated: '2026-12-18' },
+    { complex: 'b1', trade: '월세', dong: '201호', ho: '', area: '40㎡', pyeong: '12.1평', floor: '2/2층', deposit: 500, rent: 45, feature: '사무실 · 즉시입주', owner: '문○호', phone: '010-2345-1111', updated: '2026-12-23' },
+    { complex: 'b2', trade: '월세', dong: '1층', ho: '상가', area: '55㎡', pyeong: '16.6평', floor: '1/4층', deposit: 1000, rent: 120, feature: '대로변 · 주차 1대', owner: '배○라', phone: '010-2345-2222', updated: '2026-12-22' },
+    { complex: 'o1', trade: '전세', dong: '805호', ho: '', area: '21㎡', pyeong: '6.4평', floor: '8/15층', deposit: 14000, rent: 0, feature: '역 1분 · 즉시입주', owner: '강○민', phone: '010-2345-3333', updated: '2026-12-24' },
+    { complex: 'v1', trade: '전세', dong: '302호', ho: '', area: '49㎡', pyeong: '14.8평', floor: '3/5층', deposit: 12000, rent: 0, feature: '방 2 · 주차', owner: '조○훈', phone: '010-2345-4444', updated: '2026-12-20' }
+  ];
+
+  // 네이버 전세·월세 매물 (가상)
+  var NAVER = [
+    { complex: 'c1', dong: '102동', area: '84㎡', pyeong: '25.7평', floor: '12/29', trade: '전세', deposit: 31500, rent: 0, realtor: '행복공인중개사사무소', phone: '010-2222-3333' },
+    { complex: 'c1', dong: '103동', area: '59㎡', pyeong: '17.9평', floor: '8/29', trade: '전세', deposit: 25000, rent: 0, realtor: '우리공인중개사사무소', phone: '010-8888-9999' },
+    { complex: 'c1', dong: '101동', area: '84㎡', pyeong: '25.7평', floor: '18/29', trade: '월세', deposit: 1000, rent: 90, realtor: '부동산판공인중개사사무소', phone: '032-123-4567' },
+    { complex: 'c2', dong: '108동', area: '59㎡', pyeong: '17.9평', floor: '8/25', trade: '전세', deposit: 26500, rent: 0, realtor: '동암역공인중개사', phone: '010-8765-4321' },
+    { complex: 'c2', dong: '110동', area: '84㎡', pyeong: '25.7평', floor: '25/30', trade: '월세', deposit: 2000, rent: 110, realtor: '큰평수부동산', phone: '010-4444-5555' },
+    { complex: 'c2', dong: '101동', area: '59㎡', pyeong: '17.9평', floor: '11/25', trade: '월세', deposit: 1000, rent: 75, realtor: '월세공인중개사사무소', phone: '010-1212-3434' },
+    { complex: 'c3', dong: '205동', area: '97㎡', pyeong: '29.3평', floor: '12/35', trade: '전세', deposit: 38000, rent: 0, realtor: '하나공인중개사사무소', phone: '010-6666-7777' },
+    { complex: 'c3', dong: '210동', area: '84㎡', pyeong: '25.7평', floor: '20/38', trade: '전세', deposit: 33000, rent: 0, realtor: '부동산판공인중개사사무소', phone: '032-123-4567' },
+    { complex: 'c3', dong: '203동', area: '59㎡', pyeong: '17.9평', floor: '5/35', trade: '전세', deposit: 27000, rent: 0, realtor: '부평센트럴부동산', phone: '010-3141-5926' },
+    { complex: 'c3', dong: '206동', area: '84㎡', pyeong: '25.7평', floor: '9/38', trade: '월세', deposit: 1000, rent: 95, realtor: '가나공인중개사사무소', phone: '010-2718-2818' },
+    { complex: 'c4', dong: '4동', area: '76㎡', pyeong: '23.0평', floor: '5/15', trade: '전세', deposit: 21500, rent: 0, realtor: '십정동부동산', phone: '032-555-1234' },
+    { complex: 'c4', dong: '7동', area: '59㎡', pyeong: '17.9평', floor: '2/15', trade: '월세', deposit: 500, rent: 60, realtor: '우리공인중개사사무소', phone: '010-8888-9999' },
+    { complex: 'c5', dong: '1동', area: '66㎡', pyeong: '20.0평', floor: '9/20', trade: '전세', deposit: 23000, rent: 0, realtor: '동암역공인중개사', phone: '010-8765-4321' },
+    { complex: 'c6', dong: '101동', area: '84㎡', pyeong: '25.7평', floor: '11/18', trade: '전세', deposit: 29500, rent: 0, realtor: '행복공인중개사사무소', phone: '010-2222-3333' },
+    { complex: 'c6', dong: '102동', area: '59㎡', pyeong: '17.9평', floor: '6/18', trade: '월세', deposit: 1000, rent: 70, realtor: '하나공인중개사사무소', phone: '010-6666-7777' },
+    { complex: 'c7', dong: '2동', area: '72㎡', pyeong: '21.8평', floor: '3/12', trade: '월세', deposit: 1000, rent: 55, realtor: '십정동부동산', phone: '032-555-1234' },
+    { complex: 'c8', dong: '3동', area: '79㎡', pyeong: '23.9평', floor: '10/15', trade: '전세', deposit: 22000, rent: 0, realtor: '부동산판공인중개사사무소', phone: '032-123-4567' },
+    { complex: 'c8', dong: '5동', area: '59㎡', pyeong: '17.9평', floor: '1/15', trade: '월세', deposit: 500, rent: 65, realtor: '월세공인중개사사무소', phone: '010-1212-3434' },
+    { complex: 'b1', dong: '201호', area: '40㎡', pyeong: '12.1평', floor: '2/2', trade: '월세', deposit: 500, rent: 45, realtor: '십정동부동산', phone: '032-555-1234' },
+    { complex: 'b2', dong: '1층', area: '55㎡', pyeong: '16.6평', floor: '1/4', trade: '월세', deposit: 1000, rent: 120, realtor: '부동산판공인중개사사무소', phone: '032-123-4567' },
+    { complex: 'o1', dong: '805호', area: '21㎡', pyeong: '6.4평', floor: '8/15', trade: '전세', deposit: 14000, rent: 0, realtor: '동암역공인중개사', phone: '010-8765-4321' },
+    { complex: 'o1', dong: '1102호', area: '23㎡', pyeong: '7.0평', floor: '11/15', trade: '월세', deposit: 500, rent: 60, realtor: '월세공인중개사사무소', phone: '010-1212-3434' },
+    { complex: 'v1', dong: '302호', area: '49㎡', pyeong: '14.8평', floor: '3/5', trade: '전세', deposit: 12000, rent: 0, realtor: '우리공인중개사사무소', phone: '010-8888-9999' },
+    { complex: 'v2', dong: '201호', area: '39㎡', pyeong: '11.8평', floor: '2/4', trade: '월세', deposit: 300, rent: 45, realtor: '십정동부동산', phone: '032-555-1234' },
+    { complex: 'm1', dong: '1503호', area: '84㎡', pyeong: '25.7평', floor: '15/25', trade: '전세', deposit: 32000, rent: 0, realtor: '부동산판공인중개사사무소', phone: '032-123-4567' },
+    { complex: 'm1', dong: '1004호', area: '59㎡', pyeong: '17.9평', floor: '10/25', trade: '월세', deposit: 1000, rent: 80, realtor: '하나공인중개사사무소', phone: '010-6666-7777' },
+    { complex: 'n1', dong: '1층', area: '60㎡', pyeong: '18.1평', floor: '1/3', trade: '월세', deposit: 1000, rent: 130, realtor: '부동산판공인중개사사무소', phone: '032-123-4567' }
+  ];
+
+  var state = { group: 1, filter: 'all', tab: 'ours', q: '', favOnly: false };
+  var PHONE_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>';
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function won(v) { return Number(v || 0).toLocaleString('ko-KR'); }
+  function amt(v) {
+    v = Number(v || 0);
+    if (v >= 10000) {
+      var eok = Math.floor(v / 10000), man = v % 10000;
+      return eok + '억' + (man ? ' ' + man.toLocaleString('ko-KR') : '');
+    }
+    return v.toLocaleString('ko-KR');
+  }
+  function priceText(p) {
+    if (p.trade === '전세') return amt(p.deposit);
+    if (p.trade === '월세') return won(p.deposit) + ' / ' + won(p.rent);
+    return '매매 ' + amt(p.deposit);
+  }
+  function complexById(id) { for (var i = 0; i < COMPLEXES.length; i++) if (COMPLEXES[i].id === id) return COMPLEXES[i]; return null; }
+  function groupById(id) { for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].id === id) return GROUPS[i]; return null; }
+  function complexesOf(gid) { return COMPLEXES.filter(function (c) { return c.group === gid; }); }
+  function oursOf(gid) { return OUR_PROPS.filter(function (p) { var c = complexById(p.complex); return c && c.group === gid; }); }
+  function naverOf(gid) { return NAVER.filter(function (p) { var c = complexById(p.complex); return c && c.group === gid; }); }
+  function rentalOnly(list) { return list.filter(function (p) { return p.trade === '전세' || p.trade === '월세'; }); }
+  function shortOf(cid) { var c = complexById(cid); return c ? c.name : cid; }
+
+  function renderGroups() {
+    var el = document.getElementById('grGroups');
+    var html = GROUPS.map(function (g) {
+      var n = complexesOf(g.id).length;
+      var on = state.group === g.id;
+      return '<button type="button" class="gr-g' + (on ? ' on' : '') + '" style="--dc:' + g.color + '" onclick="grSetGroup(' + (g.id === null ? 'null' : g.id) + ')"'
+        + (on ? ' aria-current="true"' : '') + '><span class="dot" aria-hidden="true"></span><span class="name">' + esc(g.name) + '</span><span class="n">' + n + '</span></button>';
+    }).join('');
+    html += '<button type="button" class="gr-gadd" onclick="grToast(\'시안: 실제 중개톡에서 그룹을 추가합니다.\')">+ 그룹 추가</button>';
+    el.innerHTML = html;
+  }
+
+  function renderLeft() {
+    var g = groupById(state.group);
+    var list = complexesOf(state.group);
+    var ours = oursOf(state.group);
+    var cSale = 0, cJeonse = 0, cWolse = 0;
+    ours.forEach(function (p) { if (p.trade === '매매') cSale++; else if (p.trade === '전세') cJeonse++; else if (p.trade === '월세') cWolse++; });
+    var chips = '';
+    if (cSale) chips += '<span class="gr-lchip sale">매매 ' + cSale + '</span>';
+    if (cJeonse) chips += '<span class="gr-lchip jeonse">전세 ' + cJeonse + '</span>';
+    if (cWolse) chips += '<span class="gr-lchip wolse">월세 ' + cWolse + '</span>';
+    document.getElementById('grLHead').innerHTML = '<span class="gr-lname">' + esc(g.name) + '</span>' + chips;
+
+    var q = (state.q || '').trim().toLowerCase();
+    var listQ = list.filter(function (c) {
+      if (state.favOnly && !c.fav) return false;
+      if (!q) return true;
+      return (c.name + ' ' + c.addr).toLowerCase().indexOf(q) >= 0;
+    });
+    var box = document.getElementById('grComplexList');
+    if (state.group === 4) {
+      box.innerHTML = '<div class="gr-empty">상가 그룹에는 등록된 단지가 없습니다.</div>';
+    } else if (!listQ.length) {
+      box.innerHTML = '<div class="gr-empty">' + (q ? '검색과 맞는 단지가 없습니다.' : '이 그룹에는 등록된 단지가 없습니다.') + '</div>';
+    } else {
+      box.innerHTML = listQ.map(function (c) {
+        var on = state.filter === c.id;
+        return '<div class="gr-crow' + (on ? ' on' : '') + '" role="button" tabindex="0" onclick="grSetFilter(\'' + c.id + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();grSetFilter(\'' + c.id + '\');}">'
+          + '<button type="button" class="gr-star' + (c.fav ? ' on' : '') + '" aria-label="즐겨찾기" aria-pressed="' + (c.fav ? 'true' : 'false') + '" onclick="event.stopPropagation(); grToggleFav(\'' + c.id + '\')">' + (c.fav ? '★' : '☆') + '</button>'
+          + '<div class="gr-cmain"><div class="gr-cname" title="' + esc(c.name) + '">' + esc(c.name) + '</div><div class="gr-csub">' + esc(c.addr) + ' · ' + esc(c.dong) + '</div></div>'
+          + '<span class="gr-carrow" aria-hidden="true">›</span></div>';
+      }).join('');
+    }
+  }
+
+  function renderRight() {
+    var g = groupById(state.group);
+    var list = complexesOf(state.group);
+    var oursRent = rentalOnly(oursOf(state.group));
+    var naver = naverOf(state.group);
+    var totalOurs = oursRent.length;
+    var totalNaver = naver.length;
+    document.getElementById('grTabOursN').textContent = totalOurs;
+    document.getElementById('grTabNaverN').textContent = totalNaver;
+    var tabOurs = document.getElementById('grTabOurs'), tabNaver = document.getElementById('grTabNaver');
+    tabOurs.classList.toggle('on', state.tab === 'ours');
+    tabNaver.classList.toggle('on', state.tab === 'naver');
+    tabOurs.setAttribute('aria-selected', state.tab === 'ours' ? 'true' : 'false');
+    tabNaver.setAttribute('aria-selected', state.tab === 'naver' ? 'true' : 'false');
+
+    // 필터 칩 — 지금 탭 기준 건수
+    var countOf = function (cid) {
+      if (state.tab === 'ours') return oursRent.filter(function (p) { return p.complex === cid; }).length;
+      return naver.filter(function (p) { return p.complex === cid; }).length;
+    };
+    var total = state.tab === 'ours' ? totalOurs : totalNaver;
+    if (state.filter !== 'all' && !complexById(state.filter)) state.filter = 'all';
+    var chips = '<button type="button" class="gr-chip' + (state.filter === 'all' ? ' on' : '') + '" onclick="grSetFilter(\'all\')">전체 보기 <span class="c">' + total + '</span></button>';
+    list.forEach(function (c) {
+      chips += '<button type="button" class="gr-chip' + (state.filter === c.id ? ' on' : '') + '" onclick="grSetFilter(\'' + c.id + '\')">' + esc(c.short) + ' <span class="c">' + countOf(c.id) + '</span></button>';
+    });
+    document.getElementById('grChips').innerHTML = chips;
+
+    var panel = document.getElementById('grPanel');
+    if (!list.length) {
+      panel.innerHTML = '<div class="gr-empty">' + esc(g.name) + ' 그룹에는 등록된 단지가 없습니다.</div>';
+      return;
+    }
+
+    if (state.tab === 'ours') {
+      var allOurs = oursOf(state.group);
+      var saleCnt = allOurs.filter(function (p) { return p.trade === '매매'; }).length;
+      var listCx = state.filter === 'all' ? list : list.filter(function (c) { return c.id === state.filter; });
+      var items = oursRent.filter(function (p) { return state.filter === 'all' || p.complex === state.filter; });
+      var jn = items.filter(function (p) { return p.trade === '전세'; }).length;
+      var wn = items.filter(function (p) { return p.trade === '월세'; }).length;
+      var html = '<div class="gr-note"><b>내 전세·월세 ' + items.length + '건</b> · 전세 ' + jn + ' · 월세 ' + wn
+        + (saleCnt ? ' <span class="ex">· 매매 ' + saleCnt + '건은 빼고 보여 줍니다</span>' : '') + '</div>';
+      if (!items.length) {
+        var cid = state.filter;
+        var nvN = cid !== 'all' ? naver.filter(function (p) { return p.complex === cid; }).length : 0;
+        html += '<div class="gr-empty">' + (cid !== 'all' ? esc(shortOf(cid)) + '에는 ' : '') + '등록된 전세·월세 물건이 없습니다.'
+          + (nvN ? '<br><button type="button" class="gr-linkbtn" onclick="grOpenNaverFor(\'' + cid + '\')">네이버 전월세 ' + nvN + '건 보기</button>' : '') + '</div>';
+        panel.innerHTML = html;
+        return;
+      }
+      listCx.forEach(function (c) {
+        var cxItems = items.filter(function (p) { return p.complex === c.id; });
+        if (!cxItems.length) return;
+        var cj = cxItems.filter(function (p) { return p.trade === '전세'; }).length;
+        var cw = cxItems.filter(function (p) { return p.trade === '월세'; }).length;
+        var nv = naver.filter(function (p) { return p.complex === c.id; }).length;
+        html += '<div class="gr-sec"><div class="gr-sec-head"><span class="gr-sec-name">' + esc(c.name) + '</span>'
+          + '<span class="gr-sec-meta">전세 ' + cj + ' · 월세 ' + cw + '</span>'
+          + (nv ? '<button type="button" class="gr-nbadge" onclick="grOpenNaverFor(\'' + c.id + '\')">네이버 전월세 ' + nv + '건 →</button>' : '')
+          + '</div>';
+        cxItems.forEach(function (p) {
+          var idx = OUR_PROPS.indexOf(p);
+          html += '<div class="gr-rent" role="button" tabindex="0" onclick="grOpenProp(' + idx + ')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();grOpenProp(' + idx + ');}">'
+            + '<span class="gr-trade ' + (p.trade === '전세' ? 'jeonse' : 'wolse') + '">' + esc(p.trade) + '</span>'
+            + '<div class="gr-rent-mid"><div class="gr-rent-price">' + esc(priceText(p)) + '</div>'
+            + '<div class="gr-rent-sub">' + esc(p.dong + (p.ho ? ' ' + p.ho : '') + ' · ' + p.area + ' ' + p.pyeong + ' · ' + p.floor + ' · ' + p.feature) + '</div></div>'
+            + '<a class="gr-tel" href="tel:' + esc(p.phone) + '" onclick="event.stopPropagation()" aria-label="임대인 전화 ' + esc(p.phone) + '">' + PHONE_SVG + esc(p.phone) + '</a>'
+            + '<span class="gr-chev" aria-hidden="true">›</span></div>';
+        });
+        html += '</div>';
+      });
+      panel.innerHTML = html;
+      return;
+    }
+
+    // 네이버 매물 탭
+    var nvItems = naver.filter(function (p) { return state.filter === 'all' || p.complex === state.filter; });
+    // 단지 순서(등록 순)로 묶고, 같은 단지 안에서는 동/층 오름차순
+    var order = {}; list.forEach(function (c, i) { order[c.id] = i; });
+    nvItems = nvItems.slice().sort(function (a, b) {
+      if (order[a.complex] !== order[b.complex]) return order[a.complex] - order[b.complex];
+      return String(a.dong).localeCompare(String(b.dong), 'ko');
+    });
+    var nj = nvItems.filter(function (p) { return p.trade === '전세'; }).length;
+    var nw = nvItems.filter(function (p) { return p.trade === '월세'; }).length;
+    var nh = '<div class="gr-note"><b>네이버 전세·월세 ' + nvItems.length + '건</b> · 전세 ' + nj + ' · 월세 ' + nw
+      + ' · ' + (state.filter === 'all' ? esc(g.name) + ' ' + list.length + '개 단지' : esc(shortOf(state.filter))) + '</div>';
+    if (!nvItems.length) {
+      nh += '<div class="gr-empty">' + (state.filter !== 'all' ? esc(shortOf(state.filter)) + '에는 ' : '') + '네이버 전세·월세 매물이 없습니다.</div>';
+      panel.innerHTML = nh;
+      return;
+    }
+    nh += '<div class="gr-tblwrap"><table class="gr-tbl" aria-label="네이버 전세·월세 매물 비교">'
+      + '<colgroup><col style="width:146px"><col style="width:48px"><col style="width:68px"><col style="width:48px"><col style="width:108px"><col style="width:116px"><col style="width:132px"></colgroup>'
+      + '<thead><tr><th>단지명</th><th>동</th><th>면적/평형</th><th>층</th><th>가격 (만원)</th><th>올린 부동산</th><th>전화</th></tr></thead><tbody>';
+    nvItems.forEach(function (p, i) {
+      nh += '<tr>'
+        + '<td class="cx" data-label="단지명"><span class="cellv">' + esc(shortOf(p.complex)) + '</span></td>'
+        + '<td data-label="동"><span class="cellv">' + esc(p.dong) + '</span></td>'
+        + '<td data-label="면적/평형"><span class="cellv">' + esc(p.area) + '<span class="sub">' + esc(p.pyeong) + '</span></span></td>'
+        + '<td data-label="층"><span class="cellv">' + esc(p.floor) + '</span></td>'
+        + '<td class="pr" data-label="가격"><span class="cellv"><span class="gr-trade ' + (p.trade === '전세' ? 'jeonse' : 'wolse') + '">' + esc(p.trade) + '</span><span class="num">' + esc(priceText(p)) + '</span></span></td>'
+        + '<td data-label="올린 부동산"><span class="cellv">' + esc(p.realtor) + '</span></td>'
+        + '<td data-label="전화"><a class="gtel" href="tel:' + esc(p.phone) + '" aria-label="' + esc(p.realtor) + ' 전화 ' + esc(p.phone) + '">' + PHONE_SVG + esc(p.phone) + '</a></td>'
+        + '</tr>';
+    });
+    nh += '</tbody></table></div>';
+    panel.innerHTML = nh;
+  }
+
+  function render() { renderGroups(); renderLeft(); renderRight(); }
+
+  window.grSetGroup = function (gid) {
+    state.group = gid; state.filter = 'all';
+    if (gid !== 1) { /* keep */ }
+    render();
+  };
+  window.grSetTab = function (tab) { state.tab = tab; renderRight(); };
+  window.grSetFilter = function (cid) { state.filter = cid; renderLeft(); renderRight(); };
+  window.grToggleFav = function (cid) { var c = complexById(cid); if (c) { c.fav = !c.fav; renderLeft(); } };
+  window.grOpenNaverFor = function (cid) { state.tab = 'naver'; state.filter = cid; renderLeft(); renderRight(); };
+  window.grToast = function (msg) {
+    var t = document.getElementById('grToast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(window.__grToastT);
+    window.__grToastT = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  };
+
+  window.grOpenProp = function (idx) {
+    var p = OUR_PROPS[idx]; if (!p) return;
+    var c = complexById(p.complex);
+    document.getElementById('grModalTitle').textContent = c.name + ' ' + p.dong + (p.ho ? ' ' + p.ho : '');
+    document.getElementById('grModalSub').textContent = p.trade + ' · ' + priceText(p);
+    document.getElementById('grModalBody').innerHTML =
+      '<table class="gr-mtable"><tbody>'
+      + '<tr><th>거래</th><td><span class="gr-trade ' + (p.trade === '전세' ? 'jeonse' : 'wolse') + '" style="vertical-align:middle">' + esc(p.trade) + '</span></td></tr>'
+      + '<tr><th>가격</th><td><b>' + esc(priceText(p)) + '</b>' + (p.trade === '월세' ? ' <span style="font-weight:600">(보증금 / 월세)</span>' : '') + '</td></tr>'
+      + '<tr><th>면적</th><td>' + esc(p.area + ' · ' + p.pyeong) + '</td></tr>'
+      + '<tr><th>층</th><td>' + esc(p.floor) + '</td></tr>'
+      + '<tr><th>특징</th><td>' + esc(p.feature) + '</td></tr>'
+      + '<tr><th>임대인</th><td>' + esc(p.owner) + ' <a class="gr-tel" href="tel:' + esc(p.phone) + '" style="margin-left:4px">' + PHONE_SVG + esc(p.phone) + '</a></td></tr>'
+      + '<tr><th>확인일</th><td>' + esc(p.updated) + '</td></tr>'
+      + '</tbody></table>'
+      + '<div class="gr-mbtns"><button type="button" class="gr-mbtn" onclick="grGotoLayout(' + idx + ')">배치도에서 보기</button>'
+      + '<button type="button" class="gr-mbtn ghost" onclick="grCloseModal()">닫기</button></div>';
+    document.getElementById('grModalMask').classList.add('show');
+  };
+  window.grGotoLayout = function (idx) {
+    var p = OUR_PROPS[idx]; if (!p) return;
+    grCloseModal();
+    grToast('시안: 실제 중개톡에서는 ' + shortOf(p.complex) + ' 배치도로 이동해 ' + p.dong + (p.ho ? ' ' + p.ho : '') + ' 칸을 엽니다.');
+  };
+  window.grCloseModal = function () { document.getElementById('grModalMask').classList.remove('show'); };
+  document.getElementById('grModalMask').addEventListener('click', function (e) { if (e.target === this) grCloseModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') grCloseModal(); });
+  document.getElementById('grSearch').addEventListener('input', function () { state.q = this.value; renderLeft(); });
+
+  // 관심 건물 15곳 = 단지(등록 건물) 수
+  document.getElementById('grTotalBadge').textContent = '관심 건물 ' + COMPLEXES.length + '곳';
+  render();
+})();
+</script>
+</body>
+</html>
