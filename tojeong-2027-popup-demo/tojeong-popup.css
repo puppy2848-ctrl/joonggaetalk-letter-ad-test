@@ -1,0 +1,89 @@
+/* 2027 정미년 토정비결 — 레터 팝업 (TOJEONG_POPUP_20261231)
+   · 레터 홈(/), 중개사 레터(/r/{code}), 고객 레터(/l/{token})에만 붙습니다.
+   · 기존 레터 화면·본문·스타일은 건드리지 않고, 자기 클래스(tj-*)만 씁니다. */
+
+@font-face{font-family:"TJ Serif";src:url("./tojeong-popup-serif.woff2") format("woff2");font-weight:400 600;font-display:swap}
+
+/* ── 부드러운 새해 팝업 카드 ─────────────────────────── */
+.tj-pop-back{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(24,18,12,.36);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;transition:opacity .22s ease;box-sizing:border-box}
+.tj-pop-back.tj-on{opacity:1}
+.tj-pop-card{position:relative;width:min(378px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:#FFFBF6;border:1px solid #F0E1D2;border-radius:14px;box-shadow:0 22px 60px rgba(50,25,5,.20);text-align:center;transform:translateY(10px);transition:transform .24s ease;box-sizing:border-box}
+.tj-pop-back.tj-on .tj-pop-card{transform:none}
+.tj-pop-art{display:block;width:100%;height:auto;background:linear-gradient(180deg,#FFF2E6 0%,#FFFBF6 100%);border-radius:13px 13px 0 0;overflow:hidden}
+.tj-pop-x{position:absolute;top:9px;right:9px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#6E6459;font:400 22px/1 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.tj-pop-x:hover{background:rgba(31,36,45,.06);color:#1F242D}
+.tj-pop-body{padding:16px 24px 0}
+.tj-pop-eyebrow{display:inline-block;margin:0;padding:5px 12px;border-radius:999px;background:#FFF2E9;color:#C0502B;font:500 12px/1.5 "Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:.04em}
+.tj-pop-title{margin:12px 0 0;color:#1F242D;font-family:"TJ Serif","Noto Serif KR","Nanum Myeongjo",Georgia,serif;font-weight:500;line-height:1.5;letter-spacing:-.02em}
+.tj-pop-title small{display:block;margin-bottom:3px;font-family:"Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:13.5px;font-weight:500;color:#5B6472;letter-spacing:.01em}
+.tj-pop-title strong{display:block;font-size:22px;font-weight:500;letter-spacing:-.02em;word-break:keep-all}
+.tj-pop-sub{margin:10px 0 0;color:#5B6472;font:400 13.5px/1.65 "Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;word-break:keep-all}
+.tj-pop-cta{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:52px;margin:16px 0 0;padding:0 16px;border:0;border-radius:10px;background:#F97352;color:#fff;font:600 16.5px/1 "Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;cursor:pointer;transition:background .15s}
+.tj-pop-cta:hover{background:#F2653F}
+.tj-pop-cta:active{transform:translateY(1px)}
+.tj-pop-cta .tj-arw{font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;font-weight:400}
+.tj-pop-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:11px 22px 13px;border-top:1px solid #EFE4D7}
+.tj-pop-later,.tj-pop-close{display:inline-flex;align-items:center;gap:6px;padding:4px 0;border:0;background:transparent;font:400 13px/1.4 "Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#6E6459;cursor:pointer}
+.tj-pop-close{color:#1F242D;font-weight:500}
+.tj-pop-later::before{content:"";width:13px;height:13px;border:1px solid #B9AC9D;border-radius:3px;box-sizing:border-box}
+.tj-pop-later:hover,.tj-pop-close:hover{color:#C0502B}
+
+/* ── 토정비결 모달 (레터는 그대로 뒤에, 닫으면 제자리) ───── */
+.tj-modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(20,15,10,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .18s ease;box-sizing:border-box}
+.tj-modal.tj-on{opacity:1}
+.tj-modal-box{display:flex;flex-direction:column;width:min(1040px,100%);height:min(92vh,940px);background:#FFFBF6;border-radius:14px;overflow:hidden;box-shadow:0 26px 70px rgba(0,0,0,.38);transform:translateY(8px);transition:transform .2s ease}
+.tj-modal.tj-on .tj-modal-box{transform:none}
+.tj-modal-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;height:54px;padding:0 10px 0 18px;background:#FFFBF6;border-bottom:1px solid #EFE4D7}
+.tj-modal-name{display:flex;align-items:center;gap:9px;min-width:0;color:#1F242D;font:600 15.5px/1.3 "Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tj-modal-mark{flex:none;width:26px;height:26px;border-radius:7px;background:#F97352;color:#fff;display:grid;place-items:center;font:500 13px/1 "TJ Serif","Noto Serif KR",serif}
+.tj-modal-x{flex:none;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 13px;border:1px solid #E2D3C0;border-radius:999px;background:#fff;color:#1F242D;font:500 13px/1 "Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;cursor:pointer;transition:border-color .15s,color .15s}
+.tj-modal-x:hover{border-color:#F97352;color:#C0502B}
+.tj-modal-x i{font-style:normal;font-size:16px;line-height:1;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif}
+.tj-modal-frame{flex:1 1 auto;width:100%;min-height:0;border:0;background:#FFFBF6;display:block}
+.tj-modal-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;height:52px;padding:0 16px;background:#FFFBF6;border-top:1px solid #EFE4D7}
+.tj-modal-foot span{font:400 12.5px/1.4 "Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#6E6459;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tj-modal-contact{flex:none;height:34px;padding:0 14px;border:0;border-radius:999px;background:#FFF2E9;color:#C0502B;font:600 13px/1 "Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;cursor:pointer;white-space:nowrap}
+.tj-modal-contact:hover{background:#F7DDCC}
+
+/* ── 팝업을 닫은 뒤 다시 여는 자리 ① 우측 하단 작은 플로팅 버튼 ── */
+.tj-float{position:fixed;right:16px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 16px 0 10px;border:0;border-radius:999px;background:#F97352;color:#fff;font:600 14px/1 "Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;cursor:pointer;box-shadow:0 8px 22px rgba(200,80,43,.32);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.tj-float.tj-show{opacity:1;visibility:visible;transform:none}
+.tj-float:hover{background:#F2653F}
+.tj-float:active{transform:translateY(1px)}
+.tj-float-mark{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-family:"TJ Serif","Noto Serif KR",serif;font-weight:500;font-size:13px;line-height:1}
+@media (min-width:760px){
+  .tj-float{right:24px;bottom:24px;height:48px;padding:0 19px 0 11px;font-size:14.5px}
+}
+
+/* ── ② header.top 바로 아래 얇은 1줄 띠 배너 ── */
+.tj-banner{position:relative;display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 42px 0 16px;background:#FFF2E9;border-bottom:1px solid #F7DDCC;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s}
+.tj-banner.tj-show{opacity:1;visibility:visible}
+.tj-banner-go{display:inline-flex;align-items:center;justify-content:center;gap:7px;max-width:100%;min-height:40px;padding:6px 0;border:0;background:none;color:#B8491F;font:500 13.5px/1.4 "Pretendard","Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;cursor:pointer;text-align:center;white-space:nowrap}
+.tj-banner-go b{font-weight:600;color:#B8491F}
+.tj-banner-mark{flex:none;width:20px;height:20px;border-radius:6px;background:#F97352;color:#fff;display:grid;place-items:center;font-family:"TJ Serif","Noto Serif KR",serif;font-weight:500;font-size:11px;line-height:1}
+.tj-banner-arw{flex:none;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif}
+.tj-banner-go:hover .tj-banner-txt{text-decoration:underline;text-underline-offset:3px}
+.tj-banner-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:#B8491F;opacity:.55;font:400 19px/1 -apple-system,"Apple SD Gothic Neo",sans-serif;cursor:pointer}
+.tj-banner-x:hover{opacity:1;background:rgba(192,80,43,.08)}
+@media (max-width:380px){
+  .tj-banner-go{font-size:12.5px;gap:5px}
+}
+
+.tj-flash{animation:tjflash 1.7s ease}
+@keyframes tjflash{0%{box-shadow:0 0 0 0 rgba(249,115,82,.55)}45%{box-shadow:0 0 0 8px rgba(249,115,82,.10)}100%{box-shadow:0 0 0 0 rgba(249,115,82,0)}}
+
+@media (max-width:759px){
+  .tj-modal{padding:0}
+  .tj-modal-box{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}
+  .tj-modal-bar{height:52px;padding:0 8px 0 14px}
+  .tj-modal-foot{height:50px;padding:0 12px}
+}
+@media (max-width:380px){
+  .tj-pop-body{padding:14px 18px 0}
+  .tj-pop-title strong{font-size:20px}
+  .tj-pop-foot{padding:10px 16px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tj-pop-back,.tj-pop-card,.tj-modal,.tj-modal-box,.tj-float,.tj-banner{transition:none}
+  .tj-flash{animation:none}
+}
