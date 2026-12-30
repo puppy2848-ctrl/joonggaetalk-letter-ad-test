@@ -306,7 +306,7 @@ body.modal-open{overflow:hidden}
     mDesc.textContent = card.dataset.desc;
     mYt.href = 'https://www.youtube.com/watch?v=' + id;
     frame.title = card.dataset.title;
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
     modal.hidden = false;
     document.body.classList.add('modal-open');
     var x = modal.querySelector('.modal-x');
