@@ -346,6 +346,13 @@ body.modal-open{overflow:hidden}
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && !modal.hidden) closeModal();
   });
+
+  /* 레터 홈 게시판 섹션에서 ?v=<영상ID>로 들어오면 해당 영상을 바로 연다 */
+  var qv = new URLSearchParams(location.search).get('v');
+  if (qv) {
+    var target = cards.filter(function(c){ return c.dataset.yt === qv; })[0];
+    if (target) openModal(target);
+  }
 })();
 </script>
 </body>

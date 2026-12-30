@@ -39,46 +39,64 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"중개톡","url":"https://joonggaetalk.co.kr/"}</script>
 <style>:root { --brand: #0a84ff; }</style>
 <style id="demo-guide-style">
-/* ══ 시안 전용: 머리글 '가이드 영상' 알약 버튼 · 시안 표시 띠 (본문·기존 머리글은 실제 홈 그대로) ══ */
+/* ══ 시안 전용: 레터 홈 '중개톡 사용법 가이드 영상' 독립 게시판 섹션 · 시안 표시 띠 (기존 머리글은 실제 홈 그대로) ══ */
 .dev-bar { background: #19235C; color: #fff; font-size: 12.5px; font-weight: 500; line-height: 1.5; text-align: center; padding: 8px 16px; letter-spacing: -.01em; font-family: var(--sans); }
 .dev-bar b { font-weight: 700; color: #9FD0FF; }
-.demo-home .btn-guide {
-  order: 1; flex: none; height: 36px; display: inline-flex; align-items: center; gap: 6px;
-  padding: 0 14px 0 9px; margin-left: auto;
-  border: 1px solid #BFE0FF; border-radius: 999px; background: #E7F3FF;
-  color: #0B57C9; font: 700 14px var(--sans); line-height: 1; letter-spacing: -.02em;
-  text-decoration: none; white-space: nowrap;
-  transition: background .15s ease, border-color .15s ease;
-}
-.demo-home .btn-guide .play { flex: none; width: 20px; height: 20px; display: block; }
-.demo-home .btn-guide:hover { background: #D6EBFF; border-color: #96CBFF; }
-.demo-home .btn-guide:focus-visible { outline: 3px solid rgba(22,133,255,.35); outline-offset: 2px; }
-.demo-home .btn-admin { order: 2; margin-left: 6px; }
-.demo-home .btn-share { order: 3; }
-@media (max-width: 520px) {
-  .demo-home .top .wrap { flex-wrap: wrap; height: auto; min-height: 60px; padding-top: 6px; padding-bottom: 8px; row-gap: 6px; }
-  .demo-home .btn-guide { order: 9; margin-left: 0; }
-  .demo-home .btn-admin { margin-left: auto; }
-}
-@media (max-width: 360px) {
-  .demo-home .logo img.brand-logo { height: 32px; }
-  .demo-home .btn-admin { padding: 0 9px; font-size: 12.5px; }
-  .demo-home .btn-share { padding: 0 10px; font-size: 12.5px; }
-  .demo-home .btn-guide { height: 34px; font-size: 13px; }
+
+.home-guide { padding: 26px 0 0; text-align: left; }
+.hg-card { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 14px 34px rgba(15, 35, 66, .14); }
+
+.hg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #0F2342; padding: 15px 18px; }
+.hg-head-l { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.hg-badge { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px 0 7px; border-radius: 6px; background: #DC2626; color: #fff; font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: .01em; }
+.hg-badge svg { display: block; width: 8px; height: 8px; }
+.hg-title { margin: 0; color: #fff; font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -.035em; word-break: keep-all; }
+.hg-br { display: none; }
+.hg-more { flex: none; display: inline-flex; align-items: center; gap: 4px; color: #fff; font-size: 13.5px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+.hg-more .arw { color: #7EC8FF; font-weight: 700; }
+.hg-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hg-more:focus-visible { outline: 3px solid rgba(126, 200, 255, .55); outline-offset: 3px; border-radius: 6px; }
+
+.hg-list { list-style: none; margin: 0; padding: 0; }
+.hg-list li + li .hg-row { border-top: 1px solid #E8EEF5; }
+.hg-row { display: flex; align-items: center; gap: 12px; padding: 11px 16px; color: inherit; text-decoration: none; transition: background .15s ease; }
+.hg-row:hover { background: #F2F8FF; }
+.hg-row:focus-visible { outline: 3px solid rgba(22, 133, 255, .4); outline-offset: -3px; }
+.hg-thumb { flex: none; width: 84px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #0F2342; }
+.hg-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hg-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.hg-name { display: flex; align-items: center; gap: 6px; color: #19235C; font-size: 16px; font-weight: 600; line-height: 1.35; letter-spacing: -.03em; }
+.hg-no { flex: none; color: #1685FF; font-size: 13px; font-weight: 700; line-height: 1; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.hg-name-t { min-width: 0; }
+.hg-desc { color: #64748B; font-size: 12.5px; font-weight: 400; line-height: 1.4; letter-spacing: -.01em; }
+.hg-time { flex: none; color: #475569; font-size: 12.5px; font-weight: 500; line-height: 1; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.hg-play { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #1685FF; display: grid; place-items: center; transition: background .15s ease, transform .15s ease; }
+.hg-play svg { display: block; width: 11px; height: 11px; margin-left: 2px; }
+.hg-row:hover .hg-play { background: #0F6FE0; transform: scale(1.06); }
+
+@media (max-width: 420px) {
+  .home-guide { padding-top: 24px; }
+  .hg-head { padding: 13px 14px; gap: 10px; }
+  .hg-title { font-size: 17.5px; }
+  .hg-br { display: inline; }
+  .hg-more { font-size: 13px; }
+  .hg-row { gap: 10px; padding: 10px 12px; }
+  .hg-thumb { width: 72px; }
+  .hg-name { font-size: 15px; }
+  .hg-desc { font-size: 12px; }
+  .hg-time { font-size: 12px; }
+  .hg-play { width: 28px; height: 28px; }
+  .hg-play svg { width: 10px; height: 10px; }
 }
 </style>
 </head>
 <body class="home-page demo-home">
-<div class="dev-bar">중개톡 레터 홈 <b>가이드 영상 버튼</b> 시안 · 버튼을 누르면 영상 게시판 시안으로 이동 · 본 서버(joonggaetalk.co.kr) 미적용</div>
+<div class="dev-bar">중개톡 레터 홈 <b>가이드 영상 게시판 섹션</b> 시안 v2 · 본문 독립 게시판(머리글 버튼 제거) · 본 서버(joonggaetalk.co.kr) 미적용</div>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="./home-demo.html">
       <img class="brand-logo" src="https://joonggaetalk.co.kr/static/joonggaetalk-logo.png" alt="중개톡">
       
-    </a>
-    <a class="btn-guide" href="./index.html" aria-label="가이드 영상 보기">
-      <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1685FF"/><path d="M10 7.4 16.6 12 10 16.6Z" fill="#fff"/></svg>
-      가이드 영상
     </a>
     <a class="btn-admin" href="https://joonggaetalk.co.kr/admin/login">중개사 로그인</a>
     <button class="btn-share" type="button" id="share" data-path="">공유하기</button>
@@ -122,6 +140,54 @@
     </svg>
     <a class="hn-btn hn-btn-main" href="https://joonggaetalk.co.kr/r/budongsanpan">실제 레터 구경하기 <span aria-hidden="true">→</span></a>
     <p class="hn-more"><a href="https://joonggaetalk.co.kr/members">내 주변 중개사님 가입현황 바로가기</a></p>
+  </div>
+  <div class="wrap">
+    <section class="home-guide" aria-labelledby="home-guide-title">
+      <div class="hg-card">
+        <div class="hg-head">
+          <div class="hg-head-l">
+            <span class="hg-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 19 12 8 18.5Z" fill="#fff"/></svg>YouTube</span>
+            <h2 class="hg-title" id="home-guide-title">중개톡 사용법 <br class="hg-br">가이드 영상</h2>
+          </div>
+          <a class="hg-more" href="./index.html">전체 3편 보기 <span class="arw" aria-hidden="true">→</span></a>
+        </div>
+        <ul class="hg-list">
+          <li>
+            <a class="hg-row" href="./index.html?v=ZEtUeUqsxRU" aria-label="01 동호수 배치도 — 아파트·단독·상가까지 한눈에 (2분 54초)">
+              <span class="hg-thumb"><img src="thumbs/ZEtUeUqsxRU.jpg" alt="" width="1280" height="720"></span>
+              <span class="hg-info">
+                <span class="hg-name"><span class="hg-no">01</span><span class="hg-name-t">동호수 배치도</span></span>
+                <span class="hg-desc">아파트·단독·상가까지 한눈에</span>
+              </span>
+              <span class="hg-time">2:54</span>
+              <span class="hg-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z" fill="#fff"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="hg-row" href="./index.html?v=jBWHs3Hvo64" aria-label="02 약속 알림 — 약속 잡으면 알림톡 자동으로 (3분 3초)">
+              <span class="hg-thumb"><img src="thumbs/jBWHs3Hvo64.jpg" alt="" width="1280" height="720"></span>
+              <span class="hg-info">
+                <span class="hg-name"><span class="hg-no">02</span><span class="hg-name-t">약속 알림</span></span>
+                <span class="hg-desc">약속 잡으면 알림톡 자동으로</span>
+              </span>
+              <span class="hg-time">3:03</span>
+              <span class="hg-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z" fill="#fff"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="hg-row" href="./index.html?v=WtWXqPp3P4E" aria-label="03 지금·정기·자동 발송 — 알림톡 보내는 세 가지 방법 (3분 7초)">
+              <span class="hg-thumb"><img src="thumbs/WtWXqPp3P4E.jpg" alt="" width="1280" height="720"></span>
+              <span class="hg-info">
+                <span class="hg-name"><span class="hg-no">03</span><span class="hg-name-t">지금·정기·자동 발송</span></span>
+                <span class="hg-desc">알림톡 보내는 세 가지 방법</span>
+              </span>
+              <span class="hg-time">3:07</span>
+              <span class="hg-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z" fill="#fff"/></svg></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
   </div>
   <div class="wrap hn-block">
     <h2 class="hn-title">매주 이런 소식을 전해요.</h2>
