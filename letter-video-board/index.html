@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>중개톡 실전 가이드 영상 — 중개톡 레터 홈 게시판 시안</title>
+<meta name="description" content="중개톡 레터 홈(joonggaetalk.co.kr)에 들어갈 '실전 가이드 영상' 게시판 디자인 시안 — 동호수 배치도·약속 알림·지금/정기/자동 발송 (테스트 페이지)">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --navy:#19235C;          /* 중개톡 레터 홈 제목 색 */
+  --ink:#111827;           /* 본문 고대비 */
+  --ink-2:#475569;
+  --blue:#1685FF;
+  --blue-deep:#0F6FE0;
+  --blue-soft:#E7F3FF;
+  --paper:#F8FBFF;
+  --line:#E2E8F0;
+  --card:#ffffff;
+  --r:14px;
+  --sans:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+img{display:block;max-width:100%}
+
+/* ── 시안 표시 띠 (본 서버 미적용 안내) ── */
+.dev-bar{background:var(--navy);color:#fff;font-size:12.5px;font-weight:500;line-height:1.5;text-align:center;padding:8px 16px;letter-spacing:-.01em}
+.dev-bar b{font-weight:600;color:#9FD0FF}
+/* ── 사이트 머리글 (실제 레터 홈과 같은 구조) ── */
+.top{position:sticky;top:0;z-index:20;background:#fffffff2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{max-width:1060px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center}
+.logo img{height:34px;width:auto}
+.top-btns{display:flex;align-items:center;gap:8px}
+.btn-login{height:36px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--blue);border-radius:999px;color:var(--blue);font-size:14px;font-weight:600}
+.btn-share{height:36px;display:inline-flex;align-items:center;padding:0 15px;border-radius:999px;background:var(--blue);color:#fff;font-size:14px;font-weight:600}
+
+/* ── 게시판 섹션 ── */
+.board{max-width:1060px;margin:0 auto;padding:44px 24px 28px}
+.board-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.board-kicker{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--blue-soft);color:var(--blue-deep);font-size:13px;font-weight:600;line-height:1.4}
+.board-title{margin:12px 0 0;color:var(--navy);font-size:clamp(24px,4vw,30px);font-weight:700;line-height:1.35;letter-spacing:-.04em}
+.board-lead{margin:8px 0 0;color:var(--ink-2);font-size:15px;font-weight:400;line-height:1.7}
+.board-yt{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:#fff;border:1px solid #D5E3F8;color:var(--navy);font-size:14px;font-weight:600;letter-spacing:-.02em;transition:border-color .15s ease,box-shadow .15s ease}
+.board-yt:hover{border-color:#B7D2F5;box-shadow:0 4px 14px rgba(25,35,92,.08)}
+.board-yt .yt-ic{flex:none;width:18px;height:18px;display:block}
+.board-yt .arw{color:var(--blue);font-weight:600}
+
+/* 필터 칩 + 편수 */
+.board-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 16px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-weight:600;letter-spacing:-.02em;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.chip:hover{border-color:#B7D2F5}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip:focus-visible{outline:3px solid rgba(22,133,255,.35);outline-offset:2px}
+.board-count{flex:none;color:var(--ink-2);font-size:13.5px;font-weight:500;white-space:nowrap}
+
+/* ── 카드 그리드 ── */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none}
+.vcard{display:flex;flex-direction:column;height:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 6px 20px rgba(25,35,92,.05);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.vcard:hover{transform:translateY(-3px);border-color:#C7D8F0;box-shadow:0 14px 30px rgba(25,35,92,.11)}
+.vcard:focus-visible{outline:3px solid rgba(22,133,255,.45);outline-offset:3px}
+.vcard[hidden]{display:none}
+.vthumb{position:relative;aspect-ratio:16/9;background:var(--navy);overflow:hidden}
+.vthumb img{width:100%;height:100%;object-fit:cover}
+.vplay{position:absolute;left:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.96);display:grid;place-items:center;box-shadow:0 4px 14px rgba(9,16,44,.35);transition:transform .18s ease,background .18s ease;pointer-events:none}
+.vplay svg{width:14px;height:14px;margin-left:2px}
+.vcard:hover .vplay{transform:scale(1.08);background:#fff}
+.vlen{position:absolute;right:10px;bottom:10px;padding:3px 8px;border-radius:8px;background:rgba(13,20,46,.84);color:#fff;font-size:12px;font-weight:600;line-height:1.4;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.vbody{display:flex;flex-direction:column;gap:8px;padding:16px 18px 20px}
+.vcat{align-self:flex-start;padding:4px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue-deep);font-size:12.5px;font-weight:600;line-height:1.4;letter-spacing:-.01em}
+.vtitle{color:var(--ink);font-size:17.5px;font-weight:600;line-height:1.4;letter-spacing:-.03em;text-wrap:balance}
+.vdesc{color:var(--ink-2);font-size:14px;font-weight:400;line-height:1.6;letter-spacing:-.01em}
+.grid-empty{grid-column:1/-1;padding:36px 0;text-align:center;color:var(--ink-2);font-size:14.5px}
+
+/* ── 영상 모달 ── */
+.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px}
+.modal-back{position:absolute;inset:0;background:rgba(10,16,38,.66)}
+.modal-card{position:relative;width:min(960px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 24px 70px rgba(5,10,30,.4)}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px 18px 14px}
+.modal-titles{min-width:0;display:flex;flex-direction:column;gap:6px}
+.modal-cat{align-self:flex-start;padding:3px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue-deep);font-size:12px;font-weight:600;line-height:1.4}
+.modal-title{color:var(--navy);font-size:17px;font-weight:600;line-height:1.4;letter-spacing:-.03em}
+.modal-x{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:#F1F5F9;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .15s ease}
+.modal-x:hover{background:#E2E8F0}
+.modal-x:focus-visible{outline:3px solid rgba(22,133,255,.45);outline-offset:2px}
+.modal-x svg{width:16px;height:16px;display:block}
+.modal-video{position:relative;aspect-ratio:16/9;background:#0B1230}
+.modal-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.modal-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 18px 16px}
+.modal-desc{color:var(--ink-2);font-size:14px;line-height:1.6;letter-spacing:-.01em}
+.modal-yt{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:1px solid #D5E3F8;color:var(--navy);font-size:13.5px;font-weight:600}
+.modal-yt:hover{border-color:#B7D2F5}
+body.modal-open{overflow:hidden}
+
+/* ── 바닥글 ── */
+.foot{border-top:1px solid var(--line);background:#fff;margin-top:20px}
+.foot .wrap{max-width:1060px;margin:0 auto;padding:22px 24px 30px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot img{height:26px;width:auto}
+.foot p{color:var(--ink-2);font-size:12.5px;line-height:1.6}
+
+/* ── 모바일 ── */
+@media (max-width:860px){
+  .grid{grid-template-columns:1fr;gap:14px}
+  .board{padding:28px 20px 20px}
+  .top .wrap{padding:0 20px;height:60px}
+  .board-head{display:block}
+  .board-yt{margin-top:14px;height:40px;padding:0 14px;font-size:13.5px}
+  .board-bar{margin-top:18px}
+  .vthumb .vplay{left:10px;width:38px;height:38px}
+  .foot .wrap{padding:18px 20px 26px}
+  .modal{padding:12px}
+  .modal-card{max-height:calc(100vh - 24px)}
+  .modal-head{padding:14px 14px 12px}
+  .modal-foot{padding:12px 14px 14px}
+}
+@media (max-width:420px){
+  .btn-login,.btn-share{height:34px;padding:0 12px;font-size:13px}
+  .board-title{font-size:24px}
+  .vtitle{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<div class="dev-bar">중개톡 레터 홈 <b>가이드 영상 게시판</b> 디자인 시안 · 실제 영상 3편 연결 · 본 서버(joonggaetalk.co.kr) 미적용</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="https://joonggaetalk.co.kr/" aria-label="중개톡">
+      <img src="logo.png" alt="중개톡">
+    </a>
+    <div class="top-btns">
+      <a class="btn-login" href="https://joonggaetalk.co.kr/admin/login">중개사 로그인</a>
+      <span class="btn-share">공유하기</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="board" aria-labelledby="board-title">
+    <div class="board-head">
+      <div>
+        <span class="board-kicker">가이드 영상</span>
+        <h1 class="board-title" id="board-title">중개톡 실전 가이드 영상</h1>
+        <p class="board-lead">실제 화면 그대로, 눌러서 바로 보는 3분 가이드.</p>
+      </div>
+      <a class="board-yt" href="https://www.youtube.com/@No.1_%EC%A4%91%EA%B0%9C%ED%86%A1" target="_blank" rel="noopener">
+        <svg class="yt-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#1685FF"/><path d="M10 8.6 15.6 12 10 15.4Z" fill="#fff"/></svg>
+        유튜브 @No.1_중개톡 전체 보기 <span class="arw" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="board-bar">
+      <div class="chips" role="group" aria-label="영상 분류">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-filter="layout" aria-pressed="false">배치도</button>
+        <button class="chip" type="button" data-filter="appt" aria-pressed="false">약속</button>
+        <button class="chip" type="button" data-filter="send" aria-pressed="false">발송</button>
+      </div>
+      <span class="board-count" id="board-count" aria-live="polite">전체 3편</span>
+    </div>
+
+    <ul class="grid" id="video-grid">
+      <li>
+        <a class="vcard" href="https://www.youtube.com/watch?v=ZEtUeUqsxRU" target="_blank" rel="noopener"
+           data-cat="layout" data-yt="ZEtUeUqsxRU"
+           data-cat-label="01 동호수 배치도"
+           data-title="동호수 배치도 — 아파트뿐 아니라 단독·빌라·상가 건물까지 한눈에"
+           data-desc="호실마다 물건과 메모, 단독·빌라·상가까지 한 화면에 정리합니다."
+           aria-label="동호수 배치도 가이드 영상 보기 (2분 54초)">
+          <span class="vthumb">
+            <img src="thumbs/ZEtUeUqsxRU.jpg" alt="동호수 배치도 — 아파트·일반건물까지" width="1280" height="720" loading="lazy">
+            <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z" fill="#19235C"/></svg></span>
+            <span class="vlen">2:54</span>
+          </span>
+          <span class="vbody">
+            <span class="vcat">01 동호수 배치도</span>
+            <strong class="vtitle">동호수 배치도, 아파트부터 상가까지</strong>
+            <span class="vdesc">호실마다 물건·메모, 한 화면에 정리</span>
+          </span>
+        </a>
+      </li>
+
+      <li>
+        <a class="vcard" href="https://www.youtube.com/watch?v=jBWHs3Hvo64" target="_blank" rel="noopener"
+           data-cat="appt" data-yt="jBWHs3Hvo64"
+           data-cat-label="02 약속 알림"
+           data-title="약속 알림톡 — 약속 잡으면 동호수 배치도 연동·고객 알림톡까지"
+           data-desc="약속을 잡으면 동호수 배치도 연동, 고객 알림톡까지 자동으로 보냅니다."
+           aria-label="약속 알림 가이드 영상 보기 (3분 3초)">
+          <span class="vthumb">
+            <img src="thumbs/jBWHs3Hvo64.jpg" alt="약속 잡으면 알림톡이 자동으로" width="1280" height="720" loading="lazy">
+            <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z" fill="#19235C"/></svg></span>
+            <span class="vlen">3:03</span>
+          </span>
+          <span class="vbody">
+            <span class="vcat">02 약속 알림</span>
+            <strong class="vtitle">약속 잡으면 알림톡이 자동으로</strong>
+            <span class="vdesc">동호수 연동, 고객 알림톡까지 자동으로</span>
+          </span>
+        </a>
+      </li>
+
+      <li>
+        <a class="vcard" href="https://www.youtube.com/watch?v=WtWXqPp3P4E" target="_blank" rel="noopener"
+           data-cat="send" data-yt="WtWXqPp3P4E"
+           data-cat-label="03 지금·정기·자동 발송"
+           data-title="지금 발송·정기 발송·자동 발송 — 알림톡 보내는 세 가지 방법"
+           data-desc="지금 발송·정기 발송·자동 발송, 알림톡 보내는 세 가지 방법을 한 번에 정리했습니다."
+           aria-label="지금 발송·정기 발송·자동 발송 가이드 영상 보기 (3분 7초)">
+          <span class="vthumb">
+            <img src="thumbs/WtWXqPp3P4E.jpg" alt="지금 발송·정기 발송·자동 발송" width="1280" height="720" loading="lazy">
+            <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z" fill="#19235C"/></svg></span>
+            <span class="vlen">3:07</span>
+          </span>
+          <span class="vbody">
+            <span class="vcat">03 지금·정기·자동 발송</span>
+            <strong class="vtitle">지금 발송 · 정기 발송 · 자동 발송</strong>
+            <span class="vdesc">알림톡 보내는 세 가지 방법 한 번에</span>
+          </span>
+        </a>
+      </li>
+
+      <li class="grid-empty" id="grid-empty" hidden>이 분류의 영상은 아직 없습니다.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="logo.png" alt="중개톡">
+    <p>고객과 중개사를 잇는 실거래 레터, 중개톡 · 테스트 시안(본 서버 미적용)</p>
+  </div>
+</footer>
+
+<!-- 영상 재생 모달 -->
+<div class="modal" id="video-modal" hidden>
+  <div class="modal-back" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <div class="modal-titles">
+        <span class="modal-cat" id="modal-cat"></span>
+        <h2 class="modal-title" id="modal-title"></h2>
+      </div>
+      <button class="modal-x" type="button" data-close aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-video">
+      <iframe id="modal-frame" src="" title="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <div class="modal-foot">
+      <p class="modal-desc" id="modal-desc"></p>
+      <a class="modal-yt" id="modal-yt" href="#" target="_blank" rel="noopener">유튜브에서 보기 ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var grid = document.getElementById('video-grid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.vcard'));
+  var empty = document.getElementById('grid-empty');
+  var countEl = document.getElementById('board-count');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var labels = { all:'전체', layout:'배치도', appt:'약속', send:'발송' };
+
+  function applyFilter(key){
+    var shown = 0;
+    cards.forEach(function(c){
+      var show = (key === 'all' || c.dataset.cat === key);
+      c.parentNode.hidden = !show;
+      if (show) shown++;
+    });
+    empty.hidden = shown !== 0;
+    countEl.textContent = labels[key] + ' ' + shown + '편';
+    chips.forEach(function(ch){ ch.setAttribute('aria-pressed', ch.dataset.filter === key ? 'true' : 'false'); });
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){ applyFilter(ch.dataset.filter); });
+  });
+
+  /* 모달 */
+  var modal = document.getElementById('video-modal');
+  var frame = document.getElementById('modal-frame');
+  var mCat = document.getElementById('modal-cat');
+  var mTitle = document.getElementById('modal-title');
+  var mDesc = document.getElementById('modal-desc');
+  var mYt = document.getElementById('modal-yt');
+  var lastFocus = null;
+
+  function openModal(card){
+    var id = card.dataset.yt;
+    lastFocus = card;
+    mCat.textContent = card.dataset.catLabel;
+    mTitle.textContent = card.dataset.title;
+    mDesc.textContent = card.dataset.desc;
+    mYt.href = 'https://www.youtube.com/watch?v=' + id;
+    frame.title = card.dataset.title;
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    var x = modal.querySelector('.modal-x');
+    if (x) x.focus();
+  }
+  function closeModal(){
+    if (modal.hidden) return;
+    modal.hidden = true;
+    frame.src = '';
+    document.body.classList.remove('modal-open');
+    if (lastFocus) lastFocus.focus();
+  }
+  cards.forEach(function(c){
+    c.addEventListener('click', function(e){
+      /* 새 탭으로 열 권한(ctrl·cmd·휠클릭)은 그대로 YouTube로 */
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
+      openModal(c);
+    });
+  });
+  modal.addEventListener('click', function(e){
+    if (e.target.closest('[data-close]')) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+})();
+</script>
+</body>
+</html>
