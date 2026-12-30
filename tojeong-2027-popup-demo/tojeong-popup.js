@@ -130,7 +130,7 @@
     var bottom = 18;
     try {
       var st = document.querySelector('.sticky-cta');
-      if (st && document.defaultView.getComputedStyle(st).display !== 'none' && st.offsetHeight > 0) bottom = st.offsetHeight + 12;
+      if (st && !st.classList.contains('hide') && document.defaultView.getComputedStyle(st).display !== 'none' && st.offsetHeight > 0) bottom = st.offsetHeight + 12;
     } catch (e) {}
     entryEl.style.bottom = bottom + 'px';
   }
@@ -272,6 +272,10 @@
     fitFloat();
     syncEntries();
     window.addEventListener('resize', fitFloat);
+    try {
+      var stc = document.querySelector('.sticky-cta');
+      if (stc && window.MutationObserver) new MutationObserver(fitFloat).observe(stc, { attributes: true, attributeFilter: ['class'] });
+    } catch (e) {}
     setTimeout(schedule, 650);
   }
   if (document.readyState === 'complete') boot();
