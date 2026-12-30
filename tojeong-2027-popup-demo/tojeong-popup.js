@@ -65,7 +65,9 @@
     '</svg>';
 
   function hasBroker() {
-    return document.body.classList.contains('customer-letter') || !!document.querySelector('#request-card, .letter-cta, #demo-broker-contact');
+    if (document.body.classList.contains('customer-letter')) return true;   // 중개사 레터(/r/{code}) · 고객 레터(/l/{token})
+    if (document.querySelector('#request-card, #demo-broker-contact')) return true;
+    return (location.pathname || '').indexOf('/l/') === 0;
   }
 
   function goBrokerContact() {
