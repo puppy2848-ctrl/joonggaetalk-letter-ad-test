@@ -332,8 +332,11 @@ const MEMBERS = [{"code":"2630","name":"김진년","office":"두리공인중개�
   if ($("#total")) $("#total").textContent = RECS.length;
   if ($("#dbcount")) $("#dbcount").textContent = RECS.length;
 
-  // ── 시·도별 · 시·군·구별 묶기 (모두 가나다순) ──
+  // ── 시·도별 · 시·군·구별 묶기 — 시·도는 서울·인천·경기·부산 우선, 나머지·시·군·구·카드는 가나다순 ──
   const byKo = (a, b) => String(a || "").localeCompare(String(b || ""), "ko");
+  // 시·도 우선 순위 4곳 — 앞에 정확히 이 순서로, 나머지는 가나다순
+  const SIDO_FIRST = ["서울", "인천", "경기", "부산"];
+  const sidoRank = ss => { const i = SIDO_FIRST.indexOf(ss); return i < 0 ? SIDO_FIRST.length : i; };
   const bySido = new Map();
   RECS.forEach(r => {
     if (!bySido.has(r.sido)) bySido.set(r.sido, { ss: r.ss, areas: new Map(), n: 0 });
@@ -342,8 +345,8 @@ const MEMBERS = [{"code":"2630","name":"김진년","office":"두리공인중개�
     s.areas.get(r.area).push(r);
     s.n++;
   });
-  // 시·도 가나다순 (강원 · 경기 · 경남 · 대구 · 대전 · 부산 · 서울 · 울산 · 인천 · 전남광주 · 충남 · 충북 …)
-  const SIDOS = [...bySido.entries()].sort((a, b) => byKo(a[1].ss, b[1].ss) || byKo(a[0], b[0]));
+  // 시·도 순서 — 서울 · 인천 · 경기 · 부산 → 나머지 가나다순 (강원 · 경남 · 대구 · 대전 · 울산 · 전남광주 · 충남 · 충북 …)
+  const SIDOS = [...bySido.entries()].sort((a, b) => sidoRank(a[1].ss) - sidoRank(b[1].ss) || byKo(a[1].ss, b[1].ss) || byKo(a[0], b[0]));
 
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
