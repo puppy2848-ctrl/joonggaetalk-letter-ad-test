@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0F2342">
-<title>전체 중개사님 레터 주소 | 중개톡 레터</title>
+<title>전국 중개사님 레터 주소 | 중개톡 레터</title>
 <meta name="description" content="중개톡 레터를 운영하는 공개 중개사님의 레터 주소를 지역별로 모아 찾아보고, 주소를 복사하거나 공유하는 디렉토리 시안입니다.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -245,10 +245,8 @@ img{display:block;max-width:100%}
 
 <main>
   <section class="hero">
-    <span class="eyebrow">중개톡 레터 주소 모음</span>
-    <h1>전체 중개사님 레터 주소</h1>
-    <p class="sub">중개톡을 이용 중인 <b id="total">0</b>곳 중개사님의 레터예요.<br class="m-br">
-      지역·이름·상호·닉네임으로 찾아보세요.</p>
+    <span class="eyebrow">중개톡 회원</span>
+    <h1>전국 중개사님 레터 주소</h1>
   </section>
 
   <div class="controls" id="controls">
@@ -331,10 +329,11 @@ const MEMBERS = [{"code":"2630","name":"김진년","office":"두리공인중개�
       hay: norm([m.name, m.office, m.sido, m.ss, m.area, m.nick, gnick, m.code, "joonggaetalk.co.kr/r/" + m.code, m.ss + m.area].join(" "))
     });
   });
-  $("#total").textContent = RECS.length;
-  $("#dbcount").textContent = RECS.length;
+  if ($("#total")) $("#total").textContent = RECS.length;
+  if ($("#dbcount")) $("#dbcount").textContent = RECS.length;
 
-  // ── 시·도별 · 시·군·구별 묶기 (많은 지역 먼저) ──
+  // ── 시·도별 · 시·군·구별 묶기 (모두 가나다순) ──
+  const byKo = (a, b) => String(a || "").localeCompare(String(b || ""), "ko");
   const bySido = new Map();
   RECS.forEach(r => {
     if (!bySido.has(r.sido)) bySido.set(r.sido, { ss: r.ss, areas: new Map(), n: 0 });
@@ -343,7 +342,8 @@ const MEMBERS = [{"code":"2630","name":"김진년","office":"두리공인중개�
     s.areas.get(r.area).push(r);
     s.n++;
   });
-  const SIDOS = [...bySido.entries()].sort((a, b) => b[1].n - a[1].n);
+  // 시·도 가나다순 (강원 · 경기 · 경남 · 대구 · 대전 · 부산 · 서울 · 울산 · 인천 · 전남광주 · 충남 · 충북 …)
+  const SIDOS = [...bySido.entries()].sort((a, b) => byKo(a[1].ss, b[1].ss) || byKo(a[0], b[0]));
 
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
@@ -455,7 +455,9 @@ const MEMBERS = [{"code":"2630","name":"김진년","office":"두리공인중개�
     rh.appendChild(scnt);
     sec.appendChild(rh);
     const groups = [];
-    s.areas.forEach((recs, area) => {
+    // 시·군·구 가나다순, 그 안의 카드도 중개사 이름 가나다순(같은 이름은 상호 가나다순)
+    const areas = [...s.areas.entries()].sort((a, b) => byKo(a[0], b[0]));
+    areas.forEach(([area, recs]) => {
       const g = el("div", "group");
       const gh = el("div", "gh");
       gh.appendChild(el("h3", "", area));
@@ -464,7 +466,7 @@ const MEMBERS = [{"code":"2630","name":"김진년","office":"두리공인중개�
       g.appendChild(gh);
       const grid = el("div", "grid");
       const cards = [];
-      recs.forEach(r => {
+      recs.slice().sort((a, b) => byKo(a.name || a.office, b.name || b.office) || byKo(a.office, b.office)).forEach(r => {
         const c = buildCard(r);
         grid.appendChild(c);
         cards.push({ el: c, rec: r, hay: r.hay });
